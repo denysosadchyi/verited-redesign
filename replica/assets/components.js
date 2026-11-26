@@ -35,6 +35,98 @@ document.addEventListener('click',function(e){
   if(a&&/^(#|javascript:)/.test(a.getAttribute('href')))e.preventDefault();
 },true);
 document.addEventListener('submit',function(e){e.preventDefault();var f=e.target;var g=f.getAttribute('data-go');if(g)location.href=g;},true);
+/* Subject picker (find-a-tutor): select, search, filter by category, summary, match gating */
+var ssRoot=document.querySelector('.ss-root');
+if(ssRoot){
+  var CHECK='<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var XMARK='<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var chips=[].slice.call(ssRoot.querySelectorAll('.ss-subject-chip'));
+  var sections=[].slice.call(ssRoot.querySelectorAll('.ss-cat-section'));
+  var cats=[].slice.call(ssRoot.querySelectorAll('.ss-cat-chip'));
+  var search=ssRoot.querySelector('.ss-search-input');
+  var list=ssRoot.querySelector('.ss-selected-list');
+  var empty=list&&list.querySelector('.ss-no-selected');
+  var date=ssRoot.querySelector('.ss-date-input');
+  var hint=ssRoot.querySelector('.ss-match-hint');
+  var btn=ssRoot.querySelector('.ss-match-btn');
+  var clear=ssRoot.querySelector('.ss-clear');
+  var noRes=ssRoot.querySelector('.ss-no-results');
+  var counts=[].slice.call(document.querySelectorAll('.ss-count'));
+  var mbar=document.querySelector('.ss-mobile-bar');
+  var picked=[];
+  var nameOf=function(c){return c.textContent.trim();};
+  chips.forEach(function(c){var ind=c.querySelector('.ss-subject-indicator');if(ind)ind.setAttribute('data-plus',ind.innerHTML);});
+  function setChip(c,on){
+    c.classList.toggle('ss-subject-chip--selected',on);c.setAttribute('aria-pressed',on?'true':'false');
+    var ind=c.querySelector('.ss-subject-indicator');
+    if(ind){ind.classList.toggle('ss-subject-indicator--on',on);ind.innerHTML=on?CHECK:ind.getAttribute('data-plus');}
+  }
+  function render(){
+    list.querySelectorAll('.ss-selected-row').forEach(function(r){r.remove();});
+    picked.forEach(function(n){
+      var row=document.createElement('div');row.className='ss-selected-row';
+      row.innerHTML='<span class="ss-selected-dot" aria-hidden="true"></span><span class="ss-selected-name"></span><button type="button" class="ss-selected-remove">'+XMARK+'</button>';
+      row.querySelector('.ss-selected-name').textContent=n;
+      row.querySelector('.ss-selected-remove').setAttribute('aria-label','Remove '+n);
+      row.querySelector('.ss-selected-remove').addEventListener('click',function(){toggle(n,false);});
+      list.appendChild(row);
+    });
+    if(empty)empty.hidden=picked.length>0;
+    if(clear)clear.hidden=picked.length===0;
+    counts.forEach(function(e){e.textContent=picked.length;});
+    if(mbar)mbar.classList.toggle('is-active',picked.length>0);
+    var hasDate=!!(date&&date.value);
+    var ready=picked.length>0&&hasDate;
+    if(btn){btn.disabled=!ready;}
+    if(hint){
+      hint.classList.toggle('ss-match-hint--ready',ready);
+      hint.textContent=ready?('Ready: we’ll match tutors for '+picked.length+(picked.length===1?' subject.':' subjects.'))
+        :picked.length?'Now pick a start date.':hasDate?'Pick at least one subject.':'Choose at least one subject and a start date.';
+    }
+  }
+  function toggle(n,on){
+    var i=picked.indexOf(n);if(on===undefined)on=i<0;
+    if(on&&i<0)picked.push(n);if(!on&&i>=0)picked.splice(i,1);
+    chips.forEach(function(c){if(nameOf(c)===n)setChip(c,on);});
+    render();
+  }
+  chips.forEach(function(c){c.type='button';c.addEventListener('click',function(){toggle(nameOf(c));});});
+  if(clear)clear.addEventListener('click',function(){picked.slice().forEach(function(n){toggle(n,false);});});
+  if(date)date.addEventListener('input',render);
+  var activeCat='All';
+  function filter(){
+    var q=(search&&search.value||'').trim().toLowerCase(),shown=0;
+    sections.forEach(function(sec){
+      var label=(sec.querySelector('.ss-cat-label')||{}).textContent||'';
+      var inCat=activeCat==='All'||label.trim()===activeCat;
+      var labelHit=q&&label.toLowerCase().indexOf(q)>=0,n=0;
+      sec.querySelectorAll('.ss-subject-chip').forEach(function(c){
+        var hit=inCat&&(!q||labelHit||nameOf(c).toLowerCase().indexOf(q)>=0);c.hidden=!hit;if(hit)n++;
+      });
+      sec.hidden=n===0;shown+=n;
+    });
+    if(noRes){noRes.hidden=shown>0;var qq=noRes.querySelector('.ss-no-results__q');if(qq)qq.textContent=search?search.value.trim():'';}
+  }
+  if(search)search.addEventListener('input',filter);
+  cats.forEach(function(b){b.type='button';b.addEventListener('click',function(){
+    activeCat=b.textContent.trim();
+    cats.forEach(function(x){var on=x===b;x.classList.toggle('ss-cat-chip--active',on);x.setAttribute('aria-pressed',on?'true':'false');});
+    filter();
+  });});
+  var sn=ssRoot.querySelector('.ss-special-needs-row');
+  if(sn){var box=sn.querySelector('.ss-special-needs-box');
+    var flip=function(){var on=sn.getAttribute('aria-checked')!=='true';sn.setAttribute('aria-checked',on?'true':'false');if(box)box.innerHTML=on?CHECK:'';};
+    sn.addEventListener('click',flip);
+    sn.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}});
+  }
+  var sum=document.getElementById('ss-summary');
+  var mbtn=mbar&&mbar.querySelector('.ss-mobile-bar__btn');
+  if(mbtn&&sum)mbtn.addEventListener('click',function(e){e.preventDefault();sum.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+  if(mbar&&sum&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(en){mbar.classList.toggle('is-hidden',en[0].isIntersecting);}).observe(sum);
+  }
+  render();
+}
 var wh=document.querySelector('.web-header');
 if(wh){var stick=function(){wh.classList.toggle('is-stuck',window.scrollY>8);};stick();window.addEventListener('scroll',stick,{passive:true});}
 })();
