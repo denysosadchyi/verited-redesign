@@ -15,6 +15,12 @@
   --color-surface: var(--palette-neutral-0);
   --color-surface-muted: var(--palette-neutral-50);
   --color-surface-subtle: var(--palette-neutral-50-b);
+  --color-surface-block: var(--palette-neutral-50-b);
+  --container-max: 1320px;
+  --color-on-dark: var(--palette-neutral-0);
+  --color-on-dark-muted: var(--palette-neutral-0-a62);
+  --color-on-dark-border: var(--palette-neutral-0-a15);
+  --color-on-dark-field: var(--palette-neutral-0-a8);
   --color-surface-sunken: var(--palette-blue-50);
   --color-text: var(--palette-neutral-900); /* default body text */
   --color-text-heading: var(--palette-blue-900);
@@ -186,6 +192,8 @@
   --palette-blue-650-b: #4e4b66;
   --palette-green-600: #00cc67;
   --palette-neutral-0-a80: rgba(255, 255, 255, 0.8);
+  --palette-neutral-0-a62: rgba(255, 255, 255, 0.62);
+  --palette-neutral-0-a8: rgba(255, 255, 255, 0.08);
   --palette-neutral-950-a5: rgba(4, 6, 15, 0.051);
   --palette-sky-50-c: #f6fafd;
   --palette-sky-550: #079dd5;
