@@ -2292,3 +2292,19 @@ html.has-page-modal{overflow:hidden}
 .stat-strip__label{color:var(--color-on-dark-muted)}
 .stat-strip__text{color:var(--color-on-dark-muted)}
 @media (max-width:767px){.choose-verited .stat-strip{padding:var(--space-29) var(--space-25);row-gap:var(--space-29)}}
+/* Row hover: no fill; a "Find a tutor" label slides in left of the arrow, arrow nudges, illustration tilts */
+.subject-tile:hover{background:var(--color-surface)}
+.subject-tile__go{display:inline-flex;align-items:center;gap:var(--space-9);margin-left:auto;flex:none;color:var(--cat-fg,var(--color-brand-strong))}
+.subject-tile__go .subject-tile__arrow{position:static;color:inherit;transition:transform .45s var(--ease-out-expo)}
+.subject-tile__cta{font-size:var(--text-3xs);font-weight:var(--weight-semibold);white-space:nowrap;opacity:0;transform:translateX(var(--space-12));clip-path:inset(0 0 0 100%);transition:opacity .35s var(--ease-out-expo),transform .45s var(--ease-out-expo),clip-path .45s var(--ease-out-expo)}
+.subject-tile:hover .subject-tile__cta,.subject-tile:focus-visible .subject-tile__cta{opacity:1;transform:none;clip-path:inset(0)}
+.subject-tile:hover .subject-tile__arrow,.subject-tile:focus-visible .subject-tile__arrow{transform:translateX(var(--space-3))}
+.subject-tile__body{padding-right:0}
+.subject-tile__name{transition:color .35s var(--ease-out-expo)}
+.subject-tile:hover .subject-tile__name{color:var(--cat-fg)}
+@media (hover:none){.subject-tile__cta{display:none}}
+@media (prefers-reduced-motion:reduce){.subject-tile__cta,.subject-tile__arrow,.subject-tile__name{transition:none}}
+.subject-showcase__grid{border:0}
+/* CTA label overlays (takes no width at rest, so names never wrap early) */
+.subject-tile__go{position:relative}
+.subject-tile__cta{position:absolute;right:calc(100% - var(--space-3));top:50%;margin-top:calc(var(--text-3xs) * -0.75);line-height:1.5;padding-left:var(--space-29);padding-right:var(--space-3);background:linear-gradient(to right,transparent,var(--color-surface) var(--space-25))}
