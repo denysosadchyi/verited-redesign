@@ -1,3 +1,14 @@
+:root{
+  /* Ink ramp: one neutral family, tinted toward the brand teal (h190). Text roles below map onto it. */
+  --ink-950: #101a1c;
+  --ink-900: #1d282b;
+  --ink-800: #303d40;
+  --ink-700: #445255;
+  --ink-600: #5b696b;
+  --ink-500: #687578;
+  --ink-400: #97a3a5;
+  --ink-300: #bac3c4;
+}
 /* VeritEd replica design tokens.
    Every value is extracted from the live verited.com stylesheets and computed styles; components.css uses only these.
    Breakpoints cannot be used inside @media queries (CSS limitation), so they are documented here and the
@@ -22,13 +33,13 @@
   --color-on-dark-border: var(--palette-neutral-0-a15);
   --color-on-dark-field: var(--palette-neutral-0-a8);
   --color-surface-sunken: var(--palette-blue-50);
-  --color-text: var(--palette-neutral-900); /* default body text */
-  --color-text-heading: var(--palette-blue-900);
-  --color-text-strong: var(--palette-blue-900-b);
-  --color-text-body: var(--palette-neutral-750);
-  --color-text-secondary: var(--palette-neutral-550);
+  --color-text: var(--ink-900); /* default body text */
+  --color-text-heading: var(--ink-950);
+  --color-text-strong: var(--ink-950);
+  --color-text-body: var(--ink-700);
+  --color-text-secondary: var(--ink-600);
   --color-text-muted: var(--palette-neutral-400);
-  --color-text-subtle: var(--palette-neutral-600);
+  --color-text-subtle: var(--ink-500);
   --color-black: var(--palette-neutral-1000);
   --color-border: var(--palette-blue-100);
   --color-border-muted: var(--palette-neutral-100);
@@ -47,7 +58,7 @@
   --palette-teal-700: #008694;
   --palette-neutral-1000: #000000;
   --palette-teal-50: #effcfd;
-  --palette-neutral-900: #191819;
+  --palette-neutral-900: var(--ink-950);
   --palette-blue-500: #0d6efd;
   --palette-neutral-50: #fafafa;
   --palette-teal-650-b: #00abbd;
@@ -57,24 +68,24 @@
   --palette-neutral-1000-a8: rgba(0, 0, 0, 0.075);
   --palette-teal-50-b: #f0fbfc;
   --palette-neutral-100: #e0e0e0;
-  --palette-blue-900: #14142b;
-  --palette-neutral-750: #363b43;
-  --palette-blue-900-b: #111827;
+  --palette-blue-900: var(--ink-950);
+  --palette-neutral-750: var(--ink-800);
+  --palette-blue-900-b: var(--ink-950);
   --palette-teal-100: #d3fbff;
   --palette-neutral-1000-a30: rgba(0, 0, 0, 0.302);
   --palette-neutral-1000-a6: rgba(0, 0, 0, 0.059);
-  --palette-neutral-550: #6b7280;
+  --palette-neutral-550: var(--ink-600);
   --palette-neutral-50-b: #f5f5f5;
   --palette-blue-500-a25: rgba(13, 110, 253, 0.25);
-  --palette-neutral-850: #222222;
+  --palette-neutral-850: var(--ink-950);
   --palette-blue-850: #1e293b;
   --palette-neutral-50-c: #fbfbfb;
   --palette-blue-100-b: #d9dbe9;
   --palette-red-450: #dc3545;
-  --palette-neutral-550-b: #6c757d;
-  --palette-neutral-850-b: #212529;
+  --palette-neutral-550-b: var(--ink-600);
+  --palette-neutral-850-b: var(--ink-950);
   --palette-neutral-200: #cecdcd;
-  --palette-neutral-600: #616161;
+  --palette-neutral-600: var(--ink-600);
   --palette-neutral-250: #bdbdbd;
   --palette-neutral-1000-a8-b: rgba(0, 0, 0, 0.08);
   --palette-blue-50: #f3f4f6;
@@ -82,7 +93,7 @@
   --palette-neutral-1000-a25: rgba(0, 0, 0, 0.25);
   --palette-sky-50: #f8f9fa;
   --palette-sky-50-b: #e9ecef;
-  --palette-neutral-700: #495057;
+  --palette-neutral-700: var(--ink-700);
   --palette-blue-600: #0a58ca;
   --palette-sky-100: #e2e8f0;
   --palette-blue-50-b: #eff0f6;
@@ -91,14 +102,14 @@
   --palette-neutral-1000-a0: rgba(0, 0, 0, 0);
   --palette-neutral-1000-a50: rgba(0, 0, 0, 0.502);
   --palette-red-350: #f75555;
-  --palette-neutral-750-b: #444444;
-  --palette-neutral-600-b: #65696f;
+  --palette-neutral-750-b: var(--ink-700);
+  --palette-neutral-600-b: var(--ink-600);
   --palette-neutral-350: #9ca3af;
   --palette-blue-750: #374151;
   --palette-green-750: #166534;
-  --palette-neutral-900-b: #1a1a1a;
+  --palette-neutral-900-b: var(--ink-950);
   --palette-neutral-100-b: #ebebeb;
-  --palette-neutral-800: #333333;
+  --palette-neutral-800: var(--ink-800);
   --palette-neutral-1000-a6-b: rgba(0, 0, 0, 0.06);
   --palette-sky-750: #2c3e50;
   --palette-sky-850: #1a252f;
@@ -107,7 +118,7 @@
   --palette-pink-500: #d63384;
   --palette-yellow-500: #ffc107;
   --palette-teal-500: #0dcaf0;
-  --palette-neutral-750-c: #343a40;
+  --palette-neutral-750-c: var(--ink-800);
   --palette-sky-100-b: #dee2e6;
   --palette-sky-150: #ced4da;
   --palette-neutral-300: #adb5bd;
@@ -118,12 +129,12 @@
   --palette-neutral-1000-a13: rgba(0, 0, 0, 0.125);
   --palette-green-750-b: #146c43;
   --palette-neutral-200-c: #cacaca;
-  --palette-neutral-650: #555555;
+  --palette-neutral-650: var(--ink-700);
   --palette-blue-550: #64748b;
   --palette-neutral-50-e: #eeeeee;
-  --palette-blue-850-b: #171f2f;
+  --palette-blue-850-b: var(--ink-950);
   --palette-neutral-0-a30: rgba(255, 255, 255, 0.302);
-  --palette-neutral-850-c: #212121;
+  --palette-neutral-850-c: var(--ink-950);
   --palette-teal-50-c: #e7f1f3;
   --palette-neutral-200-d: #cecbcb;
   --palette-neutral-550-a16: rgba(104, 113, 130, 0.161);
@@ -132,7 +143,7 @@
   --palette-blue-800: #1e1e3f;
   --palette-green-250: #86efac;
   --palette-blue-150: #d1d5db;
-  --palette-neutral-600-c: #666666;
+  --palette-neutral-600-c: var(--ink-600);
   --palette-neutral-250-b: #bbbbbb;
   --palette-neutral-100-c: #e8e8e8;
   --palette-neutral-50-f: #f0f0f0;
@@ -150,7 +161,7 @@
   --palette-orange-450: #fd7e14;
   --palette-green-550: #20c997;
   --palette-blue-800-b: #052c65;
-  --palette-neutral-800-b: #2b2f32;
+  --palette-neutral-800-b: var(--ink-800);
   --palette-green-850: #0a3622;
   --palette-teal-800: #055160;
   --palette-yellow-800: #664d03;
@@ -176,7 +187,7 @@
   --palette-green-750-c: #157347;
   --palette-green-750-d: #13653f;
   --palette-sky-500: #007aff;
-  --palette-neutral-550-c: #777777;
+  --palette-neutral-550-c: var(--ink-500);
   --palette-pink-650: #b400aa;
   --palette-green-800: #006400;
   --palette-yellow-450-a8: rgba(250, 204, 21, 0.078);
@@ -200,15 +211,15 @@
   --palette-orange-900-a62: rgba(34, 30, 26, 0.616);
   --palette-green-350: #69e18a;
   --palette-yellow-500-b: #e2a21f;
-  --palette-neutral-900-c: #1e1e1e;
-  --palette-blue-900-c: #101828;
+  --palette-neutral-900-c: var(--ink-950);
+  --palette-blue-900-c: var(--ink-950);
   --palette-blue-650-c: #475467;
   --palette-teal-200-c: #afe8f1;
   --palette-neutral-250-d: #bfbfbf;
   --palette-neutral-1000-a15-b: rgba(0, 0, 0, 0.149);
   --palette-sky-700: #1c4274;
   --palette-yellow-500-c: #fcca07;
-  --palette-neutral-900-d: #1b1b1b;
+  --palette-neutral-900-d: var(--ink-950);
   --palette-neutral-1000-a25-b: rgba(0, 0, 0, 0.251);
   --palette-sky-550-b: #5f6b7a;
   --palette-sky-50-d: #f8fbfc;
@@ -242,13 +253,13 @@
   --palette-teal-650-d: #0097a7;
   --palette-teal-650-a25: rgba(0, 171, 188, 0.251);
   --palette-neutral-1000-a40: rgba(0, 0, 0, 0.4);
-  --palette-neutral-650-b: #545454;
+  --palette-neutral-650-b: var(--ink-700);
   --palette-neutral-150-c: #d9d9d9;
   --palette-sky-200: #b4dbed;
   --palette-teal-200-d: #add8e6;
   --palette-blue-350-c: #7066e0;
   --palette-red-450-b: #dc3741;
-  --palette-neutral-550-d: #6e7881;
+  --palette-neutral-550-d: var(--ink-600);
   --palette-blue-400: #4285f4;
   --palette-green-550-c: #34a853;
   --palette-yellow-500-d: #fbbc05;
