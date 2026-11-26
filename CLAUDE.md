@@ -20,3 +20,9 @@
   - `app.html` and `nav.html` are the prototype shell.
   - Vendor folders under `replica/assets/*/` (fontawesome, ext, site) are exempt.
   - `design-system.html` may also load `design-system.css` and `ds-states.css`.
+
+## Preview
+
+- Run `python3 dev-server.py` to serve `replica/` on :8786.
+- No caching, and pages live-reload whenever files change.
+- Restart it after edits if it is not running.
