@@ -10,6 +10,8 @@
   --color-brand-soft: var(--palette-teal-50);
   --color-brand-tint: var(--palette-teal-100);
   --color-brand-wash: var(--palette-teal-50-b);
+  --color-brand-mist: var(--palette-teal-25-mist);
+  --color-brand-mist-strong: var(--palette-teal-75-mist);
   --color-surface: var(--palette-neutral-0);
   --color-surface-muted: var(--palette-neutral-50);
   --color-surface-subtle: var(--palette-neutral-50-b);
@@ -246,6 +248,8 @@
   --palette-red-350-d: #ff6f47;
   --palette-yellow-450: #ffcd0f;
   --palette-teal-50-e: #f0fcfb;
+  --palette-teal-25-mist: #eef6f7;
+  --palette-teal-75-mist: #e1eef0;
   --palette-sky-500-b: #007bff;
 
   /* Font families */
