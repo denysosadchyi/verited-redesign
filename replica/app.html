@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>VeritEd · replica</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;font:13px/1.4 -apple-system,system-ui,sans-serif}
+body{display:flex;background:#E4ECEE}
+
+#nav-panel{width:268px;flex-shrink:0;transition:width .2s ease;background:#fff;border-right:1px solid #e5e7eb;overflow:hidden}
+body.collapsed #nav-panel{width:0;border-right:0}
+#nav-panel iframe{width:268px;height:100%;border:0;display:block}
+
+#stage{
+  flex:1;min-width:0;
+  display:flex;align-items:stretch;justify-content:center;
+  background:#E4ECEE;
+  overflow:auto;
+  transition:padding .2s ease;
+}
+#content{
+  border:0;background:#fff;
+  width:100%;height:100%;
+  flex:1 1 auto;
+}
+
+/* viewport modes (set on body via nav toggle) */
+body[data-viewport="tablet"] #stage{padding:24px;align-items:flex-start}
+body[data-viewport="mobile"] #stage{padding:24px;align-items:safe center}
+body[data-viewport="tablet"] #content{
+  flex:none;width:820px;max-width:100%;
+  height:auto;min-height:calc(100vh - 48px);
+  border:1px solid #e5e7eb;
+  box-shadow:0 14px 40px rgba(15,23,42,.10);
+}
+body[data-viewport="mobile"] #content{
+  flex:none;width:390px;max-width:100%;
+  height:844px;
+  border:1px solid #e5e7eb;
+  box-shadow:0 14px 40px rgba(15,23,42,.12);
+}
+
+#toggle{
+  position:fixed;top:50%;left:268px;z-index:10;
+  width:18px;height:48px;
+  margin-left:-9px;
+  transform:translateY(-50%);
+  border:1px solid #e5e7eb;background:#fff;cursor:pointer;
+  font:11px/1 -apple-system,system-ui,monospace;
+  color:#6b7280;
+  display:grid;place-items:center;
+  transition:left .2s ease,margin-left .2s ease,background .12s,color .12s,border-color .12s;
+  border-radius:8px;
+  box-shadow:0 2px 6px rgba(15,23,42,.08);
+}
+body.collapsed #toggle{left:8px;margin-left:0}
+#toggle:hover{background:#0B4F57;color:#fff;border-color:#0B4F57}
+#toggle::before{content:"◀"}
+body.collapsed #toggle::before{content:"▶"}
+</style>
+</head>
+<body>
+<div id="nav-panel"><iframe src="nav.html" name="nav" title="Replica navigation"></iframe></div>
+<button id="toggle" onclick="document.body.classList.toggle('collapsed')" title="Toggle nav (Ctrl+B)" aria-label="Toggle navigation"></button>
+<div id="stage"><iframe id="content" name="content" title="Replica page"></iframe></div>
+<script>
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey||e.metaKey)&&e.key==='b'){e.preventDefault();document.body.classList.toggle('collapsed')}
+});
+
+/* Restore saved viewport mode immediately to avoid flash */
+(function(){
+  try {
+    const v = localStorage.getItem('vp') || 'desktop';
+    if(v !== 'desktop') document.body.dataset.viewport = v;
+  } catch(_){}
+})();
+
+/* Sync iframe ↔ URL hash so the parent URL reflects the inner page.
+   Share-able URLs look like: app.html#parent/dashboard.html */
+(function(){
+  const content = document.getElementById('content');
+  let suppress = false;
+
+  // Map an iframe document path to the hash/src form the shell uses.
+  //   /web/<rest>      -> "<rest>"               (relative to this shell)
+  //   /redesign/<rest> -> "../redesign/<rest>"   (same string also works as src)
+  function pathToTarget(pathname){
+    if(!pathname) return '';
+    const base = location.pathname.replace(/[^\/]*$/,'');
+    if(pathname.indexOf(base) === 0) return pathname.slice(base.length);
+    return '';
+  }
+  function currentInner(){
+    try { const l = content.contentWindow.location; const t = pathToTarget(l.pathname); return t ? t + l.search : ''; } catch(_){ return ''; }
+  }
+  function pageFromHash(){
+    return decodeURIComponent(location.hash.slice(1)) || 'public/home.html';
+  }
+  function loadFromHash(){
+    const target = pageFromHash();
+    if(currentInner() === target) return;
+    suppress = true;
+    content.src = target;
+  }
+  let innerObserver = null;
+  function sizeToContent(){
+    const vp = document.body.dataset.viewport;
+    if(vp !== 'tablet'){
+      content.style.height = '';
+      return;
+    }
+    try {
+      const doc = content.contentDocument;
+      if(!doc || !doc.documentElement) return;
+      const h = Math.max(
+        doc.documentElement.scrollHeight,
+        doc.body ? doc.body.scrollHeight : 0
+      );
+      if(h > 0) content.style.height = h + 'px';
+    } catch(_){}
+  }
+
+  content.addEventListener('load', () => {
+    if(suppress){ suppress = false; }
+    else {
+      const inner = currentInner();
+      if(inner && '#'+inner !== location.hash){
+        history.replaceState(null, '', '#' + inner);
+        // replaceState doesn't fire hashchange — dispatch manually so the nav iframe re-syncs active state
+        window.dispatchEvent(new Event('hashchange'));
+      }
+    }
+    // (re)attach observer to inner doc and size iframe to its content
+    if(innerObserver){ try { innerObserver.disconnect(); } catch(_){} innerObserver = null; }
+    sizeToContent();
+    try {
+      const doc = content.contentDocument;
+      if(doc && doc.documentElement && typeof ResizeObserver === 'function'){
+        innerObserver = new ResizeObserver(sizeToContent);
+        innerObserver.observe(doc.documentElement);
+      }
+    } catch(_){}
+  });
+  window.addEventListener('hashchange', loadFromHash);
+  window.addEventListener('resize', sizeToContent);
+
+  // viewport mode flips reset iframe height; re-run sizing
+  new MutationObserver(sizeToContent).observe(document.body, {
+    attributes:true, attributeFilter:['data-viewport']
+  });
+
+  // initial load
+  content.src = pageFromHash();
+})();
+</script>
+</body></html>

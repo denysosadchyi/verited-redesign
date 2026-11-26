@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base target="content">
+<title>VeritEd · replica navigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E2A2F;
+    --ink-2:#36545A;
+    --muted:#5A7378;
+    --line:#D3E0E3;
+    --line-soft:#E6EEF0;
+    --bg:#ffffff;
+    --bg-soft:#F2F6F7;
+    --brand:#00ABBC;
+    --brand-ink:#00727E;
+    --brand-soft:#E3F6F8;
+    --brand-tint:rgba(0,167,229,.08);
+    --client:#00a7e5;
+    --client-tint:rgba(0,167,229,.10);
+    --trainer:#7c3aed;
+    --trainer-tint:rgba(124,58,237,.10);
+    --guest:#6b7280;
+    --guest-tint:rgba(107,114,128,.10);
+    --radius:8px;
+    --radius-sm:6px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font:500 13px/1.4 'Atkinson Hyperlegible',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    display:flex;flex-direction:column;
+    height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ── header ─────────────────────────────────────────────────────────── */
+  .nav-head{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 14px 10px;
+    border-bottom:1px solid var(--line);
+    flex:0 0 auto;
+  }
+  .nav-mark{
+    display:inline-grid;place-items:center;
+    width:26px;height:26px;border-radius:7px;
+    background:var(--ink);color:#fff;
+    font:800 11.5px/1 'Atkinson Hyperlegible',sans-serif;
+    letter-spacing:-.02em;
+    flex:0 0 auto;
+  }
+  .nav-title{
+    display:flex;flex-direction:column;gap:1px;line-height:1.1;
+    min-width:0;
+  }
+  .nav-title b{font:700 12.5px/1.2 'Atkinson Hyperlegible',sans-serif;letter-spacing:-.01em}
+  .nav-title small{font:500 10px/1 'Atkinson Hyperlegible',sans-serif;color:var(--muted);letter-spacing:.02em}
+
+  /* ── viewport switch ────────────────────────────────────────────────── */
+  .vp-switch{
+    margin-left:auto;
+    display:inline-flex;align-items:center;
+    padding:2px;border:1px solid var(--line);border-radius:7px;
+    background:var(--bg-soft);
+    flex:0 0 auto;
+  }
+  .vp-btn{
+    display:inline-grid;place-items:center;
+    width:24px;height:22px;
+    border:0;background:transparent;color:var(--muted);cursor:pointer;
+    border-radius:5px;
+    transition:background .12s,color .12s;
+    padding:0;
+  }
+  .vp-btn svg{width:13px;height:13px;display:block}
+  .vp-btn:hover{color:var(--ink)}
+  .vp-btn.is-on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.06)}
+
+  /* ── search filter ──────────────────────────────────────────────────── */
+  .nav-filter{
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+    flex:0 0 auto;
+  }
+  .nav-filter-input{
+    width:100%;
+    padding:7px 10px 7px 28px;
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    background:var(--bg-soft) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>") no-repeat 8px 50% / 14px 14px;
+    font:500 12.5px/1.4 'Atkinson Hyperlegible',sans-serif;
+    color:var(--ink);outline:none;
+    transition:border-color .15s,box-shadow .15s,background-color .15s;
+  }
+  .nav-filter-input::placeholder{color:var(--muted)}
+  .nav-filter-input:focus{
+    border-color:var(--brand);
+    background-color:#fff;
+    box-shadow:0 0 0 3px rgba(0,171,188,.22);
+  }
+
+  /* ── scroll body ────────────────────────────────────────────────────── */
+  .nav-scroll{
+    flex:1 1 auto;overflow-y:auto;
+    padding:6px 0 0;
+  }
+  .nav-scroll::-webkit-scrollbar{width:8px}
+  .nav-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;border:2px solid var(--bg)}
+  .nav-scroll::-webkit-scrollbar-thumb:hover{background:#d4d8df}
+
+  /* ── role section ───────────────────────────────────────────────────── */
+  .role{margin:0;padding:10px 12px 6px}
+  .role + .role{border-top:1px solid var(--line-soft);margin-top:4px}
+
+  .role-head{
+    display:flex;align-items:center;gap:8px;
+    padding:6px 4px 8px;
+    list-style:none;cursor:pointer;user-select:none;
+  }
+  .role-head::-webkit-details-marker{display:none}
+  .role-badge{
+    display:inline-grid;place-items:center;
+    width:20px;height:20px;border-radius:6px;
+    font:700 10px/1 'Atkinson Hyperlegible',sans-serif;
+    letter-spacing:0;
+  }
+  .role[data-role="guest"]   .role-badge{background:var(--guest-tint);color:var(--guest)}
+  .role[data-role="client"]  .role-badge{background:var(--client-tint);color:var(--brand-ink)}
+  .role[data-role="trainer"] .role-badge{background:var(--trainer-tint);color:var(--trainer)}
+  .role-name{
+    flex:1;
+    font:700 11px/1 'Atkinson Hyperlegible',sans-serif;
+    text-transform:uppercase;letter-spacing:.08em;
+    color:var(--ink-2);
+  }
+  .role-count{
+    font:600 10px/1 'Atkinson Hyperlegible',sans-serif;
+    color:var(--muted);
+    padding:3px 6px;border-radius:999px;background:var(--bg-soft);
+  }
+  .role-marker{
+    order:-1;
+    width:16px;height:16px;flex:0 0 auto;
+    display:inline-grid;place-items:center;
+    color:var(--muted);
+    font:700 15px/1 'Atkinson Hyperlegible',sans-serif;
+  }
+  .role-marker::before{content:"+"}
+  details[open] > .role-head .role-marker::before{content:"−"}
+
+  /* ── nav lists ──────────────────────────────────────────────────────── */
+  ul.nav-list{list-style:none;margin:0;padding:2px 0 4px}
+  ul.nav-list ul{list-style:none;margin:0;padding:2px 0 2px 22px;position:relative}
+  ul.nav-list ul::before{
+    content:"";position:absolute;left:14px;top:6px;bottom:6px;
+    width:1px;background:var(--line);
+  }
+  ul.nav-list li{margin:0}
+
+  .nav-link{
+    position:relative;
+    display:flex;align-items:center;gap:8px;
+    padding:6px 10px;
+    margin:1px 4px;
+    border-radius:var(--radius-sm);
+    font:500 12.5px/1.35 'Atkinson Hyperlegible',sans-serif;
+    color:var(--ink);
+    transition:background .12s,color .12s;
+  }
+  .nav-link:hover{
+    background:var(--bg-soft);
+    color:var(--ink);
+  }
+  .nav-link .step{
+    flex:0 0 auto;
+    display:inline-grid;place-items:center;
+    width:18px;height:18px;border-radius:5px;
+    background:var(--bg-soft);color:var(--muted);
+    font:700 10px/1 'Atkinson Hyperlegible',sans-serif;
+  }
+  .nav-link .meta{
+    margin-left:auto;
+    font:500 10px/1 'Atkinson Hyperlegible',sans-serif;
+    color:var(--muted);
+    padding:2px 6px;border-radius:999px;background:var(--bg-soft);
+    flex:0 0 auto;
+  }
+
+  .nav-link.is-active{
+    background:var(--brand);
+    color:#fff;
+    font-weight:600;
+  }
+  .nav-link.is-active .step{background:rgba(255,255,255,.22);color:#fff}
+  .nav-link.is-active .meta{background:rgba(255,255,255,.22);color:#fff}
+
+  /* parent group highlight when descendant is active */
+  .group-head{
+    display:flex;align-items:center;gap:8px;
+    padding:6px 10px;margin:1px 4px;border-radius:var(--radius-sm);
+    font:600 11.5px/1.3 'Atkinson Hyperlegible',sans-serif;
+    color:var(--ink-2);
+    cursor:pointer;user-select:none;list-style:none;
+    transition:background .12s,color .12s;
+  }
+  .group-head::-webkit-details-marker{display:none}
+  .group-head:hover{background:var(--bg-soft)}
+  .group-head .chev{
+    width:14px;height:14px;flex:0 0 auto;
+    display:inline-grid;place-items:center;
+    color:var(--muted);
+    font:700 13px/1 'Atkinson Hyperlegible',sans-serif;
+  }
+  .group-head .chev::before{content:"+"}
+  details[open] > .group-head .chev::before{content:"−"}
+  .group-head .meta{
+    margin-left:auto;
+    font:500 10px/1 'Atkinson Hyperlegible',sans-serif;
+    color:var(--muted);
+  }
+  details.has-active > .group-head{
+    color:var(--brand-ink);
+  }
+  details.has-active > .group-head .chev{color:var(--brand-ink)}
+
+  /* parent link with collapsible ↳ sub-pages (link + toggle on same row) */
+  li.nav-row{
+    display:flex;flex-wrap:wrap;align-items:center;
+    margin:0;padding:0;
+    position:relative;
+  }
+  li.nav-row > .nav-link{
+    flex:1 1 auto;min-width:0;
+    margin-right:0;
+  }
+  .nav-toggle{
+    order:-1;
+    flex:0 0 auto;
+    width:22px;height:22px;margin:1px 0 1px 4px;
+    border:0;background:transparent;color:var(--muted);
+    cursor:pointer;border-radius:4px;
+    font:700 14px/1 'Atkinson Hyperlegible',sans-serif;
+    display:grid;place-items:center;
+    transition:background .12s,color .12s;
+  }
+  .nav-toggle::before{content:"+"}
+  .nav-toggle[aria-expanded="true"]::before{content:"−"}
+  .nav-toggle:hover{background:var(--bg-soft);color:var(--ink)}
+  li.nav-row > .nav-sublist{
+    flex:0 0 100%;
+    list-style:none;margin:0;
+    padding:2px 0 4px 22px;
+    position:relative;
+    display:none;
+  }
+  li.nav-row > .nav-sublist::before{
+    content:"";position:absolute;
+    left:14px;top:6px;bottom:6px;
+    width:1px;background:var(--line);
+  }
+  li.nav-row.is-open > .nav-sublist{display:block}
+  li.nav-row.has-active > .nav-toggle{color:var(--brand-ink)}
+
+  ul.nav-list.nav-extra{
+    margin-top:8px;padding-top:8px;
+    border-top:1px solid var(--line);
+  }
+
+  /* ── footer ─────────────────────────────────────────────────────────── */
+  .nav-foot{
+    flex:0 0 auto;
+    border-top:1px solid var(--line);
+    padding:10px 14px 12px;
+    background:var(--bg);
+  }
+  .nav-foot p{
+    margin:0;
+    font:500 10.5px/1.5 'Atkinson Hyperlegible',sans-serif;
+    color:var(--muted);
+  }
+  .kbd{
+    display:inline-block;padding:1px 5px;
+    border:1px solid var(--line);border-bottom-width:2px;
+    border-radius:4px;background:var(--bg-soft);
+    font:600 10px/1.2 ui-monospace,SFMono-Regular,monospace;
+    color:var(--ink);
+  }
+
+  /* filter empty state */
+  .nav-empty{
+    display:none;
+    padding:24px 16px;
+    font:500 11.5px/1.5 'Atkinson Hyperlegible',sans-serif;
+    color:var(--muted);
+    text-align:center;
+  }
+  body.is-filtering .nav-empty{display:block}
+  body.is-filtering .role:not(.has-match){display:none}
+  body.is-filtering li.is-hidden{display:none}
+  body.is-filtering details[data-group]{} /* groups stay visible to show context */
+  body.is-filtering .nav-empty.is-on{display:block}
+
+  /* hide groups that have no visible children when filtering */
+  body.is-filtering details[data-group].is-hidden{display:none}
+
+  .nav-mark{background:#0B4F57;font-family:'Barlow Semi Condensed',sans-serif;font-size:13px}
+  .nav-title b{font-family:'Barlow Semi Condensed',sans-serif;font-size:15px}
+  .role-name{font-family:'Barlow Semi Condensed',sans-serif;font-size:12.5px;font-weight:600}
+  .nav-link.is-active{background:#00ABBC;color:#05262B}
+  .nav-link.is-active .step,.nav-link.is-active .meta{background:rgba(5,38,43,.14);color:#05262B}
+  .role[data-role="public"] .role-badge{background:#E6EEF0;color:#36545A}
+  .role[data-role="auth"] .role-badge{background:#E8EEF8;color:#2F64B5}
+  .role[data-role="parent"] .role-badge{background:#E3F6F8;color:#00727E}
+  .role[data-role="learner"] .role-badge{background:#FDE8E4;color:#A23A26}
+  .role[data-role="tutor"] .role-badge{background:#EEEAFB;color:#5B42B0}
+  .role[data-role="system"] .role-badge{background:#FFF3D6;color:#7A5200}
+  .role[data-role="later"] .role-badge{background:#F2F6F7;color:#5A7378}
+  .nav-link.is-later{color:#5A7378;pointer-events:none}
+  .nav-link .meta.new{background:#E3F6F8;color:#00727E}
+</style></head>
+<body>
+<header class="nav-head">
+  <span class="nav-mark">VE</span>
+  <span class="nav-title"><b>VeritEd</b><small>replica · verited.com</small></span>
+  <div class="vp-switch" role="tablist" aria-label="Viewport">
+    <button class="vp-btn" data-vp="desktop" type="button" title="Desktop · full width" aria-label="Desktop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="13" rx="2"/><path d="M9 21h6M12 17v4"/>
+      </svg>
+    </button>
+    <button class="vp-btn" data-vp="tablet" type="button" title="Tablet · 820px" aria-label="Tablet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="2" width="14" height="20" rx="2.4"/><circle cx="12" cy="18.5" r=".9" fill="currentColor"/>
+      </svg>
+    </button>
+    <button class="vp-btn" data-vp="mobile" type="button" title="Mobile · 390px" aria-label="Mobile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M11 18.5h2"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<div class="nav-filter"><input id="nav-q" type="search" class="nav-filter-input" placeholder="Filter pages…  Ctrl K" autocomplete="off" aria-label="Filter pages"></div>
+<div class="nav-scroll" id="nav-scroll">
+<details class="role" data-role="public" open><summary class="role-head"><span class="role-badge">G</span><span class="role-name">Guest · public site</span><span class="role-count">7</span><span class="role-marker" aria-hidden="true"></span></summary><ul class="nav-list"><li><a class="nav-link" href="public/home.html">Home</a></li><li><a class="nav-link" href="public/find-a-tutor.html">Find a tutor</a></li><li><a class="nav-link" href="public/pricing.html">Pricing</a></li><li><a class="nav-link" href="public/faq.html">FAQ</a></li><li><a class="nav-link" href="public/value-code.html">Value code</a></li><li><a class="nav-link" href="public/contact-us.html">Contact us</a></li><li><a class="nav-link" href="public/become-a-tutor.html">Become a tutor</a></li></ul></details>
+<details class="role" data-role="auth" open><summary class="role-head"><span class="role-badge">A</span><span class="role-name">Sign up · login</span><span class="role-count">10</span><span class="role-marker" aria-hidden="true"></span></summary><ul class="nav-list"><li><details data-group open><summary class="group-head"><span class="chev" aria-hidden="true"></span>Sign up<span class="meta">7</span></summary><ul><li><a class="nav-link" href="auth/signup.html"><span class="step">1</span>Sign up (email)</a></li><li><a class="nav-link" href="auth/signup-parent.html"><span class="step">2</span>Parent details</a></li><li><a class="nav-link" href="auth/signup-parent-filled.html"><span class="step">2</span>Parent details filled</a></li><li><a class="nav-link" href="auth/signup-learner.html"><span class="step">2</span>Learner details</a></li><li><a class="nav-link" href="auth/signup-learner-filled.html"><span class="step">2</span>Learner details filled</a></li><li><a class="nav-link" href="auth/otp.html"><span class="step">3</span>OTP (parent)</a></li><li><a class="nav-link" href="auth/otp-learner.html"><span class="step">3</span>OTP (learner)</a></li></ul></details></li><li><details data-group open><summary class="group-head"><span class="chev" aria-hidden="true"></span>Login<span class="meta">3</span></summary><ul><li><a class="nav-link" href="auth/login.html">Login (email)</a></li><li><a class="nav-link" href="auth/login-otp.html">Login OTP tab</a></li><li><a class="nav-link" href="auth/otp-empty.html">After OTP</a></li></ul></details></li></ul></details>
+<details class="role" data-role="parent" open><summary class="role-head"><span class="role-badge">P</span><span class="role-name">Parent</span><span class="role-count">7</span><span class="role-marker" aria-hidden="true"></span></summary><ul class="nav-list"><li><a class="nav-link" href="parent/dashboard.html">Dashboard</a></li><li><a class="nav-link" href="parent/menu.html">Menu (open)</a></li><li><a class="nav-link" href="parent/calendar.html">Calendar</a></li><li><a class="nav-link" href="parent/messages.html">Messages</a></li><li><a class="nav-link" href="parent/my-bookings.html">My bookings</a></li><li><a class="nav-link" href="parent/transactions.html">Transactions</a></li><li><a class="nav-link" href="parent/classroom.html">Classroom</a></li></ul></details>
+<details class="role" data-role="learner"><summary class="role-head"><span class="role-badge">L</span><span class="role-name">Learner</span><span class="role-count">6</span><span class="role-marker" aria-hidden="true"></span></summary><ul class="nav-list"><li><a class="nav-link" href="learner/dashboard.html">Dashboard</a></li><li><a class="nav-link" href="learner/calendar.html">Calendar</a></li><li><a class="nav-link" href="learner/messages.html">Messages</a></li><li><a class="nav-link" href="learner/my-bookings.html">My bookings</a></li><li><a class="nav-link" href="learner/transactions.html">Transactions</a></li><li><a class="nav-link" href="learner/classroom.html">Classroom</a></li></ul></details>
+<details class="role" data-role="tutor"><summary class="role-head"><span class="role-badge">T</span><span class="role-name">Tutor sign-up</span><span class="role-count">5</span><span class="role-marker" aria-hidden="true"></span></summary><ul class="nav-list"><li><a class="nav-link" href="public/become-a-tutor.html">Become a tutor</a></li><li><details data-group open><summary class="group-head"><span class="chev" aria-hidden="true"></span>Steps<span class="meta">4</span></summary><ul><li><a class="nav-link" href="tutor/signup-1-error.html"><span class="step">1</span>Role · no role chosen</a></li><li><a class="nav-link" href="tutor/signup-1.html"><span class="step">1</span>Role · tutor</a></li><li><a class="nav-link" href="tutor/signup-2.html"><span class="step">2</span>Details</a></li><li><a class="nav-link" href="tutor/signup-3.html"><span class="step">3</span>Verify email</a></li></ul></details></li></ul></details>
+<details class="role" data-role="booking"><summary class="role-head"><span class="role-badge">B</span><span class="role-name">Booking flow</span><span class="role-count">8</span><span class="role-marker" aria-hidden="true"></span></summary><ul class="nav-list"><li><a class="nav-link" href="booking/create.html">Create</a></li><li><a class="nav-link" href="booking/georgian.html">Georgian</a></li><li><a class="nav-link" href="booking/match.html">Match</a></li><li><a class="nav-link" href="booking/tutor.html">Tutor profile<span class="meta">mobile</span></a></li><li><a class="nav-link" href="booking/slot.html">Slot</a></li><li><a class="nav-link" href="booking/added.html">Added</a></li><li><a class="nav-link" href="booking/review.html">Review</a></li><li><a class="nav-link" href="booking/payment.html">Payment details<span class="meta">stop</span></a></li></ul></details>
+<details class="role" data-role="system" open><summary class="role-head"><span class="role-badge">D</span><span class="role-name">Design system</span><span class="role-count">1</span><span class="role-marker" aria-hidden="true"></span></summary><ul class="nav-list"><li><a class="nav-link" href="design-system.html">Tokens and components</a></li></ul></details>
+<div class="nav-empty">No pages match.</div>
+</div>
+<footer class="nav-foot"><p><span class="kbd">Ctrl</span> <span class="kbd">B</span> hide panel · captured from verited.com · payment is never submitted</p></footer>
+<script>
+(function(){
+  /* ─── viewport mode (desktop / tablet / mobile) ───────────────────── */
+  const vpButtons = Array.from(document.querySelectorAll('.vp-btn'));
+  function applyViewport(v){
+    try {
+      if(v === 'desktop'){
+        delete parent.document.body.dataset.viewport;
+      } else {
+        parent.document.body.dataset.viewport = v;
+      }
+      parent.localStorage.setItem('vp', v);
+    } catch(_){}
+    vpButtons.forEach(b => b.classList.toggle('is-on', b.dataset.vp === v));
+  }
+  let initialVp = 'desktop';
+  try { initialVp = parent.localStorage.getItem('vp') || 'desktop'; } catch(_){}
+  applyViewport(initialVp);
+  vpButtons.forEach(b => b.addEventListener('click', () => applyViewport(b.dataset.vp)));
+
+  /* ─── parent-row collapsibles (link + +/− toggle) ─────────────────── */
+  const navRows = Array.from(document.querySelectorAll('li.nav-row'));
+  function setRowOpen(row, open){
+    row.classList.toggle('is-open', open);
+    const btn = row.querySelector(':scope > .nav-toggle');
+    if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  navRows.forEach(row => {
+    const btn = row.querySelector(':scope > .nav-toggle');
+    if(btn) btn.addEventListener('click', e => {
+      e.preventDefault();
+      setRowOpen(row, !row.classList.contains('is-open'));
+    });
+  });
+
+  /* ─── active page sync from parent's URL hash ─────────────────────── */
+  const links = Array.from(document.querySelectorAll('a.nav-link'));
+  const groups = Array.from(document.querySelectorAll('details[data-group]'));
+
+  function currentTarget(){
+    try {
+      const h = parent.location.hash.slice(1);
+      return decodeURIComponent(h) || 'public/home.html';
+    } catch(e) { return ''; }
+  }
+
+  function normalize(href){
+    // links use relative paths from /web/, hash uses same form
+    return href.replace(/^\.\//,'');
+  }
+
+  function setActive(){
+    const target = currentTarget();
+    links.forEach(a => {
+      const isActive = normalize(a.getAttribute('href')) === target
+                    || a.getAttribute('href') === target;
+      a.classList.toggle('is-active', isActive);
+      if(isActive){
+        // open all ancestor <details>
+        let p = a.parentElement;
+        while(p && p !== document.body){
+          if(p.tagName === 'DETAILS') p.open = true;
+          p = p.parentElement;
+        }
+        // mark ancestor group(s) as has-active
+        groups.forEach(g => g.classList.toggle('has-active', g.contains(a)));
+        // scroll into view (within scroller)
+        const scroller = document.getElementById('nav-scroll');
+        const r = a.getBoundingClientRect();
+        const sr = scroller.getBoundingClientRect();
+        if(r.top < sr.top || r.bottom > sr.bottom){
+          a.scrollIntoView({block:'nearest'});
+        }
+      }
+    });
+    // clear has-active on groups with no active descendant
+    groups.forEach(g => {
+      if(!g.querySelector('a.is-active')) g.classList.remove('has-active');
+    });
+    // open nav-rows that contain the active link (in their sublist)
+    navRows.forEach(row => {
+      const sub = row.querySelector(':scope > .nav-sublist');
+      const activeInside = sub && sub.querySelector('a.is-active');
+      row.classList.toggle('has-active', !!activeInside);
+      if(activeInside) setRowOpen(row, true);
+    });
+  }
+
+  setActive();
+  try {
+    parent.window.addEventListener('hashchange', setActive);
+  } catch(e) {}
+
+  /* ─── filter ──────────────────────────────────────────────────────── */
+  const q = document.getElementById('nav-q');
+  const empty = document.querySelector('.nav-empty');
+  const roles = Array.from(document.querySelectorAll('.role'));
+  const items = links.map(a => ({
+    a,
+    li: a.closest('li'),
+    text: a.textContent.toLowerCase()
+  }));
+
+  function applyFilter(){
+    const term = q.value.trim().toLowerCase();
+    if(!term){
+      document.body.classList.remove('is-filtering');
+      empty.classList.remove('is-on');
+      items.forEach(it => it.li && it.li.classList.remove('is-hidden'));
+      groups.forEach(g => g.classList.remove('is-hidden'));
+      navRows.forEach(r => r.classList.remove('is-hidden'));
+      roles.forEach(r => r.classList.remove('is-hidden','has-match'));
+      return;
+    }
+    document.body.classList.add('is-filtering');
+    let any = false;
+    items.forEach(it => {
+      const match = it.text.includes(term);
+      if(it.li) it.li.classList.toggle('is-hidden', !match);
+      if(match) any = true;
+    });
+    // hide groups whose visible children are 0
+    groups.forEach(g => {
+      const visible = g.querySelectorAll('a.nav-link');
+      let v = 0;
+      visible.forEach(a => { if(!a.closest('li').classList.contains('is-hidden')) v++; });
+      g.classList.toggle('is-hidden', v === 0);
+      if(v > 0) g.open = true;
+    });
+    // open nav-rows whose own link or any sublist child matches; hide if none
+    navRows.forEach(row => {
+      const own = row.querySelector(':scope > a.nav-link');
+      const ownMatches = !!own && own.textContent.toLowerCase().includes(term);
+      const subAnchors = row.querySelectorAll(':scope > .nav-sublist a.nav-link');
+      let visibleChildren = 0;
+      subAnchors.forEach(a => { if(!a.closest('li').classList.contains('is-hidden')) visibleChildren++; });
+      const anyVisible = ownMatches || visibleChildren > 0;
+      row.classList.toggle('is-hidden', !anyVisible);
+      setRowOpen(row, visibleChildren > 0);
+    });
+    // hide roles with no visible descendant
+    roles.forEach(r => {
+      const v = r.querySelectorAll('a.nav-link:not(.is-hidden)');
+      let visibleCount = 0;
+      v.forEach(a => { if(!a.closest('li').classList.contains('is-hidden')) visibleCount++; });
+      r.classList.toggle('has-match', visibleCount > 0);
+      if(visibleCount > 0) r.open = true;
+    });
+    empty.classList.toggle('is-on', !any);
+  }
+  q.addEventListener('input', applyFilter);
+
+  // Cmd/Ctrl + K to focus filter
+  document.addEventListener('keydown', e => {
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      q.focus();
+      q.select();
+    }
+    if(e.key === 'Escape' && document.activeElement === q){
+      q.value = ''; applyFilter(); q.blur();
+    }
+  });
+})();
+</script>
+</body></html>
