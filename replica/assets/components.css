@@ -2164,3 +2164,17 @@ p,li,blockquote{text-wrap:pretty}
 .dp-day--out:not(:disabled){color:var(--color-text-muted)}
 .dp-day--today{position:relative}
 .dp-day--today::after{content:"";position:absolute;bottom:var(--space-7);left:50%;width:var(--size-7);height:var(--size-7);margin-left:calc(var(--size-7) / -2);border-radius:50%;background:currentColor}
+/* Date picker placement: below by default, flips up when there is no room, pins to the viewport when neither side fits */
+.dp-pop--up{top:auto;bottom:calc(100% + var(--space-9));transform-origin:bottom center;animation-name:dp-in-up}
+@keyframes dp-in-up{from{opacity:0;transform:translateY(var(--size-7)) scale(.98)}to{opacity:1;transform:none}}
+.dp-pop--fixed{position:fixed;top:var(--dp-top);left:var(--dp-left);right:auto;bottom:auto;width:var(--dp-width);max-height:var(--dp-maxh);overflow-y:auto;overscroll-behavior:contain}
+.dp-day{aspect-ratio:auto;height:var(--size-35);width:var(--size-35);justify-self:center}
+.dp-week,.dp-grid{row-gap:var(--space-3)}
+/* No drop shadows on blocks: flat surfaces separated by a soft rule. Floating layers (dropdowns, date picker) keep theirs. */
+.card,.card-box,.success-bg .white-card,.custom-shadow,.web-header.web-header,.web-header.web-header.is-stuck,.login-card,.dashboard-sidebar,.activity-section,.table-section,.slot-card.pointer:hover,.ss-left,.ss-right,.ss-mobile-bar,.ss-empty-row{box-shadow:none!important}
+.card-box,.custom-shadow,.login-card,.activity-section,.table-section,.ss-left,.ss-right{border:var(--border-width-1) solid var(--color-rule-soft)}
+.web-header.web-header{border-bottom:var(--border-width-1) solid var(--color-rule-soft)}
+.ss-mobile-bar{border-top:var(--border-width-1) solid var(--color-rule-soft)}
+.ss-empty-row{border:var(--border-width-1) solid var(--color-rule-soft)}
+.dp-day--today:not(.dp-day--sel){box-shadow:none}
+.ss-date-input[aria-expanded="true"]{outline:none!important}
