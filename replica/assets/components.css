@@ -732,11 +732,13 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .socio-img{height:var(--size-34);width:var(--size-34)}
 
 /* ---------- web ---------- */
-.web-header.web-header{width:91%;margin:auto;background:var(--color-surface)!important;border:var(--border-width-1) solid var(--color-border-cool);border-radius:var(--radius-9xl)!important;padding:var(--space-14) var(--space-17)!important;top:2%;z-index:var(--layer-12);box-shadow:var(--shadow-2);transition:top var(--duration-4),width var(--duration-4),border-radius var(--duration-4),box-shadow var(--duration-4)}
+.web-header.web-header{width:91%;margin:auto;background:var(--color-surface)!important;border:var(--border-width-1) solid var(--color-border-cool);border-radius:var(--radius-9xl)!important;padding:var(--space-9) var(--space-17)!important;top:2%;z-index:var(--layer-12);box-shadow:var(--shadow-2);transition:top var(--duration-4),width var(--duration-4),border-radius var(--duration-4),box-shadow var(--duration-4)}
 .web-header.web-header.is-stuck{top:0;width:100%;border-radius:0!important;border-width:0 0 var(--border-width-1);box-shadow:var(--shadow-1)}
-.web-header .navbar-brand img{height:var(--size-41)}
+.web-header .navbar-brand img{height:var(--size-36)}
+.web-header .navbar-brand{padding-top:0;padding-bottom:0}
+.web-header .navbar-nav{margin-top:0!important;margin-bottom:0!important}
 .web-header .nav-link.custom-tutor{display:inline-flex;align-items:center;gap:var(--space-12)}
-.web-header .custom-tutor{padding-top:var(--space-12)!important;padding-bottom:var(--space-12)!important}
+.web-header .custom-tutor{padding-top:var(--space-9)!important;padding-bottom:var(--space-9)!important}
 .web-header__icon{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em}
 .web-header__auth{display:flex;align-items:center;gap:var(--space-6);margin-left:auto}
 @media (min-width: 992px){
@@ -1851,10 +1853,10 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 
 /* Ghost button: text button without a fill. Use for secondary actions in bars and toolbars. */
-.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-12);padding:var(--space-12) var(--space-17);border:0;border-radius:var(--radius-md);background:transparent;color:var(--color-brand);font-weight:var(--weight-semibold);line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color var(--duration-4),color var(--duration-4)}
-.btn-ghost:hover{background:var(--color-brand-soft);color:var(--color-brand-strong)}
-.btn-ghost:active{background:var(--color-brand-tint)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-12);padding:var(--space-12) var(--space-17);border:0;border-radius:var(--radius-md);background:transparent;color:var(--color-text);font-weight:var(--weight-semibold);line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color var(--duration-4),color var(--duration-4)}
+.btn-ghost:hover{background:var(--color-brand-mist);color:var(--color-text)}
+.btn-ghost:active{background:var(--color-brand-mist-strong)}
 .btn-ghost:focus-visible{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
 .btn-ghost:disabled,.btn-ghost[aria-disabled="true"]{opacity:.5;pointer-events:none}
-.btn-ghost--strong{color:var(--color-brand-strong);font-weight:var(--weight-bold)}
+.btn-ghost--strong{font-weight:var(--weight-bold)}
 .custom-tutor:hover{background:var(--color-brand-mist-strong)!important}

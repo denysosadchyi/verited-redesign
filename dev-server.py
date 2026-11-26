@@ -6,7 +6,7 @@
 - Every response carries Cache-Control: no-store, so the browser never shows stale files.
 - /__reload is a Server-Sent Events stream; it fires when any .html/.css/.js/image in replica/ changes.
 - Each HTML page gets a tiny script injected in the response (files on disk stay untouched).
-  Pages reload themselves; app.html only reloads its iframe, so the current page is kept.
+  Every page (including the nav and content iframes) reloads itself; the app.html shell stays, so the open page is kept.
 """
 import http.server, os, socketserver, sys, threading, time
 
@@ -43,10 +43,8 @@ def watcher():
                 cond.notify_all()
 
 
-SNIPPET = b"""<script>(function(){var inApp=/\\/app\\.html$/.test(location.pathname);
-var es=new EventSource('/__reload');es.onmessage=function(){
-if(inApp){var f=document.querySelector('iframe');if(f&&f.contentWindow){try{f.contentWindow.location.reload();}catch(e){f.src=f.src;}}}
-else if(window.top===window||!/\\/app\\.html$/.test(window.top.location.pathname)){location.reload();}};})();</script>"""
+SNIPPET = b"""<script>(function(){if(/\\/app\\.html$/.test(location.pathname))return;
+var es=new EventSource('/__reload');es.onmessage=function(){es.close();location.reload();};})();</script>"""
 
 
 class H(http.server.SimpleHTTPRequestHandler):

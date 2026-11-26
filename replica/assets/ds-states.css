@@ -395,8 +395,7 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 
 
 
-.btn-ghost.ds-hover{background:var(--color-brand-soft);color:var(--color-brand-strong)}
-.btn-ghost--strong.ds-hover{color:var(--color-brand-strong)}
-.btn-ghost.ds-active{background:var(--color-brand-tint)}
+.btn-ghost.ds-hover{background:var(--color-brand-mist);color:var(--color-text)}
+.btn-ghost.ds-active{background:var(--color-brand-mist-strong)}
 .btn-ghost.ds-focus{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
 .custom-tutor.ds-hover{background:var(--color-brand-mist-strong)!important}
