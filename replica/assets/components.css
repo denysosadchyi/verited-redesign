@@ -2106,3 +2106,8 @@ p,li,blockquote{text-wrap:pretty}
 .ss-expand-all:focus-visible{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--border-width-3);border-radius:var(--radius-sm)}
 .ss-root--searching .ss-cat-section.is-collapsed .ss-chips{display:grid}
 .ss-root--searching .ss-cat-section.is-collapsed .ss-cat-toggle svg{transform:none}
+/* Wider "Your subjects" sidebar */
+.ss-right{width:var(--size-103)}
+@media (min-width: 768px) and (max-width: 1024px){.ss-right{width:var(--size-96)}}
+@media (max-width: 767px){.ss-right{width:100%}}
+.ss-selected-row .ss-subject-icon{flex-shrink:0}
