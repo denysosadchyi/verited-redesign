@@ -2308,3 +2308,39 @@ html.has-page-modal{overflow:hidden}
 /* CTA label overlays (takes no width at rest, so names never wrap early) */
 .subject-tile__go{position:relative}
 .subject-tile__cta{position:absolute;right:calc(100% - var(--space-3));top:50%;margin-top:calc(var(--text-3xs) * -0.75);line-height:1.5;padding-left:var(--space-29);padding-right:var(--space-3);background:linear-gradient(to right,transparent,var(--color-surface) var(--space-25))}
+
+/* Stat band: full-bleed photo under a teal scrim, no column dividers */
+.choose-verited .stat-strip{margin:var(--space-47) 0 calc(var(--space-47) * -1);padding:var(--space-50) var(--space-47);border-radius:0;background:linear-gradient(100deg,var(--palette-teal-900-a80),var(--palette-teal-700-a55)),url(site/images/tutor_home.webp) center 30%/cover no-repeat}
+.choose-verited .stat-strip__item{border-left:0;padding-left:0}
+@media (max-width:767px){.choose-verited .stat-strip{margin:var(--space-37) 0 calc(var(--space-37) * -1);padding:var(--space-37) var(--space-29)}}
+
+/* How it works: arrow connectors + a looping "process" pulse that walks Step 1 → 2 → 3 */
+.how-work .row>div{position:relative}
+.how-work__arrow{position:absolute;z-index:2;top:calc(var(--space-17) + 37%);right:0;transform:translate(50%,-50%);display:grid;place-items:center;width:var(--size-46);height:var(--size-46);border-radius:var(--radius-21xl);background:var(--color-brand);color:var(--color-on-dark);box-shadow:0 0 0 var(--space-9) var(--color-surface-block)}
+@media (max-width:767px){.how-work__arrow{top:auto;right:auto;left:50%;bottom:0;transform:translate(-50%,50%) rotate(90deg)}}
+
+/* Type: Inter only for small running text (<=14px); components.js tags those nodes with .is-fine-text */
+.is-fine-text{font-family:var(--font-text)}
+
+/* Blocks on grey: no borders */
+.card-box,.custom-shadow,.login-card,.activity-section,.table-section,.ss-left,.ss-right,.how-work .card,.choose-verited .first-banner .card{border:0!important}
+
+/* How it works: each step plays its clip in turn; the playing step gets the brand pill and a progress bar, the arrow after it nudges */
+.how-work .card .img-box video{display:block;object-fit:cover;transition:transform .6s var(--ease-out-expo),filter .6s var(--ease-out-expo)}
+.how-work .card .img-box::before{transition:background-color .35s var(--ease-out-expo),color .35s var(--ease-out-expo)}
+.how-work .card .img-box::after{content:"";position:absolute;z-index:1;left:0;bottom:0;height:var(--space-3);width:100%;background:var(--color-brand);transform:scaleX(var(--hw-progress,0));transform-origin:left;opacity:0;transition:opacity .3s}
+.how-work .row>div.is-active .card .img-box::before{background:var(--color-brand);color:var(--color-on-dark)}
+.how-work .row>div.is-active .card .img-box::after{opacity:1}
+.how-work .row.is-playing>div:not(.is-active) .card .img-box video{filter:saturate(.6)}
+.how-work__arrow svg{transition:transform .5s var(--ease-out-expo)}
+.how-work .row>div.is-active .how-work__arrow svg{animation:hw-nudge 1.2s var(--ease-out-expo) infinite}
+@keyframes hw-nudge{0%,100%{transform:none}50%{transform:translateX(var(--space-6))}}
+@media (prefers-reduced-motion:reduce){.how-work .row>div.is-active .how-work__arrow svg{animation:none}}
+/* Stat band contrast: deeper even scrim + near-white copy */
+.choose-verited .stat-strip{background:linear-gradient(100deg,var(--palette-teal-950-a90),var(--palette-teal-900-a80)),url(site/images/tutor_home.webp) center 30%/cover no-repeat}
+.stat-strip__label,.stat-strip__text{color:var(--color-on-dark-soft)}
+/* Stat band: soft teal -> mint wash over the photo (kept dark enough for white copy) */
+.choose-verited .stat-strip{background:linear-gradient(110deg,var(--palette-teal-950-a90) 0%,var(--palette-teal-750-a86) 50%,var(--palette-mint-700-a82) 100%),url(site/images/tutor_home.webp) center 30%/cover no-repeat}
+/* Smaller step arrows */
+.how-work__arrow{width:var(--size-35);height:var(--size-35);box-shadow:0 0 0 var(--space-6) var(--color-surface-block)}
+.how-work__arrow svg{width:var(--size-21);height:var(--size-21)}

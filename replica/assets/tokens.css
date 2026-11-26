@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap");
 :root{
   /* Ink ramp: one neutral family, tinted toward the brand teal (h190). Text roles below map onto it. */
   --ink-950: #101a1c;
@@ -29,6 +30,7 @@
   --color-surface-block: var(--palette-neutral-50-b);
   --container-max: 1320px;
   --color-on-dark: var(--palette-neutral-0);
+  --color-on-dark-soft: var(--palette-neutral-0-a88);
   --color-on-dark-muted: var(--palette-neutral-0-a62);
   --color-on-dark-border: var(--palette-neutral-0-a15);
   --color-on-dark-field: var(--palette-neutral-0-a8);
@@ -164,6 +166,12 @@
   --palette-neutral-800-b: var(--ink-800);
   --palette-green-850: #0a3622;
   --palette-teal-800: #055160;
+  --palette-teal-900-a80: rgba(3, 52, 60, 0.8);
+  --palette-teal-950-a90: rgba(2, 36, 42, 0.9);
+  --palette-teal-750-a86: rgba(0, 104, 116, 0.86);
+  --palette-mint-700-a82: rgba(8, 112, 92, 0.82);
+  --palette-neutral-0-a88: rgba(255, 255, 255, 0.88);
+  --palette-teal-700-a55: rgba(0, 134, 148, 0.55);
   --palette-yellow-800: #664d03;
   --palette-red-800: #58151c;
   --palette-blue-100-c: #cfe2ff;
@@ -277,6 +285,8 @@
   --font-ui-alt: Roboto,sans-serif;
   --font-body: Urbanist,sans-serif;
   --font-ui: Inter,sans-serif;
+  --font-text: Inter,system-ui,sans-serif; /* running text */
+  --font-heading: Urbanist,sans-serif; /* headings keep Urbanist */
   --font-icon-legacy: FontAwesome;
   --font-accent: Gill Sans,Gill Sans MT,Calibri,Trebuchet MS,sans-serif;
 

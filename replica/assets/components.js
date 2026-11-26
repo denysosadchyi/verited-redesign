@@ -313,3 +313,38 @@ document.querySelectorAll('.subject-marquee').forEach(function(m){
   var c=list.cloneNode(true);c.classList.add('subject-showcase__pills--clone');c.setAttribute('aria-hidden','true');c.querySelectorAll('button').forEach(function(b){b.tabIndex=-1;});
   list.parentNode.appendChild(c);
 });
+
+/* How it works: arrow connector after every step but the last */
+document.querySelectorAll('.how-work .row').forEach(function(r){var cols=r.children;for(var i=0;i<cols.length-1;i++){if(!cols[i].querySelector('.card')||cols[i].querySelector('.how-work__arrow'))continue;cols[i].insertAdjacentHTML('beforeend','<span class="how-work__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>');}});
+/* How it works: play each step's clip in turn (1 -> 2 -> 3 -> 1), only while the section is on screen */
+document.querySelectorAll('.how-work .row').forEach(function(row){
+  var cols=[].slice.call(row.children).filter(function(c){return c.querySelector('video.how-work__video');});
+  if(!cols.length)return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, idx=0, on=false;
+  function vid(i){return cols[i].querySelector('video');}
+  function play(i){
+    cols.forEach(function(c,k){c.classList.toggle('is-active',k===i);if(k!==i){var v=vid(k);v.pause();v.currentTime=0;c.querySelector('.img-box').style.setProperty('--hw-progress','0');}});
+    row.classList.add('is-playing');idx=i;var v=vid(i);v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }
+  cols.forEach(function(c,k){var v=vid(k),box=c.querySelector('.img-box');
+    v.addEventListener('timeupdate',function(){if(v.duration)box.style.setProperty('--hw-progress',String(v.currentTime/v.duration));});
+    v.addEventListener('ended',function(){if(on)play((k+1)%cols.length);});
+    c.addEventListener('mouseenter',function(){if(on&&idx!==k)play(k);});
+  });
+  if(reduce)return;
+  new IntersectionObserver(function(es){es.forEach(function(e){on=e.isIntersecting;if(on)play(idx);else{vid(idx).pause();}});},{threshold:.35}).observe(row);
+});
+/* Inter for small running text only: tag text-bearing nodes rendered at <=14px (headings excluded) */
+(function(){
+  var SKIP=/^(H[1-6]|SCRIPT|STYLE|SVG|PATH|VIDEO|IMG|IFRAME|INPUT|TEXTAREA|SELECT|OPTION|I)$/;
+  function tag(root){
+    var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,null),n,seen=new Set();
+    while((n=w.nextNode())){var el=n.parentElement;if(!el||seen.has(el)||!n.nodeValue.trim())continue;seen.add(el);
+      if(SKIP.test(el.tagName.toUpperCase())||el.closest('h1,h2,h3,h4,h5,h6,[class*="title-"],.fa,[class^="fa-"],[class*=" fa-"]'))continue;
+      el.classList.toggle('is-fine-text',parseFloat(getComputedStyle(el).fontSize)<=14.5);}
+  }
+  var t;function later(){clearTimeout(t);t=setTimeout(function(){mo.disconnect();tag();mo.observe(document.body,{childList:true,subtree:true,characterData:true});},120);}
+  var mo=new MutationObserver(later);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
+  addEventListener('resize',later);
+})();
