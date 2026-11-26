@@ -1,4 +1,4 @@
-/* Design-system page chrome. Uses tokens.css only. Unlayered, so it sits above @layer components. */
+/* Design-system page chrome. Uses tokens.css only. Loaded after components.css, so equal-specificity rules here win by source order. */
 .ds-body { margin: 0; background: var(--color-surface-muted); color: var(--color-text); font-family: var(--font-body); }
 .ds-header { padding: var(--space-37) var(--space-34) var(--space-29); background: var(--color-surface); border-bottom: var(--border-width-1) solid var(--color-border); }
 .ds-h1 { margin: 0 0 var(--space-12); font-size: var(--text-21xl); font-weight: var(--weight-bold); line-height: var(--leading-7); color: var(--color-text-heading); }
@@ -474,4 +474,5 @@
 .ds-fw-size-73 { width: var(--size-73); }
 .ds-fw-size-48 { width: var(--size-48); }
 .ds-fw-size-120 { width: var(--size-120); }
+.ds-fw-size-82 { width: var(--size-82); }
 .ds-fw-size-114 { width: var(--size-114); }

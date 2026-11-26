@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "/tmp/claude-1000/-home-hp-verited/9ffabf18-dc3a-4f20-ab8d-cda763428139/scratchpad/ds-build.js"
+        ],
+        "createdAt": "2026-11-26T11:29:56.904Z",
+        "reason": "user asked for a 1:1 visual copy of verited.com, which itself uses Inter"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "claude-1000/-home-hp-verited/9ffabf18-dc3a-4f20-ab8d-cda763428139/scratchpad/ds-build.js"
+        ],
+        "createdAt": "2026-11-26T12:26:32.007Z",
+        "reason": "user asked for a 1:1 visual copy of verited.com, which itself uses Inter"
+      }
+    ]
+  }
+}
