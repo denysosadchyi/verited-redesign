@@ -631,3 +631,22 @@
   --bp-xxl: 1400px;
   --bp-1440: 1440px;
 }
+:root{
+  --cat-1-fg: #0e7c86;
+  --cat-1-bg: #e6f6f7;
+  --cat-2-fg: #9a5b06;
+  --cat-2-bg: #fdf3e1;
+  --cat-3-fg: #6d3fc0;
+  --cat-3-bg: #f1ebfb;
+  --cat-4-fg: #1f5fbf;
+  --cat-4-bg: #e8f0fc;
+  --cat-5-fg: #2f7d32;
+  --cat-5-bg: #e9f5ea;
+  --cat-6-fg: #b4325a;
+  --cat-6-bg: #fbeaf0;
+  --cat-7-fg: #3c4aa8;
+  --cat-7-bg: #eaecf8;
+  --cat-8-fg: #b4481b;
+  --cat-8-bg: #fcece4;
+  --color-rule-soft: color-mix(in srgb, var(--color-border-muted) 70%, var(--color-surface));
+}
