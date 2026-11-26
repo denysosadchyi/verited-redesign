@@ -2178,3 +2178,39 @@ p,li,blockquote{text-wrap:pretty}
 .ss-empty-row{border:var(--border-width-1) solid var(--color-rule-soft)}
 .dp-day--today:not(.dp-day--sel){box-shadow:none}
 .ss-date-input[aria-expanded="true"]{outline:none!important}
+/* How it works: three numbered steps. Concentric radii (24 outer / 12 pad / 12 inner), landscape photos, step pill, arrow between steps. */
+.how-work .row{counter-reset:hw-step}
+.how-work .card{counter-increment:hw-step;position:relative;gap:var(--space-21);padding:var(--space-17)!important;border-color:var(--color-rule-soft)!important;transition:border-color .3s var(--ease-out-expo)}
+.how-work .card:hover{border-color:var(--color-brand-tint)!important}
+.how-work .card .img-box{position:relative;height:auto;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-3xl)!important;background:var(--color-surface-subtle)}
+.how-work .card .img-box img{object-fit:cover;transition:transform .6s var(--ease-out-expo)}
+.how-work .card:hover .img-box img{transform:scale(1.04)}
+.how-work .card .img-box::before{content:"Step " counter(hw-step);position:absolute;z-index:1;top:var(--space-17);left:var(--space-17);padding:var(--space-9) var(--space-17);border-radius:var(--radius-21xl);background:var(--color-surface);color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-semibold);line-height:1}
+.how-work .card .cd-footer{padding:0 var(--space-12) var(--space-12);gap:var(--space-9)}
+.how-work .card .cd-footer p{font-size:var(--text-base);color:var(--color-text-secondary)}
+@media (prefers-reduced-motion:reduce){.how-work .card .img-box img{transition:none}.how-work .card:hover .img-box img{transform:none}}
+/* Page modal (find-a-tutor in a dialog): full width, 16px inset on every side */
+.page-modal{position:fixed;inset:var(--space-21);width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:var(--radius-7xl);background:var(--color-surface-muted);color:var(--color-text);overflow:hidden;display:none;flex-direction:column;box-shadow:var(--shadow-popover)}
+.page-modal[open]{display:flex;animation:page-modal-in .32s var(--ease-out-expo)}
+.page-modal::backdrop{background:var(--palette-neutral-1000-a15);backdrop-filter:blur(2px);animation:page-modal-fade .32s var(--ease-out-expo)}
+.page-modal.is-closing{animation:page-modal-out .18s ease-in forwards}
+.page-modal.is-closing::backdrop{animation:page-modal-fade .18s ease-in reverse forwards}
+@keyframes page-modal-in{from{opacity:0;transform:translateY(var(--space-21)) scale(.985)}to{opacity:1;transform:none}}
+@keyframes page-modal-out{to{opacity:0;transform:translateY(var(--space-12)) scale(.99)}}
+@keyframes page-modal-fade{from{opacity:0}to{opacity:1}}
+.page-modal__head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--space-17);padding:var(--space-25) var(--space-25) var(--space-25) var(--space-29);background:var(--color-surface);border-bottom:var(--border-width-1) solid var(--color-rule-soft)}
+.page-modal__heading{min-width:0}
+.page-modal__title{margin:0;font-size:var(--text-6xl);font-weight:var(--weight-bold);line-height:1.2;color:var(--color-text-heading)}
+.page-modal__close{display:inline-flex;align-items:center;justify-content:center;width:var(--size-35);height:var(--size-35);padding:0;border:0;border-radius:var(--radius-21xl);background:var(--color-surface-subtle);color:var(--color-text-heading);cursor:pointer;transition:background-color .2s var(--ease-out-expo)}
+.page-modal__close:hover{background:var(--color-border-muted)}
+.page-modal__close:focus-visible{outline:2px solid var(--color-brand)!important;outline-offset:2px}
+.page-modal__close svg{width:var(--size-23);height:var(--size-23)}
+.page-modal__frame{flex:1;width:100%;border:0;display:block;background:var(--color-surface-muted)}
+html.has-page-modal{overflow:hidden}
+.is-embed .find-tutor-page__bar{display:none}
+.is-embed .find-tutor-page{min-height:100vh}
+.is-embed .ss-left>.ss-title,.is-embed .ss-left>.ss-desc{display:none}
+.is-embed .ss-filters{position:static;padding-top:0}
+.is-embed .ss-right{top:var(--space-25)}
+@media (max-width:767px){.page-modal{border-radius:var(--radius-5xl)}.page-modal__head{padding:var(--space-17) var(--space-17) var(--space-17) var(--space-21);align-items:center}.page-modal__title{font-size:var(--text-2xl)}}
+@media (prefers-reduced-motion:reduce){.page-modal[open],.page-modal::backdrop,.page-modal.is-closing,.page-modal.is-closing::backdrop{animation:none}}
