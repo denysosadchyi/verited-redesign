@@ -1,0 +1,8 @@
+# secrets / session state / client-confidential
+audit/creds.txt
+audit/state_*.json
+audit/server.log
+audit/cmd
+.orca/
+.impeccable/hook.cache.json
+node_modules/
