@@ -56,6 +56,28 @@ if(ssRoot){
   var picked=[];
   var nameOf=function(c){return c.textContent.trim();};
   sections.forEach(function(sec){var l=sec.querySelector('.ss-cat-label');if(l)sec.setAttribute('data-cat',l.textContent.trim());if(l&&!l.querySelector('.ss-cat-count')){var n=document.createElement('span');n.className='ss-cat-count';n.textContent=sec.querySelectorAll('.ss-subject-chip').length;l.appendChild(n);}});
+  var CAT_ICONS={
+    'English and Writing':'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    'General (K-8)':'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+    'Languages':'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    'Math':'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/>',
+    'Science':'<path d="M10 2v7.5L4.5 19A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+    'Social Studies & History':'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    'Technology & Programming':'<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+    'Test Prep':'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+    'All':'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+  };
+  var catIcon=function(name,cls){var p=CAT_ICONS[name];return p?'<svg class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>':'';};
+  var PLUS='<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.5v7M2.5 6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  ssRoot.querySelectorAll('.ss-cat-chip').forEach(function(b){if(!b.querySelector('.ss-cat-icon'))b.insertAdjacentHTML('afterbegin',catIcon(b.textContent.trim(),'ss-cat-icon'));});
+  sections.forEach(function(sec){var cat=sec.getAttribute('data-cat');
+    sec.querySelectorAll('.ss-subject-chip').forEach(function(c){
+      if(c.querySelector('.ss-subject-name'))return;
+      var ind=c.querySelector('.ss-subject-indicator');var name=c.textContent.trim();
+      c.textContent='';c.setAttribute('title',name);
+      c.insertAdjacentHTML('beforeend','<span class="ss-subject-icon">'+catIcon(cat,'')+'</span><span class="ss-subject-name">'+name.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>');
+      if(ind){ind.innerHTML=PLUS;c.appendChild(ind);}
+    });});
   chips.forEach(function(c){var ind=c.querySelector('.ss-subject-indicator');if(ind)ind.setAttribute('data-plus',ind.innerHTML);});
   function setChip(c,on){
     c.classList.toggle('ss-subject-chip--selected',on);c.setAttribute('aria-pressed',on?'true':'false');
