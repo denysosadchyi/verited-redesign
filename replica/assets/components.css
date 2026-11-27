@@ -2292,22 +2292,22 @@ html.has-page-modal{overflow:hidden}
 .stat-strip__label{color:var(--color-on-dark-muted)}
 .stat-strip__text{color:var(--color-on-dark-muted)}
 @media (max-width:767px){.choose-verited .stat-strip{padding:var(--space-29) var(--space-25);row-gap:var(--space-29)}}
-/* Row hover: no fill; a "Find a tutor" label slides in left of the arrow, arrow nudges, illustration tilts */
+/* Row hover: no fill; "Find a tutor" swaps in for the subject count (under the name, never over it), arrow nudges, illustration tilts */
 .subject-tile:hover{background:var(--color-surface)}
 .subject-tile__go{display:inline-flex;align-items:center;gap:var(--space-9);margin-left:auto;flex:none;color:var(--cat-fg,var(--color-brand-strong))}
 .subject-tile__go .subject-tile__arrow{position:static;color:inherit;transition:transform .45s var(--ease-out-expo)}
-.subject-tile__cta{font-size:var(--text-3xs);font-weight:var(--weight-semibold);white-space:nowrap;opacity:0;transform:translateX(var(--space-12));clip-path:inset(0 0 0 100%);transition:opacity .35s var(--ease-out-expo),transform .45s var(--ease-out-expo),clip-path .45s var(--ease-out-expo)}
-.subject-tile:hover .subject-tile__cta,.subject-tile:focus-visible .subject-tile__cta{opacity:1;transform:none;clip-path:inset(0)}
+.subject-tile__body{display:grid;grid-template-columns:minmax(0,1fr)}
+.subject-tile__count,.subject-tile__cta{grid-area:2/1;transition:opacity .3s var(--ease-out-expo),transform .4s var(--ease-out-expo)}
+.subject-tile__cta{justify-self:start;font-size:var(--text-3xs);font-weight:var(--weight-semibold);white-space:nowrap;color:var(--cat-fg,var(--color-brand-strong));opacity:0;transform:translateY(var(--space-6))}
+.subject-tile:hover .subject-tile__cta,.subject-tile:focus-visible .subject-tile__cta{opacity:1;transform:none}
+.subject-tile:hover .subject-tile__count,.subject-tile:focus-visible .subject-tile__count{opacity:0;transform:translateY(calc(var(--space-6) * -1))}
 .subject-tile:hover .subject-tile__arrow,.subject-tile:focus-visible .subject-tile__arrow{transform:translateX(var(--space-3))}
 .subject-tile__body{padding-right:0}
 .subject-tile__name{transition:color .35s var(--ease-out-expo)}
 .subject-tile:hover .subject-tile__name{color:var(--cat-fg)}
-@media (hover:none){.subject-tile__cta{display:none}}
+@media (hover:none){.subject-tile__cta{display:none}.subject-tile:hover .subject-tile__count{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.subject-tile__cta,.subject-tile__arrow,.subject-tile__name{transition:none}}
 .subject-showcase__grid{border:0}
-/* CTA label overlays (takes no width at rest, so names never wrap early) */
-.subject-tile__go{position:relative}
-.subject-tile__cta{position:absolute;right:calc(100% - var(--space-3));top:50%;margin-top:calc(var(--text-3xs) * -0.75);line-height:1.5;padding-left:var(--space-29);padding-right:var(--space-3);background:linear-gradient(to right,transparent,var(--color-surface) var(--space-25))}
 
 /* Stat band: full-bleed photo under a teal scrim, no column dividers */
 .choose-verited .stat-strip{margin:var(--space-47) 0 calc(var(--space-47) * -1);padding:var(--space-50) var(--space-47);border-radius:0}
@@ -2741,7 +2741,7 @@ html.has-page-modal{overflow:hidden}
 /* Help button on phones: keep the desktop icon size inside the round button */
 @media (max-width:767px){.sm-chat-home .sm-headersecond .fs-md-22{font-size:var(--text-11xl)!important}}
 /* Phones have no hover: the category rows don't reveal the "Find a tutor" label (it overlapped long names) */
-@media (max-width:767px){.subject-tile__cta{display:none}.subject-tile:hover .subject-tile__name{color:var(--color-text-heading)}}
+@media (max-width:767px){.subject-tile__cta{display:none}.subject-tile:hover .subject-tile__count{opacity:1;transform:none}.subject-tile:hover .subject-tile__name{color:var(--color-text-heading)}}
 
 /* Header on phones and tablets: burger + logo on the left, sign-in icon on the right; full-screen menu */
 .web-header__burger,.mnav{display:none}
