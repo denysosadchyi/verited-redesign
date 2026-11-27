@@ -2593,3 +2593,9 @@ html.has-page-modal{overflow:hidden}
 
 /* Subject showcase: outer frame back (inner dividers stay) */
 .subject-showcase__grid{border:var(--border-width-1) solid var(--color-rule-soft);border-radius:var(--radius-7xl);overflow:hidden}
+
+/* Why cards: cut-out people standing in a soft tinted panel */
+.choose-verited .first-banner .icon-box.icon-box--person{position:relative;max-width:none;aspect-ratio:4/3;margin-bottom:var(--space-21);border-radius:var(--radius-9xl);background:radial-gradient(70% 80% at 50% 100%,var(--color-brand-tint),transparent 75%),var(--color-surface-muted, var(--color-surface));overflow:hidden}
+.icon-box--person img{position:absolute;left:0;right:0;bottom:0;height:92%!important;width:100%!important;object-fit:contain;object-position:center bottom;transition:transform .6s var(--ease-out-expo);transform-origin:center bottom}
+.why-grid .card:hover .icon-box--person img{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.icon-box--person img{transition:none}.why-grid .card:hover .icon-box--person img{transform:none}}
