@@ -353,3 +353,28 @@ document.querySelectorAll('.how-work .row').forEach(function(row){
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in');});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.3});
   els.forEach(function(e){io.observe(e);});})();
+/* Testimonials auto-scroll: repeat the slide set until one set is wider than the viewport, then append an identical copy so translateX(-50%) loops seamlessly */
+document.querySelectorAll('.how-work--plain .swiper').forEach(function(sw){
+  var wr=sw.querySelector('.swiper-wrapper');if(!wr||sw.classList.contains('is-marquee'))return;
+  var orig=[].slice.call(wr.children);if(!orig.length)return;
+  orig.forEach(function(s){s.classList.remove('swiper-slide-active','swiper-slide-next');});
+  function append(list){list.forEach(function(s){var c=s.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a,button').forEach(function(x){x.tabIndex=-1;});wr.appendChild(c);});}
+  sw.classList.add('is-marquee');
+  var guard=0;while(wr.scrollWidth<sw.clientWidth*1.05&&guard++<6)append(orig);
+  append([].slice.call(wr.children));
+});
+/* CTA faces: rotate a pool of family photos so people keep joining */
+document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var pool=box.getAttribute('data-pool').split(/\s+/).filter(Boolean),i=0,timer=null,more=box.querySelector('.cta-band__more');
+  function tick(){
+    var faces=box.querySelectorAll('.cta-band__face:not(.is-leave)');
+    var img=document.createElement('img');img.className='cta-band__face is-enter';img.alt='';img.src=pool[i++%pool.length];
+    box.insertBefore(img,box.firstChild);
+    img.addEventListener('animationend',function(){img.classList.remove('is-enter');},{once:true});
+    var last=faces[faces.length-1];
+    if(last){last.classList.add('is-leave');last.addEventListener('animationend',function(){last.remove();},{once:true});}
+    if(more){more.classList.remove('is-bump');void more.offsetWidth;more.classList.add('is-bump');}
+  }
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!timer)timer=setInterval(tick,2200);}else{clearInterval(timer);timer=null;}});}).observe(box);
+});

@@ -36,6 +36,8 @@
   --color-stat-teal: rgba(20, 130, 140, 0.9);
   --color-stat-deep: rgba(2, 40, 48, 0.95);
   --color-stat-block-hover: rgba(255, 255, 255, 0.16);
+  --color-trust-wall: #09444a; /* matches the wall in trust-tutor.webp */
+  --color-trust-wall-a0: rgba(9, 68, 74, 0);
   --color-on-dark-soft: var(--palette-neutral-0-a88);
   --color-on-dark-muted: var(--palette-neutral-0-a62);
   --color-on-dark-border: var(--palette-neutral-0-a15);
