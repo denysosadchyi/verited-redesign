@@ -2684,3 +2684,35 @@ html.has-page-modal{overflow:hidden}
   .value-code{padding-top:var(--rhythm-section-mobile);padding-bottom:var(--rhythm-section-mobile)}
   .value-code-text .main-heading.mt-5{margin-top:var(--rhythm-section-mobile)!important}
 }
+
+/* Subject picker on phones: 3 steps (category -> subjects -> review & match) */
+.ss-steps{display:none}
+@media (max-width:767px){
+  .ss-steps{display:block;position:sticky;top:0;z-index:var(--layer-5);margin:0 0 var(--space-17);padding:var(--space-12) var(--gutter-page-mobile) var(--space-14);background:var(--color-surface);border-bottom:var(--border-width-1) solid var(--color-rule-soft)}
+  .ss-steps__row{display:flex;align-items:center;gap:var(--space-12);min-height:var(--size-42)}
+  .ss-steps__back{flex:none;display:grid;place-items:center;width:var(--size-42);height:var(--size-42);margin-left:calc(var(--space-12) * -1);border:0;border-radius:var(--radius-19xl);background:transparent;color:var(--color-text-heading)}
+  .ss-steps__back svg{width:var(--size-31);height:var(--size-31)}
+  .ss-steps__back:active{background:var(--color-surface-muted)}
+  .ss-steps__back[hidden]{display:none}
+  .ss-steps__text{display:flex;flex-direction:column;min-width:0}
+  .ss-steps__count{font-size:var(--text-5xs);color:var(--color-text-muted)}
+  .ss-steps__title{font-size:var(--text-2xl);font-weight:var(--weight-semibold);color:var(--color-text-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ss-steps__bar{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-9);margin-top:var(--space-12)}
+  .ss-steps__bar span{height:var(--space-6);border-radius:var(--radius-19xl);background:var(--color-rule-soft);transition:background var(--duration-4)}
+  .ss-root[data-step="cat"] .ss-steps__bar span:nth-child(-n+1),
+  .ss-root[data-step="subj"] .ss-steps__bar span:nth-child(-n+2),
+  .ss-root[data-step="details"] .ss-steps__bar span{background:var(--color-brand)}
+
+  /* step 1: categories only (search still shows matching subjects) */
+  .ss-root[data-step] .ss-right{display:none}
+  .ss-root[data-step="cat"]:not(.ss-root--searching) .ss-chips{display:none}
+  .ss-root[data-step="cat"]:not(.ss-root--searching) .ss-cat-toggle svg{transform:rotate(-90deg)}
+  /* step 2: one category, its subjects open */
+  .ss-root[data-step="subj"] .ss-filters,.ss-root[data-step="subj"] .ss-no-results,.ss-root[data-step="subj"] .ss-cat-section:not(.is-current){display:none!important}
+  .ss-root[data-step="subj"] .ss-cat-section.is-current{border-bottom:0;padding-top:0}
+  .ss-root[data-step="subj"] .ss-cat-section.is-current .ss-cat-label{display:none}
+  .ss-root[data-step="subj"] .ss-cat-section.is-current .ss-chips{display:grid}
+  /* step 3: review & match */
+  .ss-root[data-step="details"] .ss-left{display:none}
+  .ss-root[data-step="details"] .ss-right{display:block;position:static}
+}

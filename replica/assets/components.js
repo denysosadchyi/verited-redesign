@@ -129,6 +129,7 @@ if(ssRoot){
     if(subj){chip=[].filter.call(ssRoot.querySelectorAll('.ss-subject-chip'),function(c){return (c.getAttribute('title')||c.textContent.trim())===subj;})[0];if(chip)target=chip.closest('.ss-cat-section');}
     if(!target&&cat)target=sections.filter(function(s){return s.getAttribute('data-cat')===cat;})[0];
     if(!target)return;
+    if(typeof ssStepTo==='function'&&ssPhone()){ssStepTo('subj',target);if(chip&&!chip.classList.contains('ss-subject-chip--selected'))chip.click();return;}
     sections.forEach(function(s){setCollapsed(s,s!==target);});syncAll();
     setTimeout(function(){(chip||target).scrollIntoView({block:chip?'center':'start',behavior:'smooth'});
       if(chip&&!chip.classList.contains('ss-subject-chip--selected'))chip.click();
@@ -222,6 +223,34 @@ if(ssRoot){
   if(mbar&&sum&&'IntersectionObserver' in window){
     new IntersectionObserver(function(en){mbar.classList.toggle('is-hidden',en[0].isIntersecting);}).observe(sum);
   }
+  /* Phones: the picker runs as 3 steps (category -> subjects of that category -> review & match) instead of one long accordion */
+  var ssPhone=function(){return matchMedia('(max-width:767px)').matches;};
+  var BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+  var stepsEl=document.createElement('div');stepsEl.className='ss-steps';
+  stepsEl.innerHTML='<div class="ss-steps__row"><button type="button" class="ss-steps__back" aria-label="Back">'+BACK+'</button><div class="ss-steps__text"><span class="ss-steps__count"></span><span class="ss-steps__title" aria-live="polite"></span></div></div><div class="ss-steps__bar" aria-hidden="true"><span></span><span></span><span></span></div>';
+  ssRoot.insertBefore(stepsEl,ssRoot.firstChild);
+  var stepCur=null;
+  var STEP_N={cat:1,subj:2,details:3};
+  var ssStepTo=function(step,sec){
+    if(sec){stepCur=sec;sections.forEach(function(s){s.classList.toggle('is-current',s===sec);});}
+    if(step==='subj'&&!stepCur)step='cat';
+    ssRoot.setAttribute('data-step',step);
+    stepsEl.querySelector('.ss-steps__count').textContent='Step '+STEP_N[step]+' of 3';
+    stepsEl.querySelector('.ss-steps__title').textContent=step==='cat'?'Choose a category':step==='subj'?stepCur.getAttribute('data-cat'):'Review & match';
+    stepsEl.querySelector('.ss-steps__back').hidden=step==='cat';
+    if(ssPhone())window.scrollTo(0,0);
+  };
+  ssStepTo('cat');
+  stepsEl.querySelector('.ss-steps__back').addEventListener('click',function(){var s=ssRoot.getAttribute('data-step');ssStepTo(s==='details'?(stepCur?'subj':'cat'):'cat');});
+  ssRoot.addEventListener('click',function(e){
+    if(!ssPhone()||ssRoot.getAttribute('data-step')!=='cat'||ssRoot.classList.contains('ss-root--searching'))return;
+    var lab=e.target.closest('.ss-cat-label');if(!lab)return;
+    e.stopPropagation();e.preventDefault();ssStepTo('subj',lab.closest('.ss-cat-section'));
+  },true);
+  if(mbar)mbar.addEventListener('click',function(e){
+    if(!ssPhone()||!e.target.closest('.ss-mobile-bar__btn'))return;
+    e.stopPropagation();e.preventDefault();ssStepTo('details');
+  },true);
   render();
 }
 var wh=document.querySelector('.web-header');
