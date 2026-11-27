@@ -1,6 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap");
 :root{
-  --gutter-page-mobile: var(--space-21); /* side inset of every public page on phones */
+  --gutter-page-mobile: var(--space-21); /* side inset of every public page on phones and tablets */
+  --rhythm-section-tablet: var(--space-43); /* section top/bottom padding, 768-1199 */
+  --rhythm-head-tablet: var(--space-37);    /* heading block to content, 768-1199 */
+  --rhythm-section-mobile: var(--space-34); /* section top/bottom padding, phones */
   /* Ink ramp: one neutral family, tinted toward the brand teal (h190). Text roles below map onto it. */
   --ink-950: #101a1c;
   --ink-900: #1d282b;

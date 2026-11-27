@@ -2629,9 +2629,9 @@ html.has-page-modal{overflow:hidden}
 /* pricing hero collapsed to its title on tablet (title sat under the floating header) */
 @media (min-width:481px) and (max-width:768px){.price-hero-section{height:auto;min-height:var(--size-102);padding-top:calc(var(--space-50) * 2)}}
 
-/* Phones: one side inset (16px) for every public section; inner wrappers stop stacking their own padding */
-@media (max-width:767px){
-  .container,.container-fluid{padding-left:var(--gutter-page-mobile);padding-right:var(--gutter-page-mobile)}
+/* Phones + tablets: one side inset (16px) for every public section; inner wrappers stop stacking their own padding */
+@media (max-width:1199.98px){
+  .container,.container-fluid{max-width:none;padding-left:var(--gutter-page-mobile);padding-right:var(--gutter-page-mobile)}
   .web-header.web-header{width:calc(100% - var(--gutter-page-mobile) * 2)}
   .choose-verited,.choose-verited .first-banner,.how-work,.value-code,.find-tutor-page__bar{padding-left:var(--gutter-page-mobile);padding-right:var(--gutter-page-mobile)}
   .how-work>.container-fluid,.how-work--plain{padding-left:0!important;padding-right:0!important}
@@ -2644,3 +2644,43 @@ html.has-page-modal{overflow:hidden}
 /* Stacked trust block (photo under the copy): the scroll drift moved the whole photo box and uncovered a dark strip at its bottom edge */
 @media (max-width:991px){.trust__media{animation:none}}
 @media (max-width:767px){.pricing-feature-card{padding:var(--space-21)}}
+
+/* Tablets: the remaining wrappers also sit on the 16px inset */
+@media (max-width:1199.98px){
+  .site-footer__inner{padding-left:var(--gutter-page-mobile);padding-right:var(--gutter-page-mobile)}
+  .value-code-text>.container-fluid{padding-left:var(--gutter-page-mobile)!important;padding-right:var(--gutter-page-mobile)!important}
+  .choose-verited .mission{padding-left:0;padding-right:0}
+  .faqs-section .col-lg-11{flex:0 0 100%;max-width:100%}
+}
+/* Vertical rhythm, tablets: desktop spacing (64-80px per section) read as empty bands on a narrow screen */
+@media (min-width:768px) and (max-width:1199.98px){
+  .how-work,.how-work.how-work--plain,.choose-verited .first-banner{padding-top:var(--rhythm-section-tablet);padding-bottom:var(--rhythm-section-tablet)}
+  .choose-verited{padding-bottom:var(--rhythm-section-tablet)}
+  .choose-verited:has(>.mission),.choose-verited:has(>.trusted-bg),.choose-verited:has(>.success-bg){padding-top:var(--rhythm-section-tablet)}
+  .choose-verited .subject-showcase{padding-top:var(--rhythm-section-tablet)}
+  .choose-verited .stat-band{margin-top:var(--rhythm-section-tablet);padding-top:var(--rhythm-section-tablet);padding-bottom:var(--rhythm-section-tablet)}
+  .choose-verited .mission,.choose-verited .cta-band,.trusted-bg,.success-bg{padding-top:var(--rhythm-section-tablet);padding-bottom:var(--rhythm-section-tablet)}
+  .how-work .headers,.choose-verited .first-banner .headers{padding-bottom:var(--rhythm-head-tablet)}
+  .how-work .learn-btn{padding-top:var(--rhythm-head-tablet)}
+}
+/* Vertical rhythm, both: utility-spaced blocks (my-5 / py-5 / mt-5) stacked 96px gaps */
+@media (max-width:1199.98px){
+  .container.my-5.py-5{margin-top:0!important;margin-bottom:0!important;padding-top:var(--rhythm-section-tablet)!important;padding-bottom:var(--rhythm-section-tablet)!important}
+  .row.g-5{--bs-gutter-y:var(--space-29)}
+  .custom-faq-section-price{margin-top:var(--rhythm-section-tablet)!important;margin-bottom:var(--rhythm-section-tablet)!important}
+  .value-code{padding-top:var(--rhythm-section-tablet);padding-bottom:var(--rhythm-section-tablet)}
+  .value-code-text.py-5,.contact-form-section.py-5{padding-top:var(--rhythm-section-tablet)!important;padding-bottom:var(--rhythm-section-tablet)!important}
+  .value-code-text .main-heading.mt-5{margin-top:var(--rhythm-head-tablet)!important}
+}
+/* Vertical rhythm, phones */
+@media (max-width:767px){
+  .hero-section,.about-hero-section,.how-work,.how-work.how-work--plain,.choose-verited .first-banner,.choose-verited .stat-band,.choose-verited .mission,.choose-verited .cta-band{padding-bottom:var(--rhythm-section-mobile)}
+  .how-work,.how-work.how-work--plain,.choose-verited .first-banner,.choose-verited .subject-showcase,.choose-verited .stat-band,.choose-verited .mission,.choose-verited .cta-band{padding-top:var(--rhythm-section-mobile)}
+  .choose-verited{padding-bottom:var(--rhythm-section-mobile)}
+  .choose-verited:has(>.mission),.choose-verited:has(>.trusted-bg),.choose-verited:has(>.success-bg){padding-top:var(--rhythm-section-mobile)}
+  .choose-verited .stat-band{margin-top:var(--rhythm-section-mobile)}
+  .container.my-5.py-5,.value-code-text.py-5,.contact-form-section.py-5{padding-top:var(--rhythm-section-mobile)!important;padding-bottom:var(--rhythm-section-mobile)!important}
+  .custom-faq-section-price{margin-top:var(--rhythm-section-mobile)!important;margin-bottom:var(--rhythm-section-mobile)!important}
+  .value-code{padding-top:var(--rhythm-section-mobile);padding-bottom:var(--rhythm-section-mobile)}
+  .value-code-text .main-heading.mt-5{margin-top:var(--rhythm-section-mobile)!important}
+}
