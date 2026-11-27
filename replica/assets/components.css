@@ -2599,3 +2599,32 @@ html.has-page-modal{overflow:hidden}
 .icon-box--person img{position:absolute;left:0;right:0;bottom:0;height:92%!important;width:100%!important;object-fit:contain;object-position:center bottom;transition:transform .6s var(--ease-out-expo);transform-origin:center bottom}
 .why-grid .card:hover .icon-box--person img{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){.icon-box--person img{transition:none}.why-grid .card:hover .icon-box--person img{transform:none}}
+
+/* Adaptive pass: tablet + mobile */
+/* stat band no longer bleeds into How It Works: its negative bottom margin ate the section's top padding */
+.choose-verited .stat-band,.choose-verited .stat-band{margin-bottom:0}
+@media (max-width:767px){.choose-verited .stat-band{margin-bottom:0}}
+/* testimonial slides never wider than the visible track (375px clipped the rating) */
+.how-work--plain .testimonial-slide{width:min(var(--size-96),100%)!important}
+/* why cards: 2×2 on tablet instead of four squeezed columns */
+@media (min-width:768px) and (max-width:1199.98px){
+  .why-grid>.col-md-3{flex:0 0 50%;max-width:50%}
+  .choose-verited .first-banner .icon-box.icon-box--person{aspect-ratio:16/10}
+}
+/* mobile: shorter photo panel so the four cards don't take four screens */
+@media (max-width:767px){.choose-verited .first-banner .icon-box.icon-box--person{aspect-ratio:3/2;margin-bottom:var(--space-17)}}
+.site-footer__links a{white-space:nowrap}
+/* g-5 rows overhang the 16px mobile container padding (pricing): smaller gutter on phones */
+@media (max-width:767px){.row.g-5{--bs-gutter-x:var(--space-29)}}
+/* pricing feature cards: one per row until there is room for image + copy side by side */
+@media (min-width:768px) and (max-width:1199.98px){
+  .pricing-feature-card{height:auto}
+  .row.g-5>.col-md-6:has(>.pricing-feature-card){flex:0 0 100%;max-width:100%}
+}
+/* contact: on tablet the form takes the full width; the decorative photo drops out like on phones */
+@media (min-width:768px) and (max-width:991.98px){
+  .contact-form-section .container-fluid>.row>.col-md-6:first-child{flex:0 0 100%;max-width:100%}
+  .contact-form-section .container-fluid>.row>.col-md-6.d-md-block{display:none!important}
+}
+/* pricing hero collapsed to its title on tablet (title sat under the floating header) */
+@media (min-width:481px) and (max-width:768px){.price-hero-section{height:auto;min-height:var(--size-102);padding-top:calc(var(--space-50) * 2)}}
