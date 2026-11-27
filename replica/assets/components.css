@@ -2732,3 +2732,47 @@ html.has-page-modal{overflow:hidden}
 }
 /* Page modal on phones: edge to edge, a sheet from the top inset down */
 @media (max-width:767px){.page-modal{inset:var(--space-21) 0 0;border-radius:var(--radius-5xl) var(--radius-5xl) 0 0}}
+/* Help button on phones: icon only, round (label stays for screen readers) */
+@media (max-width:767px){
+  .sm-chat-home .chat-container-help{width:var(--size-50)}
+  .sm-chat-home .sm-headersecond{width:var(--size-50);padding:0;justify-content:center;gap:0;border-radius:var(--radius-21xl)}
+  .sm-chat-home .sm-headersecond>span+span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+}
+/* Help button on phones: keep the desktop icon size inside the round button */
+@media (max-width:767px){.sm-chat-home .sm-headersecond .fs-md-22{font-size:var(--text-11xl)!important}}
+/* Phones have no hover: the category rows don't reveal the "Find a tutor" label (it overlapped long names) */
+@media (max-width:767px){.subject-tile__cta{display:none}.subject-tile:hover .subject-tile__name{color:var(--color-text-heading)}}
+
+/* Header on phones and tablets: burger + logo on the left, sign-in icon on the right; full-screen menu */
+.web-header__burger,.mnav{display:none}
+@media (max-width:991.98px){
+  .web-header.web-header>.container-fluid{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:var(--space-6)}
+  .web-header .navbar-brand{grid-column:2;margin:0;justify-self:start}
+  .web-header__burger{grid-column:1;justify-self:start;display:flex;flex-direction:column;justify-content:center;gap:var(--space-6);width:var(--size-42);height:var(--size-42);padding:0 var(--space-10);border:0;border-radius:var(--radius-21xl);background:transparent;color:var(--color-text-heading);cursor:pointer}
+  .web-header__burger span{display:block;height:var(--border-width-3);border-radius:var(--radius-21xl);background:currentColor}
+  .web-header__burger span:nth-child(2){width:70%}
+  .web-header__burger:hover,.web-header__burger:active{background:var(--color-brand-mist)}
+  .web-header__burger:focus-visible,.web-header__signin:focus-visible{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
+  .web-header .web-header__signin{grid-column:3;justify-self:end;width:var(--size-42);height:var(--size-42);padding:0;border-radius:var(--radius-21xl)}
+  .web-header .web-header__signin svg{width:var(--size-23);height:var(--size-23)}
+
+  .mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:var(--layer-12);padding:var(--space-12) var(--gutter-page-mobile) var(--space-29);background:var(--color-surface);opacity:0;visibility:hidden;transform:translateY(calc(var(--space-12) * -1));transition:opacity .3s var(--ease-out-expo),transform .4s var(--ease-out-expo),visibility 0s .4s}
+  .mnav.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease-out-expo),transform .4s var(--ease-out-expo),visibility 0s}
+  .mnav__head{display:flex;align-items:center;gap:var(--space-6);min-height:var(--size-51)}
+  .mnav__close{flex:none;display:grid;place-items:center;width:var(--size-42);height:var(--size-42);padding:0;border:0;border-radius:var(--radius-21xl);background:var(--color-surface-subtle);color:var(--color-text-heading);cursor:pointer}
+  .mnav__close svg{width:var(--size-21);height:var(--size-21)}
+  .mnav__close:focus-visible,.mnav__link:focus-visible,.mnav__btn:focus-visible{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
+  .mnav__brand img{height:var(--size-41);display:block}
+  .mnav__links{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:var(--space-12);width:100%;max-width:var(--size-104);margin:0 auto}
+  .mnav__link{display:flex;align-items:center;justify-content:center;gap:var(--space-12);min-height:var(--size-51);padding:var(--space-12) var(--space-25);border-radius:var(--radius-21xl);background:var(--color-brand-mist);color:var(--color-brand);font-size:var(--text-2xl);font-weight:var(--weight-semibold);text-decoration:none;transition:background-color var(--duration-4)}
+  .mnav__link:active{background:var(--color-brand-mist-strong)}
+  .mnav__link svg{width:1.1em;height:1.1em;flex:none}
+  .mnav__auth{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12);width:100%;max-width:var(--size-104);margin:0 auto}
+  .mnav__btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-9);min-height:var(--size-46);padding:var(--space-12) var(--space-17);border:var(--border-width-1) solid var(--color-rule-soft);border-radius:var(--radius-21xl);color:var(--color-text-heading);font-weight:var(--weight-semibold);text-decoration:none}
+  .mnav__btn svg{width:1.1em;height:1.1em;flex:none}
+  .mnav__btn--primary{border-color:var(--color-brand);background:var(--color-brand);color:var(--color-surface)}
+  html.has-mnav{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.mnav,.mnav.is-open{transition:none;transform:none}}
+/* Trust block, stacked (tablet and phone): copy runs the full width */
+@media (max-width:991px){.trust__title,.trust__text{max-width:none}.trust__title{text-wrap:pretty}}

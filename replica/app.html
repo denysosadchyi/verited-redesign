@@ -147,6 +147,16 @@ document.addEventListener('keydown', e => {
     } catch(_){}
   }
 
+  /* phone mockup: overlay scrollbars like a real phone (the classic desktop scrollbar would eat 15px of the 360 viewport) */
+  function syncPhone(){
+    try{
+      const d=content.contentDocument;if(!d||!d.head)return;
+      if(!d.getElementById('shell-phone')){const s=d.createElement('style');s.id='shell-phone';s.textContent='html.in-phone{scrollbar-width:none}html.in-phone::-webkit-scrollbar{display:none}';d.head.appendChild(s);}
+      d.documentElement.classList.toggle('in-phone',document.body.dataset.viewport==='mobile');
+    }catch(_){}
+  }
+  new MutationObserver(syncPhone).observe(document.body,{attributes:true,attributeFilter:['data-viewport']});
+  content.addEventListener('load', syncPhone);
   content.addEventListener('load', () => {
     if(suppress){ suppress = false; }
     else {

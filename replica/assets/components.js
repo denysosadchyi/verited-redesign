@@ -247,6 +247,12 @@ if(ssRoot){
     var lab=e.target.closest('.ss-cat-label');if(!lab)return;
     e.stopPropagation();e.preventDefault();ssStepTo('subj',lab.closest('.ss-cat-section'));
   },true);
+  /* step 3: "Clear all" (or removing the last subject) leaves nothing to review, so go back to the categories */
+  if(sum)sum.addEventListener('click',function(e){
+    if(!ssPhone()||ssRoot.getAttribute('data-step')!=='details')return;
+    var clear=e.target.closest('.ss-clear');
+    setTimeout(function(){if(clear||!ssRoot.querySelector('.ss-subject-chip--selected'))ssStepTo('cat');},0);
+  });
   if(mbar)mbar.addEventListener('click',function(e){
     if(!ssPhone()||!e.target.closest('.ss-mobile-bar__btn'))return;
     e.stopPropagation();e.preventDefault();ssStepTo('details');
@@ -255,6 +261,38 @@ if(ssRoot){
 }
 var wh=document.querySelector('.web-header');
 if(wh){var stick=function(){wh.classList.toggle('is-stuck',window.scrollY>8);};stick();window.addEventListener('scroll',stick,{passive:true});}
+/* Phones and tablets (<992): burger, then the logo on the left; sign-in as an icon on the right.
+   The burger opens a full-screen menu: the two header CTAs in the middle, Sign in / Sign Up at the bottom. */
+if(wh&&!EMBED&&!wh.querySelector('.web-header__burger')){(function(){
+  var cf=wh.querySelector('.container-fluid');if(!cf)return;
+  var links=[].slice.call(wh.querySelectorAll('.web-header__links a.nav-link'));
+  var auth=[].slice.call(wh.querySelectorAll('.web-header__auth a'));
+  if(!links.length&&!auth.length)return;
+  var burger=document.createElement('button');burger.type='button';burger.className='web-header__burger';
+  burger.setAttribute('aria-label','Open menu');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-controls','mnav');
+  burger.innerHTML='<span></span><span></span><span></span>';
+  cf.insertBefore(burger,cf.firstChild);
+  var ms=cf.querySelector(':scope > a.btn-ghost.d-lg-none');
+  if(ms&&auth[0]){var ic=auth[0].querySelector('svg');ms.classList.add('web-header__signin');ms.setAttribute('aria-label','Sign in');ms.innerHTML=ic?ic.outerHTML:'Sign in';}
+  var brand=wh.querySelector('.navbar-brand');
+  var X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var menu=document.createElement('div');menu.className='mnav';menu.id='mnav';
+  menu.setAttribute('role','dialog');menu.setAttribute('aria-modal','true');menu.setAttribute('aria-label','Menu');menu.setAttribute('aria-hidden','true');menu.inert=true;
+  menu.innerHTML='<div class="mnav__head"><button type="button" class="mnav__close" aria-label="Close menu">'+X+'</button><span class="mnav__brand">'+(brand?brand.innerHTML:'')+'</span></div><nav class="mnav__links" aria-label="Main"></nav><div class="mnav__auth"></div>';
+  links.forEach(function(a){var n=a.cloneNode(true);n.className='mnav__link';n.removeAttribute('role');n.removeAttribute('tabindex');menu.querySelector('.mnav__links').appendChild(n);});
+  auth.forEach(function(a,i){var n=a.cloneNode(true);n.className='mnav__btn'+(i===auth.length-1?' mnav__btn--primary':'');menu.querySelector('.mnav__auth').appendChild(n);});
+  document.body.appendChild(menu);
+  var setOpen=function(open){
+    menu.classList.toggle('is-open',open);menu.setAttribute('aria-hidden',open?'false':'true');menu.inert=!open;
+    burger.setAttribute('aria-expanded',open?'true':'false');document.documentElement.classList.toggle('has-mnav',open);
+    (open?menu.querySelector('.mnav__close'):burger).focus();
+  };
+  burger.addEventListener('click',function(){setOpen(true);});
+  menu.querySelector('.mnav__close').addEventListener('click',function(){setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('is-open'))setOpen(false);});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  matchMedia('(min-width:992px)').addEventListener('change',function(m){if(m.matches&&menu.classList.contains('is-open'))setOpen(false);});
+})();}
 })();
 /* Date picker: replaces the native calendar on every .ss-date-input */
 (function(){
