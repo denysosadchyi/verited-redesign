@@ -30,6 +30,12 @@
   --color-surface-block: var(--palette-neutral-50-b);
   --container-max: 1320px;
   --color-on-dark: var(--palette-neutral-0);
+  --color-stat-base: #04454d; /* stat band mesh */
+  --color-stat-mint: rgba(45, 190, 150, 0.85);
+  --color-stat-aqua: rgba(0, 171, 188, 0.9);
+  --color-stat-teal: rgba(20, 130, 140, 0.9);
+  --color-stat-deep: rgba(2, 40, 48, 0.95);
+  --color-stat-block-hover: rgba(255, 255, 255, 0.16);
   --color-on-dark-soft: var(--palette-neutral-0-a88);
   --color-on-dark-muted: var(--palette-neutral-0-a62);
   --color-on-dark-border: var(--palette-neutral-0-a15);
