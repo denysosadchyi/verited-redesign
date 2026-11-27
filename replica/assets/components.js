@@ -28,7 +28,7 @@ function applyMobile(){var m=window.innerWidth<640;
     });});}
 applyMobile();window.addEventListener('resize',applyMobile);
 document.querySelectorAll('[data-scroll]').forEach(function(e){var v=e.getAttribute('data-scroll').split(',');e.scrollLeft=+v[0];e.scrollTop=+v[1];});
-/* Find-a-tutor modal: every landing CTA / link to find-a-tutor opens the picker in a full-width dialog (16px inset).
+/* Find-a-tutor modal: every landing CTA / link to find-a-tutor opens the picker in a full-width dialog (16px inset; on phones edge to edge from the top inset).
    The page loads inside with ?embed=1, which hides its own top bar; navigation from inside goes to the parent page. */
 var EMBED=/[?&]embed=1\b/.test(location.search);
 if(EMBED)document.documentElement.classList.add('is-embed');

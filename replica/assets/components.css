@@ -2716,3 +2716,19 @@ html.has-page-modal{overflow:hidden}
   .ss-root[data-step="details"] .ss-left{display:none}
   .ss-root[data-step="details"] .ss-right{display:block;position:static}
 }
+/* Picker steps on phones: vertical rhythm (16px after the step header, 8px search -> list, no stacked paddings) */
+@media (max-width:767px){
+  .find-tutor-page .ss-root[data-step]{padding-top:0}
+  .find-tutor-page .ss-root[data-step="details"]{padding-bottom:var(--space-29)}
+  .ss-root[data-step] .ss-steps{margin-bottom:0}
+  .ss-root[data-step] .ss-left{padding-top:var(--space-21)}
+  .ss-root[data-step] .ss-filters{padding-bottom:0}
+  .ss-root[data-step] .ss-search-wrap{margin-bottom:0}
+  .ss-root[data-step] .ss-subjects-scroll{padding-top:var(--space-12)}
+  .ss-root[data-step] .ss-cat-section,.ss-root[data-step] .ss-cat-section.is-collapsed{padding-top:var(--space-6);padding-bottom:var(--space-6)}
+  .ss-root[data-step="subj"] .ss-subjects-scroll{padding-top:0}
+  .ss-root[data-step="subj"] .ss-cat-section.is-current .ss-chips{margin-top:0;margin-bottom:0}
+  .ss-root[data-step="details"] .ss-right{margin-top:var(--space-21)}
+}
+/* Page modal on phones: edge to edge, a sheet from the top inset down */
+@media (max-width:767px){.page-modal{inset:var(--space-21) 0 0;border-radius:var(--radius-5xl) var(--radius-5xl) 0 0}}

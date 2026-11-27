@@ -27,18 +27,42 @@ body.collapsed #nav-panel{width:0;border-right:0}
 /* viewport modes (set on body via nav toggle) */
 body[data-viewport="tablet"] #stage{padding:24px;align-items:safe center}
 body[data-viewport="mobile"] #stage{padding:24px;align-items:safe center}
+body[data-viewport="tablet"] #device{flex:none;display:block}
 body[data-viewport="tablet"] #content{
   flex:none;width:820px;max-width:100%;
   height:min(1180px,calc(100vh - 48px));
   border:1px solid #e5e7eb;
   box-shadow:0 14px 40px rgba(15,23,42,.10);
 }
-body[data-viewport="mobile"] #content{
-  flex:none;width:390px;max-width:100%;
-  height:844px;
-  border:1px solid #e5e7eb;
-  box-shadow:0 14px 40px rgba(15,23,42,.12);
+#device{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.device-status,.device-home{display:none}
+
+/* mobile: the page sits in a phone mockup (390x844 screen, bezel, island, status bar, home indicator) */
+body[data-viewport="mobile"] #device{
+  flex:none;position:relative;width:414px;height:868px;
+  padding:12px;border-radius:60px;background:#0b0d10;
+  box-shadow:0 0 0 2px #2a2e35,0 30px 60px rgba(15,23,42,.28),inset 0 0 0 1px #3a3f47;
 }
+body[data-viewport="mobile"] #device::before{content:"";position:absolute;left:-3px;top:170px;width:3px;height:64px;border-radius:2px;background:#2a2e35;box-shadow:0 84px 0 #2a2e35}
+body[data-viewport="mobile"] #device::after{content:"";position:absolute;right:-3px;top:210px;width:3px;height:96px;border-radius:2px;background:#2a2e35}
+body[data-viewport="mobile"] .device-status{
+  display:flex;flex:none;align-items:center;justify-content:space-between;position:relative;
+  height:50px;padding:0 30px 0 44px;background:#fff;border-radius:48px 48px 0 0;
+  font:600 16px/1 -apple-system,system-ui,sans-serif;color:#0b0d10;
+}
+body[data-viewport="mobile"] .device-island{position:absolute;left:50%;top:11px;width:122px;height:34px;margin-left:-61px;border-radius:20px;background:#0b0d10}
+body[data-viewport="mobile"] .device-icons{display:flex;align-items:flex-end;gap:2px;height:12px}
+body[data-viewport="mobile"] .device-icons b{width:3px;background:#0b0d10;border-radius:1px}
+body[data-viewport="mobile"] .device-icons b:nth-child(1){height:4px}
+body[data-viewport="mobile"] .device-icons b:nth-child(2){height:6px}
+body[data-viewport="mobile"] .device-icons b:nth-child(3){height:9px}
+body[data-viewport="mobile"] .device-icons b:nth-child(4){height:12px}
+body[data-viewport="mobile"] .device-icons em{width:24px;height:12px;margin-left:6px;border:1.5px solid #0b0d10;border-radius:4px;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 12px #0b0d10}
+body[data-viewport="mobile"] #content{
+  flex:1 1 auto;width:390px;height:auto;min-height:0;
+  border-radius:0 0 48px 48px;
+}
+body[data-viewport="mobile"] .device-home{display:block;position:absolute;left:50%;bottom:20px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#0b0d10;pointer-events:none}
 
 #toggle{
   position:fixed;top:50%;left:268px;z-index:10;
@@ -62,7 +86,7 @@ body.collapsed #toggle::before{content:"▶"}
 <body>
 <div id="nav-panel"><iframe src="nav.html" name="nav" title="Replica navigation"></iframe></div>
 <button id="toggle" onclick="document.body.classList.toggle('collapsed')" title="Toggle nav (Ctrl+B)" aria-label="Toggle navigation"></button>
-<div id="stage"><iframe id="content" name="content" title="Replica page"></iframe></div>
+<div id="stage"><div id="device"><div class="device-status" aria-hidden="true"><span>9:41</span><i class="device-island"></i><span class="device-icons"><b></b><b></b><b></b><b></b><em></em></span></div><iframe id="content" name="content" title="Replica page"></iframe><i class="device-home" aria-hidden="true"></i></div></div>
 <script>
 document.addEventListener('keydown', e => {
   if((e.ctrlKey||e.metaKey)&&e.key==='b'){e.preventDefault();document.body.classList.toggle('collapsed')}
