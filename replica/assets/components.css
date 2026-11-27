@@ -2575,3 +2575,7 @@ html.has-page-modal{overflow:hidden}
 .mission::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0.5 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center/120px 12px,linear-gradient(90deg,transparent,var(--color-black) 18%,var(--color-black) 82%,transparent);-webkit-mask-composite:source-in;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0.5 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center/120px 12px,linear-gradient(90deg,transparent,var(--color-black) 18%,var(--color-black) 82%,transparent);mask-composite:intersect}
 .mission__icon{position:absolute;top:calc(var(--size-19) / 2);left:50%;z-index:1;display:grid;place-items:center;width:var(--size-54);height:var(--size-54);border:var(--border-width-1) solid var(--color-border-strong);border-radius:var(--radius-21xl);background:var(--color-surface);color:var(--color-brand-strong);transform:translate(-50%,-50%);box-shadow:0 0 0 var(--space-12) var(--color-surface)}
 .mission__icon svg{width:var(--size-25);height:var(--size-25)}
+
+/* CTA band: looping video backdrop, tinted by the mesh (replaces the still photo) */
+.cta-band::after{display:none}
+.cta-band__video{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:.22;mix-blend-mode:luminosity;pointer-events:none}

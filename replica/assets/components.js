@@ -378,3 +378,11 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   }
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!timer)timer=setInterval(tick,2200);}else{clearInterval(timer);timer=null;}});}).observe(box);
 });
+
+/* CTA band video: play only while on screen; still poster under reduced motion */
+(function(){
+  var v=document.querySelector('.cta-band__video');if(!v)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();return;}
+  if(!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});}).observe(v);
+})();
