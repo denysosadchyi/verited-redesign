@@ -1,0 +1,5 @@
+{
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "redirects": [{ "source": "/", "destination": "/app.html", "permanent": false }]
+}

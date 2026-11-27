@@ -1,0 +1,6 @@
+check-links.py
+*.py
+.git
+.env*
+.vercel
+.gitignore

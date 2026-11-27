@@ -340,7 +340,7 @@
         <rect x="5" y="2" width="14" height="20" rx="2.4"/><circle cx="12" cy="18.5" r=".9" fill="currentColor"/>
       </svg>
     </button>
-    <button class="vp-btn" data-vp="mobile" type="button" title="Mobile · 390px" aria-label="Mobile">
+    <button class="vp-btn" data-vp="mobile" type="button" title="Mobile · 360px" aria-label="Mobile">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M11 18.5h2"/>
       </svg>
@@ -360,6 +360,21 @@
 </div>
 <footer class="nav-foot"><p><span class="kbd">Ctrl</span> <span class="kbd">B</span> hide panel · captured from verited.com · payment is never submitted</p></footer>
 <script>
+/* Published build (any host that is not local / LAN): the nav lists only the Home page.
+   All pages are still deployed and reachable through links inside the prototype. */
+(function(){
+  const h = location.hostname;
+  const local = h === 'localhost' || h === '127.0.0.1' || /^(192\.168|10|100)\./.test(h);
+  if(local) return;
+  document.querySelectorAll('a.nav-link').forEach(a => {
+    if(a.getAttribute('href') !== 'public/home.html') a.closest('li').remove();
+  });
+  document.querySelectorAll('details.role').forEach(d => {
+    if(!d.querySelector('a.nav-link')) d.remove();
+    else { d.open = true; const n = d.querySelector('.role-count'); if(n) n.textContent = '1'; }
+  });
+  const f = document.querySelector('.nav-filter'); if(f) f.style.display = 'none';
+})();
 (function(){
   /* ─── viewport mode (desktop / tablet / mobile) ───────────────────── */
   const vpButtons = Array.from(document.querySelectorAll('.vp-btn'));
