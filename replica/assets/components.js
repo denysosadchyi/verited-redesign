@@ -386,3 +386,27 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   if(!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});}).observe(v);
 })();
+
+/* Site-wide scroll reveal for sections below the fold. Blocks already on screen at load are left alone;
+   classes are removed after the entrance so components keep their own transitions. */
+(function(){
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var SKIP='[data-reveal],.swiper,[class*="hero"],.web-header,.modal';
+  var GROUPS='section .row,.subject-showcase__grid,.stat-strip,.site-footer__inner';
+  var SINGLES='section h2,section .headers p,.subject-showcase__text,section .learn-btn';
+  var vh=window.innerHeight,tagged=[];
+  function ok(el){return !el.closest(SKIP)&&!el.classList.contains('sr')&&el.getBoundingClientRect().top>vh*.9;}
+  document.querySelectorAll(GROUPS).forEach(function(g){
+    if(g.closest(SKIP))return;var i=0;
+    [].forEach.call(g.children,function(c){if(c.querySelector(GROUPS)||!ok(c))return;c.classList.add('sr');c.style.setProperty('--sr-i',Math.min(i++,6));tagged.push(c);});
+  });
+  document.querySelectorAll(SINGLES).forEach(function(el){
+    if(!ok(el)||el.closest('.sr'))return;el.classList.add('sr');if(el.tagName==='H2')el.classList.add('sr--title');tagged.push(el);
+  });
+  if(!tagged.length)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);(e.target.__sr||[e.target]).forEach(function(el){
+    el.classList.add('is-in');
+    setTimeout(function(){el.classList.remove('sr','sr--title','is-in');el.style.removeProperty('--sr-i');},1800);});
+  });},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+  tagged.forEach(function(el){var p=el.parentElement;if(el.classList.contains('sr--title')&&p){if(!p.__sr){p.__sr=[];io.observe(p);}p.__sr.push(el);}else io.observe(el);});
+})();
