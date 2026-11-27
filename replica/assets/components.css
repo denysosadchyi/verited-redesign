@@ -2606,10 +2606,9 @@ html.has-page-modal{overflow:hidden}
 @media (max-width:767px){.choose-verited .stat-band{margin-bottom:0}}
 /* testimonial slides never wider than the visible track (375px clipped the rating) */
 .how-work--plain .testimonial-slide{width:min(var(--size-96),100%)!important}
-/* why cards: 2×2 on tablet instead of four squeezed columns; a fixed, short photo panel so the cards stay compact */
+/* why cards: always one row of four from tablet up; a short fixed photo panel keeps the narrow cards compact */
 @media (min-width:768px) and (max-width:1199.98px){
-  .why-grid>.col-md-3{flex:0 0 50%;max-width:50%}
-  .choose-verited .first-banner .icon-box.icon-box--person{aspect-ratio:auto;height:var(--size-82);margin-bottom:var(--space-17)}
+  .choose-verited .first-banner .icon-box.icon-box--person{aspect-ratio:auto;height:var(--size-77);margin-bottom:var(--space-12)}
 }
 /* mobile: shorter photo panel so the four cards don't take four screens */
 @media (max-width:767px){.choose-verited .first-banner .icon-box.icon-box--person{aspect-ratio:3/2;margin-bottom:var(--space-17)}}
