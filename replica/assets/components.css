@@ -2628,3 +2628,19 @@ html.has-page-modal{overflow:hidden}
 }
 /* pricing hero collapsed to its title on tablet (title sat under the floating header) */
 @media (min-width:481px) and (max-width:768px){.price-hero-section{height:auto;min-height:var(--size-102);padding-top:calc(var(--space-50) * 2)}}
+
+/* Phones: one side inset (16px) for every public section; inner wrappers stop stacking their own padding */
+@media (max-width:767px){
+  .container,.container-fluid{padding-left:var(--gutter-page-mobile);padding-right:var(--gutter-page-mobile)}
+  .web-header.web-header{width:calc(100% - var(--gutter-page-mobile) * 2)}
+  .choose-verited,.choose-verited .first-banner,.how-work,.value-code,.find-tutor-page__bar{padding-left:var(--gutter-page-mobile);padding-right:var(--gutter-page-mobile)}
+  .how-work>.container-fluid,.how-work--plain{padding-left:0!important;padding-right:0!important}
+  .how-work--plain>.container-fluid{padding-left:var(--gutter-page-mobile)!important;padding-right:var(--gutter-page-mobile)!important}
+  .price-hero-section{padding-left:0;padding-right:0}
+  .trust{margin-left:calc(var(--gutter-page-mobile) * -1);margin-right:calc(var(--gutter-page-mobile) * -1)}
+  .trust__copy{padding-left:var(--gutter-page-mobile);padding-right:var(--gutter-page-mobile)}
+  .find-tutor-page .ss-root{padding-left:0;padding-right:0}
+}
+/* Stacked trust block (photo under the copy): the scroll drift moved the whole photo box and uncovered a dark strip at its bottom edge */
+@media (max-width:991px){.trust__media{animation:none}}
+@media (max-width:767px){.pricing-feature-card{padding:var(--space-21)}}

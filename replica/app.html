@@ -25,11 +25,11 @@ body.collapsed #nav-panel{width:0;border-right:0}
 }
 
 /* viewport modes (set on body via nav toggle) */
-body[data-viewport="tablet"] #stage{padding:24px;align-items:flex-start}
+body[data-viewport="tablet"] #stage{padding:24px;align-items:safe center}
 body[data-viewport="mobile"] #stage{padding:24px;align-items:safe center}
 body[data-viewport="tablet"] #content{
   flex:none;width:820px;max-width:100%;
-  height:auto;min-height:calc(100vh - 48px);
+  height:min(1180px,calc(100vh - 48px));
   border:1px solid #e5e7eb;
   box-shadow:0 14px 40px rgba(15,23,42,.10);
 }
@@ -106,7 +106,9 @@ document.addEventListener('keydown', e => {
   let innerObserver = null;
   function sizeToContent(){
     const vp = document.body.dataset.viewport;
-    if(vp !== 'tablet'){
+    /* tablet is a real device viewport (820 wide, fixed height, scrolls inside), like mobile.
+       Growing the iframe to the page height broke vh units: the hero kept growing with it. */
+    if(true){
       content.style.height = '';
       return;
     }
