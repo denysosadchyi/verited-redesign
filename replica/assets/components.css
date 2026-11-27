@@ -2547,3 +2547,31 @@ html.has-page-modal{overflow:hidden}
   .trust__chip--b{left:auto;right:calc(var(--space-50) * 4);bottom:calc(var(--space-47) + var(--size-54) + var(--space-17))}
 }
 @media (min-width:992px) and (max-width:1199px){.trust__title{font-size:var(--text-21xl)}.trust__text{font-size:var(--text-base)}.trust__copy{width:44%;padding-left:var(--space-47)}}
+
+/* Mission: thin wavy grey divider on top */
+.mission{position:relative}
+.mission::before{content:"";position:absolute;top:0;left:0;right:0;height:var(--size-19);pointer-events:none;background:var(--color-border-strong);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0.5 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center/120px 12px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0.5 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center/120px 12px}
+
+/* CTA band: faint photo under the mesh tint */
+.cta-band::before{z-index:-2}
+.cta-band::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(site/images/tutoring.webp) center 35%/cover no-repeat;opacity:.16;mix-blend-mode:luminosity}
+
+/* Stat band: calm abstract backdrop (concentric hairline rings) instead of the busy photo */
+.choose-verited .stat-band::after{background:var(--color-on-dark);opacity:.12;mix-blend-mode:normal;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='black' stroke-width='1.2'%3E%3Ccircle cx='1300' cy='620' r='140'/%3E%3Ccircle cx='1300' cy='620' r='240'/%3E%3Ccircle cx='1300' cy='620' r='340'/%3E%3Ccircle cx='1300' cy='620' r='440'/%3E%3Ccircle cx='1300' cy='620' r='540'/%3E%3Ccircle cx='1300' cy='620' r='640'/%3E%3Ccircle cx='80' cy='-40' r='120'/%3E%3Ccircle cx='80' cy='-40' r='220'/%3E%3Ccircle cx='80' cy='-40' r='320'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='black' stroke-width='1.2'%3E%3Ccircle cx='1300' cy='620' r='140'/%3E%3Ccircle cx='1300' cy='620' r='240'/%3E%3Ccircle cx='1300' cy='620' r='340'/%3E%3Ccircle cx='1300' cy='620' r='440'/%3E%3Ccircle cx='1300' cy='620' r='540'/%3E%3Ccircle cx='1300' cy='620' r='640'/%3E%3Ccircle cx='80' cy='-40' r='120'/%3E%3Ccircle cx='80' cy='-40' r='220'/%3E%3Ccircle cx='80' cy='-40' r='320'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+
+/* Subject pills grow on hover */
+.subject-pill{transition:border-color .2s,color .2s,transform .35s var(--ease-out-expo),box-shadow .35s var(--ease-out-expo)}
+.subject-pill:hover,.subject-pill:focus-visible{transform:scale(1.08);box-shadow:var(--shadow-2);position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.subject-pill:hover,.subject-pill:focus-visible{transform:none}}
+
+/* Subject showcase: inner dividers only, no outer frame */
+.subject-showcase__grid{background:transparent;border:0;border-radius:0}
+.subject-showcase__grid>li{box-shadow:var(--size-1) 0 0 var(--color-rule-soft),0 var(--size-1) 0 var(--color-rule-soft),var(--size-1) var(--size-1) 0 var(--color-rule-soft)}
+
+/* Popular pills: hover takes the category colour of the icon */
+.subject-pill:hover,.subject-pill:focus-visible{border-color:var(--cat-fg,var(--color-brand));color:var(--cat-fg,var(--color-brand))}
+
+/* Mission divider: edges fade out, icon badge in the middle */
+.mission::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0.5 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center/120px 12px,linear-gradient(90deg,transparent,var(--color-black) 18%,var(--color-black) 82%,transparent);-webkit-mask-composite:source-in;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0.5 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center/120px 12px,linear-gradient(90deg,transparent,var(--color-black) 18%,var(--color-black) 82%,transparent);mask-composite:intersect}
+.mission__icon{position:absolute;top:calc(var(--size-19) / 2);left:50%;z-index:1;display:grid;place-items:center;width:var(--size-54);height:var(--size-54);border:var(--border-width-1) solid var(--color-border-strong);border-radius:var(--radius-21xl);background:var(--color-surface);color:var(--color-brand-strong);transform:translate(-50%,-50%);box-shadow:0 0 0 var(--space-12) var(--color-surface)}
+.mission__icon svg{width:var(--size-25);height:var(--size-25)}
