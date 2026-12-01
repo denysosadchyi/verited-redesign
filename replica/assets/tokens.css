@@ -1,8 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&display=swap");
 :root{
   --gutter-page-mobile: var(--space-21); /* side inset of every public page on phones and tablets */
-  --rhythm-section-tablet: var(--space-43); /* section top/bottom padding, 768-1199 */
-  --rhythm-head-tablet: var(--space-37);    /* heading block to content, 768-1199 */
+  --rhythm-section-tablet: var(--space-43); /* section top/bottom padding, 768-1023 */
+  --rhythm-head-tablet: var(--space-37);    /* heading block to content, 768-1023 */
   --rhythm-section-mobile: var(--space-34); /* section top/bottom padding, phones */
   /* Ink ramp: one neutral family, tinted toward the brand teal (h190). Text roles below map onto it. */
   --ink-950: #101a1c;
@@ -56,13 +56,13 @@
   --icon-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M216 48v112h-36.69a8 8 0 0 0-5.66 2.34l-19.31 19.32a8 8 0 0 1-5.66 2.34h-41.37a8 8 0 0 1-5.66-2.34l-19.31-19.32a8 8 0 0 0-5.66-2.34H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8' opacity='.2'/%3E%3Cpath d='M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 16v104h-28.7a15.86 15.86 0 0 0-11.3 4.69L148.69 176h-41.38L88 156.68A15.9 15.9 0 0 0 76.69 152H48V48Zm0 160H48v-40h28.69L96 187.32a15.9 15.9 0 0 0 11.31 4.68h41.38a15.86 15.86 0 0 0 11.31-4.69L179.31 168H208z'/%3E%3C/g%3E%3C/svg%3E"); /* empty-state glyph (mask) */
   --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M216 56v144a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16' opacity='.2'/%3E%3Cpath d='M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8'/%3E%3C/g%3E%3C/svg%3E"); /* compact Book Session on the tablet rail (mask) */
   --icon-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M224 128a96 96 0 0 1-144.07 83.11l-37.39 12.47a8 8 0 0 1-10.12-10.12l12.47-37.39A96 96 0 1 1 224 128' opacity='.2'/%3E%3Cpath d='M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-4-1.08a7.9 7.9 0 0 0-2.53.42L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12'/%3E%3C/g%3E%3C/svg%3E"); /* empty chat glyph (mask) */
-  --rail-width: var(--size-64); /* app sidebar collapsed to icons, 768-1199 */
+  --rail-width: var(--size-64); /* app sidebar collapsed to icons, 768-1023 */
   --shell-gap: 8px; /* app shell: inset of the sidebar card and content from the viewport, and gap between dashboard cards */
   --sidebar-w: 216px; /* app sidebar (dashboard-sidebar), expanded width ≥768; collapses to --sidebar-w-rail */
   /* Block (dashboard card) component */
   --block-pad-y: 24px;
-  --block-pad-x: 24px;                  /* side inset of header, body and footer, desktop ≥1200 (switched per breakpoint in components.css) */
-  --block-pad-x-tablet: 20px;           /* 768-1199 */
+  --block-pad-x: 24px;                  /* side inset of header, body and footer, desktop ≥1024 (switched per breakpoint in components.css) */
+  --block-pad-x-tablet: 20px;           /* 768-1023 */
   --block-pad-x-phone: 16px;            /* ≤767 */
   --block-radius: var(--radius-9xl);
   --block-surface: var(--color-surface);
@@ -104,7 +104,7 @@
   --data-table-gap: 24px;               /* column gap (cell inline padding, so dividers run unbroken) */
   --data-table-num-w: 80px;             /* numeric columns (rating, sessions) */
   --data-table-cols: minmax(180px, 1.4fr) minmax(min-content, 2fr) var(--data-table-num-w) var(--data-table-num-w) auto; /* subjects never narrower than its longest item */
-  /* tablet 768-1199: tighter tutor column, subjects keep their min-content, compact numbers, 40px icon action */
+  /* tablet 768-1023: tighter tutor column, subjects keep their min-content, compact numbers, 40px icon action */
   --data-table-gap-tablet: 16px;
   --data-table-cols-tablet: minmax(0, 1.2fr) minmax(min-content, 1.4fr) 64px 72px auto;
   --data-table-head-size: var(--text-5xs);   /* 12px small header labels */
@@ -527,7 +527,7 @@
   /* Phone app bar (dashboard top bar <768) */
   --app-bar-h: 56px;
   --app-bar-logo-h: var(--size-30);       /* 24px logo */
-  --app-bar-pad-x-tablet: calc(var(--shell-gap) + var(--block-pad-x)); /* 768-1199: logo and avatar line up with the block content */
+  --app-bar-pad-x-tablet: calc(var(--shell-gap) + var(--block-pad-x)); /* 768-1023: logo and avatar line up with the block content */
   --app-bar-pad-x: var(--space-19);       /* 14px = the dashboard content side padding on phones */
   --app-bar-btn: var(--control-h-sm);     /* 40px bell / avatar hit area */
   --app-bar-gap: var(--space-12);         /* 8px between bell and avatar */
@@ -928,6 +928,7 @@
   --bp-lg: 992px;
   --bp-1024: 1024px;
   --bp-xl: 1200px;
+  --bp-app-desktop: 1024px; /* dashboard shell: sidebar + 2-column dashboard from here; app bar + bottom tab bar below (768-1023) */
   --bp-xxl: 1400px;
   --bp-1440: 1440px;
 }

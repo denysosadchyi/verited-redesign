@@ -2881,7 +2881,7 @@ html.has-page-modal{overflow:hidden}
 @media (min-width:769px){.cal-grid.cal-grid.cal-grid{width:100%}}
 
 /* Tablet: two-column views share the width (the sidebar keeps full labels, see "App shell sidebar") */
-@media (min-width:768px) and (max-width:1199.98px){
+@media (min-width:768px) and (max-width:1023.98px){
   .appointment-bar.bars-visible,.chat-history{width:44%!important;flex-shrink:0}
   .d-md-flex>div:has(>.chat-history-recommended){width:44%;flex-shrink:0}
   .chat-history-recommended{width:100%!important}
@@ -3127,12 +3127,12 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .appointment-bar>.d-flex:first-child{margin-bottom:var(--space-21)}
 .appointment-bar>.class-section.class-section{height:auto!important;max-height:calc(100vh - var(--space-50) * 4);padding-right:0!important}
 @media (min-width:768px){.appointment-bar.appointment-bar{position:sticky;top:0}}
-/* --hug (dashboard rail): hugs its list (no height cap, no inner scroll); sticky only while it sits beside the content column (≥1200),
+/* --hug (dashboard rail): hugs its list (no height cap, no inner scroll); sticky only while it sits beside the content column (≥1024),
    top:0 = the scroller's padding edge, i.e. the 8px shell gap; static when the columns stack */
 .appointment-bar--hug.appointment-bar--hug.appointment-bar--hug{position:static;align-self:flex-start;height:auto!important}
-@media (min-width:1200px){.appointment-bar--hug.appointment-bar--hug.appointment-bar--hug{position:sticky;top:0}}
+@media (min-width:1024px){.appointment-bar--hug.appointment-bar--hug.appointment-bar--hug{position:sticky;top:0}}
 /* block side inset: one token for header, body and footer (24 desktop / 20 tablet / 16 phone); dividers stay full-bleed */
-@media (max-width:1199px){:root{--block-pad-x:var(--block-pad-x-tablet)}}
+@media (max-width:1023.98px){:root{--block-pad-x:var(--block-pad-x-tablet)}}
 @media (max-width:767px){:root{--block-pad-x:var(--block-pad-x-phone);--block-head-pad-x:var(--block-head-pad-x-phone);--block-header-pad-x:var(--block-head-pad-x)}}
 /* Weekly Activity header is a bootstrap .row: its columns add their own gutters and widths, so the select drifted off the inset */
 .activity-section>.row:first-child>[class*="col"]{flex:0 1 auto;width:auto;max-width:none;min-width:0;padding:0}
@@ -3145,12 +3145,12 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .main-all-wraper .dashboard-main.dashboard-main,.main-all-wraper .dashboard-main>div:not([class]){display:flex;flex-direction:column;gap:var(--block-gap)}
 .main-all-wraper .dashboard-main>*,.main-all-wraper .dashboard-main>div:not([class])>*{margin-top:0!important;margin-bottom:0!important}
 .main-all-wraper.main-all-wraper .dashboard-main.dashboard-main :is(.table-section,.scholar-rewards-panel):is(*):is(*){margin-top:0!important;margin-bottom:0!important}
-/* the appointment bar is a sibling column: beside the blocks at >=1200, under them below */
-@media (min-width:1200px){
+/* the appointment bar is a sibling column: beside the blocks at >=1024, under them below */
+@media (min-width:1024px){
   .main-all-wraper .dashboard-main.dashboard-main{padding-right:var(--block-gap)!important}
   .main-all-wraper .dashboard-main+.appointment-bar.appointment-bar.appointment-bar{margin-top:0!important}
 }
-@media (max-width:1199.98px){
+@media (max-width:1023.98px){
   .main-all-wraper .dashboard-main.dashboard-main{padding-right:0!important}
   .main-all-wraper .dashboard-main+.appointment-bar.appointment-bar.appointment-bar{margin-top:var(--block-gap)!important;margin-bottom:0!important}
 }
@@ -3343,7 +3343,7 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .sb-bell__dot{position:absolute;top:var(--space-9);right:var(--space-9);width:var(--size-14);height:var(--size-14);border-radius:50%;background:var(--notif-dot-color);box-shadow:var(--notif-dot-ring),var(--notif-dot-glow-off);pointer-events:none;animation:notif-blink var(--notif-dot-blink-dur) ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.sb-bell__dot{animation:none;background:var(--notif-dot-color);box-shadow:var(--notif-dot-ring),var(--notif-dot-glow-soft)}}
 
-@media (min-width:1200px){
+@media (min-width:1024px){
   .header-container.has-sb-profile{display:none!important}
   .dashboard-sidebar{display:flex;flex-direction:column;align-items:stretch;padding:var(--space-24) var(--space-17) var(--space-17)!important;gap:0;overflow-y:auto}
   .dashboard-sidebar .sb-top{align-items:center;justify-content:space-between;gap:var(--space-12);padding:0 var(--space-6) 0 var(--space-17)}
@@ -3394,7 +3394,7 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 @media (min-width:768px){
   :has(>.dashboard-sidebar){background:var(--color-surface-block)}
 }
-@media (min-width:1200px){
+@media (min-width:1024px){
   .dashboard-sidebar{--sb-w:var(--sidebar-w);width:var(--sb-w)!important}
   .header-container.has-sb-profile+.main-all-wraper{height:100vh}
   /* Floating card: inset --shell-gap from the viewport on top, bottom and left, on the dashboard grey */
@@ -3404,7 +3404,7 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
   .has-sb-profile+.main-all-wraper .dashboard-main{padding-right:var(--shell-gap)!important}
   .has-sb-profile+.main-all-wraper :is(.table-section,.scholar-rewards-panel).table-section,.has-sb-profile+.main-all-wraper :is(.table-section,.scholar-rewards-panel){margin-top:var(--shell-gap)!important}
 }
-@media (min-width:768px) and (max-width:1199.98px){
+@media (min-width:768px) and (max-width:1023.98px){
   .has-sb-profile+.main-all-wraper .dashboard-main{padding-right:0!important}
   .has-sb-profile+.main-all-wraper .appointment-bar{margin-top:var(--shell-gap)!important}
 }
@@ -3764,11 +3764,11 @@ img.avatar{display:block}
   .scholar-rewards-stat.scholar-rewards-stat>strong{align-self:center}
 }
 /* tablet: own column template and 16px gap */
-@media (min-width:768px) and (max-width:1199px){
+@media (min-width:768px) and (max-width:1023.98px){
   .data-table{--data-table-gap:var(--data-table-gap-tablet);grid-template-columns:var(--data-table-cols-tablet)}
 }
 /* below desktop the action collapses to a 40px round ghost icon button; the label stays for screen readers */
-@media (max-width:1199px){
+@media (max-width:1023.98px){
   .data-table__cell--action>.vbtn.vbtn{width:var(--size-41)!important;height:var(--size-41)!important;padding:0!important;border-radius:50%!important;justify-content:center}
   .data-table .data-table__cell--action>.vbtn.vbtn:hover{background:var(--color-surface-block)!important}
   .data-table__action-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -3802,7 +3802,7 @@ img.avatar{display:block}
   .help-tab.help-tab,:is(.sm-chat,.sm-chat-home) .sm-headersecond.sm-headersecond{transition:none}
   .help-tab.help-tab:hover,:is(.sm-chat,.sm-chat-home) .chat-header:hover .sm-headersecond.sm-headersecond{transform:none}
 }
-@media (max-width:1199px){
+@media (max-width:1023.98px){
   .d-md-flex:has(>.dashboard-sidebar) :is(.help-tab-dock,.sm-chat,.sm-chat-home):is(*){bottom:calc(var(--bottom-nav-total) + var(--help-fab-gap))!important}
 }
 html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
@@ -3814,7 +3814,7 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
    .sb-bell__dot and the bell-ring shake; avatar = avatar--md (32px) in a 40px hit area, opens the account menu
    (parent: menu link; learner: the More sheet). The content below starts with the rhythm gap.
    ========================================================================== */
-@media (max-width:1199px){
+@media (max-width:1023.98px){
   .header-container.header-container.has-sb-profile.has-sb-profile{box-sizing:border-box;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:var(--app-bar-gap)!important;height:calc(var(--app-bar-h) + var(--safe-top));padding:var(--safe-top) var(--app-bar-pad-x) 0!important;border:0!important;border-bottom:var(--border-width-1) solid var(--app-bar-line)!important;background:var(--color-surface)}
   .has-sb-profile .verit-logo.verit-logo{display:flex!important;align-items:center;margin:0!important}
   .has-sb-profile .verit-logo img{display:block;width:auto;max-width:none;height:var(--app-bar-logo-h)}
@@ -3837,22 +3837,22 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
   .header-container.has-sb-profile+.main-all-wraper.main-all-wraper{height:calc(100vh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-total));height:calc(100dvh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-total));padding:var(--rhythm-group) var(--app-bar-pad-x) var(--fab-clear)!important}
   .has-sb-profile .credential-wraper{display:none!important}
 }
-/* tablet (768-1199): same app bar and tab bar as phones; the content keeps the tablet --shell-gap gutters, the app bar lines up with them */
-@media (min-width:768px) and (max-width:1199px){
+/* tablet (768-1023): same app bar and tab bar as phones; the content keeps the tablet --shell-gap gutters, the app bar lines up with them */
+@media (min-width:768px) and (max-width:1023.98px){
   .header-container.header-container.has-sb-profile.has-sb-profile{padding:var(--safe-top) var(--app-bar-pad-x-tablet) 0!important}
   .header-container.has-sb-profile+.main-all-wraper.main-all-wraper{padding:var(--shell-gap) var(--shell-gap) var(--fab-clear)!important}
 }
-@media (max-width:1199px) and (prefers-reduced-motion:reduce){.has-sb-profile .noti-icon svg{animation:none}}
+@media (max-width:1023.98px) and (prefers-reduced-motion:reduce){.has-sb-profile .noti-icon svg{animation:none}}
 
 /* ==========================================================================
-   Tab bar (≤1199: the dashboard sidebar; phones and tablets)
+   Tab bar (≤1023: the dashboard sidebar; phones and tablets)
    --bottom-nav-total = --bottom-nav-h (48px: 8px top padding + 24px icon + 2px + label) + --bottom-nav-pad-b (max(24px, safe area)) for the home indicator; white, 1px top hairline. Equal columns (grid auto-flow), centred group capped at --bottom-nav-max-w.
-   Phones: Dashboard, Messages, My Bookings, Book Session (li.sb-tab, marked in components.js) + More. Tablets (768-1199) add Calendar, Transactions,
-   Classroom (li.sb-tab--wide). More opens the sheet with the profile and every other item; desktop (≥1200) has the sidebar instead.
+   Phones: Dashboard, Messages, My Bookings, Book Session (li.sb-tab, marked in components.js) + More. Tablets (768-1023) add Calendar, Transactions,
+   Classroom (li.sb-tab--wide). More opens the sheet with the profile and every other item; desktop (≥1024) has the sidebar instead.
    Item: 24px Phosphor Duotone icon centred in a 56x32 pill (brand-soft when active), 4px gap, 11px one-line label, never truncated
    (long copy gets a short tab label via data-short: Bookings, Book).
    ========================================================================== */
-@media (max-width:1199px){
+@media (max-width:1023.98px){
   .dashboard-sidebar.dashboard-sidebar{box-sizing:border-box;display:block;height:var(--bottom-nav-total)!important;padding:var(--bottom-nav-pad-t) var(--space-7) var(--bottom-nav-pad-b)!important;border:0!important;border-top:var(--border-width-1) solid var(--app-bar-line)!important;background:var(--color-surface)!important;box-shadow:none!important;overflow:visible}
   .dashboard-sidebar .side-links.side-links{display:block!important;height:100%;margin:0!important;padding:0}
   .dashboard-sidebar.dashboard-sidebar.dashboard-sidebar{position:fixed;top:auto;right:0;bottom:0;left:0;z-index:var(--layer-5);width:100%!important;margin:0;border-radius:0}
@@ -3890,7 +3890,7 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
 /* Tablet account menu (.sb-acct, built in components.js): popover under the app-bar avatar, right-aligned, --acct-menu-w wide,
    white, --radius-xl corners, --sheet-shadow; the profile row + the items the tab bar does not show (sheet item styles) */
 .sb-acct{display:none}
-@media (min-width:768px) and (max-width:1199px){
+@media (min-width:768px) and (max-width:1023.98px){
   .header-container.has-sb-profile{position:relative;z-index:var(--layer-6)}
   .sb-acct:not([hidden]){box-sizing:border-box;position:absolute;top:calc(100% + var(--space-6));right:0;z-index:var(--layer-12);display:block;width:var(--acct-menu-w);padding:var(--space-12);border-radius:var(--radius-xl);background:var(--color-surface);box-shadow:var(--sheet-shadow);font-family:var(--font-body)}
   .sb-acct .sb-sheet__profile{padding:var(--space-6) var(--space-17) var(--space-14)}
@@ -3934,15 +3934,15 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){.sb-sheet__backdrop,.sb-sheet__panel{transition:none}}
 
 /* ==========================================================================
-   Sidebar rail (≥1200): .dashboard-sidebar.sb--collapsed (32px icon-only toggle .sb-collapse at the bottom above the profile row, state in localStorage;
-   expanded until the user toggles; ≥1200 only, tablets and phones use the tab bar). Width --sb-w: --sidebar-w → --sidebar-w-rail (72px), the content
+   Sidebar rail (≥1024): .dashboard-sidebar.sb--collapsed (32px icon-only toggle .sb-collapse at the bottom above the profile row, state in localStorage;
+   default rail at 1024-1279 and expanded ≥1280 until the user toggles; ≥1024 only, tablets and phones use the tab bar). Width --sb-w: --sidebar-w → --sidebar-w-rail (72px), the content
    column reflows as the flex sibling. Wordmark swaps to the V mark (.side-mark, verited-mark.svg, --sidebar-mark-h) and the bell; nav icon-only in 40px squares
    (active keeps the tint and the left bar); Book Session = 40px round accent button; profile = avatar only.
    Labels via CSS tooltips (.sb-tip, aria-hidden; every item also has aria-label). Width eases over --sidebar-dur, labels fade;
    no motion under prefers-reduced-motion.
    ========================================================================== */
 .sb-tip,.sb-collapse{display:none}
-@media (min-width:1200px){
+@media (min-width:1024px){
   .dashboard-sidebar.sb--ready{transition:width var(--sidebar-dur) ease-out}
   .dashboard-sidebar .link-text.link-text{transition:opacity var(--sidebar-dur) ease-out}
   .dashboard-sidebar.sb--collapsed{--sb-w:var(--sidebar-w-rail);overflow:visible}
@@ -3985,6 +3985,6 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
   .dashboard-sidebar.sb--collapsed .sb-profile>.sb-tip{top:calc(50% + var(--space-6));left:calc(100% + var(--sidebar-tip-gap))}
   .dashboard-sidebar.sb--collapsed .sb-collapse>.sb-tip{left:calc(100% + (var(--sidebar-w-rail) - var(--size-35)) / 2 + var(--sidebar-tip-gap))}
 }
-@media (min-width:1200px) and (prefers-reduced-motion:reduce){
+@media (min-width:1024px) and (prefers-reduced-motion:reduce){
   .dashboard-sidebar.sb--ready,.dashboard-sidebar .link-text.link-text,.sb-collapse__icon,.dashboard-sidebar.sb--collapsed .sb-tip{transition:none}
 }

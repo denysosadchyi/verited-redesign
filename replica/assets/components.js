@@ -59,10 +59,10 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
 })();
 /* App shell navigation.
    Phones (<768): the sidebar is the bottom tab bar: 4 primary items (Dashboard, Messages, My Bookings, Book Session) + More.
-   Tablets (768-1199): the same tab bar and app bar, plus Calendar, Transactions, Classroom (li.sb-tab--wide); More keeps the profile and Account Settings.
+   Tablets (768-1023): the same tab bar and app bar, plus Calendar, Transactions, Classroom (li.sb-tab--wide); More keeps the profile and Account Settings.
    More opens a bottom sheet (dialog) listing the profile row and every sidebar item; closes on backdrop, Esc, close button and item tap.
    Phone app bar: bell gets the blinking dot + label, the avatar opens the account menu (or the More sheet when it has no link).
-   ≥1200: the sidebar collapses to an icon rail (toggle above the profile row); state in localStorage, expanded by default. */
+   ≥1024: the sidebar collapses to an icon rail (toggle above the profile row); state in localStorage; default rail at 1024-1279 (room for the sticky Appointments column), expanded ≥1280. */
 (function(){
   var PRIMARY=['Dashboard','Messages','My Bookings','Book Session'],WIDE=['Calendar','Transactions','Classroom'],SHORT={'My Bookings':'Bookings','Book Session':'Book'},KEY='ve-sidebar-collapsed';
   var ICON_MORE='<svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg>';
@@ -97,7 +97,7 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
     if(req){var rl=req.querySelector('.btn-request__label'),rt=(rl||req).textContent.trim();req.setAttribute('aria-label',rt);tip(req,rt);}
     if(prof){var pn=prof.querySelector('.sb-profile__name');tip(prof,pn?pn.textContent.trim():'');}
     if(!live)return;
-    /* ≥1200: collapse to an icon rail */
+    /* ≥1024: collapse to an icon rail */
     if(!sb.id)sb.id='dash-sidebar';
     var tg=document.createElement('button');tg.type='button';tg.className='sb-collapse';tg.setAttribute('aria-controls',sb.id);
     tg.innerHTML=ICON_SIDEBAR;tip(tg,'Expand sidebar');
@@ -107,10 +107,11 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
     if(lgo&&!sb.querySelector('.side-mark')){var mk=document.createElement('img');mk.className='side-mark';mk.alt=lgo.getAttribute('alt')||'VeritEd';
       mk.src=lgo.getAttribute('src').replace(/[^\/]*$/,'verited-mark.svg');lgo.parentNode.insertBefore(mk,lgo.nextSibling);}
     function pref(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
-    function apply(){var p=pref(),c=p==='1';
+    function apply(){var p=pref(),c=p==null?window.innerWidth<1280:p==='1';
       sb.classList.toggle('sb--collapsed',c);tg.setAttribute('aria-expanded',c?'false':'true');var lb=c?'Expand sidebar':'Collapse sidebar';tg.setAttribute('aria-label',lb);tg.title=lb;var tt=tg.querySelector('.sb-tip');if(tt)tt.textContent=lb;}
     apply();requestAnimationFrame(function(){requestAnimationFrame(function(){sb.classList.add('sb--ready');});});
     tg.addEventListener('click',function(){var c=!sb.classList.contains('sb--collapsed');try{localStorage.setItem(KEY,c?'1':'0');}catch(e){}apply();});
+    window.addEventListener('resize',function(){if(pref()==null)apply();});
     window.addEventListener('storage',function(e){if(e.key===KEY)apply();});
     if(sheetFor)return;sheetFor=sb;
     /* More sheet */
@@ -145,10 +146,10 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
       if(e.key==='Tab'){var f=focusables();if(!f.length)return;var first=f[0],last=f[f.length-1];
         if(e.shiftKey&&(document.activeElement===first||document.activeElement===panel)){e.preventDefault();last.focus();}
         else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
-    /* Tablet (768-1199) account menu: no More tab there, so the app-bar avatar opens a popover under itself (right-aligned)
+    /* Tablet (768-1023) account menu: no More tab there, so the app-bar avatar opens a popover under itself (right-aligned)
        with the profile row + the sidebar items the tab bar does not show (Account Settings). Closes on outside click, Esc, item tap. */
     if(dd){
-      var tab=window.matchMedia('(min-width:768px) and (max-width:1199px)');
+      var tab=window.matchMedia('(min-width:768px) and (max-width:1023.98px)');
       var acct=document.createElement('div');acct.className='sb-acct';acct.id='sb-acct';acct.hidden=true;
       var apr=panel.querySelector('.sb-sheet__profile');if(apr)acct.appendChild(apr.cloneNode(true));
       var al=document.createElement('ul');al.className='sb-sheet__list';
