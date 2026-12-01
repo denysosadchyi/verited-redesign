@@ -4195,6 +4195,10 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 /* === Settings: form grid (fields are .bx-field: label + .profile-input) === */
 .set-form{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rhythm-group)}
 .set-form__full,.set-form__actions,.set-form>.form-check{grid-column:1/-1}
+.set-form>.form-check{display:flex;align-items:flex-start;gap:var(--rhythm-related);min-height:0;margin:0;padding-left:0}
+.set-form>.form-check .form-check-input{float:none;margin-left:0}
+.set-intro:last-child{margin-bottom:0}
+.set-note svg{flex:none;width:var(--size-25);height:var(--size-25)}
 .set-form .bx-field input.profile-input{padding-right:var(--field-pad-x)}
 .set-form .bx-field textarea.profile-input{height:auto;min-height:var(--size-73);padding-top:var(--space-17);padding-bottom:var(--space-17);resize:vertical}
 .set-form .bx-field .profile-input[readonly]{background-color:var(--color-surface-muted);color:var(--color-text-secondary)}
