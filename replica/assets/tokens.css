@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Plus+Jakarta+Sans:wght@300..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&display=swap");
 :root{
   --gutter-page-mobile: var(--space-21); /* side inset of every public page on phones and tablets */
   --rhythm-section-tablet: var(--space-43); /* section top/bottom padding, 768-1199 */
@@ -311,13 +311,13 @@
   /* Font families */
   --font-system: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
   --font-mono: SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
-  --font-ui-alt: Roboto,sans-serif;
-  --font-body: Urbanist,sans-serif;
-  --font-ui: Inter,sans-serif;
-  --font-text: "Plus Jakarta Sans",system-ui,sans-serif; /* running text (<=14px) */
-  --font-heading: Urbanist,sans-serif; /* headings keep Urbanist */
+  --font-ui-alt: "Plus Jakarta Sans",system-ui,sans-serif;
+  --font-body: "Plus Jakarta Sans",system-ui,sans-serif;
+  --font-ui: "Plus Jakarta Sans",system-ui,sans-serif;
+  --font-text: "Plus Jakarta Sans",system-ui,sans-serif;
+  --font-heading: "Plus Jakarta Sans",system-ui,sans-serif;
   --font-icon-legacy: FontAwesome;
-  --font-accent: Gill Sans,Gill Sans MT,Calibri,Trebuchet MS,sans-serif;
+  --font-accent: "Plus Jakarta Sans",system-ui,sans-serif;
 
   /* Type scale: font sizes */
   --text-7xs: 10px;
