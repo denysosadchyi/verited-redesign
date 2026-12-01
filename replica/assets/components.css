@@ -3293,8 +3293,8 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
    like the auth forms.
    ====================================================================== */
 .contact-form-section.contact-form-section.py-5{background:var(--color-surface);padding:var(--space-21) max(var(--space-29),calc((100% - var(--container-max))/2)) var(--space-50)!important}
-/* the form sits on a rounded grey panel the width of the content (header title edge to edge), so the white card reads as lifted; the header gradient fades to white just above it */
-.contact-form-section.contact-form-section>.container-fluid{box-sizing:border-box;max-width:none;padding:var(--space-50) var(--space-29);border-radius:var(--radius-9xl);background:var(--color-surface-block)}
+/* the form sits on a rounded brand-tint panel the width of the content (header title edge to edge): pale wash at the top deepening to the teal tint, so the white card reads as lifted; the header gradient fades to white just above it */
+.contact-form-section.contact-form-section>.container-fluid{box-sizing:border-box;max-width:none;padding:var(--space-50) var(--space-29);border-radius:var(--radius-9xl);background:linear-gradient(180deg,var(--color-brand-wash) 0%,var(--color-brand-tint) 100%)}
 .contact-form-section.contact-form-section .container-fluid>.row{box-sizing:border-box;display:block;max-width:var(--form-card-max);margin:0 auto;padding:var(--space-37);border:var(--border-width-1) solid var(--color-border-muted);border-radius:var(--radius-9xl);background:var(--color-surface);box-shadow:var(--shadow-23)}
 .contact-form-section.contact-form-section .container-fluid>.row>.col-md-6:first-child{display:block;width:100%;max-width:none;flex:none;padding:0}
 /* the decorative photo drops out at every width (markup kept) */
@@ -3312,9 +3312,12 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .contact-form-section.contact-form-section .col-md-8>.row>.col-md-12:last-child{margin-top:var(--space-12)!important}
 .contact-form-section.contact-form-section .btn-send-form{display:flex;width:100%}
 @media (max-width:991.98px){.contact-form-section.contact-form-section.py-5{padding:var(--space-21) var(--gutter-page-mobile) var(--rhythm-section-tablet)!important}.contact-form-section.contact-form-section>.container-fluid{padding:var(--space-37) var(--space-21)}}
+/* tablet: panel edge follows the header's 24px side inset */
+@media (min-width:768px) and (max-width:991.98px){.contact-form-section.contact-form-section.py-5{padding-left:var(--space-29)!important;padding-right:var(--space-29)!important}}
 @media (max-width:575.98px){
-  .contact-form-section.contact-form-section.py-5{padding:var(--space-12) var(--gutter-page-mobile) var(--rhythm-section-mobile)!important}
-  .contact-form-section.contact-form-section>.container-fluid{padding:var(--space-21) var(--space-12);border-radius:var(--radius-7xl)}
+  /* phones: a nested panel would only add a thin frame, so the tint runs full-bleed and fades in from white under the header */
+  .contact-form-section.contact-form-section.py-5{padding:0!important}
+  .contact-form-section.contact-form-section>.container-fluid{padding:var(--space-29) var(--gutter-page-mobile) var(--rhythm-section-mobile);border-radius:0;background:linear-gradient(180deg,var(--color-surface) 0,var(--color-brand-wash) var(--space-50),var(--color-brand-tint) 100%)}
   .contact-form-section.contact-form-section .container-fluid>.row{padding:var(--space-29) var(--space-21);border-radius:var(--radius-5xl)}
   .contact-form-section.contact-form-section .col-md-8>.row{grid-template-columns:minmax(0,1fr);gap:var(--space-21)}
 }
