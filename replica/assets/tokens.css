@@ -71,7 +71,9 @@
   --block-icon-size: 32px;
   --block-icon-bg: var(--color-surface-block);   /* neutral chip, retint here */
   --block-icon-fg: var(--color-text-secondary);
-  --block-header-pad-x: var(--block-pad-x); /* header content shares the body inset, so left and right edges line up; the divider stays full-bleed */
+  --block-head-pad-x: 16px;             /* block header row side inset (icon … right meta), desktop and tablet; tighter than the body */
+  --block-head-pad-x-phone: 12px;       /* ≤767 */
+  --block-header-pad-x: var(--block-head-pad-x); /* used by the header rule; the divider stays full-bleed */
   --block-header-h: 56px;               /* one fixed header band in every block; divider on its bottom edge */
   --block-title-weight: 500;            /* block titles stay 500 */
   /* Dashboard rhythm: one 4/8 scale inside blocks (tight 4, related 8, row 12, group 16, section 24) */

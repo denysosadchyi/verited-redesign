@@ -3133,7 +3133,7 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 @media (min-width:1200px){.appointment-bar--hug.appointment-bar--hug.appointment-bar--hug{position:sticky;top:0}}
 /* block side inset: one token for header, body and footer (24 desktop / 20 tablet / 16 phone); dividers stay full-bleed */
 @media (max-width:1199px){:root{--block-pad-x:var(--block-pad-x-tablet)}}
-@media (max-width:767px){:root{--block-pad-x:var(--block-pad-x-phone)}}
+@media (max-width:767px){:root{--block-pad-x:var(--block-pad-x-phone);--block-head-pad-x:var(--block-head-pad-x-phone);--block-header-pad-x:var(--block-head-pad-x)}}
 /* Weekly Activity header is a bootstrap .row: its columns add their own gutters and widths, so the select drifted off the inset */
 .activity-section>.row:first-child>[class*="col"]{flex:0 1 auto;width:auto;max-width:none;min-width:0;padding:0}
 .activity-section>.row:first-child>[class*="col"]:last-child{margin-left:auto}

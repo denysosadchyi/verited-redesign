@@ -49,6 +49,14 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
   /* phone top bar keeps the account entry: initials avatar instead of the grey silhouette */
   var lu=hd.querySelector('.login-user');if(lu){lu.textContent='';lu.appendChild(avatar('avatar--md'));}
 })();
+/* Help button icon: Phosphor "question" FILL (solid white circle, accent "?" knocked out). Replaces the duotone glyph baked into every page's Help launcher. */
+(function(){
+  var Q='<svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 168a12 12 0 1 1 12-12a12 12 0 0 1-12 12m8-48.72v.72a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8c13.23 0 24-9 24-20s-10.77-20-24-20s-24 9-24 20v4a8 8 0 0 1-16 0v-4c0-19.85 17.94-36 40-36s40 16.15 40 36c0 17.38-13.76 31.93-32 35.28"/></svg>';
+  document.querySelectorAll(':is(.sm-chat,.sm-chat-home) .sm-headersecond .fs-md-22,.help-tab').forEach(function(h){
+    var i=h.querySelector('iconify-icon');if(i){i.setAttribute('icon','ph:question-fill');i.removeAttribute('data-shadow');i.innerHTML=Q;return;}
+    var o=h.querySelector('svg');if(o)o.outerHTML=Q;else h.insertAdjacentHTML('afterbegin',Q);
+  });
+})();
 /* App shell navigation.
    Phones (<768): the sidebar is the bottom tab bar: 4 primary items (Dashboard, Messages, My Bookings, Book Session) + More.
    More opens a bottom sheet (dialog) listing the profile row and every sidebar item; closes on backdrop, Esc, close button and item tap.
