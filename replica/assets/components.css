@@ -3037,3 +3037,13 @@ div.error{display:flex;align-items:center;gap:var(--space-6);margin-top:var(--sp
 .range-input .input-range{margin-right:0!important}
 .appointment-bar .react-datepicker__input-container input.input-range{height:var(--field-height-sm)!important;padding:0 var(--field-pad-x) 0 var(--size-46)!important;border-radius:var(--field-radius)!important;border:var(--border-width-2) solid var(--field-border)!important}
 .appointment-bar .react-datepicker__input-container input.input-range:focus{border-color:var(--color-brand)!important}
+
+/* Auth split: the green field is the page background; the white form card floats on it at the right */
+main:has(>.flex-1>.side-section){position:relative;isolation:isolate;overflow:hidden;background:var(--color-stat-base)}
+main:has(>.flex-1>.side-section)::before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(36% 40% at 20% 20%,var(--color-stat-aqua),transparent 72%),radial-gradient(40% 46% at 85% 75%,var(--color-stat-mint),transparent 72%),radial-gradient(28% 32% at 55% 50%,var(--color-stat-teal),transparent 70%);opacity:.7}
+.flex-1:has(>.side-section){background:transparent}
+.side-section.side-section{height:100vh!important;margin:0;border-radius:0;background:transparent}
+.side-section.side-section::before{content:none}
+main:has(>.flex-1>.side-section) .login-section{background:transparent!important}
+/* the green side already carries the wordmark: no second logo inside the white card (phones keep it, the side is hidden there) */
+@media (min-width:992px){main:has(>.flex-1>.side-section) .login-card>.r-a{display:none}}
