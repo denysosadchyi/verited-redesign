@@ -526,6 +526,7 @@
   /* Phone app bar (dashboard top bar <768) */
   --app-bar-h: 56px;
   --app-bar-logo-h: var(--size-30);       /* 24px logo */
+  --app-bar-pad-x-tablet: calc(var(--shell-gap) + var(--block-pad-x)); /* 768-1199: logo and avatar line up with the block content */
   --app-bar-pad-x: var(--space-19);       /* 14px = the dashboard content side padding on phones */
   --app-bar-btn: var(--control-h-sm);     /* 40px bell / avatar hit area */
   --app-bar-gap: var(--space-12);         /* 8px between bell and avatar */
@@ -537,6 +538,7 @@
   --bottom-nav-total: calc(var(--bottom-nav-h) + var(--bottom-nav-pad-b)); /* full bar height: the scroll area and the Help button stop above it */
   --bottom-nav-icon: var(--size-30);      /* 24px */
   --bottom-nav-gap: var(--space-3);       /* 2px icon to label */
+  --bottom-nav-max-w: 720px;              /* tablets: the tab group is centred and capped at this width */
   --bottom-nav-label: var(--text-6xs);    /* 11px, one line, ellipsis */
   /* Content clearance on phones: the scroll area ends at the tab bar, the Help button floats 16px above it,
      so the same --fab-clear (80px) keeps the last block clear of it */

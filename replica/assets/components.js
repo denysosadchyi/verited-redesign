@@ -59,11 +59,12 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
 })();
 /* App shell navigation.
    Phones (<768): the sidebar is the bottom tab bar: 4 primary items (Dashboard, Messages, My Bookings, Book Session) + More.
+   Tablets (768-1199): the same tab bar and app bar, plus Calendar, Transactions, Classroom (li.sb-tab--wide); More keeps the profile and Account Settings.
    More opens a bottom sheet (dialog) listing the profile row and every sidebar item; closes on backdrop, Esc, close button and item tap.
    Phone app bar: bell gets the blinking dot + label, the avatar opens the account menu (or the More sheet when it has no link).
-   ≥768: the sidebar collapses to an icon rail (toggle above the profile row); state in localStorage, defaults: rail 768-1199, expanded ≥1200. */
+   ≥1200: the sidebar collapses to an icon rail (toggle above the profile row); state in localStorage, expanded by default. */
 (function(){
-  var PRIMARY=['Dashboard','Messages','My Bookings','Book Session'],SHORT={'My Bookings':'Bookings','Book Session':'Book'},KEY='ve-sidebar-collapsed';
+  var PRIMARY=['Dashboard','Messages','My Bookings','Book Session'],WIDE=['Calendar','Transactions','Classroom'],SHORT={'My Bookings':'Bookings','Book Session':'Book'},KEY='ve-sidebar-collapsed';
   var ICON_MORE='<svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg>';
   var ICON_X='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg>';
   var ICON_SIDEBAR='<svg class="sb-collapse__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M96 56v144H40a8 8 0 0 1-8-8V64a8 8 0 0 1 8-8Z" opacity=".2"/><path d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M40 56h48v144H40Zm176 144H104V56h112z"/></g></svg>';
@@ -86,16 +87,17 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
       var it={label:label,href:a.getAttribute('href')||'#',svg:a.querySelector('.link-icon svg'),active:a.classList.contains('active-link')};
       items.push(it);if(it.active)current=it;
       a.setAttribute('aria-label',label);tip(a,label);
+      if(WIDE.indexOf(label)>-1)li.classList.add('sb-tab','sb-tab--wide');
       if(PRIMARY.indexOf(label)>-1){li.classList.add('sb-tab');if(SHORT[label]&&lt){lt.setAttribute('data-short',SHORT[label]);a.title=label;}}
     });
-    var li=document.createElement('li');li.className='sb-tab sb-tab--more d-md-none';
+    var li=document.createElement('li');li.className='sb-tab sb-tab--more';
     li.innerHTML='<button type="button" class="side-link sb-more'+(current&&PRIMARY.indexOf(current.label)<0?' is-current':'')+'" aria-haspopup="dialog" aria-expanded="false" aria-label="More"><span class="d-md-flex"><span class="small-position"><span class="link-icon">'+ICON_MORE+'</span></span><span class="link-text">More</span></span></button>';
     ul.appendChild(li);
     var req=sb.querySelector('.btn-request'),prof=sb.querySelector('.sb-profile');
     if(req){var rl=req.querySelector('.btn-request__label'),rt=(rl||req).textContent.trim();req.setAttribute('aria-label',rt);tip(req,rt);}
     if(prof){var pn=prof.querySelector('.sb-profile__name');tip(prof,pn?pn.textContent.trim():'');}
     if(!live)return;
-    /* ≥768: collapse to an icon rail */
+    /* ≥1200: collapse to an icon rail */
     if(!sb.id)sb.id='dash-sidebar';
     var tg=document.createElement('button');tg.type='button';tg.className='sb-collapse';tg.setAttribute('aria-controls',sb.id);
     tg.innerHTML=ICON_SIDEBAR;tip(tg,'Expand sidebar');
@@ -105,11 +107,10 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
     if(lgo&&!sb.querySelector('.side-mark')){var mk=document.createElement('img');mk.className='side-mark';mk.alt=lgo.getAttribute('alt')||'VeritEd';
       mk.src=lgo.getAttribute('src').replace(/[^\/]*$/,'verited-mark.svg');lgo.parentNode.insertBefore(mk,lgo.nextSibling);}
     function pref(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
-    function apply(){var p=pref(),c=p==null?window.innerWidth<1200:p==='1';
+    function apply(){var p=pref(),c=p==='1';
       sb.classList.toggle('sb--collapsed',c);tg.setAttribute('aria-expanded',c?'false':'true');var lb=c?'Expand sidebar':'Collapse sidebar';tg.setAttribute('aria-label',lb);tg.title=lb;var tt=tg.querySelector('.sb-tip');if(tt)tt.textContent=lb;}
     apply();requestAnimationFrame(function(){requestAnimationFrame(function(){sb.classList.add('sb--ready');});});
     tg.addEventListener('click',function(){var c=!sb.classList.contains('sb--collapsed');try{localStorage.setItem(KEY,c?'1':'0');}catch(e){}apply();});
-    window.addEventListener('resize',function(){if(pref()==null)apply();});
     window.addEventListener('storage',function(e){if(e.key===KEY)apply();});
     if(sheetFor)return;sheetFor=sb;
     /* More sheet */
