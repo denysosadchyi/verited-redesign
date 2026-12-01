@@ -3046,4 +3046,11 @@ main:has(>.flex-1>.side-section)::before{content:"";position:absolute;inset:-25%
 .side-section.side-section::before{content:none}
 main:has(>.flex-1>.side-section) .login-section{background:transparent!important}
 /* the green side already carries the wordmark: no second logo inside the white card (phones keep it, the side is hidden there) */
-@media (min-width:992px){main:has(>.flex-1>.side-section) .login-card>.r-a{display:none}}
+@media (min-width:992px){main:has(>.flex-1>.side-section) .login-card>.r-a,main:has(>.flex-1>.side-section) .login-card>img:first-child{display:none}}
+/* auth form card: a little wider than Bootstrap's col-lg-9 */
+@media (min-width:992px){main:has(>.flex-1>.side-section) .login-section>.row>.col-lg-9{width:calc(100% - var(--space-47) * 2)}}
+/* fine print under the card sits on the green field: light text */
+main:has(>.flex-1>.side-section) .login-section>.visible-range{color:var(--color-on-dark-muted)!important}
+main:has(>.flex-1>.side-section) .login-section>.visible-range a{color:var(--color-on-dark)!important}
+/* SMS consent fine print: 11px */
+.consent-label.consent-label{font-size:var(--text-6xs)!important}
