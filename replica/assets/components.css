@@ -3145,3 +3145,39 @@ a.link-legal.link-legal,.consent-label a,a.register-text-color,a.resend-text-col
 div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .auth-tab.auth-tab.auth-tab{height:100%;padding-block:0}
 .cal-nav-arrow.cal-nav-arrow{width:var(--control-h-sm);height:var(--control-h-sm)}
+
+/* ==== Dashboard (learner/parent): one card rhythm, compact controls, adaptive header ==== */
+:is(.activity-section,.table-section,.scholar-rewards-panel,.appointment-bar):is(*){padding:var(--space-29)!important;border-radius:var(--radius-9xl)!important}
+.dashboard-main :is(.table-section,.scholar-rewards-panel):is(*){margin-top:var(--space-29)!important}
+.table-section>.container{padding:0;max-width:none}
+.table-section .tutors-card-list{margin-top:var(--space-12)}
+.appointment-bar.appointment-bar{align-self:flex-start;height:auto!important;min-height:0!important;gap:var(--space-21)}
+.appointment-bar>.d-flex.mt-4{margin-top:0!important}
+.appointment-bar>.class-section.mt-5{margin-top:0!important}
+.scholar-rewards-panel .scholar-rewards-stat{border-radius:var(--radius-5xl)}
+/* section header: title left, compact control right, never wraps */
+.activity-section>.row:first-child{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--space-17);margin:0}
+.activity-section>.row:first-child>[class*=col]{width:auto;flex:0 1 auto;padding:0}
+.activity-section>.row:first-child .dropdown{margin:0!important}
+.acivity-text{white-space:nowrap}
+/* "This Week": the toggle is the only pill; its inner wrapper is plain */
+.dropdown-toggle.btn-success .collape-btn.collape-btn{width:auto!important;padding:0;border:0;border-radius:0;gap:var(--space-9)!important}
+.dropdown-toggle.btn-success .collape-btn>span{font-weight:var(--weight-medium)!important;color:var(--btn-secondary-fg)!important}
+.dropdown-toggle.btn-success .collape-btn>div{margin:0!important;font-size:var(--size-23)!important;line-height:0}
+.dropdown-toggle.btn-success::after{content:none}
+/* month arrows: readable chevrons inside the 40px secondary button */
+.calendar-nav-btn.calendar-nav-btn svg{flex:none;width:var(--size-23);height:var(--size-23)}
+.calendar-text.calendar-text{margin:0;padding:0!important;font-size:var(--text-13xl)!important;text-align:center;flex:1}
+/* sidebar labels stay on one line */
+.link-text{white-space:nowrap}
+@media (max-width:767px){
+  .main-all-wraper .dashboard-main{padding-right:0!important}
+  :is(.activity-section,.table-section,.scholar-rewards-panel,.appointment-bar):is(*){padding:var(--space-21)!important;border-radius:var(--radius-5xl)!important}
+  .dashboard-main :is(.table-section,.scholar-rewards-panel):is(*),.appointment-bar.appointment-bar{margin-top:var(--space-21)!important}
+  .appointment-bar.appointment-bar{width:100%}
+  .scholar-rewards-stats{display:grid!important;grid-template-columns:1fr 1fr;gap:var(--space-12)!important}
+  .scholar-rewards-stats>.scholar-rewards-credit{grid-column:1/-1}
+}
+.appointment-bar>.d-flex:first-child{margin-bottom:var(--space-21)}
+.appointment-bar>.class-section.class-section{height:auto!important;max-height:calc(100vh - var(--space-50) * 4);padding-right:0!important}
+@media (min-width:768px){.appointment-bar.appointment-bar{position:sticky;top:0}}
