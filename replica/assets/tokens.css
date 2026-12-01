@@ -963,3 +963,74 @@
 /* Dashboard type weights: resolved at :root so any shell-level weight remap cannot move them.
    Dashboard shell ceiling is 500: strong = titles, active nav, stat numbers, month label, buttons; text = everything else. */
 :root{--dash-weight-strong:var(--weight-medium);--dash-weight-text:var(--weight-regular)}
+
+/* === Booking extras: parent booking steps, booking-management modals, toast (components.css "Booking extras") === */
+:root{
+  --bx-step-max-w: 640px;                         /* step column (who-for, grade, rate) */
+  --bx-radio-size: var(--size-27);                /* 20px plain radio circle */
+  --bx-modal-w: 480px;                            /* dialog width on tablet / desktop */
+  --bx-modal-pad: var(--space-29);                /* 24px */
+  --bx-modal-pad-phone: var(--space-21);          /* 16px */
+  --bx-modal-radius: var(--radius-5xl);           /* 16px */
+  --bx-modal-backdrop: var(--color-overlay);
+  --bx-modal-shadow: var(--shadow-popover);
+  --bx-toast-bg: var(--color-text-heading);
+  --bx-toast-fg: var(--color-surface);
+  --bx-toast-icon: var(--color-success);
+  --bx-toast-radius: var(--radius-xl);
+  --bx-star-size: var(--size-35);                 /* 32px */
+  --bx-star-off: var(--color-border-strong);
+  --bx-star-on: var(--color-rating);
+  --bx-loader-size: var(--size-46);               /* 48px */
+  --bx-loader-track: var(--color-brand-soft);
+  --bx-loader-arc: var(--color-brand);
+  --bx-danger-bg: var(--color-danger);
+  --bx-danger-fg: var(--color-surface);
+}
+
+/* === Settings: account shell, switch, toast, notifications === */
+:root{
+  --set-side-w: var(--size-93);
+  --switch-w: var(--size-41);
+  --switch-h: var(--size-30);
+  --switch-thumb: var(--size-27);
+  --switch-off: var(--color-border-strong);
+  --switch-on: var(--color-brand);
+  --switch-thumb-bg: var(--color-surface);
+  --color-danger-soft: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
+  --notif-dot: var(--size-14);
+  --notif-unread-bg: var(--color-brand-wash);
+}
+
+/* === Tutor availability/earnings: tokens (tutor/availability, tutor/earnings, tutor/session-requests) === */
+:root{
+  --ta-danger-soft: var(--palette-red-100);
+  --ta-danger-text: var(--palette-red-800);
+  --pill-danger-bg: var(--ta-danger-soft);      /* "Payment returned" */
+  --pill-danger-fg: var(--ta-danger-text);
+  --ta-aside-w: 320px;                          /* right column of a split dashboard page (≥1024) */
+  --ta-day-w: 148px;                            /* weekday column: switch + day name */
+  --ta-time-w: 132px;                           /* one time field in a start – end range */
+  --ta-popover-w: 248px;
+  --ta-popover-radius: var(--radius-5xl);
+  --ta-popover-shadow: var(--shadow-popover);
+  --ta-notice-radius: var(--stat-radius);
+  --ta-notice-warning-bg: var(--color-warning-soft);
+  --ta-notice-warning-fg: var(--color-warning-text);
+  --ta-stripe-chip: 40px;                       /* status chip in the Stripe payout card */
+  --data-table-cols-requests: minmax(180px, 1.3fr) minmax(min-content, 1fr) minmax(156px, 1fr) minmax(max-content, auto) auto;
+  --data-table-cols-requests-tablet: minmax(160px, 1.2fr) minmax(min-content, 1fr) minmax(132px, 1fr) minmax(max-content, auto) auto;
+  --data-table-cols-payouts: minmax(180px, 1.4fr) minmax(156px, 1fr) 96px minmax(max-content, auto);
+  --data-table-cols-payouts-tablet: minmax(160px, 1.2fr) minmax(132px, 1fr) 80px minmax(max-content, auto);
+}
+:root{
+  --data-table-cols-tickets: minmax(120px, .8fr) minmax(160px, 2fr) minmax(max-content, auto) minmax(max-content, auto) auto;
+  --data-table-cols-tickets-tablet: minmax(100px, .8fr) minmax(140px, 2fr) minmax(max-content, auto) auto;
+}
+
+/* === Tutor: tokens (status banner, booking list) — danger tone reuses --pill-danger-*, destructive button .bx-danger === */
+:root{
+  --banner-icon: var(--size-41);                   /* 40px tone chip in .status-banner */
+  --banner-icon-glyph: var(--size-27);
+  --session-card-pad: var(--rhythm-row);           /* 12px row inset in the bookings list */
+}
