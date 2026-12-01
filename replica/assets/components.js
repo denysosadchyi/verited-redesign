@@ -23,7 +23,7 @@ var ACTIVE={}
   ul.innerHTML='';
   [item('Dashboard','Dashboard','dashboard.html',null,W),item('Calendar','Calendar','calendar.html',null,W),item('Messages','Messages','messages.html',null,''),
    item('Calendar','Availability','availability.html',CLOCK,W),item('My Bookings','My Bookings','my-bookings.html',null,''),
-   item('Calendar','Session Requests','session-requests.html',TRAY,W),item('Transactions','Transactions','transactions.html',null,W),
+   item('Calendar','Session Requests','session-requests.html',TRAY,W),item('Transactions','Transactions','earnings.html',null,W),
    item('Classroom','Classroom','classroom.html',null,W),item('Account Settings','Account Settings',null,null,'d-md-none d-block')
   ].forEach(function(li){ul.appendChild(li);});
   var cta=sb.querySelector('.btn-request');
@@ -60,6 +60,11 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
   var bells=base+'notifications.html';
   [].forEach.call(document.querySelectorAll('.sb-bell'),function(b){b.setAttribute('data-go',bells);});
   [].forEach.call(document.querySelectorAll('.notify-alert a:not([href])'),function(a){var sbb=document.querySelector('.sb-bell');a.setAttribute('href',bells);a.setAttribute('aria-label',sbb&&sbb.getAttribute('aria-label')||'Notifications');});
+  /* Parent Book Session starts at the for-whom step (booking/for-whom.html); the learner keeps booking/create.html.
+     The sidebar parts are shared by both roles, so the role is read from the top bar. */
+  var cw=document.querySelector('.header-container .credential-wraper'),role=cw&&cw.children[1]?cw.children[1].textContent.trim().toLowerCase():'';
+  if(role==='parent')[].forEach.call(sb.querySelectorAll('a[href$="create.html"],[data-go$="create.html"]'),function(n){
+    var k=n.hasAttribute('data-go')?'data-go':'href';n.setAttribute(k,n.getAttribute(k).replace(/create\.html$/,'for-whom.html'));});
   var main=document.querySelector('main[data-nav-current]');if(!main)return;
   var want=main.getAttribute('data-nav-current').trim().toLowerCase();
   [].forEach.call(sb.querySelectorAll('a.side-link'),function(a){
