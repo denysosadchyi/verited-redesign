@@ -3324,7 +3324,7 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 
 /* ==========================================================================
    App shell sidebar (dashboard-sidebar): compact SaaS nav, ≥768px
-   Width --sidebar-w (216px) at ≥768, collapsible to a --sidebar-w-rail icon rail (toggle, persisted); rows 40px (--control-h-sm), 14px regular labels (active 500), 20px Phosphor Duotone icons (viewBox 256, fill currentColor, 0.2 tint layer; same pack as the block chips), 10px radius,
+   Width --sidebar-w (192px) at ≥1024, collapsible to a --sidebar-w-rail icon rail (toggle, persisted); rows 40px (--control-h-sm), 14px regular labels (active 500), 20px Phosphor Duotone icons (viewBox 256, fill currentColor, 0.2 tint layer; same pack as the block chips), 10px radius,
    brand-soft active item with a small accent bar; logo + bell on top; "Menu" label;
    Book Session = system primary pill at the compact 40px size (--control-h-sm) with calendar-plus; profile row pinned at the bottom.
    Flat: white blocks on the grey, no shadows or borders, separated by --shell-gap.
@@ -3371,7 +3371,7 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
   .dashboard-sidebar .side-link.active-link::before{content:"";position:absolute;left:0;top:50%;width:var(--size-4);height:var(--size-23);margin-top:calc(var(--size-23) / -2);border-radius:0 var(--radius-3xs) var(--radius-3xs) 0;background:var(--color-brand)}
   .dashboard-sidebar .side-link:focus-visible{outline:none;box-shadow:var(--control-focus)}
   /* Book Session: Button component (.vbtn--primary --md --block); only display, width and margin are added here */
-  .dashboard-sidebar .btn-request.btn-request{display:flex!important;width:100%!important;margin:var(--space-21) 0 0!important}
+  .dashboard-sidebar .btn-request.btn-request{display:flex!important;width:100%!important;margin:var(--space-21) 0 0!important;padding:0 var(--space-17)!important} /* full-width pill, so side padding only guards the icon + label (114px) inside the 168px card */
   .dashboard-sidebar .btn-request .btn-request__icon{display:block}
   /* Section dividers inside the menu card (the card itself stays borderless): after the nav, and a full-bleed one above the profile; 12px around each */
   .dashboard-sidebar .side-links.side-links{padding-bottom:var(--space-17);border-bottom:var(--border-width-1) solid var(--color-border-muted)}
