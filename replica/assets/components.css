@@ -3054,3 +3054,16 @@ main:has(>.flex-1>.side-section) .login-section>.visible-range{color:var(--color
 main:has(>.flex-1>.side-section) .login-section>.visible-range a{color:var(--color-on-dark)!important}
 /* SMS consent fine print: 11px */
 .consent-label.consent-label{font-size:var(--text-6xs)!important}
+/* text links are always underlined */
+a.register-text-color,a.resend-text-color,a.link-legal,.consent-label a{text-decoration:underline!important;text-decoration-thickness:var(--border-width-1);text-underline-offset:.18em}
+/* signed-up email under the auth heading is a static note, not a control: no box, no brand colour */
+.fetch-email.fetch-email{padding:0;gap:var(--space-9);border:0;border-radius:0;background:none;margin-top:calc(var(--space-12) * -1)}
+.fetch-email.fetch-email img{width:var(--space-21);height:auto;filter:grayscale(1);opacity:.55}
+.fetch-email.fetch-email h2{margin:0;font-size:var(--text-base)!important;font-weight:var(--weight-regular)!important;color:var(--color-text-secondary)!important;text-decoration:none!important;letter-spacing:normal}
+/* auth footer lines ("Already have an account? Login here", "Didn't receive OTP? Resend"): smaller, quiet */
+.login-card .text-center:has(>a.register-text-color,>a.resend-text-color){font-size:var(--text-3xs)!important;font-weight:var(--weight-regular)!important}
+.login-card .text-center>a.register-text-color,.login-card .text-center>a.resend-text-color{font-size:inherit!important;font-weight:var(--weight-medium)!important}
+/* field labels: a touch smaller */
+.login-card .label-color,label.label-color{font-size:var(--text-4xs)!important}
+/* "Forgot password?" matches the quiet footer links */
+.login-card a.register-text-color.fs-18{font-size:var(--text-3xs)!important;font-weight:var(--weight-medium)!important}
