@@ -3067,3 +3067,13 @@ a.register-text-color,a.resend-text-color,a.link-legal,.consent-label a{text-dec
 .login-card .label-color,label.label-color{font-size:var(--text-4xs)!important}
 /* "Forgot password?" matches the quiet footer links */
 .login-card a.register-text-color.fs-18{font-size:var(--text-3xs)!important;font-weight:var(--weight-medium)!important}
+
+/* OTP card: calm intro, large code cells that only turn brand when focused or filled */
+.login-card:has(.otp-input)>h1+div{max-width:28ch;font-size:var(--text-base)!important;line-height:1.55;color:var(--color-text-secondary)}
+.login-card:has(.otp-input)>div:has(>.otp-input){gap:var(--space-17);margin:var(--space-12) 0}
+.otp-input.otp-input{width:var(--size-55);height:var(--size-55);margin:0;font-size:var(--text-13xl);font-weight:var(--weight-semibold);font-variant-numeric:tabular-nums;caret-color:var(--color-brand)}
+.otp-input.otp-input:not(:placeholder-shown){border-color:var(--field-border)}
+.otp-input.otp-input.is-filled{border-color:var(--color-brand);background:var(--color-brand-soft)}
+.otp-input.otp-input:focus{border-color:var(--color-brand)}
+.login-card:has(.otp-input) .form-section{margin-top:var(--space-12)!important}
+@media (max-width:575px){.otp-input.otp-input{width:var(--size-51);height:var(--size-51)}.login-card:has(.otp-input)>div:has(>.otp-input){gap:var(--space-12)}}

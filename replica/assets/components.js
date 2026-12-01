@@ -524,3 +524,23 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   if(i>0)link(pages[i-1],'prev');if(i<pages.length-1)link(pages[i+1],'next');
   cur.sec.appendChild(nav);
 })();
+
+/* OTP cells: one character each, auto-advance, backspace goes back, paste fills all, filled cells marked */
+(function(){
+  document.querySelectorAll('div:has(>.otp-input)').forEach(function(row){
+    var cells=[].slice.call(row.querySelectorAll('.otp-input'));
+    function mark(c){c.classList.toggle('is-filled',!!c.value);}
+    cells.forEach(function(c,i){
+      c.maxLength=1;c.setAttribute('inputmode','numeric');
+      c.addEventListener('input',function(){c.value=c.value.slice(-1);mark(c);if(c.value&&cells[i+1])cells[i+1].focus();});
+      c.addEventListener('keydown',function(e){
+        if(e.key==='Backspace'&&!c.value&&cells[i-1]){cells[i-1].value='';mark(cells[i-1]);cells[i-1].focus();e.preventDefault();}
+        if(e.key==='ArrowLeft'&&cells[i-1])cells[i-1].focus();
+        if(e.key==='ArrowRight'&&cells[i+1])cells[i+1].focus();
+      });
+      c.addEventListener('paste',function(e){var t=(e.clipboardData||window.clipboardData).getData('text').replace(/\s/g,'');if(!t)return;e.preventDefault();
+        cells.forEach(function(x,j){if(j>=i&&t[j-i]!=null){x.value=t[j-i];mark(x);}});(cells[Math.min(i+t.length,cells.length-1)]).focus();});
+      mark(c);
+    });
+  });
+})();
