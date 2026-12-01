@@ -48,15 +48,22 @@
   --mesh-trust-layers: radial-gradient(38% 42% at 18% 22%, var(--color-stat-aqua), transparent 72%), radial-gradient(42% 46% at 10% 88%, var(--color-stat-mint), transparent 72%), radial-gradient(26% 30% at 70% 12%, var(--color-stat-teal), transparent 70%);
   --mesh-trust-blur: var(--space-47);
   --mesh-trust-opacity: 0.75;
+  /* Glance mesh: home "VeritEd at a glance" stat band + dashboard .appt--next card (edit here, both follow) */
+  --mesh-glance-base: var(--color-stat-base);
+  --mesh-glance-layers: radial-gradient(40% 50% at 10% 10%, var(--color-stat-mint), transparent 70%), radial-gradient(40% 50% at 90% 85%, var(--color-stat-aqua), transparent 70%), radial-gradient(35% 45% at 60% 30%, var(--color-stat-teal), transparent 70%), radial-gradient(30% 40% at 35% 80%, var(--color-stat-deep), transparent 70%);
+  --mesh-glance-blur: var(--space-47);
+  --mesh-glance-arcs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='white' stroke-opacity='.12' stroke-width='1.2'%3E%3Ccircle cx='1300' cy='620' r='140'/%3E%3Ccircle cx='1300' cy='620' r='240'/%3E%3Ccircle cx='1300' cy='620' r='340'/%3E%3Ccircle cx='1300' cy='620' r='440'/%3E%3Ccircle cx='1300' cy='620' r='540'/%3E%3Ccircle cx='1300' cy='620' r='640'/%3E%3Ccircle cx='80' cy='-40' r='120'/%3E%3Ccircle cx='80' cy='-40' r='220'/%3E%3Ccircle cx='80' cy='-40' r='320'/%3E%3C/g%3E%3C/svg%3E"); /* thin white 12% concentric arcs */
   --icon-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M216 48v112h-36.69a8 8 0 0 0-5.66 2.34l-19.31 19.32a8 8 0 0 1-5.66 2.34h-41.37a8 8 0 0 1-5.66-2.34l-19.31-19.32a8 8 0 0 0-5.66-2.34H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8' opacity='.2'/%3E%3Cpath d='M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 16v104h-28.7a15.86 15.86 0 0 0-11.3 4.69L148.69 176h-41.38L88 156.68A15.9 15.9 0 0 0 76.69 152H48V48Zm0 160H48v-40h28.69L96 187.32a15.9 15.9 0 0 0 11.31 4.68h41.38a15.86 15.86 0 0 0 11.31-4.69L179.31 168H208z'/%3E%3C/g%3E%3C/svg%3E"); /* empty-state glyph (mask) */
   --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M216 56v144a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16' opacity='.2'/%3E%3Cpath d='M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8'/%3E%3C/g%3E%3C/svg%3E"); /* compact Book Session on the tablet rail (mask) */
   --icon-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M224 128a96 96 0 0 1-144.07 83.11l-37.39 12.47a8 8 0 0 1-10.12-10.12l12.47-37.39A96 96 0 1 1 224 128' opacity='.2'/%3E%3Cpath d='M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-4-1.08a7.9 7.9 0 0 0-2.53.42L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12'/%3E%3C/g%3E%3C/svg%3E"); /* empty chat glyph (mask) */
   --rail-width: var(--size-64); /* app sidebar collapsed to icons, 768-1199 */
   --shell-gap: 8px; /* app shell: inset of the sidebar card and content from the viewport, and gap between dashboard cards */
-  --sidebar-w: 216px; /* app sidebar (dashboard-sidebar), full labels at every width ≥768 */
+  --sidebar-w: 216px; /* app sidebar (dashboard-sidebar), expanded width ≥768; collapses to --sidebar-w-rail */
   /* Block (dashboard card) component */
   --block-pad-y: 24px;
-  --block-pad-x: 20px;
+  --block-pad-x: 24px;                  /* side inset of header, body and footer, desktop ≥1200 (switched per breakpoint in components.css) */
+  --block-pad-x-tablet: 20px;           /* 768-1199 */
+  --block-pad-x-phone: 16px;            /* ≤767 */
   --block-radius: var(--radius-9xl);
   --block-surface: var(--color-surface);
   --block-divider: var(--color-border-muted);
@@ -64,7 +71,7 @@
   --block-icon-size: 32px;
   --block-icon-bg: var(--color-surface-block);   /* neutral chip, retint here */
   --block-icon-fg: var(--color-text-secondary);
-  --block-header-pad-x: calc((var(--block-header-h) - var(--block-icon-size)) / 2); /* side inset = vertical inset around the icon chip (12px) */
+  --block-header-pad-x: var(--block-pad-x); /* header content shares the body inset, so left and right edges line up; the divider stays full-bleed */
   --block-header-h: 56px;               /* one fixed header band in every block; divider on its bottom edge */
   --block-title-weight: 500;            /* block titles stay 500 */
   /* Dashboard rhythm: one 4/8 scale inside blocks (tight 4, related 8, row 12, group 16, section 24) */
@@ -73,7 +80,7 @@
   --rhythm-row: 12px;                   /* vertical padding of a divided list row (40px avatar → 64px pitch) */
   --rhythm-group: 16px;                 /* stat tile padding; legend to plot */
   --rhythm-section: 24px;               /* between groups in a block body (= --block-pad-y) */
-  --fab-clear: 48px;                    /* space kept under the last dashboard block so the 32px Help tab at the bottom edge never covers it */
+  --fab-clear: calc(var(--help-fab-gap) + var(--help-fab-size) + var(--rhythm-group)); /* 80px kept under the last block so it scrolls clear of the floating Help button (16 gap + 48 + 16 air) */
   --month-nav-top: var(--rhythm-group);  /* block divider → month nav row (16) */
   --month-nav-list: var(--rhythm-row);   /* month nav row → first appointment (12) */
   /* Stat group: one outlined row of stats split by 1px dividers (rows on phones) */
@@ -91,7 +98,10 @@
   --data-table-row-h: 64px;             /* 40px avatar + 2 x 12px row inset */
   --data-table-gap: 24px;               /* column gap (cell inline padding, so dividers run unbroken) */
   --data-table-num-w: 80px;             /* numeric columns (rating, sessions) */
-  --data-table-cols: minmax(180px, 1.4fr) minmax(0, 2fr) var(--data-table-num-w) var(--data-table-num-w) auto;
+  --data-table-cols: minmax(180px, 1.4fr) minmax(min-content, 2fr) var(--data-table-num-w) var(--data-table-num-w) auto; /* subjects never narrower than its longest item */
+  /* tablet 768-1199: tighter tutor column, subjects keep their min-content, compact numbers, 40px icon action */
+  --data-table-gap-tablet: 16px;
+  --data-table-cols-tablet: minmax(0, 1.2fr) minmax(min-content, 1.4fr) 64px 72px auto;
   --data-table-head-size: var(--text-5xs);   /* 12px small header labels */
   --data-table-head-lh: 16px;
   --data-table-head-tracking: .01em;
@@ -168,18 +178,17 @@
   --avatar-size-md: var(--size-35);
   --avatar-size-lg: var(--size-41);
   --avatar-size-xl: var(--size-46);
-  --appt-next-mesh: var(--mesh-trust-layers);
-  --appt-next-mesh-base: var(--color-brand-deeper); /* lighter brand teal under the card mesh (hero keeps the deep wall) */
-  --appt-next-mesh-blur: 24px; /* trust blur scaled down so the glows stay visible on a ~165-300px card */
-  --appt-next-mesh-opacity: 0.95; /* card glows stronger than the hero's .75 */
-  --appt-next-scrim: radial-gradient(80% 85% at 45% 60%, color-mix(in srgb, var(--color-stat-deep) 20%, transparent), transparent); /* light deep-teal veil under the text column, corners keep their glow */
+  --appt-next-mesh: var(--mesh-glance-layers);
+  --appt-next-mesh-base: var(--mesh-glance-base);
+  --appt-next-mesh-blur: 24px; /* glance blur scaled down so the glows stay visible on a ~165-300px card */
+  --appt-next-arcs-size: auto 300%; /* arcs drawn at ~1px on the small card, bottom-right ring set */
   --appt-next-text-shadow: 0 1px 2px color-mix(in srgb, var(--color-stat-deep) 55%, transparent); /* lifts white text off the bright glows */
   --appt-next-mesh-dur: 7s;
   --appt-next-shimmer-dur: 4.5s;
   --appt-next-sheen: var(--palette-neutral-0-a15);
   --color-on-brand-soft: var(--palette-neutral-0-a88);
   --appt-next-badge-bg: var(--color-on-brand-chip);
-  --appt-next-badge-backdrop: blur(8px);
+  --appt-next-badge-backdrop: blur(8px) brightness(0.8); /* mild dim keeps "Confirmed" over the teal band >=4.5:1 */
   --color-neutral: var(--palette-neutral-550-b);
   --color-ink: var(--palette-neutral-850-b);
 
@@ -426,6 +435,11 @@
   --btn-primary-bg: var(--color-brand-strong);
   --btn-primary-bg-hover: var(--palette-teal-800-c);
   --btn-primary-bg-active: var(--palette-teal-850);
+  /* Accent buttons: a light sheen (brighter teal top, deeper teal bottom) laid over the solid primary fill.
+     Hover/active swap only the fill colour underneath (background-color), so the change still transitions smoothly. */
+  --btn-accent-sheen: linear-gradient(180deg, color-mix(in srgb, var(--palette-teal-650) 25%, transparent) 0%, color-mix(in srgb, var(--palette-teal-850) 40%, transparent) 100%);
+  --btn-accent-bg: var(--btn-accent-sheen), var(--btn-primary-bg);
+  --btn-accent-bg-hover: var(--btn-accent-sheen), var(--btn-primary-bg-hover);
   --btn-primary-fg: var(--color-surface);
   --btn-secondary-bg: var(--color-surface);
   --btn-secondary-bg-hover: var(--color-surface-muted);
@@ -492,12 +506,50 @@
   --pill-selected-fg: var(--color-on-brand);
   --pill-focus-ring: var(--border-width-3) solid var(--color-brand);
   --pill-focus-offset: var(--space-3);
-  /* Help tab: fixed to the viewport bottom edge */
-  --help-tab-radius: var(--radius-5xl);   /* 16px: top corners of the tab */
-  --help-tab-tail: var(--size-19);        /* 12px: concave flares where the tab meets the bottom edge */
-  --help-tab-right: var(--space-21);      /* 16px: >= tail, so the right flare stays inside the viewport */
-  --help-tab-icon: var(--size-23);        /* 16px */
-  --help-tab-bottom-nav: var(--size-58);  /* phones: sits on top of the dashboard bottom tab bar (70px) */
+  /* Help button: floating round icon button at every width, --help-fab-gap from the right and bottom edges
+     (phones: --help-fab-gap above the dashboard tab bar) */
+  --help-fab-size: var(--size-46);        /* 48px circle */
+  --help-fab-icon: var(--size-30);        /* 24px question icon */
+  --help-fab-gap: var(--space-21);        /* 16px inset from the right edge and from the bottom edge / tab bar */
+  --help-fab-bg: var(--btn-accent-bg);    /* accent button fill (sheen over primary) */
+  --help-fab-bg-hover: var(--btn-accent-bg-hover);
+  --help-fab-shadow: var(--shadow-24);    /* soft teal elevation */
+  --help-fab-shadow-hover: 0 var(--size-11) var(--size-23) var(--palette-teal-650-a25); /* deeper on hover (lift) */
+  --help-fab-lift: calc(var(--size-4) * -1); /* 2px up on hover */
+  /* Phone safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Phone app bar (dashboard top bar <768) */
+  --app-bar-h: 56px;
+  --app-bar-logo-h: var(--size-30);       /* 24px logo */
+  --app-bar-pad-x: var(--space-19);       /* 14px = the dashboard content side padding on phones */
+  --app-bar-btn: var(--control-h-sm);     /* 40px bell / avatar hit area */
+  --app-bar-gap: var(--space-12);         /* 8px between bell and avatar */
+  --app-bar-line: var(--color-border-muted);
+  /* Phone tab bar (dashboard sidebar <768): 4 primary items + More */
+  --bottom-nav-h: 64px;
+  --bottom-nav-icon: var(--size-30);      /* 24px */
+  --bottom-nav-pill-w: var(--size-46);    /* 48px active icon pill */
+  --bottom-nav-pill-h: var(--size-33);    /* 28px */
+  --bottom-nav-label: var(--text-6xs);    /* 11px, one line, ellipsis */
+  /* Content clearance on phones: the scroll area ends at the tab bar, the Help button floats 16px above it,
+     so the same --fab-clear (80px) keeps the last block clear of it */
+  --dash-clear-mobile: var(--fab-clear);
+  --app-bar-icon: var(--size-27);         /* 20px bell glyph */
+  /* More sheet (phones) */
+  --sheet-radius: var(--radius-9xl);      /* 24px top corners */
+  --sheet-shadow: var(--shadow-popover);
+  --sheet-backdrop: var(--color-overlay);
+  --sheet-dur: var(--duration-7);         /* .3s */
+  --sheet-ease: var(--ease-out-expo);
+  --sheet-grip-w: var(--size-35);         /* 32px */
+  --sheet-grip-h: var(--size-6);
+  /* Sidebar rail (≥768, collapsed) */
+  --sidebar-w-rail: 72px;
+  --sidebar-dur: var(--duration-4);       /* 200ms */
+  --sidebar-mark-w: var(--size-30);       /* 24px: logo clipped to the V mark */
+  --sidebar-tip-bg: var(--color-text-heading);
+  --sidebar-tip-fg: var(--color-on-dark);
   --segmented-track: var(--palette-neutral-100-b); /* iOS-style segmented control: shared grey track */
   --segmented-thumb: var(--color-surface);
   --segmented-thumb-shadow: 0 var(--size-1) var(--size-4) var(--palette-neutral-1000-a13),0 0 0 var(--size-1) var(--palette-neutral-1000-a4);

@@ -47,7 +47,94 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
   sb.appendChild(row);
   hd.classList.add('has-sb-profile');
   /* phone top bar keeps the account entry: initials avatar instead of the grey silhouette */
-  var lu=hd.querySelector('.login-user');if(lu){lu.textContent='';lu.appendChild(avatar('avatar--lg'));}
+  var lu=hd.querySelector('.login-user');if(lu){lu.textContent='';lu.appendChild(avatar('avatar--md'));}
+})();
+/* App shell navigation.
+   Phones (<768): the sidebar is the bottom tab bar: 4 primary items (Dashboard, Messages, My Bookings, Book Session) + More.
+   More opens a bottom sheet (dialog) listing the profile row and every sidebar item; closes on backdrop, Esc, close button and item tap.
+   Phone app bar: bell gets the blinking dot + label, the avatar opens the account menu (or the More sheet when it has no link).
+   ≥768: the sidebar collapses to an icon rail (toggle above the profile row); state in localStorage, defaults: rail 768-1199, expanded ≥1200. */
+(function(){
+  var PRIMARY=['Dashboard','Messages','My Bookings','Book Session'],KEY='ve-sidebar-collapsed';
+  var ICON_MORE='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg>';
+  var ICON_X='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg>';
+  var ICON_SIDEBAR='<svg class="sb-collapse__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M96 56v144H40a8 8 0 0 1-8-8V64a8 8 0 0 1 8-8Z" opacity=".2"/><path d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M40 56h48v144H40Zm176 144H104V56h112z"/></g></svg>';
+  var root=document.documentElement,hd=document.querySelector('.header-container');
+  function tip(el,label){if(!el||!label||el.querySelector(':scope>.sb-tip'))return;var t=document.createElement('span');t.className='sb-tip';t.setAttribute('aria-hidden','true');t.textContent=label;el.appendChild(t);}
+  /* Help launcher: icon-only on phones, so it always carries an accessible name */
+  document.querySelectorAll('.sm-chat .chat-header,.sm-chat-home .chat-header,.help-tab').forEach(function(b){if(!b.hasAttribute('aria-label'))b.setAttribute('aria-label','Help');});
+  /* Phone app bar bell: same blinking dot as the sidebar bell, keyboard reachable */
+  document.querySelectorAll('.header-container .noti').forEach(function(n){
+    if(!n.querySelector('.sb-bell__dot')){var d=document.createElement('span');d.className='sb-bell__dot';n.appendChild(d);}
+    var a=n.closest('a');var sbb=document.querySelector('.sb-bell');
+    if(a&&!a.hasAttribute('href')){a.setAttribute('role','button');a.setAttribute('tabindex','0');a.setAttribute('aria-label',sbb&&sbb.getAttribute('aria-label')||'Notifications');}
+  });
+  var sheetFor=null;
+  document.querySelectorAll('.dashboard-sidebar').forEach(function(sb){
+    var ul=sb.querySelector('.small-screen-links');if(!ul||ul.querySelector('.sb-more'))return;
+    var live=!sb.classList.contains('ds-static'),items=[],current=null;
+    [].forEach.call(ul.children,function(li){var a=li.querySelector('.side-link');if(!a)return;
+      var lt=a.querySelector('.link-text'),label=(lt||a).textContent.trim();
+      var it={label:label,href:a.getAttribute('href')||'#',svg:a.querySelector('.link-icon svg'),active:a.classList.contains('active-link')};
+      items.push(it);if(it.active)current=it;
+      a.setAttribute('aria-label',label);tip(a,label);
+      if(PRIMARY.indexOf(label)>-1)li.classList.add('sb-tab');
+    });
+    var li=document.createElement('li');li.className='sb-tab sb-tab--more d-md-none';
+    li.innerHTML='<button type="button" class="side-link sb-more'+(current&&PRIMARY.indexOf(current.label)<0?' is-current':'')+'" aria-haspopup="dialog" aria-expanded="false" aria-label="More"><span class="d-md-flex"><span class="small-position"><span class="link-icon">'+ICON_MORE+'</span></span><span class="link-text">More</span></span></button>';
+    ul.appendChild(li);
+    var req=sb.querySelector('.btn-request'),prof=sb.querySelector('.sb-profile');
+    if(req){var rl=req.querySelector('.btn-request__label'),rt=(rl||req).textContent.trim();req.setAttribute('aria-label',rt);tip(req,rt);}
+    if(prof){var pn=prof.querySelector('.sb-profile__name');tip(prof,pn?pn.textContent.trim():'');}
+    if(!live)return;
+    /* ≥768: collapse to an icon rail */
+    if(!sb.id)sb.id='dash-sidebar';
+    var tg=document.createElement('button');tg.type='button';tg.className='sb-collapse';tg.setAttribute('aria-controls',sb.id);
+    tg.innerHTML=ICON_SIDEBAR+'<span class="sb-collapse__label">Collapse sidebar</span>';tip(tg,'Expand sidebar');
+    if(prof)sb.insertBefore(tg,prof);else sb.appendChild(tg);
+    function pref(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+    function apply(){var p=pref(),c=p==null?window.innerWidth<1200:p==='1';
+      sb.classList.toggle('sb--collapsed',c);tg.setAttribute('aria-expanded',c?'false':'true');tg.setAttribute('aria-label',c?'Expand sidebar':'Collapse sidebar');}
+    apply();requestAnimationFrame(function(){requestAnimationFrame(function(){sb.classList.add('sb--ready');});});
+    tg.addEventListener('click',function(){var c=!sb.classList.contains('sb--collapsed');try{localStorage.setItem(KEY,c?'1':'0');}catch(e){}apply();});
+    window.addEventListener('resize',function(){if(pref()==null)apply();});
+    window.addEventListener('storage',function(e){if(e.key===KEY)apply();});
+    if(sheetFor)return;sheetFor=sb;
+    /* More sheet */
+    var sheet=document.createElement('div');sheet.className='sb-sheet';sheet.id='sb-sheet';sheet.hidden=true;
+    sheet.innerHTML='<div class="sb-sheet__backdrop"></div><div class="sb-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sb-sheet-title" tabindex="-1"><div class="sb-sheet__grip" aria-hidden="true"></div><div class="sb-sheet__head"><h2 class="sb-sheet__title" id="sb-sheet-title">More</h2><button type="button" class="sb-sheet__close" aria-label="Close">'+ICON_X+'</button></div><ul class="sb-sheet__list"></ul></div>';
+    var panel=sheet.querySelector('.sb-sheet__panel'),list=sheet.querySelector('.sb-sheet__list');
+    var dd=hd&&hd.querySelector('#dropdown-basic');
+    if(prof){var ph=dd&&dd.getAttribute('href'),pr=document.createElement(ph&&ph!=='#'?'a':'div');pr.className='sb-sheet__profile';if(pr.tagName==='A')pr.href=ph;
+      var av=prof.querySelector('.avatar');if(av)pr.appendChild(av.cloneNode(true));
+      var tx=prof.querySelector('.sb-profile__text');if(tx){var t2=tx.cloneNode(true);t2.className='sb-sheet__who';pr.appendChild(t2);}
+      panel.insertBefore(pr,list);}
+    items.forEach(function(it){var l=document.createElement('li'),a=document.createElement('a');a.className='sb-sheet__item'+(it.active?' is-active':'');a.href=it.href;
+      if(it.active)a.setAttribute('aria-current','page');
+      var ic=document.createElement('span');ic.className='sb-sheet__icon';if(it.svg)ic.appendChild(it.svg.cloneNode(true));
+      var lb=document.createElement('span');lb.className='sb-sheet__label';lb.textContent=it.label;
+      a.appendChild(ic);a.appendChild(lb);l.appendChild(a);list.appendChild(l);});
+    document.body.appendChild(sheet);
+    var more=li.querySelector('.sb-more'),openers=[more],opener=null,timer=0;more.setAttribute('aria-controls','sb-sheet');
+    if(dd&&!dd.getAttribute('href')){dd.setAttribute('aria-haspopup','dialog');dd.setAttribute('aria-controls','sb-sheet');openers.push(dd);dd.addEventListener('click',function(){open(dd);});}
+    function expanded(v){openers.forEach(function(o){o.setAttribute('aria-expanded',v?'true':'false');});}
+    function focusables(){return [].slice.call(panel.querySelectorAll('a[href],button:not([disabled])'));}
+    function open(from){clearTimeout(timer);opener=from||more;sheet.hidden=false;void sheet.offsetWidth;sheet.classList.add('is-open');root.classList.add('has-sb-sheet');expanded(true);panel.focus();}
+    function close(restore){if(sheet.hidden||!sheet.classList.contains('is-open'))return;sheet.classList.remove('is-open');root.classList.remove('has-sb-sheet');expanded(false);
+      var dur=parseFloat(getComputedStyle(panel).transitionDuration)||0;timer=setTimeout(function(){sheet.hidden=true;},dur*1000);
+      if(restore!==false&&opener&&opener.focus)opener.focus();}
+    more.addEventListener('click',function(){if(sheet.classList.contains('is-open'))close();else open(more);});
+    sheet.querySelector('.sb-sheet__backdrop').addEventListener('click',function(){close();});
+    sheet.querySelector('.sb-sheet__close').addEventListener('click',function(){close();});
+    panel.addEventListener('click',function(e){if(e.target.closest('a[href]'))close(false);});
+    document.addEventListener('keydown',function(e){if(!sheet.classList.contains('is-open'))return;
+      if(e.key==='Escape'){e.preventDefault();close();return;}
+      if(e.key==='Tab'){var f=focusables();if(!f.length)return;var first=f[0],last=f[f.length-1];
+        if(e.shiftKey&&(document.activeElement===first||document.activeElement===panel)){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+    var mq=window.matchMedia('(min-width:768px)');var onMq=function(){if(mq.matches)close(false);};
+    if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
+  });
 })();
 /* Block icons: one map, keyed by block (Phosphor Duotone). To swap the icon pack, change only the svg strings in BLOCK_ICONS (and the viewBox in blockIcons). */
 var BLOCK_ICONS={   /* Phosphor Duotone, viewBox 0 0 256 256 */
