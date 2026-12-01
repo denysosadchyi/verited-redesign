@@ -33,6 +33,7 @@
   --color-surface-subtle: var(--palette-neutral-50-b);
   --color-surface-block: var(--palette-neutral-50-b);
   --container-max: 1320px;
+  --form-card-max: 640px; /* centred single-column form card (contact): 560px of fields + 40px padding */
   --color-on-dark: var(--palette-neutral-0);
   --color-stat-base: #04454d; /* stat band mesh */
   --color-stat-mint: rgba(45, 190, 150, 0.85);

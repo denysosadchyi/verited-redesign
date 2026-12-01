@@ -1036,6 +1036,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .login-input{width:100%;height:var(--size-48);padding:0 var(--space-25);align-items:center;gap:var(--space-17);border-radius:var(--radius-3xl);border:var(--border-width-1) solid var(--Greyscale-400, var(--color-border-strong))}
 .login-btn{width:100%;display:flex;height:var(--size-52);padding:var(--space-6) var(--space-21);justify-content:center;align-items:center;gap:var(--space-14);align-self:stretch;border-radius:var(--radius-3xl);font-size:var(--text-2xl);font-weight:var(--weight-bold);color:var(--color-surface);background:var(--Secondary, var(--color-brand-strong))}
 .login-card{display:inline-flex;padding:var(--space-47) var(--space-47) var(--space-34);flex-direction:column;align-items:center;gap:var(--space-21);border-radius:var(--radius-7xl);background:var(--white, var(--color-surface));width:100%;box-shadow:var(--shadow-15)}
+.login-card>.r-a>img,.login-card>img:first-child{height:var(--size-47)} /* wordmark at its 49px raster height */
 .login-section{height:calc(100vh - var(--size-4))!important;overflow-y:auto;overflow-x:hidden;background:var(--Light, var(--palette-neutral-50-d))!important}
 .login-btn:disabled.login-btn{opacity:.5}
 @media (max-width: 992px) {
@@ -3243,3 +3244,83 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .web-header.web-header.web-header:not(.is-stuck){box-shadow:var(--shadow-23)!important}
 .web-header.web-header.web-header{transition:top var(--duration-4),width var(--duration-4),border-radius var(--duration-4),box-shadow var(--duration-4)}
 .web-header.web-header.web-header.is-scrolled{box-shadow:var(--shadow-header-float)!important}
+
+/* Page header, second variant (.value-code head on Value Code + Contact Us): same look as .price-hero-section */
+.value-code.value-code{display:block;height:auto;min-height:0;margin:0;overflow:visible;isolation:auto;text-align:left;background:linear-gradient(180deg,var(--color-surface-block) 0%,var(--color-surface) 100%);padding:calc(var(--space-54) + var(--space-29)) max(var(--space-29),calc((100% - var(--container-max))/2)) var(--space-34)}
+.value-code.value-code::before{content:none;display:none}
+.value-code.value-code .main-heading.main-heading{margin:0!important;padding:0!important;font-size:var(--text-25xl);font-weight:var(--weight-bold)!important;line-height:1.08;letter-spacing:var(--tracking-display);color:var(--color-text-heading)!important;text-align:left!important}
+.value-code.value-code .tell-text.tell-text{margin:var(--space-17) 0 0!important;max-width:60ch;font-size:var(--text-2xl)!important;font-weight:var(--weight-regular)!important;line-height:1.5;color:var(--color-text-secondary)!important;text-align:left!important}
+@media (max-width:767px){
+  .value-code.value-code{padding:calc(var(--space-50) + var(--space-29)) var(--gutter-page-mobile) var(--space-29)}
+  .value-code.value-code .main-heading.main-heading{font-size:var(--text-21xl)}
+  .value-code.value-code .tell-text.tell-text{font-size:var(--text-base)!important}
+}
+
+/* Value Code cards: pricing-card anatomy (photo on top, then title and text), lead card photo beside text on desktop */
+.value-code-text.value-code-text{background:var(--color-surface);padding:var(--space-21) max(var(--space-29),calc((100% - var(--container-max))/2)) var(--space-50)}
+.value-code-text .value-grid{max-width:none;gap:var(--space-29)}
+.value-code-text .value-card.value-card{gap:var(--space-12);padding:var(--space-17) var(--space-17) var(--space-29);border-radius:var(--radius-9xl);background:var(--color-surface-block)}
+.value-card>:not(.value-card__media){margin-inline:var(--space-17)}
+.value-card__media{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-5xl);margin-bottom:var(--space-12);background:var(--color-surface)}
+.value-code-text .value-card.value-card--lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto 1fr;column-gap:var(--space-37);row-gap:var(--space-17);padding:var(--space-17);background:var(--color-brand-wash)}
+.value-card--lead>.value-card__media{grid-column:1;grid-row:1/-1;height:100%;min-height:var(--size-96);aspect-ratio:16/10;margin:0}
+.value-card--lead>.value-card__title{grid-column:2;grid-row:1;align-self:end;margin-inline:0 var(--space-29)}
+.value-card--lead>.value-card__text{grid-column:2;grid-row:2;margin-inline:0 var(--space-29)}
+.value-card .value-card__title{font-size:var(--text-13xl)}
+.value-card--lead .value-card__text{max-width:60ch}
+@media (max-width:991.98px){
+  .value-code-text.value-code-text{padding-bottom:var(--rhythm-section-tablet)}
+  .value-code-text .value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .value-code-text .value-card.value-card--lead{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding:var(--space-17) var(--space-17) var(--space-29)}
+  .value-card--lead>.value-card__media{grid-row:auto;height:auto;min-height:0;margin-bottom:var(--space-12)}
+  .value-card--lead>.value-card__title,.value-card--lead>.value-card__text{grid-column:1;grid-row:auto;margin-inline:var(--space-17)}
+}
+@media (max-width:767px){
+  .value-code-text.value-code-text{padding:var(--space-12) var(--gutter-page-mobile) var(--rhythm-section-mobile)}
+  .value-code-text .value-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-21)}
+  .value-card__media,.value-card--lead>.value-card__media{aspect-ratio:16/10}
+  .value-card .value-card__title,.value-card--lead .value-card__title{font-size:var(--text-13xl)}
+  .value-card--lead .value-card__text{font-size:var(--text-base)}
+}
+
+/* ======================================================================
+   Contact page: one centred form card
+   The 50/50 photo split goes; the form sits in a single 560px column on a
+   white card (hairline + soft lift, 24px radius like the pricing cards).
+   Fields keep the control system's 48px height; labels 14px medium, 8px
+   above the field, 20px between groups; first/last name share a row on
+   desktop and stack on phones. Send is the full-width 48px primary pill,
+   like the auth forms.
+   ====================================================================== */
+.contact-form-section.contact-form-section.py-5{background:var(--color-surface);padding:var(--space-21) var(--space-29) var(--space-50)!important}
+.contact-form-section.contact-form-section>.container-fluid{max-width:none;padding:0}
+.contact-form-section.contact-form-section .container-fluid>.row{box-sizing:border-box;display:block;max-width:var(--form-card-max);margin:0 auto;padding:var(--space-37);border:var(--border-width-1) solid var(--color-border-muted);border-radius:var(--radius-9xl);background:var(--color-surface);box-shadow:var(--shadow-23)}
+.contact-form-section.contact-form-section .container-fluid>.row>.col-md-6:first-child{display:block;width:100%;max-width:none;flex:none;padding:0}
+/* the decorative photo drops out at every width (markup kept) */
+.contact-form-section.contact-form-section .container-fluid>.row>.col-md-6.d-md-block{display:none!important}
+.contact-form-section.contact-form-section .col-md-6:first-child>.row{display:block;margin:0}
+.contact-form-section.contact-form-section .col-md-8{width:100%;max-width:none;flex:none;padding:0}
+.contact-form-section.contact-form-section .col-md-8>.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-25) var(--space-21);margin:0}
+.contact-form-section.contact-form-section .col-md-8>.row>[class*=col-]{width:auto;max-width:none;flex:none;margin:0!important;padding:0}
+.contact-form-section.contact-form-section .col-md-8>.row>.col-md-12{grid-column:1/-1}
+.contact-form-section.contact-form-section .text-label-boarding{display:block;margin:0 0 var(--space-12)!important;font-size:var(--text-3xs)!important;font-weight:var(--weight-medium)!important;line-height:1.4;color:var(--color-text-heading)!important}
+.contact-form-section.contact-form-section textarea.profile-input.profile-input{height:calc(var(--control-h) * 3)!important;min-height:calc(var(--control-h) * 3);padding:var(--space-17) var(--field-pad-x)!important;resize:vertical}
+/* phone: the container carries the border, so it takes the focus ring when its input is focused */
+.contact-form-section.contact-form-section .react-international-phone-input-container.profile-input:focus-within{border:var(--border-width-1) solid var(--color-brand)!important;box-shadow:var(--control-focus)!important}
+.contact-form-section.contact-form-section .react-international-phone-input-container .react-international-phone-input:focus{outline:0;box-shadow:none}
+.contact-form-section.contact-form-section .col-md-8>.row>.col-md-12:last-child{margin-top:var(--space-12)!important}
+.contact-form-section.contact-form-section .btn-send-form{display:flex;width:100%}
+@media (max-width:991.98px){.contact-form-section.contact-form-section.py-5{padding:var(--space-21) var(--gutter-page-mobile) var(--rhythm-section-tablet)!important}}
+@media (max-width:575.98px){
+  .contact-form-section.contact-form-section.py-5{padding:var(--space-12) var(--gutter-page-mobile) var(--rhythm-section-mobile)!important}
+  .contact-form-section.contact-form-section .container-fluid>.row{padding:var(--space-29) var(--space-21);border-radius:var(--radius-5xl)}
+  .contact-form-section.contact-form-section .col-md-8>.row{grid-template-columns:minmax(0,1fr);gap:var(--space-21)}
+}
+/* Value Code, tablet: three audience cards would leave a hole in two columns, so they turn into horizontal cards (photo left) */
+@media (min-width:768px) and (max-width:991.98px){
+  .value-code-text .value-grid{grid-template-columns:minmax(0,1fr)}
+  .value-code-text .value-card.value-card:not(.value-card--lead){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:1fr auto 1fr;column-gap:var(--space-29);row-gap:var(--space-12);padding:var(--space-17)}
+  .value-card:not(.value-card--lead)>.value-card__media{grid-row:1/-1;height:100%;margin:0}
+  .value-card:not(.value-card--lead)>.value-card__title{grid-column:2;grid-row:1;align-self:end;margin-inline:0 var(--space-17)}
+  .value-card:not(.value-card--lead)>.value-card__text{grid-column:2;grid-row:2;margin-inline:0 var(--space-17)}
+}
