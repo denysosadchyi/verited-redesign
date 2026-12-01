@@ -2775,3 +2775,117 @@ html.has-page-modal{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.mnav,.mnav.is-open{transition:none;transform:none}}
 /* Trust block, stacked (tablet and phone): copy runs the full width */
 @media (max-width:991px){.trust__title,.trust__text{max-width:none}.trust__title{text-wrap:pretty}}
+
+/* ======================================================================
+   Inner pages in the home language (public)
+   ====================================================================== */
+
+/* Plain inner hero (contact, value code): the trust wall mesh with white display type */
+.value-code{position:relative;isolation:isolate;overflow:hidden;align-items:center;min-height:var(--size-102);padding:calc(var(--space-54) + var(--space-21)) var(--space-29) var(--space-50);background:var(--color-trust-wall);text-align:center}
+.value-code::before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(30% 40% at 15% 25%,var(--color-stat-aqua),transparent 72%),radial-gradient(34% 44% at 85% 80%,var(--color-stat-mint),transparent 72%),radial-gradient(26% 32% at 60% 10%,var(--color-stat-teal),transparent 70%);opacity:.55}
+.value-code .main-heading{margin:0!important;padding:0!important;color:var(--color-on-dark)!important;font-size:var(--text-26xl)}
+.value-code .tell-text.tell-text{margin-top:var(--space-21)!important;color:var(--color-on-dark-soft)!important;font-size:var(--text-6xl);max-width:var(--size-111)}
+@media (max-width:991.98px){.value-code{min-height:0;margin-top:0;padding:calc(var(--space-54) + var(--space-6)) var(--space-21) var(--space-46)}.value-code .main-heading{font-size:var(--text-24xl)}.value-code .tell-text.tell-text{font-size:var(--text-base)}}
+
+/* Value code: commitment as a lead card, the three audiences in a row of cards */
+.value-code-text{padding:var(--space-50) var(--space-47);background:var(--color-surface-block)}
+.value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-29);max-width:var(--container-max);margin:0 auto}
+.value-card{display:flex;flex-direction:column;gap:var(--space-14);padding:var(--space-37);border-radius:var(--radius-9xl);background:var(--color-surface)}
+.value-card--lead{grid-column:1/-1;padding:var(--space-47);background:var(--color-brand-wash)}
+.value-card__title{margin:0;font-size:var(--text-13xl);font-weight:var(--weight-bold);line-height:1.2;letter-spacing:var(--tracking-display);color:var(--color-text-heading)}
+.value-card--lead .value-card__title{font-size:var(--text-21xl)}
+.value-card__text{margin:0;font-size:var(--text-base);line-height:1.65;color:var(--color-text-secondary)}
+.value-card--lead .value-card__text{max-width:72ch;font-size:var(--text-2xl);color:var(--color-text-body)}
+@media (max-width:991.98px){.value-code-text{padding:var(--rhythm-section-tablet) var(--space-29)}.value-grid{grid-template-columns:minmax(0,1fr)}.value-card--lead{padding:var(--space-37)}}
+@media (max-width:767px){.value-code-text{padding:var(--rhythm-section-mobile) var(--gutter-page-mobile)}.value-grid{gap:var(--space-21)}.value-card,.value-card--lead{padding:var(--space-29)}.value-card--lead .value-card__title{font-size:var(--text-13xl)}.value-card--lead .value-card__text{font-size:var(--text-base)}}
+
+/* Contact: the form and the photo sit in one white card on the gray band */
+.contact-form-section{background:var(--color-surface-block)}
+.contact-form-section.py-5{padding:var(--space-50) var(--space-47)!important}
+.contact-form-section>.container-fluid{max-width:var(--container-max);padding:0}
+.contact-form-section .container-fluid>.row{margin:0;padding:var(--space-29);border-radius:var(--radius-13xl);background:var(--color-surface);align-items:stretch}
+.contact-form-section .container-fluid>.row>.col-md-6:first-child{display:flex;align-items:center;padding:var(--space-29)}
+.contact-form-section .col-md-6:first-child>.row{flex:1}
+.contact-form-section .col-md-8{flex:0 0 100%;max-width:var(--size-110)}
+.contact-form-section .text-label-boarding{font-size:var(--text-3xs)!important;font-weight:var(--weight-semibold)!important;color:var(--color-text-heading)!important}
+.contact-form-section .profile-input{border-radius:var(--radius-5xl);background:var(--color-surface)}
+.contact-form-section select.profile-input{background-color:var(--color-surface)!important}
+.contact-form-section .profile-input:focus,.contact-form-section .profile-input:focus-within{border-color:var(--color-brand)!important;box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
+.btn-send-form{height:var(--size-51);border-radius:var(--radius-21xl);font-size:var(--text-base);font-weight:var(--weight-semibold);transition:background .3s var(--ease-out-expo)}
+.btn-send-form:hover{background-color:var(--color-brand-strong)}
+.contact-form-section .col-md-6.d-md-block{padding:0!important}
+.form-contact-image{height:100%!important;min-height:var(--size-111);border-radius:var(--radius-9xl);overflow:hidden}
+.form-contact-image img{object-fit:cover}
+@media (max-width:991.98px){.contact-form-section.py-5{padding:var(--rhythm-section-tablet) var(--space-29)!important}}
+@media (max-width:767px){.contact-form-section.py-5{padding:var(--rhythm-section-mobile) var(--gutter-page-mobile)!important}.contact-form-section .container-fluid>.row{padding:var(--space-12);border-radius:var(--radius-9xl)}.contact-form-section .container-fluid>.row>.col-md-6:first-child{padding:var(--space-12)}}
+
+/* FAQ: each question is its own white card on the gray band */
+.faqs-section{background:var(--color-surface-block)}
+.faqs-section .custom-faq-section-price{margin-top:0!important;margin-bottom:0!important;padding-top:var(--space-50);padding-bottom:var(--space-50)}
+.custom-faq-accordion.accordion{display:flex;flex-direction:column;gap:var(--space-14);background:transparent!important}
+.custom-faq-accordion .accordion-item{border-radius:var(--radius-7xl)!important;background:var(--color-surface);overflow:hidden;transition:box-shadow .3s var(--ease-out-expo)}
+.custom-faq-accordion .accordion-item:hover{box-shadow:var(--shadow-17)}
+.faq-accordian-section .accordion-button,.custom-faq-accordion .accordion-item:first-child .accordion-button,.custom-faq-accordion .accordion-item:last-child .accordion-button{border-radius:0!important;background-color:var(--color-surface)!important;padding:var(--space-17) var(--space-29)!important}
+.faq-accordian-section .accordion-body{background-color:var(--color-surface)!important;padding:0 var(--space-29) var(--space-25) calc(var(--space-29) + var(--size-41) + var(--space-21))!important;color:var(--color-text-secondary)!important}
+.faq-accordian-section .faq-text{font-size:var(--text-2xl);font-weight:var(--weight-semibold);color:var(--color-text-heading)!important}
+@media (max-width:991.98px){.faqs-section .custom-faq-section-price{padding-top:var(--rhythm-section-tablet);padding-bottom:var(--rhythm-section-tablet)}}
+@media (max-width:767px){.faqs-section .custom-faq-section-price{padding-top:var(--rhythm-section-mobile);padding-bottom:var(--rhythm-section-mobile)}.faq-accordian-section .accordion-button,.custom-faq-accordion .accordion-item:first-child .accordion-button,.custom-faq-accordion .accordion-item:last-child .accordion-button{padding:var(--space-12) var(--space-17)!important}.faq-accordian-section .accordion-body{padding:0 var(--space-17) var(--space-21)!important}.faq-accordian-section .faq-text{font-size:var(--text-base)}}
+
+/* Pricing features: one card language, photo left, copy left-aligned */
+.pricing-feature-card{border-radius:var(--radius-13xl);padding:var(--space-29)}
+.pricing-feature-card:hover{transform:translateY(calc(var(--space-6) * -1));box-shadow:var(--shadow-17)}
+.pricing-feature-card .title-xl{font-size:var(--text-21xl)!important;line-height:1.1;letter-spacing:var(--tracking-display);color:var(--color-text-heading)}
+.pricing-feature-price{font-size:var(--text-6xl);color:var(--color-brand-strong)}
+.pricing-feature-image{width:100%;height:var(--size-92);border-radius:var(--radius-9xl)}
+@media (min-width:768px){
+  .pricing-feature-card>.row{flex-direction:row}
+  .pricing-feature-card>.row>.col-md-6.p-4{order:2;text-align:left!important}
+  .pricing-feature-card>.row>.col-md-6:not(.p-4){order:1}
+}
+@media (prefers-reduced-motion:reduce){.pricing-feature-card:hover{transform:none}}
+@media (max-width:767px){
+  .pricing-feature-card>.row>.col-md-6:not(.p-4){order:1}
+  .pricing-feature-card>.row>.col-md-6.p-4{order:2;padding:var(--space-21) var(--space-6) var(--space-6)!important}
+  .pricing-feature-card .pricing-feature-image{width:100%!important;height:var(--size-86)!important}
+  .pricing-feature-card .title-xl{font-size:var(--text-13xl)!important}
+}
+
+/* ======================================================================
+   Auth + tutor sign-up in the home language
+   The side panel becomes one rounded teal mesh card (like the home stat
+   band and CTA), the form card gets home radii, pill buttons and type.
+   ====================================================================== */
+.flex-1:has(>.side-section){background:var(--palette-neutral-50-d)}
+.side-section{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - var(--space-21) * 2)!important;margin:var(--space-21);border-radius:var(--radius-13xl);background:var(--color-stat-base)}
+.side-section::before{content:"";position:absolute;inset:-25%;z-index:-1;background:radial-gradient(36% 40% at 20% 20%,var(--color-stat-aqua),transparent 72%),radial-gradient(40% 46% at 85% 75%,var(--color-stat-mint),transparent 72%),radial-gradient(28% 32% at 55% 50%,var(--color-stat-teal),transparent 70%);opacity:.7}
+.side-section .mac-section{flex:1;min-height:0;height:auto;padding:var(--space-50) var(--space-47) var(--space-21);background:transparent!important}
+.side-section .mac-section img{max-height:100%;object-fit:contain;filter:drop-shadow(0 var(--space-29) var(--space-37) var(--color-stat-deep))}
+.side-section .verit-section{padding:var(--space-37) var(--space-47) var(--space-47);background:transparent}
+.side-section .verit-section img{max-width:var(--size-91)}
+.side-section .k-12{color:var(--color-on-dark-soft)!important;font-size:var(--text-6xl);font-weight:var(--weight-medium)}
+
+.login-section{display:flex;flex-direction:column;justify-content:center;height:100vh!important;padding:var(--space-21) 0}
+.login-section>.row{flex:none;margin-top:0!important}
+.login-section>.visible-range{margin-top:var(--space-21)!important}
+.login-card.login-card{gap:var(--space-17);padding:var(--space-50) var(--space-47) var(--space-43);border-radius:var(--radius-13xl)}
+.login-card h1.r-h{margin-top:var(--space-12)!important;font-size:var(--text-21xl)!important;font-weight:var(--weight-bold)!important;line-height:1.15;letter-spacing:var(--tracking-display);text-align:center;color:var(--color-text-heading)!important}
+.login-card .label-color{margin-bottom:var(--space-6);font-size:var(--text-3xs)!important;font-weight:var(--weight-semibold)!important;color:var(--color-text-heading)!important}
+.login-card .login-input,.login-card .profile-input{height:var(--size-52);border-radius:var(--radius-5xl);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
+.login-card .login-input:focus,.login-card .profile-input:focus,.login-card .profile-input:focus-within{border-color:var(--color-brand);box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
+.login-btn{border-radius:var(--radius-21xl);font-size:var(--text-base);font-weight:var(--weight-semibold);transition:background .3s var(--ease-out-expo),transform .3s var(--ease-out-expo)}
+.login-btn:hover:not(:disabled){background-color:var(--color-brand-strong)}
+.btn-social-login{height:var(--size-52);border-radius:var(--radius-21xl);border-color:var(--color-border)}
+.btn-social-login:hover{background:var(--color-brand-wash);color:var(--color-text-heading)!important;border-color:var(--color-brand)}
+@media (max-width:991.98px){
+  .login-section{height:auto!important;min-height:100vh;padding:var(--space-21)}
+  .login-card.login-card{padding:var(--space-37) var(--space-29)!important}
+  .login-card h1.r-h{font-size:var(--text-13xl)!important}
+}
+@media (max-width:767px){
+  .login-section{padding:var(--space-12)}
+  .login-card.login-card{padding:var(--space-29) var(--space-21)!important;border-radius:var(--radius-9xl)}
+}
+.login-card .r-fieldset>div{flex:1;min-width:0}
+.login-card .radio-custom-label-auth,.login-card .radio-custom-auth:focus+.radio-custom-label-auth,.login-card .radio-custom-label-auth.active{width:100%;border-radius:var(--radius-21xl)}
+.login-card .otp-input{border-radius:var(--radius-5xl);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
+.login-card .otp-input:focus{border-color:var(--color-brand);box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
