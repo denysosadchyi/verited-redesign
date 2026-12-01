@@ -477,3 +477,26 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   });},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
   tagged.forEach(function(el){var p=el.parentElement;if(el.classList.contains('sr--title')&&p){if(!p.__sr){p.__sr=[];io.observe(p);}p.__sr.push(el);}else io.observe(el);});
 })();
+
+/* Design system: one section per page. design-system.html shows the first section,
+   design-system.html?p=<section-id> shows that one; the sidebar marks the current page. */
+(function(){
+  var main=document.querySelector('.ds-main');if(!main)return;
+  var secs=[].slice.call(main.querySelectorAll(':scope>.ds-section'));if(!secs.length)return;
+  var want=new URLSearchParams(location.search).get('p');
+  var cur=secs.filter(function(s){return s.id===want;})[0]||secs[0];
+  secs.forEach(function(s){s.hidden=s!==cur;});
+  [].forEach.call(document.querySelectorAll('.ds-toc__link'),function(a){
+    var p=new URL(a.href).searchParams.get('p')||secs[0].id;
+    if(p===cur.id)a.setAttribute('aria-current','page');
+  });
+  var h=cur.querySelector('h2');if(h)document.title=h.textContent.trim()+' · VeritEd design system';
+  /* previous / next pager */
+  var i=secs.indexOf(cur),nav=document.createElement('nav');nav.className='ds-pager';nav.setAttribute('aria-label','Design system pages');
+  function link(s,dir){var a=document.createElement('a');a.className='ds-pager__link ds-pager__link--'+dir;
+    a.href=s===secs[0]?'design-system.html':'design-system.html?p='+s.id;
+    var t=s.querySelector('h2');a.innerHTML='<span class="ds-pager__dir">'+(dir==='prev'?'Previous':'Next')+'</span><span class="ds-pager__name"></span>';
+    a.lastChild.textContent=t?t.textContent.trim():s.id;nav.appendChild(a);}
+  if(i>0)link(secs[i-1],'prev');if(i<secs.length-1)link(secs[i+1],'next');
+  cur.appendChild(nav);
+})();
