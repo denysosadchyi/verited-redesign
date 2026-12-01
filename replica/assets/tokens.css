@@ -106,7 +106,7 @@
   --data-table-cols: minmax(180px, 1.4fr) minmax(min-content, 2fr) var(--data-table-num-w) var(--data-table-num-w) auto; /* subjects never narrower than its longest item */
   /* tablet 768-1023: tighter tutor column, subjects keep their min-content, compact numbers, 40px icon action */
   --data-table-gap-tablet: 16px;
-  --data-table-cols-tablet: minmax(0, 1.2fr) minmax(min-content, 1.4fr) 64px 72px auto;
+  --data-table-cols-tablet: minmax(calc(var(--avatar-size-lg) + var(--rhythm-row) + var(--size-41)), 1.2fr) minmax(min-content, 1.4fr) 64px 72px auto;
   --data-table-head-size: var(--text-5xs);   /* 12px small header labels */
   --data-table-head-lh: 16px;
   --data-table-head-tracking: .01em;

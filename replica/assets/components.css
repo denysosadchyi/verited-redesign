@@ -3609,7 +3609,11 @@ img.avatar{display:block}
      __head > __row > __cell (th, 40px band, 13px secondary, normal case) · __body > __row > __cell (td, 64px rows, 1px dividers, content centred)
      __cell--primary  avatar + __name(__title first name / __subtitle surname) · __cell--sub  .subject-list (icon + label) · __cell--num  plain figures · __cell--action  end-aligned button (header label visually hidden); all other columns left-aligned
      __unit  word after a number ("sessions"): hidden on desktop where the header names it, shown in the stacked phone row
-   ≤767: header hidden; each row stacks  avatar | full name on one line / subjects / num · num | 40px round icon action (label via __action-label, visually hidden)  — top-aligned, 16px row inset */
+   Layout follows the table's own width (container "data-table" = its parent), not the viewport:
+     ≥720 full columns · 480–719 compact columns (--data-table-cols-tablet) + round icon action · <480 stacked rows
+   <480: header hidden; each row stacks  avatar | full name on one line / subjects / num · num | 40px round icon action (label via __action-label, visually hidden)  — top-aligned, 16px row inset */
+/* the table's parent is the size container, so a narrow main column (expanded sidebar) gets the compact layout at any viewport */
+:has(>.data-table){container:data-table/inline-size}
 .data-table{display:grid;grid-template-columns:var(--data-table-cols);width:100%;margin:0;border-collapse:collapse;border-spacing:0}
 .data-table__head,.data-table__body,.data-table__row{display:contents}
 .data-table__cell{display:flex;align-items:center;min-width:0;font-family:inherit;min-height:var(--data-table-row-h);padding:0 0 0 var(--data-table-gap);border:0;border-bottom:var(--line-width) solid var(--data-table-divider);color:var(--color-text-heading);font-size:var(--text-xs);font-weight:var(--weight-regular);line-height:1.3;text-align:left;white-space:nowrap}
@@ -3630,7 +3634,7 @@ img.avatar{display:block}
 .data-table__cell--num{font-variant-numeric:normal}
 .data-table__cell--action{justify-content:flex-end}
 .data-table__unit{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media (max-width:767px){
+@container data-table (max-width:479.98px){
   .data-table{display:block}
   .data-table__head{display:none}
   .data-table__body{display:block}
@@ -3763,12 +3767,12 @@ img.avatar{display:block}
   .scholar-rewards-stats>.scholar-rewards-stat+.scholar-rewards-stat.scholar-rewards-stat{border-left:0!important;border-top:var(--border-width-1) solid var(--stat-divider)!important}
   .scholar-rewards-stat.scholar-rewards-stat>strong{align-self:center}
 }
-/* tablet: own column template and 16px gap */
-@media (min-width:768px) and (max-width:1023.98px){
+/* compact columns (480–719px table width): own column template and 16px gap */
+@container data-table (min-width:480px) and (max-width:719.98px){
   .data-table{--data-table-gap:var(--data-table-gap-tablet);grid-template-columns:var(--data-table-cols-tablet)}
 }
-/* below desktop the action collapses to a 40px round ghost icon button; the label stays for screen readers */
-@media (max-width:1023.98px){
+/* below 720px table width the action collapses to a 40px round ghost icon button; the label stays for screen readers */
+@container data-table (max-width:719.98px){
   .data-table__cell--action>.vbtn.vbtn{width:var(--size-41)!important;height:var(--size-41)!important;padding:0!important;border-radius:50%!important;justify-content:center}
   .data-table .data-table__cell--action>.vbtn.vbtn:hover{background:var(--color-surface-block)!important}
   .data-table__action-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
