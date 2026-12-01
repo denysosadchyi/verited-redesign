@@ -10,6 +10,7 @@ const b=await chromium.launch();
 const ds=await (await b.newContext({javaScriptEnabled:false,viewport:{width:1280,height:900}})).newPage();
 await ds.goto(BASE+'design-system.html');
 const jobs=await ds.evaluate(()=>{
+  document.querySelectorAll('[data-ds-gen]').forEach(e=>e.remove());
   const out=[];
   document.querySelectorAll('article.ds-comp').forEach((a,ai)=>{
     const from=a.querySelector('p.ds-p a.ds-link');if(!from)return;
@@ -68,6 +69,51 @@ const report=await ds.evaluate(results=>{
     newAll.forEach(e=>{if(e.tagName==='LABEL'&&e.htmlFor){const t=newAll.find(n=>n.id.endsWith('-'+e.htmlFor));if(t)e.htmlFor=t.id;}});
     if(old.outerHTML!==nw.outerHTML)rep.push('updated: '+h);
     old.replaceWith(nw);
+  });
+  /* State matrix: every specimen shows every state its component defines in components.css.
+     For each article the first (default) cell is cloned once per missing state:
+     :hover/:focus/:active (forced with .ds-hover/.ds-focus/.ds-active, see ds-states.css),
+     :disabled for form controls, every BEM modifier (.block--x) of its classes, and "open" for
+     anything that hides a popover/menu/dialog until clicked. Generated cells carry data-ds-gen
+     and are rebuilt on every run. */
+  const sel=[];const walk=rs=>[...rs].forEach(r=>{if(r.selectorText)sel.push(r.selectorText);if(r.cssRules&&!r.selectorText)walk(r.cssRules);});
+  [...document.styleSheets].filter(s=>/components\.css/.test(s.href||'')).forEach(s=>walk(s.cssRules));
+  const parts=sel.flatMap(s=>s.split(/,(?![^(]*\))/)).map(s=>s.trim());
+  const PSE={hover:/:hover/,focus:/:focus(-visible|-within)?/,active:/:active/};
+  const pseudoSets={};Object.keys(PSE).forEach(k=>{pseudoSets[k]=[];
+    parts.forEach(p=>{const q=p.replace(/:not\([^)]*\)/g,'');const comps=q.split(/\s*[\s>+~]\s*/);
+      comps.forEach(cp=>{if(!PSE[k].test(cp))return;const cl=(cp.match(/\.[\w-]+/g)||[]).map(x=>x.slice(1));if(cl.length)pseudoSets[k].push(cl);});});});
+  const allCls=new Set(parts.flatMap(p=>(p.match(/\.[\w-]+/g)||[]).map(x=>x.slice(1))));
+  let gid=0;
+  document.querySelectorAll('article.ds-comp').forEach(a=>{
+    const ul=a.querySelector('.ds-states');const first=ul&&ul.querySelector('.ds-state');if(!first)return;
+    const frame=first.querySelector('.ds-frame');if(!frame||frame.querySelector('template'))return;
+    let root=frame.firstElementChild;while(root&&root.classList.contains('ds-ctx')&&root.children.length===1)root=root.firstElementChild;
+    if(!root||root.classList.contains('ds-ctx'))return;
+    const labels=[...ul.querySelectorAll('.ds-state__label')].map(l=>l.textContent.trim().toLowerCase());
+    const has=t=>labels.some(l=>l.includes(t));
+    const els=()=>null;
+    const add=(label,code,fn,extraFrame)=>{
+      const li=first.cloneNode(true);li.setAttribute('data-ds-gen','');li.querySelector('.ds-state__label').textContent=label;li.querySelector('code').textContent=code;
+      const f=li.querySelector('.ds-frame');let r=f.firstElementChild;while(r&&r.classList.contains('ds-ctx')&&r.children.length===1)r=r.firstElementChild;
+      const list=[r,...r.querySelectorAll('*')];
+      // keep ids unique and labels pointing at their own copy
+      gid++;list.forEach(e=>{if(e.id)e.id='g'+gid+'-'+e.id;});list.forEach(e=>{['for','aria-controls'].forEach(k=>{const v=e.getAttribute(k);if(v&&list.some(n=>n.id==='g'+gid+'-'+v))e.setAttribute(k,'g'+gid+'-'+v);});});
+      if(fn(r,list)===false)return;if(extraFrame)f.classList.add(extraFrame);ul.appendChild(li);};
+    const base=[root,...root.querySelectorAll('*')];
+    const idx=e=>base.indexOf(e);
+    const target=k=>base.find(e=>e.classList.length&&pseudoSets[k].some(cl=>cl.every(c=>e.classList.contains(c))));
+    [['hover',':hover','.ds-hover (forces :hover)','ds-hover'],['focus',':focus','.ds-focus (forces :focus)','ds-focus'],['active',':active','.ds-active (forces :active)','ds-active']].forEach(([k,lab,code,cls])=>{
+      if(has(lab)||(k==='focus'&&has('focus')))return;const t=target(k);if(!t)return;
+      add(lab,code,(r,l)=>{l[idx(t)].classList.add(cls);});});
+    const ctl=base.find(e=>/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&e.type!=='hidden');
+    if(ctl&&!has('disabled')&&base.filter(e=>/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)).length<=3)
+      add(':disabled',':disabled',(r,l)=>{l.forEach(e=>{if(/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName))e.setAttribute('disabled','');});});
+    const blocks=[...root.classList].filter(c=>!c.includes('--')&&!c.startsWith('ds-')&&allCls.has(c));
+    const mods=[...allCls].filter(m=>blocks.some(b=>m.startsWith(b+'--'))&&!root.classList.contains(m)).slice(0,10);
+    mods.forEach(m=>{if(has(m))return;add('.'+m,'.'+m,r=>{const b=blocks.find(b=>m.startsWith(b+'--'));[...r.classList].filter(c=>c.startsWith(b+'--')).forEach(c=>r.classList.remove(c));r.classList.add(m);});});
+    const pop=base.find(e=>e.hasAttribute('hidden')&&(/dialog|menu|listbox/.test(e.getAttribute('role')||'')||/pop|dropdown|menu/.test(e.className)));
+    if(pop&&!has('open'))add('open','[aria-expanded="true"]',(r,l)=>{const p=l[idx(pop)];p.removeAttribute('hidden');p.classList.add('ds-open');l.forEach(e=>{if(e.getAttribute('aria-expanded')==='false')e.setAttribute('aria-expanded','true');});},'ds-frame--open');
   });
   return {rep,html:'<!doctype html>\n'+document.documentElement.outerHTML};
 },results);

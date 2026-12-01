@@ -486,3 +486,7 @@
 .ds-pager__link--next { margin-left: auto; text-align: right; }
 .ds-pager__dir { font-size: var(--text-5xs); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: var(--tracking-3); }
 .ds-pager__name { font-weight: var(--weight-semibold); }
+.ds-toc[hidden], .ds-comp[hidden] { display: none; }
+/* "open" cells: the popover is laid out in the flow so the frame shows all of it */
+.ds-frame--open { overflow: visible; }
+.ds-open { position: relative !important; inset: auto !important; margin-top: var(--space-9); animation: none !important; }

@@ -482,25 +482,45 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   tagged.forEach(function(el){var p=el.parentElement;if(el.classList.contains('sr--title')&&p){if(!p.__sr){p.__sr=[];io.observe(p);}p.__sr.push(el);}else io.observe(el);});
 })();
 
-/* Design system: one section per page. design-system.html shows the first section,
-   design-system.html?p=<section-id> shows that one; the sidebar marks the current page. */
+/* Design system: one page per token group and one page per component.
+   design-system.html?p=<id>: a token section id (colors, spacing …) or a component slug
+   (its h3 without the "(variant)" part, so variants share the page: text-input, checkbox …).
+   The sidebar and the prev/next pager are built from the markup, so a new specimen gets its page
+   automatically. Inside the prototype shell (app.html) the left nav already lists every page, so
+   the in-page sidebar is hidden there. */
 (function(){
   var main=document.querySelector('.ds-main');if(!main)return;
   var secs=[].slice.call(main.querySelectorAll(':scope>.ds-section'));if(!secs.length)return;
-  var want=new URLSearchParams(location.search).get('p');
-  var cur=secs.filter(function(s){return s.id===want;})[0]||secs[0];
-  secs.forEach(function(s){s.hidden=s!==cur;});
-  [].forEach.call(document.querySelectorAll('.ds-toc__link'),function(a){
-    var p=new URL(a.href).searchParams.get('p')||secs[0].id;
-    if(p===cur.id)a.setAttribute('aria-current','page');
+  function slug(t){return t.replace(/\(.*?\)/g,'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+  var pages=[],groups=[];
+  secs.forEach(function(s){
+    var h=s.querySelector('h2'),title=h?h.textContent.trim():s.id,arts=[].slice.call(s.querySelectorAll('article.ds-comp'));
+    if(!arts.length){pages.push({id:s.id,name:title,sec:s,arts:null});(groups[0]=groups[0]||{name:'Tokens',items:[]}).items.push(pages[pages.length-1]);return;}
+    var g={name:title,items:[]};groups.push(g);var by={};
+    arts.forEach(function(a){var t=a.querySelector('h3'),id=slug(t?t.textContent:'');a.setAttribute('data-ds-page',id);
+      if(!by[id]){by[id]={id:id,name:t.textContent.replace(/\(.*?\)/g,'').trim(),sec:s,arts:[]};pages.push(by[id]);g.items.push(by[id]);}
+      by[id].arts.push(a);});
   });
-  var h=cur.querySelector('h2');if(h)document.title=h.textContent.trim()+' · VeritEd design system';
+  var want=new URLSearchParams(location.search).get('p');
+  var cur=pages.filter(function(p){return p.id===want;})[0]||pages[0];
+  secs.forEach(function(s){s.hidden=s!==cur.sec;});
+  if(cur.arts)[].forEach.call(cur.sec.querySelectorAll('article.ds-comp'),function(a){a.hidden=cur.arts.indexOf(a)<0;});
+  function href(p){return p===pages[0]?'design-system.html':'design-system.html?p='+p.id;}
+  document.title=cur.name+' · VeritEd design system';
+  /* sidebar */
+  var toc=document.querySelector('.ds-toc');
+  if(toc){toc.innerHTML='';groups.forEach(function(g){if(!g)return;
+      var t=document.createElement('p');t.className='ds-toc__title';t.textContent=g.name;toc.appendChild(t);
+      var ul=document.createElement('ul');ul.className='ds-toc__list';
+      g.items.forEach(function(p){var li=document.createElement('li'),a=document.createElement('a');a.className='ds-toc__link';a.href=href(p);a.textContent=p.name;
+        if(p===cur)a.setAttribute('aria-current','page');li.appendChild(a);ul.appendChild(li);});
+      toc.appendChild(ul);});
+    if(window.self!==window.top)toc.hidden=true;}
   /* previous / next pager */
-  var i=secs.indexOf(cur),nav=document.createElement('nav');nav.className='ds-pager';nav.setAttribute('aria-label','Design system pages');
-  function link(s,dir){var a=document.createElement('a');a.className='ds-pager__link ds-pager__link--'+dir;
-    a.href=s===secs[0]?'design-system.html':'design-system.html?p='+s.id;
-    var t=s.querySelector('h2');a.innerHTML='<span class="ds-pager__dir">'+(dir==='prev'?'Previous':'Next')+'</span><span class="ds-pager__name"></span>';
-    a.lastChild.textContent=t?t.textContent.trim():s.id;nav.appendChild(a);}
-  if(i>0)link(secs[i-1],'prev');if(i<secs.length-1)link(secs[i+1],'next');
-  cur.appendChild(nav);
+  var i=pages.indexOf(cur),nav=document.createElement('nav');nav.className='ds-pager';nav.setAttribute('aria-label','Design system pages');
+  function link(p,dir){var a=document.createElement('a');a.className='ds-pager__link ds-pager__link--'+dir;a.href=href(p);
+    a.innerHTML='<span class="ds-pager__dir">'+(dir==='prev'?'Previous':'Next')+'</span><span class="ds-pager__name"></span>';
+    a.lastChild.textContent=p.name;nav.appendChild(a);}
+  if(i>0)link(pages[i-1],'prev');if(i<pages.length-1)link(pages[i+1],'next');
+  cur.sec.appendChild(nav);
 })();
