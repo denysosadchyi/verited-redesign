@@ -3526,7 +3526,8 @@ img.avatar{display:block}
 .appt--next>.appt__footer{grid-area:foot;height:calc(var(--size-35) + var(--space-17));margin-inline:calc(var(--card-next-pad) * -1);padding:var(--space-17) var(--card-next-pad) 0;border-top:var(--border-width-1) solid var(--color-on-brand-rule);box-sizing:border-box}
 .appt--next .appt__footer .list-action{height:var(--size-35);padding:0 var(--space-17)}
 /* next card motion: the home green mesh (--color-stat-* blobs on --color-stat-base, as .cta-band / .stat-band), bolder: 7s drift with rotate+scale, plus a diagonal sheen every 4.5s. Light blobs sit in the right corners, away from the text column. */
-.appt--next{position:relative;overflow:hidden;isolation:isolate;background:var(--appt-next-mesh-base)}
+.appt--next{position:relative;overflow:hidden;isolation:isolate;background:var(--appt-next-mesh-base);text-shadow:var(--appt-next-text-shadow)}
+.appt--next :is(.date-chip,.list-action--primary){text-shadow:none}
 .appt--next::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--appt-next-mesh);filter:blur(var(--appt-next-mesh-blur));opacity:var(--appt-next-mesh-opacity);animation:appt-mesh var(--appt-next-mesh-dur) ease-in-out infinite alternate}
 .appt--next::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 46%,var(--appt-next-sheen) 50%,transparent 54%) 105% 0/300% 100% no-repeat,var(--appt-next-scrim);animation:appt-next-sheen var(--appt-next-shimmer-dur) ease-in-out infinite}
 @keyframes appt-mesh{0%{transform:translate3d(-12%,8%,0) rotate(-12deg) scale(1.15)}50%{transform:translate3d(6%,-10%,0) rotate(6deg) scale(1.25)}100%{transform:translate3d(12%,6%,0) rotate(14deg) scale(1.18)}}

@@ -169,16 +169,17 @@
   --avatar-size-lg: var(--size-41);
   --avatar-size-xl: var(--size-46);
   --appt-next-mesh: var(--mesh-trust-layers);
-  --appt-next-mesh-base: var(--mesh-trust-base);
+  --appt-next-mesh-base: var(--color-brand-deeper); /* lighter brand teal under the card mesh (hero keeps the deep wall) */
   --appt-next-mesh-blur: 24px; /* trust blur scaled down so the glows stay visible on a ~165-300px card */
-  --appt-next-mesh-opacity: var(--mesh-trust-opacity);
-  --appt-next-scrim: radial-gradient(80% 85% at 45% 60%, color-mix(in srgb, var(--color-stat-deep) 40%, transparent), transparent); /* deep-teal veil under the text column, corners keep their glow */
+  --appt-next-mesh-opacity: 0.95; /* card glows stronger than the hero's .75 */
+  --appt-next-scrim: radial-gradient(80% 85% at 45% 60%, color-mix(in srgb, var(--color-stat-deep) 20%, transparent), transparent); /* light deep-teal veil under the text column, corners keep their glow */
+  --appt-next-text-shadow: 0 1px 2px color-mix(in srgb, var(--color-stat-deep) 55%, transparent); /* lifts white text off the bright glows */
   --appt-next-mesh-dur: 7s;
   --appt-next-shimmer-dur: 4.5s;
   --appt-next-sheen: var(--palette-neutral-0-a15);
   --color-on-brand-soft: var(--palette-neutral-0-a88);
   --appt-next-badge-bg: var(--color-on-brand-chip);
-  --appt-next-badge-backdrop: blur(8px) brightness(0.6); /* dims the glow behind the glass so white text stays >=4.5:1 */
+  --appt-next-badge-backdrop: blur(8px);
   --color-neutral: var(--palette-neutral-550-b);
   --color-ink: var(--palette-neutral-850-b);
 
