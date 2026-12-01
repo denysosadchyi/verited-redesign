@@ -1017,11 +1017,11 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
    Native radio stays in the DOM (keyboard, screen readers, form value); the label is the whole hit area.
    Indicator sits before the text, selection is :checked only (never :focus), focus gets its own ring. */
 .radio-custom-auth{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
-.radio-custom-label-auth{display:flex;align-items:center;justify-content:center;gap:var(--space-12);width:100%;min-height:var(--size-48);margin:0;padding:var(--space-12) var(--space-19);border:0;border-radius:var(--radius-21xl);background:var(--color-surface-muted);color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-semibold);line-height:1.2;white-space:nowrap;cursor:pointer;user-select:none;transition:border-color .2s var(--ease-out-expo),background .2s var(--ease-out-expo),color .2s var(--ease-out-expo)}
+.radio-custom-label-auth{display:flex;align-items:center;justify-content:center;gap:var(--space-12);width:100%;min-height:var(--size-48);margin:0;padding:var(--space-12) var(--space-6);border:0;border-radius:var(--radius-21xl);background:transparent;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-semibold);line-height:1.2;white-space:nowrap;cursor:pointer;user-select:none;transition:border-color .2s var(--ease-out-expo),background .2s var(--ease-out-expo),color .2s var(--ease-out-expo)}
 .radio-custom-label-auth::before{content:"";flex:none;box-sizing:border-box;width:var(--size-27);height:var(--size-27);border:var(--border-width-2) solid var(--color-border-strong);border-radius:50%;background:var(--color-surface);transition:border-width .2s var(--ease-out-expo),border-color .2s var(--ease-out-expo)}
-.radio-custom-label-auth:hover{background:var(--color-brand-mist)}
 .radio-custom-label-auth:hover::before{border-color:var(--color-brand)}
-.radio-custom-auth:checked+.radio-custom-label-auth,.radio-custom-label-auth.active{background:var(--color-brand-soft);color:var(--color-brand-strong)}
+.radio-custom-label-auth:hover::before{border-color:var(--color-brand)}
+.radio-custom-auth:checked+.radio-custom-label-auth,.radio-custom-label-auth.active{background:transparent;color:var(--color-brand-strong)}
 .radio-custom-auth:checked+.radio-custom-label-auth::before,.radio-custom-label-auth.active::before{border-width:var(--space-7);border-color:var(--color-brand)}
 .radio-custom-auth:focus-visible+.radio-custom-label-auth{outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-4)}
 .radio-custom-auth:disabled+.radio-custom-label-auth{opacity:.5;cursor:not-allowed}
