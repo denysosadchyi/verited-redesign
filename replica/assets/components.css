@@ -3400,6 +3400,8 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
   /* Floating card: inset --shell-gap from the viewport on top, bottom and left, on the dashboard grey */
   .dashboard-sidebar.dashboard-sidebar{position:sticky;top:var(--shell-gap);flex:none;height:calc(100vh - 2 * var(--shell-gap))!important;margin:var(--shell-gap) 0 var(--shell-gap) var(--shell-gap);border:0!important;border-radius:var(--radius-9xl);box-shadow:none!important}
   .header-container.has-sb-profile+.main-all-wraper{padding:var(--shell-gap)!important}
+  /* Huge screens: content capped at --dash-content-max and centred beside the sidebar (side padding grows past the cap; below it stays --shell-gap, so a no-op) */
+  .header-container.has-sb-profile+.main-all-wraper{padding-left:max(var(--shell-gap),(100% - var(--dash-content-max)) / 2)!important;padding-right:max(var(--shell-gap),(100% - var(--dash-content-max)) / 2)!important}
   /* Dashboard cards sit --shell-gap apart */
   .has-sb-profile+.main-all-wraper .dashboard-main{padding-right:var(--shell-gap)!important}
   .has-sb-profile+.main-all-wraper :is(.table-section,.scholar-rewards-panel).table-section,.has-sb-profile+.main-all-wraper :is(.table-section,.scholar-rewards-panel){margin-top:var(--shell-gap)!important}
