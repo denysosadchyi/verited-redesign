@@ -9,6 +9,10 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
   var name=t.getAttribute('data-part');var html=PARTS[name];if(html==null)return;
   var box=document.createElement('div');box.innerHTML=html;var el=box.firstElementChild;
   if(ACTIVE[name])ACTIVE[name](el,t.getAttribute('data-active')||'');
+  /* design-system specimens: partial URLs are written for a page in data-base (e.g. public/), rebase them to this page */
+  var base=t.getAttribute('data-base');
+  if(base){var b=new URL(base,location.href);[].forEach.call(el.querySelectorAll('[href],[src]'),function(n){['href','src'].forEach(function(k){var v=n.getAttribute(k);if(!v||/^(#|[a-z]+:|\/)/i.test(v))return;n.setAttribute(k,new URL(v,b).pathname);});});}
+  var add=t.getAttribute('data-class');if(add)add.split(' ').forEach(function(k){if(k)el.classList.add(k);});
   t.replaceWith(el);
 });
 /* restore element nesting the HTML parser cannot express (e.g. <a> inside <a>, as rendered by React on the live site) */
@@ -458,7 +462,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
    classes are removed after the entrance so components keep their own transitions. */
 (function(){
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var SKIP='[data-reveal],.swiper,[class*="hero"],.web-header,.modal';
+  var SKIP='.ds-main,[data-reveal],.swiper,[class*="hero"],.web-header,.modal';
   var GROUPS='section .row,.subject-showcase__grid,.stat-strip,.site-footer__inner';
   var SINGLES='section h2,section .headers p,.subject-showcase__text,section .learn-btn';
   var vh=window.innerHeight,tagged=[];
