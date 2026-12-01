@@ -490,3 +490,8 @@
 /* "open" cells: the popover is laid out in the flow so the frame shows all of it */
 .ds-frame--open { overflow: visible; }
 .ds-open { position: relative !important; inset: auto !important; margin-top: var(--space-9); animation: none !important; }
+
+/* Button specimen helpers */
+.ds-h4 { margin: var(--space-21) 0 var(--space-12); font-size: var(--text-3xs); font-weight: var(--weight-medium); color: var(--color-text-heading); }
+.ds-frame--brand { background: var(--color-brand-deep); border-color: transparent; }
+.ds-frame--wide { width: calc(var(--size-46) * 8); }

@@ -43,14 +43,66 @@
   --color-stat-block-hover: rgba(255, 255, 255, 0.16);
   --color-trust-wall: #09444a; /* matches the wall in trust-tutor.webp */
   --color-trust-wall-a0: rgba(9, 68, 74, 0);
-  --icon-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E"); /* empty-state glyph (mask) */
-  --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); /* compact Book Session on the tablet rail (mask) */
-  --icon-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3Cpath d='M8.5 12h.01M12 12h.01M15.5 12h.01'/%3E%3C/svg%3E"); /* empty chat glyph (mask) */
+  /* Trust mesh: shared by the home .trust section and the dashboard .appt--next card (edit here, both follow) */
+  --mesh-trust-base: var(--color-trust-wall);
+  --mesh-trust-layers: radial-gradient(38% 42% at 18% 22%, var(--color-stat-aqua), transparent 72%), radial-gradient(42% 46% at 10% 88%, var(--color-stat-mint), transparent 72%), radial-gradient(26% 30% at 70% 12%, var(--color-stat-teal), transparent 70%);
+  --mesh-trust-blur: var(--space-47);
+  --mesh-trust-opacity: 0.75;
+  --icon-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M216 48v112h-36.69a8 8 0 0 0-5.66 2.34l-19.31 19.32a8 8 0 0 1-5.66 2.34h-41.37a8 8 0 0 1-5.66-2.34l-19.31-19.32a8 8 0 0 0-5.66-2.34H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8' opacity='.2'/%3E%3Cpath d='M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 16v104h-28.7a15.86 15.86 0 0 0-11.3 4.69L148.69 176h-41.38L88 156.68A15.9 15.9 0 0 0 76.69 152H48V48Zm0 160H48v-40h28.69L96 187.32a15.9 15.9 0 0 0 11.31 4.68h41.38a15.86 15.86 0 0 0 11.31-4.69L179.31 168H208z'/%3E%3C/g%3E%3C/svg%3E"); /* empty-state glyph (mask) */
+  --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M216 56v144a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16' opacity='.2'/%3E%3Cpath d='M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8'/%3E%3C/g%3E%3C/svg%3E"); /* compact Book Session on the tablet rail (mask) */
+  --icon-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M224 128a96 96 0 0 1-144.07 83.11l-37.39 12.47a8 8 0 0 1-10.12-10.12l12.47-37.39A96 96 0 1 1 224 128' opacity='.2'/%3E%3Cpath d='M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-4-1.08a7.9 7.9 0 0 0-2.53.42L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12'/%3E%3C/g%3E%3C/svg%3E"); /* empty chat glyph (mask) */
   --rail-width: var(--size-64); /* app sidebar collapsed to icons, 768-1199 */
   --shell-gap: 8px; /* app shell: inset of the sidebar card and content from the viewport, and gap between dashboard cards */
   --sidebar-w: 216px; /* app sidebar (dashboard-sidebar), full labels at every width ≥768 */
+  /* Block (dashboard card) component */
+  --block-pad-y: 24px;
+  --block-pad-x: 20px;
+  --block-radius: var(--radius-9xl);
+  --block-surface: var(--color-surface);
+  --block-divider: var(--color-border-muted);
+  --block-icon-gap: 6px;                /* icon to title in a block header */
+  --block-icon-size: 32px;
+  --block-icon-bg: var(--color-surface-block);   /* neutral chip, retint here */
+  --block-icon-fg: var(--color-text-secondary);
+  --block-header-pad-x: calc((var(--block-header-h) - var(--block-icon-size)) / 2); /* side inset = vertical inset around the icon chip (12px) */
+  --block-header-h: 56px;               /* one fixed header band in every block; divider on its bottom edge */
+  --block-title-weight: 500;            /* block titles stay 500 */
+  /* Dashboard rhythm: one 4/8 scale inside blocks (tight 4, related 8, row 12, group 16, section 24) */
+  --rhythm-tight: 4px;                  /* lines inside one item (title / sub / time) */
+  --rhythm-related: 8px;                /* label to its value, label to its bar, control to its list */
+  --rhythm-row: 12px;                   /* vertical padding of a divided list row (40px avatar → 64px pitch) */
+  --rhythm-group: 16px;                 /* stat tile padding; legend to plot */
+  --rhythm-section: 24px;               /* between groups in a block body (= --block-pad-y) */
+  --fab-clear: 48px;                    /* space kept under the last dashboard block so the 32px Help tab at the bottom edge never covers it */
+  --month-nav-top: var(--rhythm-group);  /* block divider → month nav row (16) */
+  --month-nav-list: var(--rhythm-row);   /* month nav row → first appointment (12) */
+  /* Stat group: one outlined row of stats split by 1px dividers (rows on phones) */
+  --stat-pad: 16px;                     /* even inset of every stat cell */
+  --stat-radius: var(--radius-3xl);     /* 12px: group corner, concentric inside the 24px block */
+  --stat-divider: var(--block-divider); /* outline and cell dividers */
+  --stat-chip: 24px;                    /* neutral icon chip before the label */
+  --stat-icon: 16px;
+  --stat-value-size: 28px;
+  --stat-value-lh: 32px;
+  --stat-value-color: var(--color-text-heading);
+  --stat-value-spendable: var(--color-brand-strong); /* credit only: money the user can spend now */
+  /* Data table: header row + divided rows on one shared column template */
+  --data-table-head-h: 32px;            /* header row band, 1px divider under it */
+  --data-table-row-h: 64px;             /* 40px avatar + 2 x 12px row inset */
+  --data-table-gap: 24px;               /* column gap (cell inline padding, so dividers run unbroken) */
+  --data-table-num-w: 80px;             /* numeric columns (rating, sessions) */
+  --data-table-cols: minmax(180px, 1.4fr) minmax(0, 2fr) var(--data-table-num-w) var(--data-table-num-w) auto;
+  --data-table-head-size: var(--text-5xs);   /* 12px small header labels */
+  --data-table-head-lh: 16px;
+  --data-table-head-tracking: .01em;
+  --data-table-head-color: var(--color-text-secondary);
+  --data-table-divider: var(--block-divider);
+  /* Subject list: plain icon + label items */
+  --subject-list-icon-gap: 4px;         /* icon to its label */
+  --subject-list-gap: 24px;             /* between subjects */
+  --subject-list-row-gap: 4px;          /* between wrapped lines */
   /* Form fields: one set of values for every input, select, textarea, checkbox and radio */
-  --field-border: #b8c2c4; /* cool grey on white, matches the ink scale */
+  --field-border: #c6ced0; /* cool grey on white, matches the ink scale (lightened 20% from #b8c2c4) */
   --field-border-hover: var(--ink-500);
   --field-height: var(--size-46); /* 48px: comfortable touch target */
   --field-height-sm: var(--size-41); /* 40px: filters inside app cards */
@@ -75,14 +127,60 @@
   --color-text-muted: var(--palette-neutral-400);
   --color-text-subtle: var(--ink-500);
   --color-black: var(--palette-neutral-1000);
-  --color-border: var(--palette-blue-100);
-  --color-border-muted: var(--palette-neutral-100);
-  --color-border-strong: var(--palette-neutral-250);
-  --color-border-cool: var(--palette-blue-100-b);
+  --color-border: color-mix(in srgb, var(--palette-blue-100) 80%, var(--palette-neutral-0)); /* lines 20% lighter */
+  --color-border-muted: color-mix(in srgb, var(--palette-neutral-100) 80%, var(--palette-neutral-0));
+  --color-border-strong: color-mix(in srgb, var(--palette-neutral-250) 80%, var(--palette-neutral-0));
+  --color-border-cool: color-mix(in srgb, var(--palette-blue-100-b) 80%, var(--palette-neutral-0));
   --color-overlay: var(--palette-neutral-1000-a30); /* modal backdrop */
   --color-link: var(--color-brand-strong);
   --color-success: var(--palette-green-700);
   --color-danger: var(--palette-red-450);
+  --color-success-soft: var(--palette-green-150);
+  --color-success-text: var(--palette-green-750-b);
+  --color-warning-soft: var(--palette-yellow-100);
+  --color-warning-text: var(--palette-yellow-800);
+  --color-rating: var(--palette-yellow-500-b);
+  /* Notification dot (sidebar bell): blinks red -> yellow with a pulsing glow */
+  --notif-dot-color: var(--color-danger);
+  --notif-dot-color-alt: var(--palette-yellow-500);
+  --notif-dot-ring: 0 0 0 var(--space-3) var(--palette-neutral-0); /* constant crisp white border */
+  --notif-dot-glow: 0 0 8px 2px var(--palette-yellow-500-a55);
+  --notif-dot-glow-off: 0 0 0 0 transparent;
+  --notif-dot-glow-soft: 0 0 6px 1px var(--palette-red-450-a35);
+  --notif-dot-blink-dur: var(--bell-ring-dur); /* synced with the bell shake */
+  --bell-ring-dur: 2s;
+  --color-chart-upcoming: color-mix(in srgb, var(--color-brand) 32%, var(--color-surface));
+  --color-brand-deep: var(--palette-teal-800-c);
+  --color-brand-deeper: var(--palette-teal-850);
+  --gradient-brand-card: linear-gradient(135deg, var(--color-brand-deep) 0%, var(--color-brand-deeper) 100%);
+  --color-on-brand: var(--color-on-dark);
+  --color-on-brand-muted: var(--palette-neutral-0-a80);
+  --color-on-brand-chip: var(--palette-neutral-0-a20); /* white glass badge on the brand/mesh card */
+  --color-on-brand-chip-line: var(--palette-neutral-0-a25);
+  --color-on-brand-rule: var(--palette-neutral-0-a15);
+  --card-next-radius: var(--radius-5xl);
+  --card-next-pad: var(--space-21);
+  --card-next-inner-radius: calc(var(--card-next-radius) - var(--card-next-pad) / 2);
+  --card-next-chip-w: var(--size-46);
+  --card-next-chip-h: 52px;
+  --avatar-radius: 30%;
+  --avatar-size-xs: var(--size-27);
+  --avatar-size-sm: var(--size-30);
+  --avatar-size-md: var(--size-35);
+  --avatar-size-lg: var(--size-41);
+  --avatar-size-xl: var(--size-46);
+  --appt-next-mesh: var(--mesh-trust-layers);
+  --appt-next-mesh-base: var(--mesh-trust-base);
+  --appt-next-mesh-blur: 24px; /* trust blur scaled down so the glows stay visible on a ~165-300px card */
+  --appt-next-mesh-opacity: var(--mesh-trust-opacity);
+  --appt-next-scrim: radial-gradient(80% 85% at 45% 60%, color-mix(in srgb, var(--color-stat-deep) 40%, transparent), transparent); /* deep-teal veil under the text column, corners keep their glow */
+  --appt-next-mesh-dur: 7s;
+  --appt-next-shimmer-dur: 4.5s;
+  --appt-next-sheen: var(--palette-neutral-0-a15);
+  --color-on-brand-soft: var(--palette-neutral-0-a88);
+  --appt-next-badge-bg: var(--color-on-brand-chip);
+  --appt-next-badge-line: var(--color-on-brand-chip-line);
+  --appt-next-badge-backdrop: blur(8px) brightness(0.6); /* dims the glow behind the glass so white text stays >=4.5:1 */
   --color-neutral: var(--palette-neutral-550-b);
   --color-ink: var(--palette-neutral-850-b);
 
@@ -158,6 +256,8 @@
   --palette-neutral-300: #adb5bd;
   --palette-yellow-100: #fff3cd;
   --palette-neutral-0-a15: rgba(255, 255, 255, 0.15);
+  --palette-neutral-0-a20: rgba(255, 255, 255, 0.2);
+  --palette-neutral-0-a25: rgba(255, 255, 255, 0.25);
   --palette-neutral-1000-a18: rgba(0, 0, 0, 0.175);
   --palette-blue-250: #86b7fe;
   --palette-neutral-1000-a13: rgba(0, 0, 0, 0.125);
@@ -190,6 +290,8 @@
   --palette-green-300: #8fdf82;
   --palette-teal-150-a30: rgba(188, 232, 241, 0.3);
   --palette-yellow-400-a15: rgba(255, 220, 40, 0.15);
+  --palette-yellow-500-a55: rgba(255, 193, 7, 0.55);
+  --palette-red-450-a35: rgba(220, 53, 69, 0.35);
   --palette-indigo-500: #6610f2;
   --palette-indigo-500-b: #6f42c1;
   --palette-orange-450: #fd7e14;
@@ -317,8 +419,8 @@
   --palette-teal-850: #005962;
   --control-h: var(--size-46);            /* 48px: default buttons and fields */
   --control-h-sm: var(--size-41);         /* 40px: compact (toolbars, filters, chips, footer) */
-  --control-pad-x: var(--space-29);
-  --control-pad-x-sm: var(--space-21);
+  --control-pad-x: var(--btn-pad-x-lg);  /* buttons take their side padding from the Button component */
+  --control-pad-x-sm: var(--btn-pad-x-md);
   --control-font: var(--text-base);
   --control-font-sm: var(--text-3xs);
   --control-radius: var(--radius-21xl);   /* buttons are pills */
@@ -336,6 +438,68 @@
   --btn-disabled-bg: var(--palette-neutral-100-b);
   --btn-disabled-fg: var(--palette-neutral-400);
   --control-focus: 0 0 0 var(--space-6) var(--color-brand-tint);
+  /* Button component (.vbtn): three heights, generous side padding (~0.65 x height), pill */
+  --btn-h-sm: var(--size-35);             /* 32px: in-row actions (list rows, cards) */
+  --btn-h-md: var(--size-41);             /* 40px: compact (toolbars, sidebar, footer) */
+  --btn-h-lg: var(--size-46);             /* 48px: page and form actions */
+  --btn-pad-x-sm: var(--space-25);        /* 20px */
+  --btn-pad-x-md: var(--space-31);        /* 28px */
+  --btn-pad-x-lg: var(--space-34);        /* 32px */
+  --btn-gap: var(--space-12);             /* 8px icon to label */
+  --btn-icon: var(--size-25);             /* 18px */
+  --btn-radius: var(--radius-21xl);       /* pill */
+  --btn-font-size-sm: var(--text-4xs);    /* 13px */
+  --btn-font-size-md: var(--text-3xs);    /* 14px */
+  --btn-font-size-lg: var(--text-base);   /* 16px */
+  --btn-font-size: var(--btn-font-size-md);
+  --btn-weight: var(--weight-medium);     /* 500, never heavier */
+  --btn-focus: var(--control-focus);
+  --btn-ghost-fg: var(--color-text-heading);   /* ghost: text button, no box, zero side padding */
+  --btn-ghost-fg-hover: var(--color-brand-strong);
+  --btn-ghost-fg-active: var(--color-brand-deep);
+  --btn-on-dark-bg: var(--color-surface);
+  --btn-on-dark-fg: var(--color-brand-deep);
+  --btn-on-dark-bg-hover: var(--color-brand-soft);
+  --btn-on-dark-fg-hover: var(--color-brand-deeper);
+  --btn-on-dark-focus: 0 0 0 var(--space-3) var(--color-on-brand-muted);
+  /* Pill component (.pill): text-only status, tag and filter chips; three heights, symmetric side padding */
+  --pill-h-sm: var(--size-30);            /* 24px: statuses, tags in rows */
+  --pill-h-md: var(--size-35);            /* 32px: subject tags, quick picks */
+  --pill-h-lg: var(--size-41);            /* 40px: filter / subject chips, hero chips */
+  --pill-pad-x-sm: var(--space-14);       /* 10px */
+  --pill-pad-x-md: var(--space-19);       /* 14px */
+  --pill-pad-x-lg: var(--space-21);       /* 16px */
+  --pill-font-sm: var(--text-5xs);        /* 12px */
+  --pill-font-md: var(--text-3xs);        /* 14px */
+  --pill-font-lg: var(--text-3xs);        /* 14px */
+  --pill-weight: var(--weight-medium);    /* 500, never heavier */
+  --pill-radius: var(--radius-21xl);      /* 999px */
+  --pill-border: var(--line-width);
+  --pill-neutral-bg: var(--color-surface-block);
+  --pill-neutral-fg: var(--color-text-secondary);
+  --pill-brand-bg: var(--color-brand-soft);
+  --pill-brand-fg: var(--color-brand-strong);
+  --pill-success-bg: var(--color-success-soft);
+  --pill-success-fg: var(--color-success-text);
+  --pill-warning-bg: var(--color-warning-soft);
+  --pill-warning-fg: var(--color-warning-text);
+  --pill-outline-bg: var(--color-surface);
+  --pill-outline-border: var(--color-border-muted);
+  --pill-outline-fg: var(--color-text-heading);
+  --pill-on-dark-bg: var(--appt-next-badge-bg);
+  --pill-on-dark-fg: var(--color-on-brand);
+  --pill-hover-fg: var(--color-brand);    /* interactive hover; a category modifier (.ss-cat--N) swaps in --cat-fg */
+  --pill-pressed-bg: var(--color-brand-mist);
+  --pill-selected-bg: var(--color-brand);
+  --pill-selected-fg: var(--color-on-brand);
+  --pill-focus-ring: var(--border-width-3) solid var(--color-brand);
+  --pill-focus-offset: var(--space-3);
+  /* Help tab: fixed to the viewport bottom edge */
+  --help-tab-radius: var(--radius-5xl);   /* 16px: top corners of the tab */
+  --help-tab-tail: var(--size-19);        /* 12px: concave flares where the tab meets the bottom edge */
+  --help-tab-right: var(--space-21);      /* 16px: >= tail, so the right flare stays inside the viewport */
+  --help-tab-icon: var(--size-23);        /* 16px */
+  --help-tab-bottom-nav: var(--size-58);  /* phones: sits on top of the dashboard bottom tab bar (70px) */
   --segmented-track: var(--palette-neutral-100-b); /* iOS-style segmented control: shared grey track */
   --segmented-thumb: var(--color-surface);
   --segmented-thumb-shadow: 0 var(--size-1) var(--size-4) var(--palette-neutral-1000-a13),0 0 0 var(--size-1) var(--palette-neutral-1000-a4);
@@ -499,8 +663,10 @@
   --radius-20xl: 50rem;
   --radius-21xl: 999px;
 
-  /* Border widths */
-  --border-width-1: 1px;
+  /* Border widths. Every line (border, divider, rule, underline, gridline) is 1px:
+     use --line-width. The wider steps are only for focus rings and CSS-triangle shapes. */
+  --line-width: 1px;
+  --border-width-1: var(--line-width);
   --border-width-2: 1.5px;
   --border-width-3: 2px;
   --border-width-4: 3px;
@@ -726,3 +892,7 @@
 :root{--color-scrollbar: var(--palette-neutral-200);--color-scrollbar-hover: var(--palette-neutral-300)}
 /* Floating header pill: deep, airy shadow once the page is scrolled */
 :root{--palette-ink-950-a8: rgba(16, 26, 28, 0.08);--palette-ink-950-a4: rgba(16, 26, 28, 0.04);--shadow-header-float: 0 var(--space-21) var(--space-43) var(--palette-ink-950-a8), 0 var(--space-6) var(--space-17) var(--palette-ink-950-a4)}
+
+/* Dashboard type weights: resolved at :root so any shell-level weight remap cannot move them.
+   Dashboard shell ceiling is 500: strong = titles, active nav, stat numbers, month label, buttons; text = everything else. */
+:root{--dash-weight-strong:var(--weight-medium);--dash-weight-text:var(--weight-regular)}
