@@ -157,7 +157,7 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .login-card .otp-input.ds-focus{border-color:var(--color-brand);box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
 .dashboard-sidebar .side-link.ds-hover{border-radius:var(--radius-21xl);background:var(--color-brand-wash)}
 @media (min-width:768px) and (max-width:1199.98px){.dashboard-sidebar .side-link.ds-hover{justify-content:center;width:100%;padding:var(--space-13)}}
-.resend-text-color.ds-hover{color:var(--color-brand)!important;font-weight:var(--weight-semibold)}
+.resend-text-color.ds-hover{color:var(--color-brand)!important;font-weight:var(--weight-regular)}
 :is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input).ds-hover:not(.ds-focus):not(:disabled){border-color:var(--field-border-hover)}
 :is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input):is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input).ds-focus{border-color:var(--color-brand);box-shadow:var(--field-ring);background-color:var(--field-bg);outline:0}
 .position-relative>.eye-icon-confirm.ds-hover{background:var(--color-surface-muted)}

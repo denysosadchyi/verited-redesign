@@ -36,7 +36,7 @@ def up():
     try: socket.create_connection(('127.0.0.1', 8786), 1).close(); return True
     except OSError: return False
 if not up():
-    subprocess.Popen(['python3', 'dev-server.py'], cwd=R, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    subprocess.Popen(['python3', 'dev-server.py'], cwd=os.path.dirname(R), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     for _ in range(20):
         if up(): break
         time.sleep(.25)

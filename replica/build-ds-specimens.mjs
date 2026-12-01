@@ -117,6 +117,7 @@ const report=await ds.evaluate(results=>{
   });
   return {rep,html:'<!doctype html>\n'+document.documentElement.outerHTML};
 },results);
-fs.writeFileSync(ROOT+'design-system.html',report.html);
+// write only when something changed: every write live-reloads open pages and aborts a click in progress
+if(fs.readFileSync(ROOT+'design-system.html','utf8')!==report.html)fs.writeFileSync(ROOT+'design-system.html',report.html);
 console.log([...new Set(report.rep)].join('\n'));
 await b.close();
