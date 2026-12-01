@@ -77,7 +77,7 @@
   --color-border-strong: var(--palette-neutral-250);
   --color-border-cool: var(--palette-blue-100-b);
   --color-overlay: var(--palette-neutral-1000-a30); /* modal backdrop */
-  --color-link: var(--palette-blue-500);
+  --color-link: var(--color-brand-strong);
   --color-success: var(--palette-green-700);
   --color-danger: var(--palette-red-450);
   --color-neutral: var(--palette-neutral-550-b);
@@ -309,6 +309,30 @@
   --palette-sky-500-b: #007bff;
 
   /* Font families */
+  /* Controls: exactly two heights for every button and field */
+  --palette-teal-800-c: #006b76;
+  --palette-teal-850: #005962;
+  --control-h: var(--size-46);            /* 48px: default buttons and fields */
+  --control-h-sm: var(--size-41);         /* 40px: compact (toolbars, filters, chips, footer) */
+  --control-pad-x: var(--space-29);
+  --control-pad-x-sm: var(--space-21);
+  --control-font: var(--text-base);
+  --control-font-sm: var(--text-3xs);
+  --control-radius: var(--radius-21xl);   /* buttons are pills */
+  --field-radius-ctl: var(--radius-3xl);  /* fields are 12px */
+  --btn-primary-bg: var(--color-brand-strong);
+  --btn-primary-bg-hover: var(--palette-teal-800-c);
+  --btn-primary-bg-active: var(--palette-teal-850);
+  --btn-primary-fg: var(--color-surface);
+  --btn-secondary-bg: var(--color-surface);
+  --btn-secondary-bg-hover: var(--color-surface-muted);
+  --btn-secondary-bg-active: var(--palette-neutral-100-b);
+  --btn-secondary-border: var(--field-border);
+  --btn-secondary-border-hover: var(--field-border-hover);
+  --btn-secondary-fg: var(--color-text-heading);
+  --btn-disabled-bg: var(--palette-neutral-100-b);
+  --btn-disabled-fg: var(--palette-neutral-400);
+  --control-focus: 0 0 0 var(--space-6) var(--color-brand-tint);
   --segmented-track: var(--palette-neutral-100-b); /* iOS-style segmented control: shared grey track */
   --segmented-thumb: var(--color-surface);
   --segmented-thumb-shadow: 0 var(--size-1) var(--size-4) var(--palette-neutral-1000-a13),0 0 0 var(--size-1) var(--palette-neutral-1000-a4);

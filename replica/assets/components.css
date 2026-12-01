@@ -3108,3 +3108,40 @@ div:has(>.auth-tab){display:flex;gap:0!important;width:100%;padding:var(--space-
 .react-tel-input .special-label{display:none!important}
 /* spacing: the phone field gets the same rhythm as the other fields before the primary action */
 .login-card .form-section .mb-3:has(.react-tel-input)+.login-btn{margin-top:var(--space-29)!important}
+
+/* ==== Control system: one button family, one field family, two heights (48 / 40) ==== */
+/* every button: shape, type, motion */
+:is(.login-btn,.btn-send-form,.btn-confirm,.btn-request,.make-payment-btn,.btn-thomas,.btn-join,.btn-join-table,.ss-mobile-bar__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button,.btn-social-login,.ss-match-btn,.gcal-banner-btn,.site-footer__btn,.tutor-back-btn,.calendar-nav-btn,.cal-nav-btn,.dropdown-toggle.btn-success,.custom-tutor.nav-link):is(*){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-12);height:var(--control-h)!important;min-height:0!important;padding:0 var(--control-pad-x)!important;border-radius:var(--control-radius)!important;font-family:var(--font-body);font-size:var(--control-font)!important;font-weight:var(--weight-medium)!important;line-height:1;letter-spacing:normal;white-space:nowrap;text-decoration:none;box-shadow:none;cursor:pointer;transition:background-color var(--duration-5),border-color var(--duration-5),color var(--duration-5),box-shadow var(--duration-5),transform var(--duration-5)}
+/* compact size */
+:is(.gcal-banner-btn,.site-footer__btn,.tutor-back-btn,.calendar-nav-btn,.cal-nav-btn,.dropdown-toggle.btn-success,.custom-tutor.nav-link,.btn-join,.ss-mobile-bar__btn):is(*){height:var(--control-h-sm)!important;padding:0 var(--control-pad-x-sm)!important;font-size:var(--control-font-sm)!important}
+:is(.calendar-nav-btn,.cal-nav-btn):is(*){width:var(--control-h-sm);padding:0!important}
+/* primary */
+:is(.login-btn,.btn-send-form,.btn-confirm,.btn-request,.make-payment-btn,.btn-thomas:not(.thomas-bg),.btn-join,.btn-join-table,.ss-mobile-bar__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button,.gcal-banner-btn,.site-footer__btn):is(*){border:0!important;background:var(--btn-primary-bg)!important;color:var(--btn-primary-fg)!important}
+:is(.login-btn,.btn-send-form,.btn-confirm,.btn-request,.make-payment-btn,.btn-thomas:not(.thomas-bg),.btn-join,.btn-join-table,.ss-mobile-bar__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button,.gcal-banner-btn,.site-footer__btn):is(*):hover:not(:disabled,.is-disabled){background:var(--btn-primary-bg-hover)!important}
+:is(.login-btn,.btn-send-form,.btn-confirm,.btn-request,.make-payment-btn,.btn-thomas:not(.thomas-bg),.btn-join,.btn-join-table,.ss-mobile-bar__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button,.gcal-banner-btn,.site-footer__btn):is(*):active:not(:disabled,.is-disabled){background:var(--btn-primary-bg-active)!important;transform:scale(.98)}
+/* secondary */
+:is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.cal-nav-btn,.dropdown-toggle.btn-success,.custom-tutor.nav-link):is(*){border:var(--border-width-1) solid var(--btn-secondary-border)!important;background:var(--btn-secondary-bg)!important;color:var(--btn-secondary-fg)!important}
+:is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.cal-nav-btn,.dropdown-toggle.btn-success,.custom-tutor.nav-link):is(*):hover:not(:disabled,.is-disabled){border-color:var(--btn-secondary-border-hover)!important;background:var(--btn-secondary-bg-hover)!important}
+:is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.cal-nav-btn,.dropdown-toggle.btn-success,.custom-tutor.nav-link):is(*):active:not(:disabled,.is-disabled){background:var(--btn-secondary-bg-active)!important;transform:scale(.98)}
+/* shared focus + disabled */
+:is(.login-btn,.btn-send-form,.btn-confirm,.btn-request,.make-payment-btn,.btn-thomas,.btn-join,.btn-join-table,.ss-mobile-bar__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button,.btn-social-login,.ss-match-btn,.gcal-banner-btn,.site-footer__btn,.tutor-back-btn,.calendar-nav-btn,.cal-nav-btn,.dropdown-toggle.btn-success,.custom-tutor.nav-link):is(*):focus-visible{outline:0;box-shadow:var(--control-focus)!important}
+:is(.login-btn,.btn-send-form,.btn-confirm,.btn-request,.make-payment-btn,.btn-thomas,.btn-join,.btn-join-table,.btn-social-login,.ss-match-btn,.gcal-banner-btn,.site-footer__btn,.tutor-back-btn):is(*):is(:disabled,.is-disabled){border-color:transparent!important;background:var(--btn-disabled-bg)!important;color:var(--btn-disabled-fg)!important;opacity:1!important;cursor:not-allowed;transform:none}
+/* chips use the compact height */
+:is(.ss-cat-chip,.subject-pill):is(*){height:var(--control-h-sm)!important;min-height:0!important}
+
+/* fields: default 48, compact 40; one border, one radius, one focus ring */
+:is(.login-input,.profile-input,.react-tel-input .tel-field,.react-international-phone-input-container):is(*){box-sizing:border-box;height:var(--control-h)!important;border-radius:var(--field-radius-ctl)!important;font-size:var(--control-font)!important}
+:is(.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*){box-sizing:border-box;height:var(--control-h-sm)!important;border-radius:var(--field-radius-ctl)!important;font-size:var(--control-font-sm)!important}
+textarea.profile-input.profile-input{height:auto!important}
+:is(.login-input,.profile-input,.react-tel-input .tel-field,.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*):not(:focus){border:var(--border-width-1) solid var(--field-border)!important}
+:is(.login-input,.profile-input,.react-tel-input .tel-field,.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*):hover:not(:focus):not(:disabled){border-color:var(--field-border-hover)!important}
+:is(.login-input,.profile-input,.react-tel-input .tel-field,.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*):focus{border:var(--border-width-1) solid var(--color-brand)!important;box-shadow:var(--control-focus)!important;outline:0}
+.react-tel-input .flag-dropdown.flag-dropdown{border-radius:var(--field-radius-ctl) 0 0 var(--field-radius-ctl)}
+.react-tel-input .flag-dropdown.flag-dropdown::after{top:var(--space-12);bottom:var(--space-12)}
+/* links: one colour, the brand teal; never blue */
+a.link-legal.link-legal,.consent-label a,a.register-text-color,a.resend-text-color,.visible-range a{color:var(--color-link)!important}
+:is(a.link-legal,.consent-label a,a.register-text-color,a.resend-text-color,.visible-range a):hover{color:var(--btn-primary-bg-hover)!important}
+/* segmented control fits the compact height: 40px track */
+div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
+.auth-tab.auth-tab.auth-tab{height:100%;padding-block:0}
+.cal-nav-arrow.cal-nav-arrow{width:var(--control-h-sm);height:var(--control-h-sm)}
