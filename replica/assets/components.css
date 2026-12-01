@@ -3570,7 +3570,7 @@ img.avatar{display:block}
 /* subjects: plain icon + label items, 4px icon gap, 24px between subjects, 4px between wrapped lines; no pills */
 .subject-list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--subject-list-row-gap) var(--subject-list-gap);margin:0;padding:0;list-style:none}
 .subject-list__item{display:inline-flex;align-items:center;gap:var(--subject-list-icon-gap);color:var(--color-text-heading);white-space:nowrap}
-.subject-list__icon{display:block;flex:none;width:var(--size-23);height:var(--size-23);margin:0;color:var(--color-brand)}
+.subject-list__icon{display:block;flex:none;width:var(--size-23);height:var(--size-23);margin:0;color:var(--cat-fg,var(--color-brand))}  /* .ss-cat--N on the item sets --cat-fg; the duotone layer keeps its .2 opacity */
 .data-table__cell--sub{color:var(--color-text-secondary);font-size:var(--text-3xs);white-space:normal}
 .data-table__cell--num{font-variant-numeric:normal}
 .data-table__cell--action{justify-content:flex-end}
