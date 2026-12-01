@@ -84,6 +84,7 @@
   --rhythm-section: 24px;               /* between groups in a block body (= --block-pad-y) */
   --fab-clear: calc(var(--help-fab-gap) + var(--help-fab-size) + var(--rhythm-group)); /* 80px kept under the last block so it scrolls clear of the floating Help button (16 gap + 48 + 16 air) */
   --dash-gutter-phone: 4px;             /* ≤767: dashboard content inset from the screen edges and under the app bar */
+  --block-gap: var(--shell-gap);        /* ≥768: gap between dashboard blocks, side by side and stacked (8) */
   --block-gap-phone: 4px;               /* ≤767: gap between stacked dashboard blocks */
   --month-nav-top: var(--rhythm-group);  /* block divider → month nav row (16) */
   --month-nav-list: var(--rhythm-row);   /* month nav row → first appointment (12) */
@@ -539,7 +540,10 @@
   --bottom-nav-icon: var(--size-30);      /* 24px */
   --bottom-nav-gap: var(--space-3);       /* 2px icon to label */
   --bottom-nav-max-w: 720px;              /* tablets: the tab group is centred and capped at this width */
-  --bottom-nav-label: var(--text-6xs);    /* 11px, one line, ellipsis */
+  --acct-menu-w: 256px;                   /* tablet avatar menu width */
+  --bottom-nav-label-size: 10px;          /* tab label, phone and tablet bar */
+  --bottom-nav-label-lh: 12px;
+  --bottom-nav-label: var(--bottom-nav-label-size); /* one line, no ellipsis */
   /* Content clearance on phones: the scroll area ends at the tab bar, the Help button floats 16px above it,
      so the same --fab-clear (80px) keeps the last block clear of it */
   --dash-clear-mobile: var(--fab-clear);

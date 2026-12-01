@@ -3140,19 +3140,28 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .activity-section>.row:first-child .dropdown{margin:0!important}
 /* long header-right text wraps inside the inset, never runs to the edge */
 :is(.block__subtitle,.scholar-rewards-subtitle):is(*){overflow-wrap:anywhere}
-/* phones: dashboard blocks run 4px from the screen edges and stack 4px apart (inner --block-pad-x-phone 16 unchanged) */
+/* dashboard columns: one flex-column gap is the only spacing between stacked blocks (--block-gap: 8, 4 on phone); block margins are zeroed */
+@media (max-width:767px){:root{--block-gap:var(--block-gap-phone)}}
+.main-all-wraper .dashboard-main.dashboard-main,.main-all-wraper .dashboard-main>div:not([class]){display:flex;flex-direction:column;gap:var(--block-gap)}
+.main-all-wraper .dashboard-main>*,.main-all-wraper .dashboard-main>div:not([class])>*{margin-top:0!important;margin-bottom:0!important}
+.main-all-wraper.main-all-wraper .dashboard-main.dashboard-main :is(.table-section,.scholar-rewards-panel):is(*):is(*){margin-top:0!important;margin-bottom:0!important}
+/* the appointment bar is a sibling column: beside the blocks at >=1200, under them below */
+@media (min-width:1200px){
+  .main-all-wraper .dashboard-main.dashboard-main{padding-right:var(--block-gap)!important}
+  .main-all-wraper .dashboard-main+.appointment-bar.appointment-bar.appointment-bar{margin-top:0!important}
+}
+@media (max-width:1199.98px){
+  .main-all-wraper .dashboard-main.dashboard-main{padding-right:0!important}
+  .main-all-wraper .dashboard-main+.appointment-bar.appointment-bar.appointment-bar{margin-top:var(--block-gap)!important;margin-bottom:0!important}
+}
+/* phones: blocks run 4px from the screen edges and under the app bar (inner --block-pad-x-phone 16 unchanged) */
 @media (max-width:767px){
   .header-container+.main-all-wraper.main-all-wraper.main-all-wraper:has(.dashboard-main){padding-top:var(--dash-gutter-phone)!important;padding-left:var(--dash-gutter-phone)!important;padding-right:var(--dash-gutter-phone)!important}
-  .main-all-wraper>section:has(>.dashboard-main),.main-all-wraper .dashboard-main.dashboard-main,.main-all-wraper .dashboard-main>div{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
-  .main-all-wraper .dashboard-main>div{margin-top:0!important;margin-bottom:0!important}
-  /* canvas: the same grey as desktop shows in the 4px gutters and gaps; nothing between main and the blocks paints */
+  .main-all-wraper>section:has(>.dashboard-main),.main-all-wraper .dashboard-main.dashboard-main,.main-all-wraper .dashboard-main>div:not([class]){margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+  /* canvas: the same grey as desktop shows in the 4px gutters and gaps; only the wrappers go transparent, cards keep their surface */
   .header-container+.main-all-wraper.main-all-wraper.main-all-wraper:has(.dashboard-main){background:var(--color-surface-block)!important;scrollbar-width:none}
   .header-container+.main-all-wraper:has(.dashboard-main)::-webkit-scrollbar{display:none;width:0;height:0}
-  .main-all-wraper>section:has(>.dashboard-main),.main-all-wraper .dashboard-main.dashboard-main,.main-all-wraper .dashboard-main>div{background:transparent!important;box-shadow:none!important}
-  .main-all-wraper .dashboard-main>div+div,.main-all-wraper .dashboard-main>div+.scholar-rewards-panel{margin-top:var(--block-gap-phone)!important}
-  .main-all-wraper .dashboard-main :is(.table-section,.scholar-rewards-panel):is(*):is(*){margin-top:0!important}
-  .main-all-wraper .dashboard-main>.scholar-rewards-panel.scholar-rewards-panel{margin-top:var(--block-gap-phone)!important}
-  .main-all-wraper .dashboard-main+.appointment-bar.appointment-bar.appointment-bar{margin-top:var(--block-gap-phone)!important;margin-bottom:0!important}
+  .main-all-wraper>section:has(>.dashboard-main),.main-all-wraper .dashboard-main.dashboard-main,.main-all-wraper .dashboard-main>div:not([class]){background:transparent!important;box-shadow:none!important}
 }
 .appointment-bar--hug>.class-section.class-section.class-section{max-height:none;overflow:visible!important}
 
@@ -3424,11 +3433,13 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .scholar-rewards-header>div:first-child{display:contents}
 :is(.block__subtitle,.scholar-rewards-subtitle):is(*){order:2;margin:0 0 0 auto!important;color:var(--color-text-secondary)!important;font-size:var(--text-3xs)!important;line-height:1.3;text-align:right;min-width:0;white-space:normal}
 .block__actions{display:flex;align-items:center;gap:var(--space-12);margin-left:auto}
-/* phone: the header meta (subtitle) drops to its own line under the title, left-aligned with the title text, one line */
+/* Variant .block__header--stack-phone: on phones (≤767) only, the header meta (subtitle) drops to its own line under the title,
+   left-aligned with the title text (past the icon), muted, one line, not clipped; tablet and desktop keep it on the right.
+   Repeated class = specificity above the shared header rule's :is() list (incl. its #block-header-wins guard). */
 @media (max-width:767px){
-  :is(.block__header,.scholar-rewards-header):has(:is(.block__subtitle,.scholar-rewards-subtitle)):not(#block-header-wins){flex-wrap:wrap;align-content:center;row-gap:var(--space-3);height:auto!important;padding-top:calc((var(--block-header-h) - var(--block-icon-size)) / 2)!important;padding-bottom:calc((var(--block-header-h) - var(--block-icon-size)) / 2)!important}
-  :is(.block__header,.scholar-rewards-header) :is(.block__subtitle,.scholar-rewards-subtitle):is(*):not(#block-header-wins){flex:0 0 100%;max-width:100%;margin:0!important;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
-  :is(.block__header,.scholar-rewards-header):has(:is(.block__title,.scholar-rewards-title)>.block__icon) :is(.block__subtitle,.scholar-rewards-subtitle):is(*):not(#block-header-wins){margin-left:calc(var(--block-icon-size) + var(--block-icon-gap))!important;max-width:calc(100% - var(--block-icon-size) - var(--block-icon-gap))}
+  .block__header--stack-phone.block__header--stack-phone.block__header--stack-phone.block__header--stack-phone:not(#block-header-wins){flex-wrap:wrap;align-content:center;justify-content:flex-start;row-gap:var(--space-3);height:auto!important;padding-top:calc((var(--block-header-h) - var(--block-icon-size)) / 2)!important;padding-bottom:calc((var(--block-header-h) - var(--block-icon-size)) / 2)!important}
+  .block__header--stack-phone.block__header--stack-phone :is(.block__subtitle,.scholar-rewards-subtitle):is(*):is(*):not(#block-header-wins){order:2;flex:0 0 100%;max-width:none;margin:0!important;text-align:left;white-space:nowrap;overflow:visible;overflow-wrap:normal}
+  .block__header--stack-phone.block__header--stack-phone:has(:is(.block__title,.scholar-rewards-title)>.block__icon) :is(.block__subtitle,.scholar-rewards-subtitle):is(*):is(*):not(#block-header-wins){flex-basis:calc(100% - var(--block-icon-size) - var(--block-icon-gap));margin-left:calc(var(--block-icon-size) + var(--block-icon-gap))!important}
 }
 .block__header .btn:not(.select-inline){height:var(--control-h-sm)!important}
 .block--plain>.block__header{height:auto!important;min-height:0;margin-bottom:var(--space-21)!important}
@@ -3855,10 +3866,12 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
   .dashboard-sidebar .sb-tab .small-position.small-position{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center!important;flex:none;width:auto;max-width:100%;height:var(--bottom-nav-icon);margin:0!important;padding:0;border-radius:0;background:transparent!important;box-shadow:none!important}
   .dashboard-sidebar .sb-tab .link-icon.link-icon{display:flex;align-items:center;justify-content:center;margin:0!important;font-size:var(--bottom-nav-icon)!important;line-height:1;color:var(--color-text-secondary)!important}
   .dashboard-sidebar .sb-tab .link-icon :is(svg,iconify-icon){display:flex;flex:none;width:var(--bottom-nav-icon);height:var(--bottom-nav-icon)}
-  .dashboard-sidebar .sb-tab .link-text.link-text{display:block;max-width:100%;overflow:visible;color:var(--color-text-secondary)!important;font-size:var(--bottom-nav-label)!important;font-weight:var(--weight-regular)!important;line-height:1.2;letter-spacing:normal;text-align:center;white-space:nowrap;text-overflow:clip}
+  /* tab icons are outline only: the duotone tint layer (filled bubble on Messages) is dropped so every tab has the same stroke weight */
+  .dashboard-sidebar .sb-tab .link-icon svg [opacity]{display:none}
+  .dashboard-sidebar .sb-tab .link-text.link-text{display:block;max-width:100%;overflow:visible;color:var(--color-text-secondary)!important;font-size:var(--bottom-nav-label)!important;font-weight:var(--weight-regular)!important;line-height:var(--bottom-nav-label-lh);letter-spacing:normal;text-align:center;white-space:nowrap;text-overflow:clip}
   /* short tab labels (Bookings, Book): full sidebar copy stays in the DOM and in aria-label/title */
   .dashboard-sidebar .sb-tab .link-text.link-text[data-short]{font-size:0!important}
-  .dashboard-sidebar .sb-tab .link-text[data-short]::after{content:attr(data-short);font-size:var(--bottom-nav-label)}
+  .dashboard-sidebar .sb-tab .link-text[data-short]::after{content:attr(data-short);font-size:var(--bottom-nav-label);line-height:var(--bottom-nav-label-lh)}
   .dashboard-sidebar .sb-tab :is(.side-link.active-link,.sb-more.is-current,.sb-more[aria-expanded="true"]) :is(.link-icon,.link-text).link-icon,
   .dashboard-sidebar .sb-tab :is(.side-link.active-link,.sb-more.is-current,.sb-more[aria-expanded="true"]) .link-text.link-text{color:var(--color-brand-strong)!important}
   .dashboard-sidebar .sb-tab .side-link.active-link .link-text.link-text{font-weight:var(--weight-medium)!important}
@@ -3870,9 +3883,17 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
 @media (max-width:767px){
   .dashboard-sidebar .small-screen-links>li.sb-tab.sb-tab--wide{display:none!important}
 }
-/* desktop: the sidebar lists everything itself, no More tab */
-@media (min-width:1200px){
+/* tablet and desktop: no More tab (tablets show every item in the bar, the account items sit in the avatar menu; desktop has the sidebar) */
+@media (min-width:768px){
   .dashboard-sidebar .small-screen-links>li.sb-tab--more{display:none!important}
+}
+/* Tablet account menu (.sb-acct, built in components.js): popover under the app-bar avatar, right-aligned, --acct-menu-w wide,
+   white, --radius-xl corners, --sheet-shadow; the profile row + the items the tab bar does not show (sheet item styles) */
+.sb-acct{display:none}
+@media (min-width:768px) and (max-width:1199px){
+  .header-container.has-sb-profile{position:relative;z-index:var(--layer-6)}
+  .sb-acct:not([hidden]){box-sizing:border-box;position:absolute;top:calc(100% + var(--space-6));right:0;z-index:var(--layer-12);display:block;width:var(--acct-menu-w);padding:var(--space-12);border-radius:var(--radius-xl);background:var(--color-surface);box-shadow:var(--sheet-shadow);font-family:var(--font-body)}
+  .sb-acct .sb-sheet__profile{padding:var(--space-6) var(--space-17) var(--space-14)}
 }
 
 /* ==========================================================================

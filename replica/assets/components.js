@@ -145,6 +145,31 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
       if(e.key==='Tab'){var f=focusables();if(!f.length)return;var first=f[0],last=f[f.length-1];
         if(e.shiftKey&&(document.activeElement===first||document.activeElement===panel)){e.preventDefault();last.focus();}
         else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+    /* Tablet (768-1199) account menu: no More tab there, so the app-bar avatar opens a popover under itself (right-aligned)
+       with the profile row + the sidebar items the tab bar does not show (Account Settings). Closes on outside click, Esc, item tap. */
+    if(dd){
+      var tab=window.matchMedia('(min-width:768px) and (max-width:1199px)');
+      var acct=document.createElement('div');acct.className='sb-acct';acct.id='sb-acct';acct.hidden=true;
+      var apr=panel.querySelector('.sb-sheet__profile');if(apr)acct.appendChild(apr.cloneNode(true));
+      var al=document.createElement('ul');al.className='sb-sheet__list';
+      items.forEach(function(it){if(PRIMARY.indexOf(it.label)>-1||WIDE.indexOf(it.label)>-1)return;
+        var l=document.createElement('li'),a=document.createElement('a');a.className='sb-sheet__item'+(it.active?' is-active':'');a.href=it.href;
+        if(it.active)a.setAttribute('aria-current','page');
+        var ic=document.createElement('span');ic.className='sb-sheet__icon';if(it.svg)ic.appendChild(it.svg.cloneNode(true));
+        var lb=document.createElement('span');lb.className='sb-sheet__label';lb.textContent=it.label;
+        a.appendChild(ic);a.appendChild(lb);l.appendChild(a);al.appendChild(l);});
+      acct.appendChild(al);dd.parentNode.appendChild(acct);
+      var acctOpen=function(v,restore){acct.hidden=!v;dd.setAttribute('aria-expanded',v?'true':'false');if(!v&&restore&&dd.focus)dd.focus();};
+      var acctAria=function(){if(tab.matches){dd.setAttribute('aria-haspopup','true');dd.setAttribute('aria-controls','sb-acct');dd.setAttribute('aria-expanded','false');}
+        else{acctOpen(false);if(dd.getAttribute('href')){dd.removeAttribute('aria-haspopup');dd.removeAttribute('aria-controls');}else{dd.setAttribute('aria-haspopup','dialog');dd.setAttribute('aria-controls','sb-sheet');}}};
+      acctAria();
+      dd.addEventListener('click',function(e){if(!tab.matches)return;e.preventDefault();e.stopImmediatePropagation();acctOpen(acct.hidden);},true);
+      if(!dd.getAttribute('href')){dd.setAttribute('role','button');dd.tabIndex=0;dd.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();dd.click();}});}
+      document.addEventListener('click',function(e){if(!acct.hidden&&!acct.contains(e.target)&&!dd.contains(e.target))acctOpen(false);});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!acct.hidden){e.preventDefault();acctOpen(false,true);}});
+      acct.addEventListener('click',function(e){if(e.target.closest('a[href]'))acctOpen(false);});
+      if(tab.addEventListener)tab.addEventListener('change',acctAria);else if(tab.addListener)tab.addListener(acctAria);
+    }
     var mq=window.matchMedia('(min-width:768px)');var onMq=function(){if(mq.matches)close(false);};
     if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
   });
