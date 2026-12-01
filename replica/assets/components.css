@@ -3082,3 +3082,29 @@ a.register-text-color,a.resend-text-color,a.link-legal,.consent-label a{text-dec
   main:has(>.flex-1>.side-section) .login-card.login-card{max-width:var(--size-107);margin:0 auto;padding:0;border-radius:0;background:transparent}
   main:has(>.flex-1>.side-section) .login-section>.visible-range{max-width:var(--size-107);margin:var(--space-29) auto 0!important}
 }
+
+/* Segmented control (iOS style): one shared grey track, the selected segment is a raised white thumb */
+div:has(>.auth-tab){display:flex;gap:0!important;width:100%;padding:var(--space-3);border-radius:var(--radius-xl);background:var(--segmented-track)}
+.auth-tab.auth-tab.auth-tab{flex:1 1 0;padding:var(--space-9) var(--space-17);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:1.4;box-shadow:none;transition:background-color var(--duration-5),box-shadow var(--duration-5)}
+.auth-tab.auth-tab.auth-tab:hover:not(.auth-tab--active){background:var(--palette-neutral-1000-a4)}
+.auth-tab--active.auth-tab--active.auth-tab--active{border:0;background:var(--segmented-thumb);color:var(--color-text-heading);font-weight:var(--weight-medium);box-shadow:var(--segmented-thumb-shadow)}
+.auth-tab.auth-tab.auth-tab:focus-visible{outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-3)}
+/* checkbox labels read like radio labels: 14px regular */
+.form-check-label.form-check-label{font-size:var(--text-3xs)!important;font-weight:var(--weight-regular)!important}
+/* segmented control sits one step above the form, not a gap */
+.login-card div:has(>.auth-tab){margin:var(--space-12) 0 0!important}
+.login-card div:has(>.auth-tab)+.form-section{margin-top:var(--space-12)!important}
+
+/* Phone field: one field like every other input; the country picker is a quiet segment inside it, split by a hairline */
+.react-tel-input .tel-field.tel-field{height:var(--size-52);padding-left:calc(var(--size-55) + var(--space-17));border:var(--border-width-1) solid var(--field-border);border-radius:var(--radius-5xl);background:var(--field-bg);font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text-heading);transition:border-color var(--duration-5),box-shadow var(--duration-5)}
+.react-tel-input .tel-field.tel-field:hover:not(:focus){border-color:var(--field-border-hover)}
+.react-tel-input .tel-field.tel-field:focus{border-color:var(--color-brand);box-shadow:var(--field-ring);outline:0}
+.react-tel-input .flag-dropdown.flag-dropdown{top:var(--border-width-1);bottom:var(--border-width-1);left:var(--border-width-1);padding:0;border:0;border-radius:var(--radius-5xl) 0 0 var(--radius-5xl);background:transparent}
+.react-tel-input .flag-dropdown.flag-dropdown::after{content:"";position:absolute;top:var(--space-17);bottom:var(--space-17);right:0;width:var(--border-width-1);background:var(--field-border);pointer-events:none}
+.react-tel-input .selected-flag.selected-flag{display:flex;align-items:center;gap:var(--space-9);width:var(--size-55);height:100%;padding:0 0 0 var(--space-21);border-radius:inherit;background:transparent;transition:background-color var(--duration-5)}
+.react-tel-input .selected-flag.selected-flag:hover,.react-tel-input .selected-flag.selected-flag:focus-visible{background:var(--color-surface-muted)}
+.react-tel-input .selected-flag .flag.flag{position:relative;top:auto;margin-top:0;border-radius:var(--radius-5xs);box-shadow:0 0 0 var(--border-width-1) var(--palette-neutral-1000-a8)}
+.react-tel-input .selected-flag .arrow.arrow{top:50%;left:calc(100% + var(--space-9));margin-top:calc(var(--space-3) * -1);border-left-width:var(--border-width-4);border-right-width:var(--border-width-4);border-top-color:var(--color-text-secondary)}
+.react-tel-input .special-label{display:none!important}
+/* spacing: the phone field gets the same rhythm as the other fields before the primary action */
+.login-card .form-section .mb-3:has(.react-tel-input)+.login-btn{margin-top:var(--space-29)!important}

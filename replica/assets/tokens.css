@@ -309,6 +309,9 @@
   --palette-sky-500-b: #007bff;
 
   /* Font families */
+  --segmented-track: var(--palette-neutral-100-b); /* iOS-style segmented control: shared grey track */
+  --segmented-thumb: var(--color-surface);
+  --segmented-thumb-shadow: 0 var(--size-1) var(--size-4) var(--palette-neutral-1000-a13),0 0 0 var(--size-1) var(--palette-neutral-1000-a4);
   --font-system: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
   --font-mono: SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
   --font-ui-alt: "Plus Jakarta Sans",system-ui,sans-serif;
