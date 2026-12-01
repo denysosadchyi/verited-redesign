@@ -1013,21 +1013,23 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .label-color{color:var(--Greyscale-500, var(--color-text-muted))!important}
 .label-color::placeholder{color:var(--black, var(--color-text-body)) !}
 
-/* ---------- radio ---------- */
-.radio-custom-auth{opacity:0;position:absolute}
-.radio-custom-auth,.radio-custom-label-auth{display:inline-block;vertical-align:middle;margin:var(--space-7);cursor:pointer;font-weight:var(--weight-medium)}
-.radio-custom-label-auth{position:relative;display:flex;height:var(--size-41);padding:var(--space-27) var(--space-31) var(--space-27) var(--space-20);width:var(--size-70);align-items:center;gap:var(--space-32);border-radius:var(--radius-7xl);background:var(--Grey, var(--color-brand-soft));color:var(--Prime, var(--color-brand))!important}
-.radio-custom-auth+.radio-custom-label-auth:before{content:"";position:absolute;top:var(--size-15);right:0;background:transparent;border:var(--border-width-3) solid var(--color-brand-strong);display:inline-block;vertical-align:middle;width:var(--size-31);height:var(--size-31);padding:var(--space-3);margin-right:var(--space-14)}
-.radio-custom-auth+.radio-custom-label-auth:before{border-radius:50%;color:var(--palette-teal-200-c)!important;padding:0 0 0 var(--space-4)!important}
-.radio-custom-auth:checked+.radio-custom-label-auth:before{content:"";position:absolute;top:var(--size-15);right:0;font-family:var(--font-icon-legacy);color:var(--color-surface)!important;background:var(--color-surface)!important;border:var(--border-width-3) solid var(--color-brand-strong);outline:var(--border-width-3) solid var(--color-surface)}
-.radio-custom-auth:focus+.radio-custom-label-auth{display:flex;height:var(--size-41);padding:var(--space-27) var(--space-31) var(--space-27) var(--space-20)!important;align-items:center;gap:var(--space-25);width:var(--size-70);border-radius:var(--radius-7xl);color:var(--color-surface)!important;background:var(--Secondary, var(--color-brand-strong))}
-.radio-custom-label-auth.active{display:flex;height:var(--size-41);padding:var(--space-27) var(--space-31) var(--space-27) var(--space-20)!important;align-items:center;gap:var(--space-25);width:var(--size-70);border-radius:var(--radius-7xl);color:var(--color-surface)!important;background:var(--Secondary, var(--color-brand-strong))}
-@media (max-width: 992px) {
-  .radio-custom-label-auth{width:100%}
-  .radio-custom-auth:focus+.radio-custom-label-auth{width:100%}
-}
-@media (max-width: 767px) {
-  .radio-custom-label-auth.active{display:flex;height:var(--size-41);padding:var(--space-27) var(--space-31) var(--space-27) var(--space-20)!important;align-items:center;gap:var(--space-25);width:100%;border-radius:var(--radius-7xl);color:var(--color-surface)!important;background:var(--Secondary, var(--color-brand-strong))}
+/* ---------- radio: role cards ----------
+   Native radio stays in the DOM (keyboard, screen readers, form value); the label is the whole hit area.
+   Indicator sits before the text, selection is :checked only (never :focus), focus gets its own ring. */
+.radio-custom-auth{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.radio-custom-label-auth{display:flex;align-items:center;justify-content:center;gap:var(--space-12);width:100%;min-height:var(--size-48);margin:0;padding:var(--space-12) var(--space-19);border:var(--border-width-2) solid var(--color-border);border-radius:var(--radius-21xl);background:var(--color-surface);color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-semibold);line-height:1.2;white-space:nowrap;cursor:pointer;user-select:none;transition:border-color .2s var(--ease-out-expo),background .2s var(--ease-out-expo),color .2s var(--ease-out-expo)}
+.radio-custom-label-auth::before{content:"";flex:none;box-sizing:border-box;width:var(--size-27);height:var(--size-27);border:var(--border-width-2) solid var(--color-border-strong);border-radius:50%;background:var(--color-surface);transition:border-width .2s var(--ease-out-expo),border-color .2s var(--ease-out-expo)}
+.radio-custom-label-auth:hover{border-color:var(--color-brand-tint);background:var(--color-brand-mist)}
+.radio-custom-label-auth:hover::before{border-color:var(--color-brand)}
+.radio-custom-auth:checked+.radio-custom-label-auth,.radio-custom-label-auth.active{border-color:var(--color-brand);background:var(--color-brand-soft);color:var(--color-brand-strong)}
+.radio-custom-auth:checked+.radio-custom-label-auth::before,.radio-custom-label-auth.active::before{border-width:var(--space-7);border-color:var(--color-brand)}
+.radio-custom-auth:focus-visible+.radio-custom-label-auth{outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-4)}
+.radio-custom-auth:disabled+.radio-custom-label-auth{opacity:.5;cursor:not-allowed}
+.r-fieldset{margin:0;padding:0;border:0;min-width:0}
+.r-fieldset>div{flex:1 1 0;min-width:0}
+@media (max-width: 479.98px){
+  .r-fieldset.d-flex{flex-direction:column}
+  .r-fieldset .radio-custom-label-auth{justify-content:flex-start}
 }
 
 /* ---------- login ---------- */
@@ -2886,7 +2888,6 @@ html.has-page-modal{overflow:hidden}
   .login-card.login-card{padding:var(--space-29) var(--space-21)!important;border-radius:var(--radius-9xl)}
 }
 .login-card .r-fieldset>div{flex:1;min-width:0}
-.login-card .radio-custom-label-auth,.login-card .radio-custom-auth:focus+.radio-custom-label-auth,.login-card .radio-custom-label-auth.active{width:100%;border-radius:var(--radius-21xl)}
 .login-card .otp-input{border-radius:var(--radius-5xl);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
 .login-card .otp-input:focus{border-color:var(--color-brand);box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
 
@@ -2973,3 +2974,66 @@ html.has-page-modal{overflow:hidden}
 .consent-label a,label[for="termsCheckbox"] a{color:var(--color-brand)!important}
 /* Slot list in a half-width column: cards wrap to fit instead of running off the panel */
 .slots-panel .slot-grid.slot-grid{grid-template-columns:repeat(auto-fill,minmax(var(--size-66),1fr))}
+
+/* ---------- Form controls: one field language everywhere ----------
+   Text fields, selects, textareas, OTP boxes, checkboxes and the role radio share
+   height, radius, border, hover, focus ring, placeholder, error and disabled states.
+   :is() is doubled to outrank the older per-page field rules without !important. */
+:is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range):is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range){
+  box-sizing:border-box;height:var(--field-height);border:var(--border-width-2) solid var(--field-border);border-radius:var(--field-radius);background-color:var(--field-bg);color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium);box-shadow:none;outline:0;
+  transition:border-color .2s var(--ease-out-expo),box-shadow .2s var(--ease-out-expo),background-color .2s var(--ease-out-expo)}
+:is(.login-input,.profile-input):is(.login-input,.profile-input){padding-left:var(--field-pad-x)}
+.login-input.login-input:not(.tel-field){padding-right:var(--field-pad-x)}
+.position-relative>.login-input[type=password]{padding-right:var(--size-53)}
+:is(.ss-search-input,.ss-date-input,.input-search,.input-range):is(.ss-search-input,.ss-date-input,.input-search,.input-range){height:var(--field-height-sm);padding-top:0;padding-bottom:0;font-size:var(--text-3xs)}
+:is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input)::placeholder{color:var(--ink-500);opacity:1;font-weight:var(--weight-regular)}
+:is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input):hover:not(:focus):not(:disabled){border-color:var(--field-border-hover)}
+:is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input):is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input):focus{border-color:var(--color-brand);box-shadow:var(--field-ring);background-color:var(--field-bg);outline:0}
+:is(.login-input,.profile-input,.tel-field,.otp-input):disabled{background-color:var(--field-bg-disabled);color:var(--color-text-subtle);cursor:not-allowed}
+textarea.profile-input.profile-input{height:auto;min-height:calc(var(--field-height) * 3);padding:var(--space-17) var(--field-pad-x);line-height:1.5;resize:vertical}
+select.profile-input.profile-input,select.login-input.login-input{-webkit-appearance:none;appearance:none;padding-right:var(--size-46);background-image:var(--icon-chevron-down)!important;background-repeat:no-repeat;background-position:right var(--space-19) center;background-size:var(--size-27);cursor:pointer}
+select.profile-input:invalid{color:var(--ink-500)}
+/* Password eye: centred in the field, real 40px hit area */
+.position-relative>.eye-icon-confirm{top:50%;right:var(--space-12);display:inline-flex;align-items:center;justify-content:center;width:var(--size-41);height:var(--size-41);transform:translateY(-50%);border-radius:50%;color:var(--color-text-secondary)}
+.position-relative>.eye-icon-confirm:hover{background:var(--color-surface-muted)}
+.position-relative>.eye-icon-confirm:focus-visible{outline:var(--border-width-2) solid var(--color-brand);outline-offset:0}
+/* OTP: square boxes, digit centred, filled boxes keep a brand edge */
+.otp-input.otp-input{box-sizing:border-box;width:var(--size-51);height:var(--size-51);margin:0 var(--space-6);border:var(--border-width-2) solid var(--field-border);border-radius:var(--field-radius);background:var(--field-bg);color:var(--color-text-heading);font-size:var(--text-6xl);font-weight:var(--weight-semibold);text-align:center;transition:border-color .2s var(--ease-out-expo),box-shadow .2s var(--ease-out-expo)}
+.otp-input.otp-input:not(:placeholder-shown){border-color:var(--color-brand)}
+/* Error: field next to an .error message, or aria-invalid */
+:is(.mb-3,.form-group):has(div.error) :is(.login-input,.profile-input,.tel-field),[aria-invalid="true"]:is(.login-input,.profile-input,.tel-field){border-color:var(--color-danger)}
+:is(.mb-3,.form-group):has(div.error) :is(.login-input,.profile-input,.tel-field):focus,[aria-invalid="true"]:focus{box-shadow:var(--field-ring-error)}
+:is(.mb-3,.form-group):has(div.error) .radio-custom-label-auth{border-color:var(--color-danger)}
+div.error{display:flex;align-items:center;gap:var(--space-6);margin-top:var(--space-6);color:var(--color-danger);font-size:var(--text-5xs);font-weight:var(--weight-medium)}
+.error-icon-auth{display:inline-flex;font-size:var(--text-2xl);color:var(--color-danger)!important}
+/* Checkbox: custom box on the native input, same edge and ring as fields */
+.consent-check.consent-check,.form-check-input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;box-sizing:border-box;width:var(--size-27);height:var(--size-27);margin:var(--space-3) 0 0;border:var(--border-width-2) solid var(--field-border);border-radius:var(--radius-sm);background:var(--field-bg) center/var(--space-19) no-repeat;cursor:pointer;transition:background-color .15s var(--ease-out-expo),border-color .15s var(--ease-out-expo)}
+.consent-check.consent-check:hover,.form-check-input[type=checkbox]:hover{border-color:var(--color-brand)}
+.consent-check.consent-check:checked,.form-check-input[type=checkbox]:checked{border-color:var(--color-brand);background-color:var(--color-brand);background-image:var(--icon-check-white)}
+.consent-check.consent-check:focus-visible,.form-check-input[type=checkbox]:focus-visible{outline:0;box-shadow:var(--field-ring)}
+.form-check-input[type=checkbox]:focus:not(:focus-visible){box-shadow:none}
+.form-check:has(>.form-check-input){display:flex;align-items:center;gap:var(--space-12);padding-left:0}
+.form-check>.form-check-input{float:none;margin:0}
+.form-check-label{cursor:pointer}
+/* Copy around the auth form: secondary text readable, not hint-grey */
+.login-card .text-grey{color:var(--color-text-secondary)!important}
+/* Social sign-in: outlined secondary button, shows its accessible name next to the logo */
+.btn-social-login.btn-social-login{height:var(--field-height);gap:var(--space-12);border:var(--border-width-2) solid var(--field-border);border-radius:var(--radius-21xl);background:var(--field-bg);color:var(--color-text-heading)!important;font-size:var(--text-3xs);font-weight:var(--weight-semibold)}
+.btn-social-login[aria-label]::after{content:attr(aria-label)}
+.btn-social-login .socio-img{width:var(--size-27);height:var(--size-27)}
+.btn-social-login.btn-social-login:hover:not(:disabled){border-color:var(--color-brand);background:var(--color-brand-mist)}
+.btn-social-login.btn-social-login:disabled{opacity:.6;cursor:not-allowed}
+/* Phone: the container is the field, the country button and the input sit inside it */
+.react-international-phone-input-container.profile-input.profile-input{align-items:center;gap:var(--space-6);padding:0 var(--space-6) 0 var(--space-12);overflow:hidden}
+.react-international-phone-input-container.profile-input:focus-within{border-color:var(--color-brand);box-shadow:var(--field-ring)}
+.react-international-phone-input-container.profile-input .react-international-phone-input{flex:1;min-width:0;height:100%!important;padding:0 var(--space-6);background:transparent;color:var(--color-text-heading)}
+.react-international-phone-input-container.profile-input .react-international-phone-country-selector-button{height:var(--size-41);padding:0 var(--space-6);border-radius:var(--radius-lg);background:transparent}
+/* Legal footnote under the OTP card reads as body copy */
+.text-grey.visible-range{color:var(--color-text-secondary)!important}
+/* Leading icons inside filter fields: vertically centred, muted, never intercept clicks */
+.search-input>.search-image,.range-input>.date-image{position:absolute;top:50%;left:var(--space-17);display:flex;align-items:center;transform:translateY(-50%);color:var(--color-text-secondary);pointer-events:none;line-height:0}
+.search-input>.search-image img{width:var(--size-27);height:var(--size-27)}
+:is(.input-search,.input-range):is(.input-search,.input-range){padding-left:var(--size-46)}
+.range-input .input-range{margin-right:0!important}
+.appointment-bar .react-datepicker__input-container input.input-range{height:var(--field-height-sm)!important;padding:0 var(--field-pad-x) 0 var(--size-46)!important;border-radius:var(--field-radius)!important;border:var(--border-width-2) solid var(--field-border)!important}
+.appointment-bar .react-datepicker__input-container input.input-range:focus{border-color:var(--color-brand)!important}
