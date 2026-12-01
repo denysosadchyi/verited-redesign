@@ -2889,3 +2889,28 @@ html.has-page-modal{overflow:hidden}
 .login-card .radio-custom-label-auth,.login-card .radio-custom-auth:focus+.radio-custom-label-auth,.login-card .radio-custom-label-auth.active{width:100%;border-radius:var(--radius-21xl)}
 .login-card .otp-input{border-radius:var(--radius-5xl);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
 .login-card .otp-input:focus{border-color:var(--color-brand);box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
+
+/* ======================================================================
+   App shell (learner, parent, booking) in the home language
+   ====================================================================== */
+.main-all-wraper{background:var(--color-surface-block)}
+.activity-section,.table-section,.details-content,.chat-messages,.chat-history,.calendar-section,.scholar-rewards-panel,.card-box-small,.ss-left,.ss-right{border-radius:var(--radius-9xl)!important}
+.dashboard-sidebar .side-link{border-radius:var(--radius-21xl);transition:background .25s var(--ease-out-expo)}
+.dashboard-sidebar .side-link:hover,.dashboard-sidebar .side-link.active-link{border-radius:var(--radius-21xl);background:var(--color-brand-wash)}
+.dashboard-sidebar .side-link.active-link .link-text{font-weight:var(--weight-bold)}
+
+/* Card headings: the home display weight and tracking */
+.acivity-text,.history-heading.history-heading,.card-box-small>h1.r-h,.table-section .acivity-text{font-size:var(--text-6xl);font-weight:var(--weight-bold);letter-spacing:var(--tracking-display);color:var(--color-text-heading)}
+.calendar-text.calendar-text{font-weight:var(--weight-bold);letter-spacing:var(--tracking-display);color:var(--color-text-heading)}
+.card-box-small>h1.r-h{font-size:var(--text-13xl)!important}
+
+/* Empty states: a soft brand disc with an inbox glyph, calm type (copy unchanged) */
+.minimal-no-data{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--space-14);padding:var(--space-29) var(--space-21);text-align:center}
+.minimal-no-data::before{content:"";width:var(--size-55);height:var(--size-55);border-radius:50%;background:var(--color-brand-wash)}
+.minimal-no-data::after{content:"";position:absolute;top:var(--space-29);left:50%;width:var(--size-55);height:var(--size-55);transform:translateX(-50%);background:var(--color-brand);-webkit-mask:var(--icon-empty) center/42% no-repeat;mask:var(--icon-empty) center/42% no-repeat}
+.minimal-no-data .title-2xl,.minimal-no-data h1,.minimal-no-data h2{margin:0!important;font-size:var(--text-2xl)!important;font-weight:var(--weight-semibold)!important;color:var(--color-text-secondary)!important;opacity:1}
+.d-flex.flex-wrap>.minimal-no-data{flex-direction:row;padding:0;gap:var(--space-12)}
+.d-flex.flex-wrap>.minimal-no-data::before,.d-flex.flex-wrap>.minimal-no-data::after{display:none}
+.d-flex.flex-wrap>.minimal-no-data .title-2xl{font-size:var(--text-3xs)!important;font-weight:var(--weight-medium)!important}
+.no-invite-credentials .appoint-text{font-size:var(--text-2xl)!important;font-weight:var(--weight-semibold)!important;color:var(--color-text-secondary)!important}
+@media (max-width:767px){.acivity-text{font-size:var(--text-2xl)!important;font-weight:var(--weight-bold)}}
