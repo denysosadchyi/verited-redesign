@@ -118,6 +118,8 @@ const report=await ds.evaluate(results=>{
   return {rep,html:'<!doctype html>\n'+document.documentElement.outerHTML};
 },results);
 // write only when something changed: every write live-reloads open pages and aborts a click in progress
+/* the dev server injects a live-reload script into every served page: never save it back (copies piled up and each held an SSE connection, starving the browser's 6-per-host limit so nav clicks were aborted) */
+report.html=report.html.replace(/<script>\(function\(\)\{if\(\/\\\/app\\\.html\$\/\.test\(location\.pathname\)\)return;\s*var es=new EventSource\('\/__reload'\);[^<]*<\/script>/g,'');
 if(fs.readFileSync(ROOT+'design-system.html','utf8')!==report.html)fs.writeFileSync(ROOT+'design-system.html',report.html);
 console.log([...new Set(report.rep)].join('\n'));
 await b.close();
