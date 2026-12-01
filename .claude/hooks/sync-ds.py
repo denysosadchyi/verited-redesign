@@ -41,6 +41,10 @@ if not up():
         if up(): break
         time.sleep(.25)
 
+# Playwright is banned by the user (2026-12-01): build-ds-specimens.mjs (headless Chromium) no
+# longer runs from this hook. Refresh specimens by hand only with the user's OK.
+sys.exit(0)
+
 open(LOCK, 'w').close()
 # stamp first with the newest source time, so edits made while the sync runs trigger another one
 cmd = (f'node build-ds-specimens.mjs >"{LOG}" 2>&1 && python3 build-ds-nav.py >>"{LOG}" 2>&1; '

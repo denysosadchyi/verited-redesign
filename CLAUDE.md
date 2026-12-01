@@ -31,6 +31,6 @@
 
 - `.claude/hooks/sync-ds.py` runs after every Write/Edit/Bash.
   - `components.css` changed: `build-ds-states.py` regenerates the forced states.
-  - Any page or component changed: `build-ds-specimens.mjs` runs in the background and refreshes every specimen from its source page. It also rebuilds the full state matrix: hover, focus, active, disabled, every `--modifier` and `open`.
+  - Any page or component changed: nothing runs automatically. `build-ds-specimens.mjs` uses Playwright, which is banned, so the hook no longer calls it (since 2026-12-01).
   - Always: `build-ds-nav.py` adds one nav link per component.
 - An edit asked for on an instance goes into the component. The design system then picks it up by itself.
