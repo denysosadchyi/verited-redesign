@@ -156,7 +156,6 @@
   --color-on-brand: var(--color-on-dark);
   --color-on-brand-muted: var(--palette-neutral-0-a80);
   --color-on-brand-chip: var(--palette-neutral-0-a20); /* white glass badge on the brand/mesh card */
-  --color-on-brand-chip-line: var(--palette-neutral-0-a25);
   --color-on-brand-rule: var(--palette-neutral-0-a15);
   --card-next-radius: var(--radius-5xl);
   --card-next-pad: var(--space-21);
@@ -179,7 +178,6 @@
   --appt-next-sheen: var(--palette-neutral-0-a15);
   --color-on-brand-soft: var(--palette-neutral-0-a88);
   --appt-next-badge-bg: var(--color-on-brand-chip);
-  --appt-next-badge-line: var(--color-on-brand-chip-line);
   --appt-next-badge-backdrop: blur(8px) brightness(0.6); /* dims the glow behind the glass so white text stays >=4.5:1 */
   --color-neutral: var(--palette-neutral-550-b);
   --color-ink: var(--palette-neutral-850-b);
@@ -257,7 +255,6 @@
   --palette-yellow-100: #fff3cd;
   --palette-neutral-0-a15: rgba(255, 255, 255, 0.15);
   --palette-neutral-0-a20: rgba(255, 255, 255, 0.2);
-  --palette-neutral-0-a25: rgba(255, 255, 255, 0.25);
   --palette-neutral-1000-a18: rgba(0, 0, 0, 0.175);
   --palette-blue-250: #86b7fe;
   --palette-neutral-1000-a13: rgba(0, 0, 0, 0.125);
