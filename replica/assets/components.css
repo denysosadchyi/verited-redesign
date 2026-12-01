@@ -2923,15 +2923,8 @@ html.has-page-modal{overflow:hidden}
 /* Month grid fills its card on desktop instead of a fixed 1064px table */
 @media (min-width:769px){.cal-grid.cal-grid.cal-grid{width:100%}}
 
-/* Tablet: the sidebar becomes an icon rail, two-column views share the width */
+/* Tablet: two-column views share the width (the sidebar keeps full labels, see "App shell sidebar") */
 @media (min-width:768px) and (max-width:1199.98px){
-  .dashboard-sidebar{width:var(--rail-width)!important;padding:var(--space-27) var(--space-12) var(--space-7)!important;align-items:center}
-  .dashboard-sidebar .side-logo{width:100%;height:auto;object-fit:contain;object-position:left center}
-  .dashboard-sidebar .side-link,.dashboard-sidebar .side-link:hover,.dashboard-sidebar .side-link.active-link{justify-content:center;width:100%;padding:var(--space-13)}
-  .dashboard-sidebar .side-link .d-md-flex{gap:0!important}
-  .dashboard-sidebar .link-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .dashboard-sidebar .btn-request{position:relative;width:var(--size-44)!important;height:var(--size-44);margin-inline:auto;padding:0;border-radius:50%;font-size:0}
-  .dashboard-sidebar .btn-request::before{content:"";width:var(--size-27);height:var(--size-27);background:currentColor;-webkit-mask:var(--icon-plus) center/contain no-repeat;mask:var(--icon-plus) center/contain no-repeat}
   .appointment-bar.bars-visible,.chat-history{width:44%!important;flex-shrink:0}
   .d-md-flex>div:has(>.chat-history-recommended){width:44%;flex-shrink:0}
   .chat-history-recommended{width:100%!important}
@@ -3339,3 +3332,92 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .faqs-section .custom-faq-accordion .accordion-item.accordion-item,.faqs-section .faq-accordian-section .custom-faq-accordion .accordion-item .accordion-button.accordion-button,.faqs-section .faq-accordian-section .accordion-body.accordion-body{background-color:var(--color-surface-block)!important}
 @media (max-width:991.98px){.faqs-section .custom-faq-section-price.custom-faq-section-price{padding-bottom:var(--rhythm-section-tablet)}}
 @media (max-width:767px){.faqs-section .custom-faq-section-price.custom-faq-section-price{padding:var(--space-12) var(--gutter-page-mobile) var(--rhythm-section-mobile)}}
+
+/* ==========================================================================
+   App shell sidebar (dashboard-sidebar): compact SaaS nav, ≥768px
+   Width --sidebar-w (216px) at every size ≥768, never collapses to icons; rows 40px (--control-h-sm), 14px regular labels (active 500), 20px Lucide line icons (stroke 2, round, as on home), 10px radius,
+   brand-soft active item with a small accent bar; logo + bell on top; "Menu" label;
+   Book Session = system primary pill at the compact 40px size (--control-h-sm) with calendar-plus; profile row pinned at the bottom.
+   Flat: white blocks on the grey, no shadows or borders, separated by --shell-gap.
+   Phones (<768) keep the bottom tab bar and the top bar (logo, bell, avatar).
+   ========================================================================== */
+.btn-request__icon{display:none}
+.avatar-initials{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-35);height:var(--size-35);border-radius:50%;background:var(--color-brand-soft);color:var(--color-brand-strong);font-size:var(--text-5xs);font-weight:var(--weight-semibold);line-height:1;letter-spacing:var(--tracking-1)}
+.avatar-initials img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.avatar-initials__dot{position:absolute;right:calc(var(--space-1) * -1);bottom:calc(var(--space-1) * -1);width:var(--size-15);height:var(--size-15);border-radius:50%;background:var(--color-success);box-shadow:0 0 0 var(--space-3) var(--color-surface)}
+.avatar-initials--md{width:var(--size-41);height:var(--size-41);font-size:var(--text-3xs)}
+/* Notifications bell: ghost icon button, no outline ring */
+.noti.noti{width:var(--control-h-sm)!important;height:var(--control-h-sm)!important;padding:0;border:0;border-radius:var(--radius-xl);color:var(--color-text-secondary);transition:background-color var(--duration-4),color var(--duration-4)}
+.noti.noti:hover{border:0;background:var(--color-surface-block);color:var(--color-text-heading)}
+.login-user .mentor-image{display:none}
+
+@media (min-width:768px){
+  .header-container.has-sb-profile{display:none!important}
+  .dashboard-sidebar{display:flex;flex-direction:column;align-items:stretch;padding:var(--space-24) var(--space-17) var(--space-17)!important;gap:0;overflow-y:auto}
+  .dashboard-sidebar .sb-top{align-items:center;justify-content:space-between;gap:var(--space-12);padding:0 var(--space-6) 0 var(--space-17)}
+  .dashboard-sidebar .sb-top__logo{display:flex;align-items:center}
+  .dashboard-sidebar .side-logo{width:auto;height:var(--size-33);object-fit:contain;object-position:left center}
+  .sb-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-35);height:var(--size-35);padding:0;border:0;border-radius:var(--radius-lg);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:background-color var(--duration-4),color var(--duration-4)}
+  .sb-bell svg{width:var(--size-25);height:var(--size-25)}
+  .sb-bell:hover{background:var(--color-surface-block);color:var(--color-text-heading)}
+  .sb-bell:focus-visible{outline:none;box-shadow:var(--control-focus)}
+  .sb-bell__dot{position:absolute;top:var(--space-9);right:var(--space-9);width:var(--size-14);height:var(--size-14);border-radius:50%;background:var(--color-danger);box-shadow:0 0 0 var(--space-3) var(--color-surface)}
+  .dashboard-sidebar .side-links.side-links{margin-top:var(--space-30)!important}
+  .dashboard-sidebar .small-screen-links{display:flex;flex-direction:column;gap:var(--space-6);margin:0;padding:0}
+  .dashboard-sidebar .small-screen-links>li{margin:0;padding:0}
+  .dashboard-sidebar .side-link.side-link,.dashboard-sidebar .side-link.side-link:hover,.dashboard-sidebar .side-link.side-link.active-link{position:relative;display:flex;align-items:center;width:100%;height:var(--control-h-sm);margin:0!important;padding:0 var(--space-17);gap:0;border-radius:var(--radius-xl);background:transparent;transition:background-color var(--duration-3),color var(--duration-3)}
+  .dashboard-sidebar .side-link .d-md-flex{gap:var(--space-14)!important;min-width:0}
+  .dashboard-sidebar .small-position,.dashboard-sidebar .link-icon{display:flex;align-items:center;margin:0!important}
+  .dashboard-sidebar .link-icon.link-icon{font-size:var(--size-27)!important;color:var(--color-text-secondary)!important}
+  .dashboard-sidebar .link-icon iconify-icon{display:flex}
+  .dashboard-sidebar .link-text.link-text{color:var(--color-text-secondary)!important;font-size:var(--text-3xs)!important;font-weight:var(--weight-regular)!important;line-height:1;letter-spacing:normal}
+  .dashboard-sidebar .side-link.side-link:hover{background:var(--color-surface-block)}
+  .dashboard-sidebar .side-link.side-link:hover .link-text,.dashboard-sidebar .side-link.side-link:hover .link-icon{color:var(--color-text-heading)!important}
+  .dashboard-sidebar .side-link.side-link.active-link{background:var(--color-brand-soft)}
+  .dashboard-sidebar .side-link.side-link.active-link .link-text,.dashboard-sidebar .side-link.side-link.active-link .link-icon{color:var(--color-brand-strong)!important}
+  .dashboard-sidebar .side-link.side-link.active-link .link-text{font-weight:var(--weight-medium)!important}
+  .dashboard-sidebar .side-link.active-link::before{content:"";position:absolute;left:0;top:50%;width:var(--size-4);height:var(--size-23);margin-top:calc(var(--size-23) / -2);border-radius:0 var(--radius-3xs) var(--radius-3xs) 0;background:var(--color-brand)}
+  .dashboard-sidebar .side-link:focus-visible{outline:none;box-shadow:var(--control-focus)}
+  /* Book Session: the system primary button (Control system block) at its compact size; only width, icon gap and margin are added */
+  .dashboard-sidebar .btn-request.btn-request{display:inline-flex!important;gap:var(--space-12);width:100%!important;height:var(--control-h-sm)!important;margin:var(--space-21) 0 0!important;padding:0 var(--control-pad-x-sm)!important;font-size:var(--control-font-sm)!important}
+  .dashboard-sidebar .btn-request .btn-request__icon{display:block;flex:none;width:var(--size-25);height:var(--size-25)}
+  /* Section dividers inside the menu card (the card itself stays borderless): after the nav, and a full-bleed one above the profile; 12px around each */
+  .dashboard-sidebar .side-links.side-links{padding-bottom:var(--space-17);border-bottom:var(--border-width-1) solid var(--color-border-muted)}
+  .dashboard-sidebar .btn-request.btn-request{margin-top:var(--space-17)!important}
+  .sb-profile::before{content:"";position:absolute;left:calc(var(--space-17) * -1);right:calc(var(--space-17) * -1);top:0;border-top:var(--border-width-1) solid var(--color-border-muted)}
+  /* Profile row pinned at the bottom */
+  .sb-profile.sb-profile{position:relative;align-items:center;gap:var(--space-14);margin-top:auto;padding:var(--space-17) var(--space-12) var(--space-6);color:var(--color-text-heading);text-decoration:none;border-radius:var(--radius-xl)}
+  .sb-profile::after{content:"";position:absolute;inset:var(--space-12) 0 0;z-index:-1;border-radius:var(--radius-xl);transition:background-color var(--duration-3)}
+  .sb-profile:hover::after{background:var(--color-surface-block)}
+  .sb-profile{isolation:isolate}
+  .sb-profile:focus-visible{outline:none}
+  .sb-profile:focus-visible::after{box-shadow:var(--control-focus)}
+  .sb-profile__text{display:flex;flex-direction:column;gap:var(--space-3);min-width:0;flex:1}
+  .sb-profile__name{overflow:hidden;color:var(--color-text-heading);font-size:var(--text-4xs);font-weight:var(--weight-medium);line-height:1.2;white-space:nowrap;text-overflow:ellipsis}
+  .sb-profile__role{overflow:hidden;color:var(--color-text-secondary);font-size:var(--text-5xs);font-weight:var(--weight-regular);line-height:1.2;text-transform:capitalize;white-space:nowrap;text-overflow:ellipsis}
+  .sb-profile__more{flex:none;width:var(--size-23);height:var(--size-23);color:var(--color-text-muted)}
+}
+/* One width at every size ≥768 (no icon-only rail); the page loses its top bar, so the content column takes the full height */
+@media (min-width:768px){
+  .dashboard-sidebar{width:var(--sidebar-w)!important}
+  .header-container.has-sb-profile+.main-all-wraper{height:100vh}
+  /* Floating card: inset --shell-gap from the viewport on top, bottom and left, on the dashboard grey */
+  :has(>.dashboard-sidebar){background:var(--color-surface-block)}
+  .dashboard-sidebar.dashboard-sidebar{position:sticky;top:var(--shell-gap);flex:none;height:calc(100vh - 2 * var(--shell-gap))!important;margin:var(--shell-gap) 0 var(--shell-gap) var(--shell-gap);border:0!important;border-radius:var(--radius-9xl);box-shadow:none!important}
+  .header-container.has-sb-profile+.main-all-wraper{padding:var(--shell-gap)!important}
+  /* Dashboard cards sit --shell-gap apart */
+  .has-sb-profile+.main-all-wraper .dashboard-main{padding-right:var(--shell-gap)!important}
+  .has-sb-profile+.main-all-wraper :is(.table-section,.scholar-rewards-panel).table-section,.has-sb-profile+.main-all-wraper :is(.table-section,.scholar-rewards-panel){margin-top:var(--shell-gap)!important}
+}
+@media (min-width:768px) and (max-width:1199.98px){
+  .has-sb-profile+.main-all-wraper .dashboard-main{padding-right:0!important}
+  .has-sb-profile+.main-all-wraper .appointment-bar{margin-top:var(--shell-gap)!important}
+}
+
+/* App shell, flat blocks: no borders on dashboard blocks (shadows are already off); controls, form fields, calendar grid lines and overlays keep theirs */
+.scholar-rewards-stat.scholar-rewards-stat,.gcal-connect-banner.gcal-connect-banner,.chat-history.chat-history,.header-container.header-container.header-container{border:0!important}
+
+/* Card titles: one quiet heading style for every dashboard block title (medium 18px, heading colour, no decorative icon) */
+:is(.acivity-text,.scholar-rewards-title,.appoint-text:not(.no-invite-credentials .appoint-text),.history-heading,.calendar-text,.card-box-small>h1.r-h,.create-session .fs-md-24.fw-700){font-size:var(--text-2xl)!important;font-weight:var(--weight-medium)!important;letter-spacing:normal!important;line-height:1.3!important;color:var(--color-text-heading)!important}
+.callender-image,.scholar-rewards-icon,.create-session .fs-md-24.fw-700>.mt-2:has(>iconify-icon){display:none!important}
+.create-session .fs-md-24.fw-700{gap:0!important}
