@@ -2323,8 +2323,6 @@ html.has-page-modal{overflow:hidden}
 
 /* Type: Inter only for small running text (<=14px); components.js tags those nodes with .is-fine-text */
 .is-fine-text{font-family:var(--font-text)}
-/* form-control labels stay in Urbanist: Inter reads cramped next to the controls */
-.radio-custom-label-auth.is-fine-text,.form-check-label.is-fine-text{font-family:var(--font-body)}
 
 /* Blocks on grey: no borders */
 .card-box,.custom-shadow,.login-card,.activity-section,.table-section,.ss-left,.ss-right,.how-work .card,.choose-verited .first-banner .card{border:0!important}
