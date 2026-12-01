@@ -81,6 +81,8 @@
   --rhythm-group: 16px;                 /* stat tile padding; legend to plot */
   --rhythm-section: 24px;               /* between groups in a block body (= --block-pad-y) */
   --fab-clear: calc(var(--help-fab-gap) + var(--help-fab-size) + var(--rhythm-group)); /* 80px kept under the last block so it scrolls clear of the floating Help button (16 gap + 48 + 16 air) */
+  --dash-gutter-phone: 4px;             /* ≤767: dashboard content inset from the screen edges and under the app bar */
+  --block-gap-phone: 4px;               /* ≤767: gap between stacked dashboard blocks */
   --month-nav-top: var(--rhythm-group);  /* block divider → month nav row (16) */
   --month-nav-list: var(--rhythm-row);   /* month nav row → first appointment (12) */
   /* Stat group: one outlined row of stats split by 1px dividers (rows on phones) */
@@ -527,10 +529,14 @@
   --app-bar-gap: var(--space-12);         /* 8px between bell and avatar */
   --app-bar-line: var(--color-border-muted);
   /* Phone tab bar (dashboard sidebar <768): 4 primary items + More */
-  --bottom-nav-h: 64px;
+  --bottom-nav-h: 60px;                   /* items area incl. the 8px top padding (8 + 32 pill + 4 + label) */
+  --bottom-nav-pad-t: var(--space-12);    /* 8px above the icon pills */
+  --bottom-nav-pad-b: max(var(--size-30), var(--safe-bottom)); /* home indicator: at least 24px under the labels, more if the device reports a bigger safe area */
+  --bottom-nav-total: calc(var(--bottom-nav-h) + var(--bottom-nav-pad-b)); /* full bar height: the scroll area and the Help button stop above it */
   --bottom-nav-icon: var(--size-30);      /* 24px */
-  --bottom-nav-pill-w: var(--size-46);    /* 48px active icon pill */
-  --bottom-nav-pill-h: var(--size-33);    /* 28px */
+  --bottom-nav-pill-w: 56px;              /* active pill around the icon */
+  --bottom-nav-pill-h: var(--size-35);    /* 32px */
+  --bottom-nav-gap: var(--space-6);       /* 4px pill to label */
   --bottom-nav-label: var(--text-6xs);    /* 11px, one line, ellipsis */
   /* Content clearance on phones: the scroll area ends at the tab bar, the Help button floats 16px above it,
      so the same --fab-clear (80px) keeps the last block clear of it */

@@ -3140,6 +3140,16 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .activity-section>.row:first-child .dropdown{margin:0!important}
 /* long header-right text wraps inside the inset, never runs to the edge */
 :is(.block__subtitle,.scholar-rewards-subtitle):is(*){overflow-wrap:anywhere}
+/* phones: dashboard blocks run 4px from the screen edges and stack 4px apart (inner --block-pad-x-phone 16 unchanged) */
+@media (max-width:767px){
+  .header-container+.main-all-wraper.main-all-wraper.main-all-wraper:has(.dashboard-main){padding-top:var(--dash-gutter-phone)!important;padding-left:var(--dash-gutter-phone)!important;padding-right:var(--dash-gutter-phone)!important}
+  .main-all-wraper>section:has(>.dashboard-main),.main-all-wraper .dashboard-main.dashboard-main,.main-all-wraper .dashboard-main>div{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+  .main-all-wraper .dashboard-main>div{margin-top:0!important;margin-bottom:0!important}
+  .main-all-wraper .dashboard-main>div+div,.main-all-wraper .dashboard-main>div+.scholar-rewards-panel{margin-top:var(--block-gap-phone)!important}
+  .main-all-wraper .dashboard-main :is(.table-section,.scholar-rewards-panel):is(*):is(*){margin-top:0!important}
+  .main-all-wraper .dashboard-main>.scholar-rewards-panel.scholar-rewards-panel{margin-top:var(--block-gap-phone)!important}
+  .main-all-wraper .dashboard-main+.appointment-bar.appointment-bar.appointment-bar{margin-top:var(--block-gap-phone)!important;margin-bottom:0!important}
+}
 .appointment-bar--hug>.class-section.class-section.class-section{max-height:none;overflow:visible!important}
 
 /* ======================================================================
@@ -3770,7 +3780,7 @@ img.avatar{display:block}
   .help-tab.help-tab:hover,:is(.sm-chat,.sm-chat-home) .chat-header:hover .sm-headersecond.sm-headersecond{transform:none}
 }
 @media (max-width:767px){
-  .d-md-flex:has(>.dashboard-sidebar) :is(.help-tab-dock,.sm-chat,.sm-chat-home):is(*){bottom:calc(var(--bottom-nav-h) + var(--safe-bottom) + var(--help-fab-gap))!important}
+  .d-md-flex:has(>.dashboard-sidebar) :is(.help-tab-dock,.sm-chat,.sm-chat-home):is(*){bottom:calc(var(--bottom-nav-total) + var(--help-fab-gap))!important}
 }
 html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
 
@@ -3801,28 +3811,32 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
   .has-sb-profile .toggle-container #dropdown-basic:focus-visible{outline:0;box-shadow:var(--control-focus)}
   .has-sb-profile .login-user{display:flex;align-items:center;justify-content:center}
   /* content column: the scroll area runs from the app bar to the tab bar; rhythm gap on top, --fab-clear under the last block */
-  .header-container.has-sb-profile+.main-all-wraper.main-all-wraper{height:calc(100vh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-h) - var(--safe-bottom));height:calc(100dvh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-h) - var(--safe-bottom));padding:var(--rhythm-group) var(--app-bar-pad-x) var(--fab-clear)!important}
+  .header-container.has-sb-profile+.main-all-wraper.main-all-wraper{height:calc(100vh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-total));height:calc(100dvh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-total));padding:var(--rhythm-group) var(--app-bar-pad-x) var(--fab-clear)!important}
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce){.has-sb-profile .noti-icon svg{animation:none}}
 
 /* ==========================================================================
    Phone tab bar (<768: the dashboard sidebar)
-   --bottom-nav-h (64px) + safe-area bottom, white, 1px top hairline. 5 equal columns: Dashboard, Messages, My Bookings,
+   --bottom-nav-total = --bottom-nav-h (60px: 8px top padding + items) + --bottom-nav-pad-b (max(24px, safe area)) for the home indicator; white, 1px top hairline. 5 equal columns: Dashboard, Messages, My Bookings,
    Book Session (li.sb-tab, marked in components.js) + More (opens the More sheet). Other sidebar items live in the sheet.
-   Item: 24px Phosphor Duotone icon in a 48x28 pill (brand-soft when active), 11px one-line label with ellipsis.
+   Item: 24px Phosphor Duotone icon centred in a 56x32 pill (brand-soft when active), 4px gap, 11px one-line label, never truncated
+   (long copy gets a short tab label via data-short: Bookings, Book).
    ========================================================================== */
 @media (max-width:767px){
-  .dashboard-sidebar.dashboard-sidebar{display:block;height:calc(var(--bottom-nav-h) + var(--safe-bottom))!important;padding:0 var(--space-7) var(--safe-bottom)!important;border:0!important;border-top:var(--border-width-1) solid var(--app-bar-line)!important;background:var(--color-surface)!important;box-shadow:none!important;overflow:visible}
+  .dashboard-sidebar.dashboard-sidebar{box-sizing:border-box;display:block;height:var(--bottom-nav-total)!important;padding:var(--bottom-nav-pad-t) var(--space-7) var(--bottom-nav-pad-b)!important;border:0!important;border-top:var(--border-width-1) solid var(--app-bar-line)!important;background:var(--color-surface)!important;box-shadow:none!important;overflow:visible}
   .dashboard-sidebar .side-links.side-links{display:block!important;height:100%;margin:0!important;padding:0}
-  .dashboard-sidebar .small-screen-links.small-screen-links{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch!important;height:100%;margin:0;padding:0;list-style:none}
+  .dashboard-sidebar .small-screen-links.small-screen-links{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start!important;height:100%;margin:0;padding:0;list-style:none}
   .dashboard-sidebar .small-screen-links>li{display:none!important}
-  .dashboard-sidebar .small-screen-links>li.sb-tab{display:block!important;min-width:0;margin:0;padding:0}
-  .dashboard-sidebar .sb-tab .side-link.side-link{appearance:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;margin:0!important;padding:0 var(--space-3);gap:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .dashboard-sidebar .sb-tab .side-link .d-md-flex{display:flex;flex-direction:column;align-items:center;gap:var(--space-3)!important;width:100%;min-width:0}
-  .dashboard-sidebar .sb-tab .small-position.small-position{display:flex!important;align-items:center;justify-content:center!important;flex:none;width:var(--bottom-nav-pill-w);height:var(--bottom-nav-pill-h);border-radius:calc(var(--bottom-nav-pill-h) / 2);background:transparent;transition:background-color var(--duration-3)}
-  .dashboard-sidebar .sb-tab .link-icon.link-icon{display:flex;align-items:center;margin:0!important;font-size:var(--bottom-nav-icon)!important;line-height:1;color:var(--color-text-secondary)!important}
-  .dashboard-sidebar .sb-tab .link-icon iconify-icon{display:flex}
-  .dashboard-sidebar .sb-tab .link-text.link-text{display:block;max-width:100%;overflow:hidden;color:var(--color-text-secondary)!important;font-size:var(--bottom-nav-label)!important;font-weight:var(--weight-regular)!important;line-height:1.2;letter-spacing:normal;text-align:center;white-space:nowrap;text-overflow:ellipsis}
+  .dashboard-sidebar .small-screen-links>li.sb-tab{box-sizing:border-box;display:block!important;min-width:0;margin:0;padding:0}
+  .dashboard-sidebar .sb-tab .side-link.side-link{box-sizing:border-box;appearance:none;display:flex;align-items:flex-start;justify-content:center;width:100%;height:auto;margin:0!important;padding:0;gap:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .dashboard-sidebar .sb-tab .side-link .d-md-flex{display:flex;flex-direction:column;align-items:center;gap:var(--bottom-nav-gap)!important;width:100%;min-width:0}
+  .dashboard-sidebar .sb-tab .small-position.small-position{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center!important;flex:none;width:var(--bottom-nav-pill-w);max-width:100%;height:var(--bottom-nav-pill-h);margin:0!important;padding:0;border-radius:calc(var(--bottom-nav-pill-h) / 2);background:transparent;transition:background-color var(--duration-3)}
+  .dashboard-sidebar .sb-tab .link-icon.link-icon{display:flex;align-items:center;justify-content:center;margin:0!important;font-size:var(--bottom-nav-icon)!important;line-height:1;color:var(--color-text-secondary)!important}
+  .dashboard-sidebar .sb-tab .link-icon :is(svg,iconify-icon){display:flex;flex:none;width:var(--bottom-nav-icon);height:var(--bottom-nav-icon)}
+  .dashboard-sidebar .sb-tab .link-text.link-text{display:block;max-width:100%;overflow:visible;color:var(--color-text-secondary)!important;font-size:var(--bottom-nav-label)!important;font-weight:var(--weight-regular)!important;line-height:1.2;letter-spacing:normal;text-align:center;white-space:nowrap;text-overflow:clip}
+  /* short tab labels (Bookings, Book): full sidebar copy stays in the DOM and in aria-label/title */
+  .dashboard-sidebar .sb-tab .link-text.link-text[data-short]{font-size:0!important}
+  .dashboard-sidebar .sb-tab .link-text[data-short]::after{content:attr(data-short);font-size:var(--bottom-nav-label)}
   .dashboard-sidebar .sb-tab :is(.side-link.active-link,.sb-more.is-current,.sb-more[aria-expanded="true"]) .small-position{background:var(--color-brand-soft)}
   .dashboard-sidebar .sb-tab :is(.side-link.active-link,.sb-more.is-current,.sb-more[aria-expanded="true"]) :is(.link-icon,.link-text).link-icon,
   .dashboard-sidebar .sb-tab :is(.side-link.active-link,.sb-more.is-current,.sb-more[aria-expanded="true"]) .link-text.link-text{color:var(--color-brand-strong)!important}

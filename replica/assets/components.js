@@ -55,8 +55,8 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
    Phone app bar: bell gets the blinking dot + label, the avatar opens the account menu (or the More sheet when it has no link).
    ≥768: the sidebar collapses to an icon rail (toggle above the profile row); state in localStorage, defaults: rail 768-1199, expanded ≥1200. */
 (function(){
-  var PRIMARY=['Dashboard','Messages','My Bookings','Book Session'],KEY='ve-sidebar-collapsed';
-  var ICON_MORE='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg>';
+  var PRIMARY=['Dashboard','Messages','My Bookings','Book Session'],SHORT={'My Bookings':'Bookings','Book Session':'Book'},KEY='ve-sidebar-collapsed';
+  var ICON_MORE='<svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg>';
   var ICON_X='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg>';
   var ICON_SIDEBAR='<svg class="sb-collapse__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M96 56v144H40a8 8 0 0 1-8-8V64a8 8 0 0 1 8-8Z" opacity=".2"/><path d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M40 56h48v144H40Zm176 144H104V56h112z"/></g></svg>';
   var root=document.documentElement,hd=document.querySelector('.header-container');
@@ -78,7 +78,7 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
       var it={label:label,href:a.getAttribute('href')||'#',svg:a.querySelector('.link-icon svg'),active:a.classList.contains('active-link')};
       items.push(it);if(it.active)current=it;
       a.setAttribute('aria-label',label);tip(a,label);
-      if(PRIMARY.indexOf(label)>-1)li.classList.add('sb-tab');
+      if(PRIMARY.indexOf(label)>-1){li.classList.add('sb-tab');if(SHORT[label]&&lt){lt.setAttribute('data-short',SHORT[label]);a.title=label;}}
     });
     var li=document.createElement('li');li.className='sb-tab sb-tab--more d-md-none';
     li.innerHTML='<button type="button" class="side-link sb-more'+(current&&PRIMARY.indexOf(current.label)<0?' is-current':'')+'" aria-haspopup="dialog" aria-expanded="false" aria-label="More"><span class="d-md-flex"><span class="small-position"><span class="link-icon">'+ICON_MORE+'</span></span><span class="link-text">More</span></span></button>';
