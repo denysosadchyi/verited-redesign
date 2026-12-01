@@ -988,6 +988,19 @@
   --bx-danger-fg: var(--color-surface);
 }
 
+/* === States: booking (components.css "States: booking"): skeletons, busy spinner, picked study-material option === */
+:root{
+  --bx-skel-radius: var(--radius-sm);             /* 7px */
+  --bx-skel-line: var(--size-19);                 /* 12px text line */
+  --bx-skel-avatar: var(--size-46);               /* 48px tutor photo */
+  --bx-skel-avatar-lg: var(--size-66);            /* 100px profile photo */
+  --bx-skel-slot-h: var(--size-55);               /* 64px slot card */
+  --bx-spin-size: var(--size-23);                 /* 16px */
+  --bx-spin-track: color-mix(in srgb, currentColor 30%, transparent);
+  --bx-option-on: var(--color-brand);
+  --bx-option-dot: var(--size-14);                /* 8px inner dot */
+}
+
 /* === Settings: account shell, switch, toast, notifications === */
 :root{
   --set-side-w: var(--size-93);
@@ -1033,4 +1046,16 @@
   --banner-icon: var(--size-41);                   /* 40px tone chip in .status-banner */
   --banner-icon-glyph: var(--size-27);
   --session-card-pad: var(--rhythm-row);           /* 12px row inset in the bookings list */
+}
+
+/* === States: tutor — skeleton, error card, busy button, calendar event chip === */
+:root{
+  --state-skel-base: var(--color-surface-muted);   /* skeleton bar fill */
+  --state-skel-shine: var(--color-surface-subtle); /* moving highlight across the bar */
+  --state-skel-dot: var(--size-41);                /* 40px avatar placeholder */
+  --state-skel-bar: var(--rhythm-row);             /* 12px bar height */
+  --state-busy-spin: 14px;                         /* spinner inside a busy .vbtn */
+  --cal-event-bg: var(--color-brand-wash);
+  --cal-event-fg: var(--color-text-heading);
+  --cal-event-line: var(--color-brand);
 }

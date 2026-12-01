@@ -4579,3 +4579,264 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 @container data-table (max-width:479.98px){
   :is(.data-table--payouts,.data-table--requests) .ta-cell--when{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 var(--rhythm-tight)}
 }
+
+/* === States: tutor ===
+   Named UI states (components.js "States: tutor", ?state=…) and the interactive states the tutor components were missing.
+   .state-skel            loading skeleton rows (avatar dot + two bars); the shimmer stops under reduced motion.
+   .state-error           "Couldn't load …" card with a Retry button (role=alert).
+   .vbtn.is-busy          submitting: inline spinner, label stays, no pointer.
+   .bx-field__req         required-field mark after a .bx-field__label.
+   .cal-event             calendar session chip inside .fc-daygrid-day-events (opens the shared .bx-modal).
+   .cal-empty             "No Sessions in {Month}" line over an empty calendar month. */
+.state-skel{display:flex;flex-direction:column;gap:var(--rhythm-group);padding:var(--rhythm-group) 0}
+.state-skel__row{display:flex;align-items:center;gap:var(--rhythm-row)}
+.state-skel__dot{flex:none;width:var(--state-skel-dot);height:var(--state-skel-dot);border-radius:50%}
+.state-skel__lines{flex:1;display:flex;flex-direction:column;gap:var(--rhythm-related);min-width:0}
+.state-skel__bar{display:block;height:var(--state-skel-bar);border-radius:var(--state-skel-bar);width:70%}
+.state-skel__bar--short{width:40%}
+.state-skel__dot,.state-skel__bar{background:linear-gradient(90deg,var(--state-skel-base) 0%,var(--state-skel-shine) 50%,var(--state-skel-base) 100%);background-size:200% 100%;animation:state-skel 1.4s ease-in-out infinite}
+@keyframes state-skel{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.state-skel__dot,.state-skel__bar{animation:none;background:var(--state-skel-base)}}
+.state-error{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rhythm-related);padding:var(--rhythm-group);border:var(--line-width) solid var(--color-border-muted);border-left-color:var(--color-danger);border-radius:var(--block-radius)}
+.state-error__title{margin:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:1.4}
+.state-error__text{margin:0 0 var(--rhythm-tight);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:1.5}
+.vbtn.is-busy{cursor:progress;pointer-events:none}
+.vbtn.is-busy::before{content:"";flex:none;width:var(--state-busy-spin);height:var(--state-busy-spin);border:var(--border-width-2) solid currentColor;border-right-color:transparent;border-radius:50%;animation:spinner-border .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.vbtn.is-busy::before{animation-duration:2.4s}}
+.bx-field__req{margin-left:var(--space-3);color:var(--color-danger)}
+.cal-event{display:block;width:100%;margin:0 0 var(--space-3);padding:var(--space-3) var(--rhythm-tight);overflow:hidden;border:0;border-left:var(--border-width-2) solid var(--cal-event-line);border-radius:var(--rhythm-tight);background:var(--cal-event-bg);color:var(--cal-event-fg);font-size:var(--text-5xs);font-weight:var(--weight-medium);line-height:1.3;text-align:left;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+.cal-event:hover{background:var(--color-surface-muted)}
+.cal-event:focus-visible{outline:0;box-shadow:var(--control-focus)}
+.cal-event__time{color:var(--color-text-secondary);margin-right:var(--space-3)}
+.cal-empty{margin:0 0 var(--rhythm-group);color:var(--color-text-secondary);font-size:var(--text-3xs)}
+/* interactive states the tutor lists were missing: hover, focus-visible, long names */
+.notif-item:hover{background:var(--color-surface-subtle)}
+.data-table__body .data-table__row:hover{background:var(--color-surface-subtle)}
+.deatals-text:focus-visible{outline:0;box-shadow:var(--btn-focus)}
+.data-table__title{white-space:nowrap}
+/* === States: settings ===
+   UI states for account settings (profile, security, preferences, referrals, support) and the notifications page.
+   Each one is reachable with ?state=<name> (components.js "States: settings"). Lines are 1px (--line-width), weights ≤500. */
+/* [hidden] wins inside the side card and modals (div.error and avatar parts set their own display) */
+:is(.set-side,.bx-modal) [hidden]{display:none!important}
+/* invalid fields: the shared resting border would otherwise hide the error tone */
+.profile-input.profile-input[aria-invalid=true],.otp-input.otp-input[aria-invalid=true]{border-color:var(--color-danger)!important}
+.profile-input.profile-input[aria-invalid=true]:focus,.otp-input.otp-input[aria-invalid=true]:focus{border-color:var(--color-danger)!important;box-shadow:var(--field-ring-error)!important}
+/* OTP cells inside settings: one field family (hover, focus ring, disabled) */
+.set-otp .otp-input.otp-input{margin:0}
+.set-otp .otp-input.otp-input:hover:not(:focus):not(:disabled):not([aria-invalid=true]){border-color:var(--field-border-hover)}
+.set-otp .otp-input.otp-input:focus{outline:0;box-shadow:var(--control-focus)}
+@media (max-width:575px){.set-otp{gap:var(--space-12)}.set-otp .otp-input.otp-input{flex:1 1 0;width:auto;min-width:0}}
+/* busy button: keeps its tone, shows a spinner, ignores clicks */
+.vbtn.vbtn[aria-busy=true]{pointer-events:none;cursor:progress}
+.vbtn.vbtn[aria-busy=true]::before{content:"";flex:none;box-sizing:border-box;width:var(--size-21);height:var(--size-21);border:var(--border-width-2) solid currentColor;border-right-color:transparent;border-radius:50%;animation:spinner-border .7s linear infinite}
+@media (prefers-reduced-motion:reduce){.vbtn.vbtn[aria-busy=true]::before{animation-duration:2s}}
+/* form status next to Save: Unsaved changes / Saving… / All changes saved */
+.set-form__status{align-self:center;margin-right:auto;color:var(--color-text-muted);font-size:var(--text-4xs);line-height:1.4}
+.set-form__status:empty{display:none}
+.set-form__status.is-dirty{color:var(--color-warning-text)}
+.set-form__status.is-saved{color:var(--color-success-text)}
+.set-form__status.is-error{color:var(--color-danger)}
+@media (max-width:767.98px){.set-form__status{flex-basis:100%;margin:0}}
+/* success note (same shape as .set-note) */
+.set-note.set-note--success{align-items:flex-start;background:var(--color-success-soft);color:var(--color-success-text)}
+/* profile photo: initials when there is no photo; upload error under the button */
+.avatar__initials{line-height:1}
+.set-profile__error{justify-content:center;text-align:center}
+@media (max-width:1023.98px){.set-profile__error{grid-column:1/-1;justify-content:flex-start;text-align:left}}
+.bx-upload:active .avatar{transform:scale(.97)}
+/* children: a long name ends in an ellipsis; the full name is the row's title */
+.child-row__name[title]{cursor:default}
+/* checkbox focus: the brand ring, never the legacy blue */
+.set-form .form-check-input:focus{box-shadow:none}
+.set-form .form-check-input:focus-visible{border-color:var(--color-brand);box-shadow:var(--control-focus);outline:0}
+.set-form .form-check-input:hover:not(:disabled):not(:checked){border-color:var(--field-border-hover)}
+/* settings menu: pressed */
+.set-menu__link:active{background:var(--color-brand-wash);color:var(--color-brand-strong)}
+/* switch: hover, pressed, disabled, saving + its status line */
+.switch__input:hover:not(:disabled):not(:checked){background:var(--color-text-muted)}
+.switch__input:checked:hover:not(:disabled){background:var(--color-brand-strong)}
+.switch__input:active:not(:disabled){box-shadow:0 0 0 var(--space-6) var(--color-brand-wash)}
+.switch__input:focus-visible:active{box-shadow:var(--control-focus)}
+.switch__input:disabled{cursor:not-allowed;opacity:.5}
+.switch__input[aria-busy=true]{cursor:progress;opacity:.7}
+.switch:has(.switch__input:disabled){cursor:not-allowed}
+.switch:has(.switch__input:disabled:not([aria-busy=true])) .switch__text{opacity:.6}
+.switch__status{color:var(--color-text-muted);font-size:var(--text-5xs);line-height:1.4}
+.switch__status:empty{display:none}
+.switch__status.is-saved{color:var(--color-success-text)}
+/* action menu: pressed, focus line, danger hover, disabled */
+.act-menu__item:focus-visible{box-shadow:inset 0 0 0 var(--line-width) var(--color-brand)}
+.act-menu__item:active{background:var(--color-brand-wash)}
+.act-menu__item--danger:is(:hover,:focus-visible,:active){background:var(--color-danger-soft)}
+.act-menu__item:disabled{background:none;color:var(--color-text-muted);cursor:not-allowed}
+/* notifications: loading skeleton (4 rows in the list shape) */
+.skel{display:block;height:var(--space-14);border-radius:var(--radius-sm);background:var(--color-surface-muted);animation:skel-pulse 1.4s ease-in-out infinite}
+.skel--dot{width:var(--notif-dot);height:var(--notif-dot);margin-top:var(--space-7);border-radius:50%}
+.skel--title{width:40%}
+.skel--line{width:100%}
+.skel--short{width:20%;height:var(--space-12)}
+@keyframes skel-pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+/* referrals: zero-credit hint */
+.ref-balance__text .set-hint{max-width:32ch}
+
+/* === States: dashboard core ===
+   Review states for parent/learner dashboard, calendar, messages, bookings, transactions, classroom (?state=<name>, see components.js).
+   [data-state-show|hide][hidden]  beats display utilities (.d-flex etc.) so a state block really disappears.
+   .notif-pop        bell dropdown: __head (title + Read All), .notif-list, __foot (View all).
+   .skel--bar        chart column placeholder on the shared .skel (States: settings); table/list loading uses [data-state-region] (States: tutor).
+   .bar-chart--month 5 week columns (This Month).  .data-table__title--clip  one-line ellipsis for long names.
+   .cal-event--live/--done  tones for the shared .cal-event chip (States: tutor); .cal-more "+N more" line.
+   .chat-list/.chat-item(--unread, .is-active, __badge)  conversation list;  .chat-thread(__head, __body, __empty) + .chat-bubble(--in/--out,
+                     --sending, --failed, __meta, __retry) + .chat-composer  open conversation.
+   .rec-player       16:9 recording video inside a .bx-modal.
+   Control states completed here: booking tabs (.deatals-text), calendar arrows/title, inline select, bell. */
+[data-state-show][hidden],[data-state-hide][hidden]{display:none!important}
+
+.notif-pop{position:fixed;top:var(--size-61);right:var(--rhythm-section);z-index:var(--layer-12);width:min(var(--size-103),calc(100vw - var(--rhythm-group) * 2));padding:var(--rhythm-group);border:var(--line-width) solid var(--block-divider);border-radius:var(--radius-5xl);background:var(--color-surface);box-shadow:var(--shadow-popover)}
+.notif-pop__head{display:flex;align-items:center;justify-content:space-between;gap:var(--rhythm-row);padding-bottom:var(--rhythm-related);border-bottom:var(--line-width) solid var(--block-divider)}
+.notif-pop__title{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium)}
+.notif-pop .notif-list{max-height:var(--size-102);overflow-y:auto}
+.notif-pop .notif-item{padding:var(--rhythm-row) 0}
+.notif-pop__foot{display:flex;justify-content:center;padding-top:var(--rhythm-related);border-top:var(--line-width) solid var(--block-divider)}
+.notif-pop__empty{margin:0;padding:var(--rhythm-group) 0;text-align:center;color:var(--color-text-secondary);font-size:var(--text-3xs)}
+.scholar-rewards-note{margin:var(--rhythm-related) 0 0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:1.45}
+@media (max-width:767.98px){.notif-pop{top:calc(var(--app-bar-h) + var(--rhythm-related));right:var(--rhythm-group)}}
+
+.skel--bar{align-self:flex-end;width:44%;max-width:var(--size-35);height:50%;border-radius:var(--radius-xs) var(--radius-xs) var(--radius-7xs) var(--radius-7xs)}
+.skel--bar.skel--h1{height:25%}.skel--bar.skel--h3{height:75%}
+.bar-chart__col .skel--bar{margin:0 auto}
+
+.bar-chart--month .bar-chart__cols,.bar-chart--month .bar-chart__days{grid-template-columns:repeat(5,minmax(0,1fr))}
+.act-menu__item[aria-checked="true"]{color:var(--color-brand-strong)}
+.act-menu__item[aria-checked="true"]::after{content:"";float:right;width:var(--size-11);height:var(--size-11);margin-top:var(--size-7);border-radius:50%;background:var(--color-brand)}
+.act-menu--period{left:auto;right:0}
+.data-table__name{min-width:0}
+.data-table__title--clip{display:block;max-width:var(--size-87);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.cal-event--live{background:var(--pill-success-bg);border-left-color:var(--color-success)}
+.cal-event--done{background:var(--color-surface-muted);border-left-color:var(--color-border-strong);color:var(--color-text-secondary)}
+.cal-more{display:block;margin:var(--size-4) var(--size-7) 0;color:var(--color-text-secondary);font-size:var(--text-7xs)}
+.gcal-connect-banner--connected{background:var(--color-surface);border-color:var(--block-divider)}
+.gcal-banner-actions{display:flex;align-items:center;gap:var(--rhythm-row)}
+
+.chat-list{margin:var(--rhythm-group) 0 0;padding:0;list-style:none}
+.chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--rhythm-row);padding:var(--rhythm-row);border-radius:var(--radius-3xl);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
+.chat-item+.chat-item{margin-top:var(--size-4)}
+.chat-item:hover{background:var(--color-surface-muted)}
+.chat-item:focus-visible{outline:none;box-shadow:var(--control-focus)}
+.chat-item.is-active{background:var(--color-brand-wash)}
+.chat-item__body{display:flex;flex-direction:column;gap:var(--size-4);min-width:0}
+.chat-item__name{overflow:hidden;font-size:var(--text-3xs);font-weight:var(--weight-medium);text-overflow:ellipsis;white-space:nowrap}
+.chat-item__last{overflow:hidden;color:var(--color-text-secondary);font-size:var(--text-5xs);text-overflow:ellipsis;white-space:nowrap}
+.chat-item__side{display:flex;flex-direction:column;align-items:flex-end;gap:var(--size-7)}
+.chat-item__time{color:var(--color-text-muted);font-size:var(--text-7xs)}
+.chat-item__badge{display:none;min-width:var(--size-27);height:var(--size-27);padding:0 var(--size-9);border-radius:var(--radius-21xl);background:var(--color-brand);color:var(--color-surface);font-size:var(--text-7xs);font-weight:var(--weight-medium);line-height:var(--size-27);text-align:center}
+.chat-item--unread .chat-item__badge{display:inline-block}
+.chat-item--unread .chat-item__last{color:var(--color-text-heading)}
+.chat-thread{display:flex;flex-direction:column;height:100%;min-height:0;padding:var(--rhythm-group) 0}
+.chat-thread__head{display:flex;align-items:center;gap:var(--rhythm-row);padding-bottom:var(--rhythm-group);border-bottom:var(--line-width) solid var(--block-divider)}
+.chat-thread__who{display:flex;flex:1;flex-direction:column;min-width:0}
+.chat-thread__name{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium)}
+.chat-thread__sub{margin:0;color:var(--color-text-secondary);font-size:var(--text-5xs)}
+.chat-thread__body{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-related);min-height:0;padding:var(--rhythm-group) 0;overflow-y:auto}
+.chat-thread__day{align-self:center;color:var(--color-text-muted);font-size:var(--text-7xs)}
+.chat-thread__empty{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--rhythm-related);color:var(--color-text-secondary);font-size:var(--text-3xs);text-align:center}
+.chat-thread__empty strong{color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium)}
+.chat-bubble{max-width:72%;margin:0;padding:var(--rhythm-related) var(--rhythm-row);border-radius:var(--radius-5xl);font-size:var(--text-3xs);line-height:1.45}
+.chat-bubble--in{align-self:flex-start;border-bottom-left-radius:var(--radius-5xs);background:var(--color-surface-muted);color:var(--color-text-heading)}
+.chat-bubble--out{align-self:flex-end;border-bottom-right-radius:var(--radius-5xs);background:var(--color-brand);color:var(--color-surface)}
+.chat-bubble__meta{display:flex;align-items:center;justify-content:flex-end;gap:var(--size-7);margin-top:var(--size-4);font-size:var(--text-7xs);opacity:.8}
+.chat-bubble--sending{opacity:.6}
+.chat-bubble--failed{background:var(--color-danger-soft);color:var(--color-text-heading);border:var(--line-width) solid var(--color-danger)}
+.chat-bubble--failed .chat-bubble__meta{color:var(--color-danger);opacity:1}
+.chat-bubble__retry{padding:0;border:0;background:none;color:var(--color-danger);font:inherit;font-weight:var(--weight-medium);text-decoration:underline;cursor:pointer}
+.chat-bubble__retry:hover{color:var(--color-text-heading)}
+.chat-bubble__retry:focus-visible{outline:none;box-shadow:var(--control-focus);border-radius:var(--radius-5xs)}
+.chat-composer{display:flex;align-items:center;gap:var(--rhythm-related);padding-top:var(--rhythm-row);border-top:var(--line-width) solid var(--block-divider)}
+.chat-composer__input{flex:1;min-width:0;height:var(--control-h-sm);padding:0 var(--rhythm-group);border:var(--line-width) solid var(--color-border-strong);border-radius:var(--control-radius);background:var(--color-surface);color:var(--color-text-heading);font:inherit;font-size:var(--text-3xs)}
+.chat-composer__input:hover{border-color:var(--color-text-muted)}
+.chat-composer__input:focus{outline:none;border-color:var(--color-brand);box-shadow:var(--control-focus)}
+.chat-composer__input:disabled{background:var(--field-bg-disabled);cursor:not-allowed}
+
+.rec-player{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radius-3xl);background:var(--color-text-heading);object-fit:cover}
+@media (min-width:768px){.bx-modal--wide{width:min(var(--size-113),calc(100vw - var(--space-34)))}}
+.class-stage{display:flex;flex-direction:column;gap:var(--rhythm-group);width:100%;max-width:var(--size-115);margin:var(--rhythm-section) auto 0}
+
+/* control states missing on booking tabs, calendar toolbar, inline select, bell */
+.deatals-text{border-radius:var(--radius-lg) var(--radius-lg) 0 0;transition:color var(--duration-4),background-color var(--duration-4)}
+.deatals-text:hover{background:var(--color-surface-muted);color:var(--color-text-heading)!important}
+.deatals-text:focus{outline:none}
+.deatals-text:active{background:var(--color-brand-wash)}
+.deatals-text:disabled,.deatals-text[aria-disabled="true"]{background:none;color:var(--color-text-muted)!important;opacity:.5;cursor:not-allowed}
+.cal-nav-arrow:focus{outline:none}
+.cal-nav-arrow:focus-visible,.cal-title-btn:focus-visible{outline:none;box-shadow:var(--control-focus)}
+.cal-nav-arrow:active,.cal-title-btn:active{background:var(--color-brand-soft)}
+.cal-nav-arrow:disabled,.cal-title-btn:disabled{background:none;border-color:var(--color-border-muted);color:var(--color-text-muted);opacity:.5;cursor:not-allowed}
+.select-inline.select-inline.select-inline:active,.select-inline.select-inline.select-inline:active .select-inline__icon{color:var(--color-brand-strong)!important}
+.select-inline.select-inline.select-inline[aria-disabled="true"]{color:var(--color-text-muted)!important;pointer-events:none;opacity:.5}
+.noti.noti:focus{outline:none}
+.noti.noti:focus-visible{outline:none;box-shadow:var(--control-focus)}
+.noti.noti:active{background:var(--color-brand-wash);color:var(--color-brand-strong)}
+
+/* === States: booking ===
+   ?state=<name> previews for booking/*.html (components.js "States: booking", built on ssState); tokens in tokens.css "States: booking".
+   .bx-skel          booking loading layouts on the shared .skel (States: settings): __line (--mid, --short), __avatar (--lg),
+                     __block (slot card); .bx-skel-row = avatar + __lines; --slots lays blocks out like .slot-grid, --profile centres.
+   .bx-banner        a .status-banner placed inside booking content (errors, declined card, success): rounded, 1px line.
+   .bx-state--error / --success   tones for the centred .bx-state (network error, payment success).
+   .is-busy + .bx-spin            busy button: keeps its colour, spinner before the label, ignores clicks.
+   Interaction states (1px lines): calendar cells, slot cards, tutor rows, study-material options (role=radio). */
+.bx-skel{display:flex;flex-direction:column;gap:var(--space-17)}
+.bx-skel[hidden],.bx-state[hidden],.tutor-profile[hidden],.slot-legend[hidden],.recommended-tutors-list>[hidden],.availability-section>[hidden],.trigno-card[hidden],.payment-details [hidden]{display:none!important}
+.bx-skel__line,.bx-skel__avatar,.bx-skel__block{flex:none}
+.bx-skel__line{width:100%;height:var(--bx-skel-line)}
+.bx-skel__line--mid{width:60%}
+.bx-skel__line--short{width:35%}
+.bx-skel__avatar{width:var(--bx-skel-avatar);height:var(--bx-skel-avatar);border-radius:50%}
+.bx-skel__avatar--lg{width:var(--bx-skel-avatar-lg);height:var(--bx-skel-avatar-lg)}
+.bx-skel__block{height:var(--bx-skel-slot-h);border-radius:var(--radius-5xl)}
+.bx-skel-row{display:flex;align-items:center;gap:var(--space-17);padding:var(--space-12)}
+.bx-skel__lines{display:flex;flex:1;flex-direction:column;gap:var(--space-9);min-width:0}
+.bx-skel--slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--size-93),1fr));gap:var(--space-17)}
+@media (max-width:767px){.bx-skel--slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bx-skel--profile{align-items:center;padding:var(--space-29) 0}
+.bx-skel--profile .bx-skel__line{max-width:var(--size-103)}
+
+.bx-banner{margin:var(--space-17) 0;border:var(--line-width) solid var(--color-border-muted);border-radius:var(--radius-xl)}
+.status-banner--danger.bx-banner{border-color:var(--color-danger)}
+.bx-state--error .bx-state__icon{background:var(--pill-danger-bg);color:var(--pill-danger-fg)}
+.bx-state--success .bx-state__icon{background:var(--pill-success-bg);color:var(--pill-success-fg)}
+.bx-state__title:focus{outline:0}
+
+.is-busy.is-busy{cursor:progress!important;pointer-events:none}
+.is-busy>iconify-icon,.is-busy>svg{display:none!important}
+.bx-spin{box-sizing:border-box;display:inline-block;flex:none;width:var(--bx-spin-size);height:var(--bx-spin-size);border:var(--line-width) solid var(--bx-spin-track);border-top-color:currentColor;border-radius:50%;animation:bx-spin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.bx-spin{animation-duration:2.4s}}
+
+/* inline validation on the subject picker (create / georgian) */
+.ss-date-input[aria-invalid="true"]{border-color:var(--color-danger)!important;box-shadow:var(--field-ring-error)}
+
+/* calendar cells */
+button.month-cal-cell:focus-visible{outline:var(--line-width) solid var(--color-brand-strong);outline-offset:calc(var(--line-width) * -1);box-shadow:var(--control-focus)}
+button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
+.month-cal-cell-disabled,.month-cal-cell:disabled{cursor:not-allowed}
+
+/* slot cards */
+.slot-card.pointer:hover{border-color:var(--color-brand-strong)}
+.slot-card:focus-visible{outline:0;border-color:var(--color-brand-strong);box-shadow:var(--control-focus)}
+.slot-card.pointer:active{transform:none;box-shadow:none;background:var(--color-brand-soft)}
+.slot-card:disabled{cursor:not-allowed}
+
+/* tutor rows in Recommended Tutors */
+.current-user:focus-visible{outline:var(--line-width) solid var(--color-brand-strong);outline-offset:0;border-radius:var(--radius-7xl);box-shadow:var(--control-focus)}
+.current-user:active{background:var(--color-brand-tint)}
+
+/* study-material options: plain circle + label (role=radio) */
+.appt-materials-option{border-radius:var(--radius-sm)}
+.appt-materials-option:focus-visible{outline:0}
+.appt-materials-option:hover .appt-materials-radio{border-color:var(--bx-option-on)}
+.appt-materials-option:focus-visible .appt-materials-radio{border-color:var(--bx-option-on);box-shadow:var(--field-ring)}
+.appt-materials-option[aria-checked="true"] .appt-materials-radio{border-color:var(--bx-option-on)}
+.appt-materials-option[aria-checked="true"] .appt-materials-radio::after{content:"";position:absolute;top:50%;left:50%;width:var(--bx-option-dot);height:var(--bx-option-dot);border-radius:50%;background:var(--bx-option-on);transform:translate(-50%,-50%)}
