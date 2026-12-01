@@ -531,14 +531,12 @@
   --app-bar-gap: var(--space-12);         /* 8px between bell and avatar */
   --app-bar-line: var(--color-border-muted);
   /* Phone tab bar (dashboard sidebar <768): 4 primary items + More */
-  --bottom-nav-h: 60px;                   /* items area incl. the 8px top padding (8 + 32 pill + 4 + label) */
-  --bottom-nav-pad-t: var(--space-12);    /* 8px above the icon pills */
+  --bottom-nav-h: 48px;                   /* items area incl. the 8px top padding (8 + 24 icon + 2 + 14 label line) */
+  --bottom-nav-pad-t: var(--space-12);    /* 8px above the icons */
   --bottom-nav-pad-b: max(var(--size-30), var(--safe-bottom)); /* home indicator: at least 24px under the labels, more if the device reports a bigger safe area */
   --bottom-nav-total: calc(var(--bottom-nav-h) + var(--bottom-nav-pad-b)); /* full bar height: the scroll area and the Help button stop above it */
   --bottom-nav-icon: var(--size-30);      /* 24px */
-  --bottom-nav-pill-w: 56px;              /* active pill around the icon */
-  --bottom-nav-pill-h: var(--size-35);    /* 32px */
-  --bottom-nav-gap: var(--space-6);       /* 4px pill to label */
+  --bottom-nav-gap: var(--space-3);       /* 2px icon to label */
   --bottom-nav-label: var(--text-6xs);    /* 11px, one line, ellipsis */
   /* Content clearance on phones: the scroll area ends at the tab bar, the Help button floats 16px above it,
      so the same --fab-clear (80px) keeps the last block clear of it */

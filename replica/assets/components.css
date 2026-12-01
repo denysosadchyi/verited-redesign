@@ -3145,6 +3145,10 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
   .header-container+.main-all-wraper.main-all-wraper.main-all-wraper:has(.dashboard-main){padding-top:var(--dash-gutter-phone)!important;padding-left:var(--dash-gutter-phone)!important;padding-right:var(--dash-gutter-phone)!important}
   .main-all-wraper>section:has(>.dashboard-main),.main-all-wraper .dashboard-main.dashboard-main,.main-all-wraper .dashboard-main>div{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
   .main-all-wraper .dashboard-main>div{margin-top:0!important;margin-bottom:0!important}
+  /* canvas: the same grey as desktop shows in the 4px gutters and gaps; nothing between main and the blocks paints */
+  .header-container+.main-all-wraper.main-all-wraper.main-all-wraper:has(.dashboard-main){background:var(--color-surface-block)!important;scrollbar-width:none}
+  .header-container+.main-all-wraper:has(.dashboard-main)::-webkit-scrollbar{display:none;width:0;height:0}
+  .main-all-wraper>section:has(>.dashboard-main),.main-all-wraper .dashboard-main.dashboard-main,.main-all-wraper .dashboard-main>div{background:transparent!important;box-shadow:none!important}
   .main-all-wraper .dashboard-main>div+div,.main-all-wraper .dashboard-main>div+.scholar-rewards-panel{margin-top:var(--block-gap-phone)!important}
   .main-all-wraper .dashboard-main :is(.table-section,.scholar-rewards-panel):is(*):is(*){margin-top:0!important}
   .main-all-wraper .dashboard-main>.scholar-rewards-panel.scholar-rewards-panel{margin-top:var(--block-gap-phone)!important}
@@ -3418,6 +3422,12 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .scholar-rewards-header>div:first-child{display:contents}
 :is(.block__subtitle,.scholar-rewards-subtitle):is(*){order:2;margin:0 0 0 auto!important;color:var(--color-text-secondary)!important;font-size:var(--text-3xs)!important;line-height:1.3;text-align:right;min-width:0;white-space:normal}
 .block__actions{display:flex;align-items:center;gap:var(--space-12);margin-left:auto}
+/* phone: the header meta (subtitle) drops to its own line under the title, left-aligned with the title text, one line */
+@media (max-width:767px){
+  :is(.block__header,.scholar-rewards-header):has(:is(.block__subtitle,.scholar-rewards-subtitle)):not(#block-header-wins){flex-wrap:wrap;align-content:center;row-gap:var(--space-3);height:auto!important;padding-top:calc((var(--block-header-h) - var(--block-icon-size)) / 2)!important;padding-bottom:calc((var(--block-header-h) - var(--block-icon-size)) / 2)!important}
+  :is(.block__header,.scholar-rewards-header) :is(.block__subtitle,.scholar-rewards-subtitle):is(*):not(#block-header-wins){flex:0 0 100%;max-width:100%;margin:0!important;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+  :is(.block__header,.scholar-rewards-header):has(:is(.block__title,.scholar-rewards-title)>.block__icon) :is(.block__subtitle,.scholar-rewards-subtitle):is(*):not(#block-header-wins){margin-left:calc(var(--block-icon-size) + var(--block-icon-gap))!important;max-width:calc(100% - var(--block-icon-size) - var(--block-icon-gap))}
+}
 .block__header .btn:not(.select-inline){height:var(--control-h-sm)!important}
 .block--plain>.block__header{height:auto!important;min-height:0;margin-bottom:var(--space-21)!important}
 .block--plain:has(>.block__header){padding-top:var(--block-pad-y)!important}
@@ -3817,7 +3827,7 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
 
 /* ==========================================================================
    Phone tab bar (<768: the dashboard sidebar)
-   --bottom-nav-total = --bottom-nav-h (60px: 8px top padding + items) + --bottom-nav-pad-b (max(24px, safe area)) for the home indicator; white, 1px top hairline. 5 equal columns: Dashboard, Messages, My Bookings,
+   --bottom-nav-total = --bottom-nav-h (48px: 8px top padding + 24px icon + 2px + label) + --bottom-nav-pad-b (max(24px, safe area)) for the home indicator; white, 1px top hairline. 5 equal columns: Dashboard, Messages, My Bookings,
    Book Session (li.sb-tab, marked in components.js) + More (opens the More sheet). Other sidebar items live in the sheet.
    Item: 24px Phosphor Duotone icon centred in a 56x32 pill (brand-soft when active), 4px gap, 11px one-line label, never truncated
    (long copy gets a short tab label via data-short: Bookings, Book).
@@ -3830,23 +3840,19 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
   .dashboard-sidebar .small-screen-links>li.sb-tab{box-sizing:border-box;display:block!important;min-width:0;margin:0;padding:0}
   .dashboard-sidebar .sb-tab .side-link.side-link{box-sizing:border-box;appearance:none;display:flex;align-items:flex-start;justify-content:center;width:100%;height:auto;margin:0!important;padding:0;gap:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .dashboard-sidebar .sb-tab .side-link .d-md-flex{display:flex;flex-direction:column;align-items:center;gap:var(--bottom-nav-gap)!important;width:100%;min-width:0}
-  .dashboard-sidebar .sb-tab .small-position.small-position{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center!important;flex:none;width:var(--bottom-nav-pill-w);max-width:100%;height:var(--bottom-nav-pill-h);margin:0!important;padding:0;border-radius:calc(var(--bottom-nav-pill-h) / 2);background:transparent;transition:background-color var(--duration-3)}
+  .dashboard-sidebar .sb-tab .small-position.small-position{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center!important;flex:none;width:auto;max-width:100%;height:var(--bottom-nav-icon);margin:0!important;padding:0;border-radius:0;background:transparent!important;box-shadow:none!important}
   .dashboard-sidebar .sb-tab .link-icon.link-icon{display:flex;align-items:center;justify-content:center;margin:0!important;font-size:var(--bottom-nav-icon)!important;line-height:1;color:var(--color-text-secondary)!important}
   .dashboard-sidebar .sb-tab .link-icon :is(svg,iconify-icon){display:flex;flex:none;width:var(--bottom-nav-icon);height:var(--bottom-nav-icon)}
   .dashboard-sidebar .sb-tab .link-text.link-text{display:block;max-width:100%;overflow:visible;color:var(--color-text-secondary)!important;font-size:var(--bottom-nav-label)!important;font-weight:var(--weight-regular)!important;line-height:1.2;letter-spacing:normal;text-align:center;white-space:nowrap;text-overflow:clip}
   /* short tab labels (Bookings, Book): full sidebar copy stays in the DOM and in aria-label/title */
   .dashboard-sidebar .sb-tab .link-text.link-text[data-short]{font-size:0!important}
   .dashboard-sidebar .sb-tab .link-text[data-short]::after{content:attr(data-short);font-size:var(--bottom-nav-label)}
-  .dashboard-sidebar .sb-tab :is(.side-link.active-link,.sb-more.is-current,.sb-more[aria-expanded="true"]) .small-position{background:var(--color-brand-soft)}
   .dashboard-sidebar .sb-tab :is(.side-link.active-link,.sb-more.is-current,.sb-more[aria-expanded="true"]) :is(.link-icon,.link-text).link-icon,
   .dashboard-sidebar .sb-tab :is(.side-link.active-link,.sb-more.is-current,.sb-more[aria-expanded="true"]) .link-text.link-text{color:var(--color-brand-strong)!important}
   .dashboard-sidebar .sb-tab .side-link.active-link .link-text.link-text{font-weight:var(--weight-medium)!important}
   .dashboard-sidebar .sb-tab .side-link::before{display:none}
-  .dashboard-sidebar .sb-tab .side-link:focus-visible{outline:0;box-shadow:none}
-  .dashboard-sidebar .sb-tab .side-link:focus-visible .small-position{box-shadow:var(--control-focus)}
-}
-@media (max-width:767px) and (hover:hover){
-  .dashboard-sidebar .sb-tab .side-link:hover:not(.active-link,.is-current) .small-position{background:var(--color-surface-block)}
+  .dashboard-sidebar .sb-tab .side-link.side-link:is(:hover,:active,:focus){outline:0;background:transparent!important;box-shadow:none!important}
+  .dashboard-sidebar .sb-tab .side-link.side-link:focus-visible{border-radius:var(--radius-sm);box-shadow:var(--control-focus)!important}
 }
 
 /* ==========================================================================
