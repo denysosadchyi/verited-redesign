@@ -3292,8 +3292,9 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
    desktop and stack on phones. Send is the full-width 48px primary pill,
    like the auth forms.
    ====================================================================== */
-.contact-form-section.contact-form-section.py-5{background:var(--color-surface);padding:var(--space-21) var(--space-29) var(--space-50)!important}
-.contact-form-section.contact-form-section>.container-fluid{max-width:none;padding:0}
+.contact-form-section.contact-form-section.py-5{background:var(--color-surface);padding:var(--space-21) max(var(--space-29),calc((100% - var(--container-max))/2)) var(--space-50)!important}
+/* the form sits on a rounded grey panel the width of the content (header title edge to edge), so the white card reads as lifted; the header gradient fades to white just above it */
+.contact-form-section.contact-form-section>.container-fluid{box-sizing:border-box;max-width:none;padding:var(--space-50) var(--space-29);border-radius:var(--radius-9xl);background:var(--color-surface-block)}
 .contact-form-section.contact-form-section .container-fluid>.row{box-sizing:border-box;display:block;max-width:var(--form-card-max);margin:0 auto;padding:var(--space-37);border:var(--border-width-1) solid var(--color-border-muted);border-radius:var(--radius-9xl);background:var(--color-surface);box-shadow:var(--shadow-23)}
 .contact-form-section.contact-form-section .container-fluid>.row>.col-md-6:first-child{display:block;width:100%;max-width:none;flex:none;padding:0}
 /* the decorative photo drops out at every width (markup kept) */
@@ -3310,9 +3311,10 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .contact-form-section.contact-form-section .react-international-phone-input-container .react-international-phone-input:focus{outline:0;box-shadow:none}
 .contact-form-section.contact-form-section .col-md-8>.row>.col-md-12:last-child{margin-top:var(--space-12)!important}
 .contact-form-section.contact-form-section .btn-send-form{display:flex;width:100%}
-@media (max-width:991.98px){.contact-form-section.contact-form-section.py-5{padding:var(--space-21) var(--gutter-page-mobile) var(--rhythm-section-tablet)!important}}
+@media (max-width:991.98px){.contact-form-section.contact-form-section.py-5{padding:var(--space-21) var(--gutter-page-mobile) var(--rhythm-section-tablet)!important}.contact-form-section.contact-form-section>.container-fluid{padding:var(--space-37) var(--space-21)}}
 @media (max-width:575.98px){
   .contact-form-section.contact-form-section.py-5{padding:var(--space-12) var(--gutter-page-mobile) var(--rhythm-section-mobile)!important}
+  .contact-form-section.contact-form-section>.container-fluid{padding:var(--space-21) var(--space-12);border-radius:var(--radius-7xl)}
   .contact-form-section.contact-form-section .container-fluid>.row{padding:var(--space-29) var(--space-21);border-radius:var(--radius-5xl)}
   .contact-form-section.contact-form-section .col-md-8>.row{grid-template-columns:minmax(0,1fr);gap:var(--space-21)}
 }
@@ -3324,3 +3326,13 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
   .value-card:not(.value-card--lead)>.value-card__title{grid-column:2;grid-row:1;align-self:end;margin-inline:0 var(--space-17)}
   .value-card:not(.value-card--lead)>.value-card__text{grid-column:2;grid-row:2;margin-inline:0 var(--space-17)}
 }
+
+/* FAQ below the page header: white page like pricing (no hard grey band under the gradient), list on the content edge, grey items */
+.faqs-section.faqs-section{background:var(--color-surface)}
+.faqs-section .custom-faq-section-price.custom-faq-section-price{max-width:none;margin:0!important;padding:var(--space-21) max(var(--space-29),calc((100% - var(--container-max))/2)) var(--space-50)}
+.faqs-section .custom-faq-section-price>.row{margin:0}
+.faqs-section .custom-faq-section-price>.row>.col-lg-11{flex:0 0 100%;max-width:100%;width:100%;padding:0}
+.faqs-section .faq-accordian-section.faq-accordian-section{padding:0!important}
+.faqs-section .custom-faq-accordion .accordion-item.accordion-item,.faqs-section .faq-accordian-section .custom-faq-accordion .accordion-item .accordion-button.accordion-button,.faqs-section .faq-accordian-section .accordion-body.accordion-body{background-color:var(--color-surface-block)!important}
+@media (max-width:991.98px){.faqs-section .custom-faq-section-price.custom-faq-section-price{padding-bottom:var(--rhythm-section-tablet)}}
+@media (max-width:767px){.faqs-section .custom-faq-section-price.custom-faq-section-price{padding:var(--space-12) var(--gutter-page-mobile) var(--rhythm-section-mobile)}}
