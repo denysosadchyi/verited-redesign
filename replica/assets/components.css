@@ -2321,7 +2321,7 @@ html.has-page-modal{overflow:hidden}
 .how-work__arrow{position:absolute;z-index:2;top:calc(var(--space-17) + 37%);right:0;transform:translate(50%,-50%);display:grid;place-items:center;width:var(--size-46);height:var(--size-46);border-radius:var(--radius-21xl);background:var(--color-brand);color:var(--color-on-dark);box-shadow:0 0 0 var(--space-9) var(--color-surface-block)}
 @media (max-width:767px){.how-work__arrow{top:auto;right:auto;left:50%;bottom:0;transform:translate(-50%,50%) rotate(90deg)}}
 
-/* Type: Inter only for small running text (<=14px); components.js tags those nodes with .is-fine-text */
+/* Type: Plus Jakarta Sans only for small running text (<=14px); components.js tags those nodes with .is-fine-text */
 .is-fine-text{font-family:var(--font-text)}
 
 /* Blocks on grey: no borders */

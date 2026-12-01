@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Plus+Jakarta+Sans:wght@300..800&display=swap");
 :root{
   --gutter-page-mobile: var(--space-21); /* side inset of every public page on phones and tablets */
   --rhythm-section-tablet: var(--space-43); /* section top/bottom padding, 768-1199 */
@@ -314,7 +314,7 @@
   --font-ui-alt: Roboto,sans-serif;
   --font-body: Urbanist,sans-serif;
   --font-ui: Inter,sans-serif;
-  --font-text: Inter,system-ui,sans-serif; /* running text */
+  --font-text: "Plus Jakarta Sans",system-ui,sans-serif; /* running text (<=14px) */
   --font-heading: Urbanist,sans-serif; /* headings keep Urbanist */
   --font-icon-legacy: FontAwesome;
   --font-accent: Gill Sans,Gill Sans MT,Calibri,Trebuchet MS,sans-serif;
