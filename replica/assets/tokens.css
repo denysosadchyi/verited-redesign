@@ -553,7 +553,10 @@
   /* Sidebar rail (≥768, collapsed) */
   --sidebar-w-rail: 72px;
   --sidebar-dur: var(--duration-4);       /* 200ms */
-  --sidebar-mark-w: var(--size-30);       /* 24px: logo clipped to the V mark */
+  --sidebar-mark-h: var(--size-33);       /* 28px: V mark (verited-mark.svg) in the collapsed rail */
+  --sidebar-layer: var(--layer-6);        /* sidebar above the content column, so rail tooltips are not covered */
+  --sidebar-tip-layer: var(--layer-7);
+  --sidebar-tip-gap: var(--space-12);     /* 8px between the rail edge and its tooltip */
   --sidebar-tip-bg: var(--color-text-heading);
   --sidebar-tip-fg: var(--color-on-dark);
   --segmented-track: var(--palette-neutral-100-b); /* iOS-style segmented control: shared grey track */

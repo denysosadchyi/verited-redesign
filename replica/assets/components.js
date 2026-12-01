@@ -90,11 +90,15 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
     /* ≥768: collapse to an icon rail */
     if(!sb.id)sb.id='dash-sidebar';
     var tg=document.createElement('button');tg.type='button';tg.className='sb-collapse';tg.setAttribute('aria-controls',sb.id);
-    tg.innerHTML=ICON_SIDEBAR+'<span class="sb-collapse__label">Collapse sidebar</span>';tip(tg,'Expand sidebar');
+    tg.innerHTML=ICON_SIDEBAR;tip(tg,'Expand sidebar');
+    /* toggle sits at the bottom, just above the profile row; the rail swaps the wordmark for the V mark (assets/site/images/verited-mark.svg) */
+    var lgo=sb.querySelector('.side-logo');
     if(prof)sb.insertBefore(tg,prof);else sb.appendChild(tg);
+    if(lgo&&!sb.querySelector('.side-mark')){var mk=document.createElement('img');mk.className='side-mark';mk.alt=lgo.getAttribute('alt')||'VeritEd';
+      mk.src=lgo.getAttribute('src').replace(/[^\/]*$/,'verited-mark.svg');lgo.parentNode.insertBefore(mk,lgo.nextSibling);}
     function pref(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
     function apply(){var p=pref(),c=p==null?window.innerWidth<1200:p==='1';
-      sb.classList.toggle('sb--collapsed',c);tg.setAttribute('aria-expanded',c?'false':'true');tg.setAttribute('aria-label',c?'Expand sidebar':'Collapse sidebar');}
+      sb.classList.toggle('sb--collapsed',c);tg.setAttribute('aria-expanded',c?'false':'true');var lb=c?'Expand sidebar':'Collapse sidebar';tg.setAttribute('aria-label',lb);tg.title=lb;var tt=tg.querySelector('.sb-tip');if(tt)tt.textContent=lb;}
     apply();requestAnimationFrame(function(){requestAnimationFrame(function(){sb.classList.add('sb--ready');});});
     tg.addEventListener('click',function(){var c=!sb.classList.contains('sb--collapsed');try{localStorage.setItem(KEY,c?'1':'0');}catch(e){}apply();});
     window.addEventListener('resize',function(){if(pref()==null)apply();});

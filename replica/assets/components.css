@@ -3887,9 +3887,9 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){.sb-sheet__backdrop,.sb-sheet__panel{transition:none}}
 
 /* ==========================================================================
-   Sidebar rail (≥768): .dashboard-sidebar.sb--collapsed (toggle .sb-collapse above the profile row, state in localStorage;
+   Sidebar rail (≥768): .dashboard-sidebar.sb--collapsed (32px icon-only toggle .sb-collapse at the bottom above the profile row, state in localStorage;
    default rail at 768-1199, expanded at ≥1200 until the user toggles). Width --sb-w: --sidebar-w → --sidebar-w-rail (72px), the content
-   column reflows as the flex sibling. Logo clipped to the V mark (--sidebar-mark-w), bell kept; nav icon-only in 40px squares
+   column reflows as the flex sibling. Wordmark swaps to the V mark (.side-mark, verited-mark.svg, --sidebar-mark-h) and the bell; nav icon-only in 40px squares
    (active keeps the tint and the left bar); Book Session = 40px round accent button; profile = avatar only.
    Labels via CSS tooltips (.sb-tip, aria-hidden; every item also has aria-label). Width eases over --sidebar-dur, labels fade;
    no motion under prefers-reduced-motion.
@@ -3899,32 +3899,44 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
   .dashboard-sidebar.sb--ready{transition:width var(--sidebar-dur) ease-out}
   .dashboard-sidebar .link-text.link-text{transition:opacity var(--sidebar-dur) ease-out}
   .dashboard-sidebar.sb--collapsed{--sb-w:var(--sidebar-w-rail);overflow:visible}
-  /* toggle: ghost row above the profile divider */
-  .sb-collapse{position:relative;display:flex;align-items:center;gap:var(--space-14);flex:none;width:100%;height:var(--control-h-sm);margin:auto 0 var(--space-6);padding:0 var(--space-17);border:0;border-radius:var(--radius-xl);background:transparent;color:var(--color-text-secondary);font-family:inherit;font-size:var(--text-3xs);line-height:1;white-space:nowrap;cursor:pointer;transition:background-color var(--duration-3),color var(--duration-3)}
-  .sb-collapse:hover{background:var(--color-surface-block);color:var(--color-text-heading)}
+  /* rail above the content column, so its tooltips are never painted over by the cards */
+  .dashboard-sidebar.dashboard-sidebar{z-index:var(--sidebar-layer)}
+  /* logo row: logo + bell; the V mark replaces the wordmark in the rail */
+  .side-mark{display:none}
+  /* toggle: 32px icon-only ghost button at the bottom, just above the profile divider; icon lines up with the nav icons;
+     muted icon, colour change on hover only (no fill) */
+  .sb-collapse{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;align-self:flex-start;width:var(--size-35);height:var(--size-35);margin:auto 0 var(--space-6) calc(var(--space-17) - (var(--size-35) - var(--size-27)) / 2);padding:0;border:0;border-radius:var(--radius-lg);background:transparent;color:var(--color-text-muted);cursor:pointer;transition:color var(--duration-3)}
+  .sb-collapse:hover,.sb-collapse:focus-visible{color:var(--color-brand-strong)}
   .sb-collapse:focus-visible{outline:0;box-shadow:var(--control-focus)}
   .sb-collapse__icon{flex:none;width:var(--size-27);height:var(--size-27);transition:transform var(--sidebar-dur) ease-out}
-  .sb-collapse__label{overflow:hidden;text-overflow:ellipsis}
   .dashboard-sidebar .sb-collapse+.sb-profile.sb-profile{margin-top:0}
   /* collapsed rail */
   .dashboard-sidebar.sb--collapsed .sb-top.sb-top{flex-direction:column;justify-content:flex-start;gap:var(--space-12);padding:0}
-  .dashboard-sidebar.sb--collapsed .sb-top__logo{flex:none;width:var(--sidebar-mark-w);overflow:hidden}
-  .dashboard-sidebar.sb--collapsed .side-logo{max-width:none}
-  .dashboard-sidebar.sb--collapsed .side-link.side-link,.dashboard-sidebar.sb--collapsed .side-link.side-link:hover,.dashboard-sidebar.sb--collapsed .side-link.side-link.active-link{width:var(--control-h-sm);margin:0 auto!important;padding:0 calc((var(--control-h-sm) - var(--size-27)) / 2)}
+  .dashboard-sidebar.sb--collapsed .sb-top__logo{flex:none;justify-content:center}
+  .dashboard-sidebar.sb--collapsed .side-logo{display:none}
+  .dashboard-sidebar.sb--collapsed .side-mark{display:block;width:auto;height:var(--sidebar-mark-h)}
+  .dashboard-sidebar.sb--collapsed .sb-collapse{align-self:center;margin-left:0;margin-right:0}
+  .dashboard-sidebar.sb--collapsed .side-link.side-link,.dashboard-sidebar.sb--collapsed .side-link.side-link:hover,.dashboard-sidebar.sb--collapsed .side-link.side-link.active-link{justify-content:center;width:var(--control-h-sm);margin:0 auto!important;padding:0 calc((var(--control-h-sm) - var(--size-27)) / 2)}
   .dashboard-sidebar.sb--collapsed .side-link .d-md-flex{overflow:hidden}
   .dashboard-sidebar.sb--collapsed .link-text.link-text{opacity:0}
-  .dashboard-sidebar.sb--collapsed .side-links.side-links{margin-left:calc(var(--space-17) * -1)!important;margin-right:calc(var(--space-17) * -1)!important;padding-left:var(--space-17);padding-right:var(--space-17)}
+  /* every rail item sits on the rail's centre axis; no side padding, so the dividers run edge to edge */
+  .dashboard-sidebar.dashboard-sidebar.sb--collapsed{padding-left:0!important;padding-right:0!important;align-items:center}
+  .dashboard-sidebar.sb--collapsed .sb-top.sb-top{align-self:stretch;align-items:center}
+  .dashboard-sidebar.sb--collapsed .side-links.side-links{align-self:stretch;justify-content:center!important;margin-left:0!important;margin-right:0!important;padding-left:0;padding-right:0}
+  .dashboard-sidebar.sb--collapsed .small-screen-links{align-items:center}
+  .dashboard-sidebar.sb--collapsed .small-screen-links>li{display:flex;justify-content:center;width:100%}
+  .dashboard-sidebar.sb--collapsed .sb-profile.sb-profile{align-self:stretch}
+  .dashboard-sidebar.sb--collapsed .sb-profile::before{left:0;right:0}
   .dashboard-sidebar.sb--collapsed .btn-request.btn-request.vbtn{position:relative;width:var(--control-h-sm)!important;height:var(--control-h-sm)!important;margin-left:auto!important;margin-right:auto!important;padding:0!important;gap:0!important;border-radius:50%!important}
   .dashboard-sidebar.sb--collapsed .btn-request__label{display:none}
-  .dashboard-sidebar.sb--collapsed .sb-collapse{width:var(--control-h-sm);margin-left:auto;margin-right:auto;padding:0 calc((var(--control-h-sm) - var(--size-27)) / 2)}
-  .dashboard-sidebar.sb--collapsed .sb-collapse__label{display:none}
   .dashboard-sidebar.sb--collapsed .sb-collapse__icon{transform:scaleX(-1)}
   .dashboard-sidebar.sb--collapsed .sb-profile.sb-profile{justify-content:center;padding-left:0;padding-right:0}
   .dashboard-sidebar.sb--collapsed :is(.sb-profile__text,.sb-profile__more){display:none}
   /* tooltips: dark label to the right of the hovered / focused item, rail only */
-  .dashboard-sidebar.sb--collapsed .sb-tip{position:absolute;top:50%;left:calc(100% + var(--space-17));z-index:var(--layer-6);display:block;padding:var(--space-9) var(--space-12);border-radius:var(--radius-lg);background:var(--sidebar-tip-bg);color:var(--sidebar-tip-fg);font-size:var(--text-5xs);font-weight:var(--weight-regular);line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translate(calc(var(--space-6) * -1),-50%);transition:opacity var(--duration-3) ease-out,transform var(--duration-3) ease-out,visibility 0s linear var(--duration-3)}
+  .dashboard-sidebar.sb--collapsed .sb-tip{position:absolute;top:50%;left:calc(100% + (var(--sidebar-w-rail) - var(--control-h-sm)) / 2 + var(--sidebar-tip-gap));z-index:var(--sidebar-tip-layer);display:block;padding:var(--space-9) var(--space-12);border-radius:var(--radius-lg);background:var(--sidebar-tip-bg);color:var(--sidebar-tip-fg);font-size:var(--text-5xs);font-weight:var(--weight-regular);line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translate(calc(var(--space-6) * -1),-50%);transition:opacity var(--duration-3) ease-out,transform var(--duration-3) ease-out,visibility 0s linear var(--duration-3)}
   .dashboard-sidebar.sb--collapsed :is(.side-link,.btn-request,.sb-profile,.sb-collapse):is(:hover,:focus-visible)>.sb-tip{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}
-  .dashboard-sidebar.sb--collapsed .sb-profile>.sb-tip{top:calc(50% + var(--space-6))}
+  .dashboard-sidebar.sb--collapsed .sb-profile>.sb-tip{top:calc(50% + var(--space-6));left:calc(100% + var(--sidebar-tip-gap))}
+  .dashboard-sidebar.sb--collapsed .sb-collapse>.sb-tip{left:calc(100% + (var(--sidebar-w-rail) - var(--size-35)) / 2 + var(--sidebar-tip-gap))}
 }
 @media (min-width:768px) and (prefers-reduced-motion:reduce){
   .dashboard-sidebar.sb--ready,.dashboard-sidebar .link-text.link-text,.sb-collapse__icon,.dashboard-sidebar.sb--collapsed .sb-tip{transition:none}
