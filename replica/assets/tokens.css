@@ -567,7 +567,12 @@
   --sidebar-tip-gap: var(--space-12);     /* 8px between the rail edge and its tooltip */
   --sidebar-tip-bg: var(--color-text-heading);
   --sidebar-tip-fg: var(--color-on-dark);
-  --segmented-track: var(--palette-neutral-100-b); /* iOS-style segmented control: shared grey track */
+  --segmented-track: var(--palette-neutral-50-d); /* iOS-style segmented control: shared light-grey track (#f1f1f1) */
+  --segmented-radius: var(--radius-21xl);  /* pill: track and thumb */
+  --segmented-pad: var(--space-3);         /* 2px track inset */
+  --seg-h-md: var(--control-h-sm);         /* 40px: default track (login) */
+  --seg-h-sm: var(--btn-h-sm);             /* 32px: matches .vbtn--sm neighbours (calendar header) */
+  --seg-font-size-sm: var(--btn-font-size-sm); /* 13px, same as .vbtn--sm text */
   --segmented-thumb: var(--color-surface);
   --segmented-thumb-shadow: 0 var(--size-1) var(--size-4) var(--palette-neutral-1000-a13),0 0 0 var(--size-1) var(--palette-neutral-1000-a4);
   --font-system: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";

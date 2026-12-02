@@ -2929,8 +2929,8 @@ a.register-text-color,a.resend-text-color,a.link-legal,.consent-label a{text-dec
 }
 
 /* Segmented control (iOS style): one shared grey track, the selected segment is a raised white thumb */
-div:has(>.auth-tab){display:flex;gap:0!important;width:100%;padding:var(--space-3);border-radius:var(--radius-xl);background:var(--segmented-track)}
-.auth-tab.auth-tab.auth-tab{flex:1 1 0;padding:var(--space-9) var(--space-17);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:1.4;box-shadow:none;transition:background-color var(--duration-5),box-shadow var(--duration-5)}
+div:has(>.auth-tab){display:flex;gap:0!important;width:100%;padding:var(--segmented-pad);border-radius:var(--segmented-radius);background:var(--segmented-track)}
+.auth-tab.auth-tab.auth-tab{flex:1 1 0;padding:var(--space-9) var(--space-17);border:0;border-radius:var(--segmented-radius);background:transparent;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:1.4;box-shadow:none;transition:background-color var(--duration-5),box-shadow var(--duration-5)}
 .auth-tab.auth-tab.auth-tab:hover:not(.auth-tab--active){background:var(--palette-neutral-1000-a4)}
 .auth-tab--active.auth-tab--active.auth-tab--active{border:0;background:var(--segmented-thumb);color:var(--color-text-heading);font-weight:var(--weight-medium);box-shadow:var(--segmented-thumb-shadow)}
 .auth-tab.auth-tab.auth-tab:focus-visible{outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-3)}
@@ -2987,8 +2987,11 @@ textarea.profile-input.profile-input{height:auto!important}
 a.link-legal.link-legal,.consent-label a,a.register-text-color,a.resend-text-color,.visible-range a{color:var(--color-link)!important}
 :is(a.link-legal,.consent-label a,a.register-text-color,a.resend-text-color,.visible-range a):hover{color:var(--btn-primary-bg-hover)!important}
 /* segmented control fits the compact height: 40px track */
-div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
+div:has(>.auth-tab){height:var(--seg-h-md);box-sizing:border-box}
 .auth-tab.auth-tab.auth-tab{height:100%;padding-block:0}
+/* size modifier on the track: .auth-tabs--sm = 32px outer, same as .vbtn--sm (tabs 32 - 2x2 = 28px), 13px text like .vbtn--sm */
+div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
+.auth-tabs--sm>.auth-tab.auth-tab.auth-tab{font-size:var(--seg-font-size-sm)}
 
 /* ==== Dashboard (learner/parent): one card rhythm, compact controls, adaptive header ==== */
 .dashboard-main :is(.table-section,.scholar-rewards-panel):is(*){margin-top:var(--space-29)!important}
