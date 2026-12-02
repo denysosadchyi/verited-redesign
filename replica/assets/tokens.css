@@ -57,6 +57,22 @@
   --shell-gap: 8px; /* app shell: inset of the sidebar card and content from the viewport, and gap between dashboard cards */
   --dash-content-max: 1440px; /* ≥1024: dashboard content (main + appointments column) caps here and centres beside the sidebar on huge screens */
   --sidebar-w: 192px; /* app sidebar (dashboard-sidebar), expanded width ≥1024 (inner 168px after 12px sides); collapses to --sidebar-w-rail */
+  /* Nav item component: one vertical menu row (app sidebar .side-link and settings menu .nav-item share these) */
+  --nav-item-h: var(--control-h-sm);    /* 40px row */
+  --nav-item-pad-x: var(--space-17);    /* 12px */
+  --nav-item-gap: var(--space-14);      /* 10px icon to label */
+  --nav-item-icon: var(--size-27);      /* 20px */
+  --nav-item-font: var(--text-3xs);
+  --nav-item-radius: var(--radius-xl);  /* 10px */
+  --nav-item-color: var(--color-text-secondary);
+  --nav-item-hover-bg: var(--color-surface-block);
+  --nav-item-hover-color: var(--color-text-heading);
+  --nav-item-active-bg: var(--color-brand-soft);
+  --nav-item-active-color: var(--color-brand-strong);
+  --nav-item-indicator-w: var(--size-4);   /* active bar on the left edge */
+  --nav-item-indicator-h: var(--size-23);  /* 16px */
+  --nav-list-gap: var(--space-6);       /* 4px between rows */
+  --nav-list-inset: var(--space-17);    /* 12px from the card edge to the row */
   /* Block (dashboard card) component */
   --block-pad-y: 24px;
   --block-pad-x: 24px;                  /* side inset of header, body and footer, desktop ≥1024 (switched per breakpoint in components.css) */
@@ -73,6 +89,29 @@
   --block-header-pad-x: var(--block-head-pad-x); /* used by the header rule; the divider stays full-bleed */
   --block-header-h: 56px;               /* one fixed header band in every block; divider on its bottom edge */
   --block-title-weight: 500;            /* block titles stay 500 */
+  /* Page header (own component, components.js part "page-head"): the page's H1 card above the page columns, never on the dashboard.
+     Not a .block: own surface, radius, inset and type; no icon tile. Title on top, breadcrumbs under it. */
+  --page-head-surface: var(--color-surface);     /* white, same surface as the cards */
+  --page-head-radius: var(--radius-9xl);         /* 24px, same corner as the cards */
+  --page-head-pad-y: 16px;                       /* equal top and bottom */
+  --page-head-pad-x: 16px;                       /* side = vertical */
+  --page-head-gap: var(--rhythm-tight);          /* 4px title to breadcrumbs (tight rhythm) */
+  --page-head-space: var(--shell-gap);           /* to the content below = gap between cards (8; 4 on phones, set in components.css) */
+  --page-head-space-phone: var(--dash-gutter-phone);
+  --page-head-title: var(--text-11xl);           /* 22px H1 */
+  --page-head-title-phone: var(--text-6xl);      /* 20px ≤767 */
+  --page-head-title-weight: var(--weight-medium);/* 500 */
+  --page-head-title-color: var(--color-text-heading);
+  /* Breadcrumbs (own component .crumbs, built by crumbsNav() in components.js): reusable trail, page header and public page heads */
+  --crumbs-font: var(--text-6xs);                /* 11px (one step under 12) */
+  --crumbs-line: 1.4;
+  --crumbs-gap: 3px;                             /* text to chevron, both sides */
+  --crumbs-sep-size: 8px;                        /* chevron icon */
+  --crumbs-color: var(--color-text-subtle);      /* separators and the "…" fold */
+  --crumbs-link: var(--color-text-secondary);
+  --crumbs-link-hover: var(--color-brand-strong);
+  --crumbs-current: var(--color-text-subtle);    /* last item = current page, not a link */
+  --crumbs-space-hero: var(--space-21);          /* under the trail on public page heads (pricing, FAQ) */
   /* Dashboard rhythm: one 4/8 scale inside blocks (tight 4, related 8, row 12, group 16, section 24) */
   --rhythm-tight: 4px;                  /* lines inside one item (title / sub / time) */
   --rhythm-related: 8px;                /* label to its value, label to its bar, control to its list */
@@ -117,15 +156,18 @@
   --subject-list-row-gap: 4px;          /* between wrapped lines */
   /* Form fields: one set of values for every input, select, textarea, checkbox and radio */
   --field-border: #c6ced0; /* cool grey on white, matches the ink scale (lightened 20% from #b8c2c4) */
-  --field-border-hover: var(--ink-500);
+  --field-border-hover: var(--ink-400); /* calm: one step darker than rest, no colour */
+  --field-border-focus: color-mix(in srgb, var(--palette-teal-700) 50%, var(--ink-700)); /* #226c74 muted ink-teal: 6.1:1 on white, 3.8:1 vs rest border */
+  --field-border-error: var(--color-danger);
   --field-height: var(--size-46); /* 48px: comfortable touch target */
   --field-height-sm: var(--size-41); /* 40px: filters inside app cards */
   --field-radius: var(--radius-3xl);
   --field-pad-x: var(--space-19);
   --field-bg: var(--color-surface);
   --field-bg-disabled: var(--color-surface-muted);
-  --field-ring: 0 0 0 var(--space-6) var(--color-brand-tint);
-  --field-ring-error: 0 0 0 var(--space-6) var(--palette-red-100);
+  /* focus halo: hairline 2px at 10% alpha, the border colour carries the state (no bright glow) */
+  --field-ring: 0 0 0 var(--space-3) color-mix(in srgb, var(--field-border-focus) 10%, transparent);
+  --field-ring-error: 0 0 0 var(--space-3) color-mix(in srgb, var(--field-border-error) 10%, transparent);
   --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b696b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --icon-check-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   --color-on-dark-soft: var(--palette-neutral-0-a88);
@@ -266,7 +308,7 @@
   --palette-sky-100-b: #dee2e6;
   --palette-sky-150: #ced4da;
   --palette-neutral-300: #adb5bd;
-  --palette-yellow-100: #fff3cd;
+  --palette-yellow-100: #faf4e8;  /* light sand tint (was #f6ecd8, before that lemon #fff3cd) */
   --palette-neutral-0-a15: rgba(255, 255, 255, 0.15);
   --palette-neutral-0-a20: rgba(255, 255, 255, 0.2);
   --palette-neutral-1000-a18: rgba(0, 0, 0, 0.175);
@@ -313,7 +355,7 @@
   --palette-teal-800: #055160;
   --palette-teal-950-a90: rgba(2, 36, 42, 0.9);
   --palette-neutral-0-a88: rgba(255, 255, 255, 0.88);
-  --palette-yellow-800: #664d03;
+  --palette-yellow-800: #7a5a1e;  /* warm brown-amber (was #664d03): 5.79:1 on sand tint, 6.35:1 on white */
   --palette-red-800: #58151c;
   --palette-blue-100-c: #cfe2ff;
   --palette-neutral-100-d: #e2e3e5;
@@ -437,6 +479,8 @@
   --auth-btn-radius: var(--auth-field-radius);  /* 12px: primary and Google match the fields */
   /* Settings forms (.set-shell / .set-form): compact fields, one height with the md buttons beside them */
   --set-field-h: var(--btn-h-md);               /* 40px: text, email, phone, password, select, copy link, OTP cells */
+  --set-field-font: var(--text-3xs);            /* 14px from 768 up (text, select, placeholder, OTP digits); phones (<=767) keep --control-font 16px so iOS Safari does not zoom on focus */
+  --set-field-gap: var(--space-6);              /* 4px: label to field to hint/error inside one .bx-field (tight rhythm); gaps between fields unchanged */
   --btn-primary-bg: var(--color-brand-strong);
   --btn-primary-bg-hover: var(--palette-teal-800-c);
   --btn-primary-bg-active: var(--palette-teal-850);
@@ -1036,33 +1080,31 @@
   --data-table-cols-tickets-tablet: minmax(100px, .8fr) minmax(140px, 2fr) minmax(max-content, auto) auto;
 }
 
-/* === Banner (.status-banner) — components.css "Banner". Tone chips reuse --pill-*-bg / --pill-*-fg === */
+/* === Banner (.status-banner) — components.css "Banner". The banner fills with the tone tint (--pill-*-bg), the icon sits
+   on a white chip in the tone colour (--pill-*-fg). No border on any variant. === */
 :root{
-  --banner-surface: var(--block-surface);          /* white card */
-  --banner-radius: var(--block-radius);            /* standalone banner between dashboard blocks (24px) */
-  --banner-radius-inset: var(--stat-radius);       /* --outline: concentric inside a 24px card (12px) */
-  --banner-line: var(--block-divider);             /* --outline: 1px line */
-  --banner-line-danger: var(--color-danger);       /* --outline.--danger: the line takes the tone */
-  --banner-pad-y: var(--rhythm-group);             /* 16px */
-  --banner-pad-x: var(--block-pad-x);              /* 24 / 20 / 16 by breakpoint, same inset as a block */
-  --banner-pad-x-tablet: var(--block-pad-x-tablet);
-  --banner-pad-x-phone: var(--block-pad-x-phone);
-  --banner-gap: var(--rhythm-group);               /* icon to text to actions */
+  --banner-chip-bg: var(--color-surface);          /* white icon chip on the tinted banner */
+  --banner-title-fg: var(--color-text-heading);    /* ≥13.2:1 on every tint */
+  --banner-body-fg: var(--color-text-body);        /* ink-700: ≥6.0:1 on every tint (ink-600 drops to 4.3 on danger/success) */
+  /* Rhythm: one inset on all four sides (chip to left = chip to top = chip to bottom on a one-line banner, like a card header),
+     chip-to-text gap = the inset. The chip is a circle, so the banner corner is a plain token, not derived from it. */
+  --banner-pad: var(--rhythm-group);               /* 16px inset, every side */
+  --banner-gap: var(--banner-pad);                 /* 16px: chip to text to actions = the inset */
   --banner-flow-gap: var(--rhythm-group);          /* --flow: block margin when no gap parent spaces it */
-  --banner-icon: var(--size-41);                   /* 40px tinted tone chip */
+  --banner-icon: var(--size-41);                   /* 40px white chip; one-line banner = 40 + 2 × 16 = 72px */
   --banner-icon-glyph: var(--size-27);             /* 20px glyph in the chip */
-  --banner-icon-radius: var(--radius-xl);
-  --banner-icon-plain: var(--size-27);             /* __icon--plain: untinted brand mark (Google), 20px */
+  --banner-icon-radius: 50%;                       /* round chip in every modifier */
+  --banner-radius: var(--block-radius);            /* 24px: standalone banner, same corner as a block */
+  --banner-radius-inset: var(--stat-radius);       /* --outline: 12px, a banner inside a 24px card */
+  --banner-line: var(--size-27);                   /* 20px line box for title and body: whole-pixel centring against the chip */
   --banner-title-size: var(--text-xs);
   --banner-body-size: var(--text-4xs);
   /* --compact: inline strip inside a card (calendar sync row, form notes) */
-  --banner-compact-pad-y: var(--rhythm-related);   /* 8px */
-  --banner-compact-pad-start: var(--rhythm-row);   /* 12px */
-  --banner-compact-pad-end: var(--rhythm-related); /* 8px: a small button sits close to the edge */
-  --banner-compact-gap: var(--rhythm-row);         /* 12px */
-  --banner-compact-icon: var(--size-35);           /* 32px chip */
+  --banner-compact-pad: var(--rhythm-related);     /* 8px inset, every side; a small 32px button fits the same row */
+  --banner-compact-gap: var(--banner-compact-pad); /* 8px: chip to text = the inset */
+  --banner-compact-icon: var(--size-35);           /* 32px chip; one-line banner = 32 + 2 × 8 = 48px */
   --banner-compact-icon-glyph: var(--size-25);     /* 18px glyph */
-  --banner-compact-icon-radius: var(--radius-lg);
+  --banner-compact-radius: var(--stat-radius);     /* 12px: slim strip inside a card */
   --banner-compact-title-size: var(--text-3xs);
 }
 /* === Tutor: tokens (booking list) — danger tone reuses --pill-danger-*, destructive button .bx-danger === */
@@ -1134,6 +1176,33 @@
   --mcal-popover-gap: var(--space-9);                /* field to popover */
   --mcal-popover-min-w: var(--size-96);
   --mcal-popover-layer: 30;
+  /* select (.vsel): every form <select> upgraded by components.js. Trigger = the field itself (--control-h, --field-radius-ctl,
+     1px --field-border); panel = white listbox floating under it (above when there is no room), a bottom sheet on phones */
+  --vsel-chevron: var(--size-27);                    /* 20px chevron, rotates 180deg while open */
+  --vsel-chevron-color: var(--color-text-secondary);
+  --vsel-chevron-inset: var(--space-19);             /* chevron to the right edge, as the native select had it */
+  --vsel-panel-bg: var(--color-surface);
+  --vsel-panel-line: var(--color-border);            /* 1px panel border */
+  --vsel-panel-shadow: var(--shadow-popover);
+  --vsel-panel-radius: var(--field-radius-ctl);      /* 12px = 8px row radius + 4px inset */
+  --vsel-panel-pad: var(--space-6);                  /* 4px around the rows */
+  --vsel-panel-gap: var(--space-9);                  /* field to panel */
+  --vsel-panel-maxh: var(--size-98);                 /* 320px, then the list scrolls */
+  --vsel-panel-min-w: var(--size-91);                /* 240px */
+  --vsel-panel-edge: var(--space-17);                /* keep 12px off the viewport edges */
+  --vsel-layer: var(--layer-12);
+  --vsel-option-h: var(--size-41);                   /* 40px rows */
+  --vsel-option-radius: var(--radius-lg);            /* 8px */
+  --vsel-option-fg: var(--color-text-heading);
+  --vsel-option-bg-hover: var(--palette-teal-25-mist); /* hover / keyboard-active row: a faint teal, not grey */
+  --vsel-option-check: var(--color-brand-strong);    /* selected row: check on the right + medium weight */
+  --vsel-option-check-size: var(--size-23);          /* 16px */
+  --vsel-option-off-fg: var(--color-text-muted);     /* disabled row */
+  --vsel-group-fg: var(--color-text-subtle);         /* optgroup label: small, muted */
+  --vsel-group-size: var(--text-5xs);
+  --vsel-search-h: var(--size-41);                   /* filter field at the top when there are more than 10 options */
+  --vsel-search-line: var(--color-border-muted);     /* 1px rule under the filter */
+  --vsel-empty-fg: var(--color-text-subtle);         /* "No results" */
   /* session chip (.cal-event) and week/day block (.mcal-time__ev): the subject's pill colours (.ss-cat--N: --cat-bg tint, --cat-fg icon);
      the brand values below are the fallback for a chip without a subject. live = 1px green ring, done = faded */
   --cal-event-h: 20px;

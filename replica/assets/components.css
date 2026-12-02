@@ -1237,7 +1237,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .ss-search-wrap{position:relative;margin-bottom:var(--space-21)}
 .ss-search-icon{position:absolute;left:var(--size-19);top:50%;transform:translateY(-50%);pointer-events:none}
 .ss-search-input{width:100%;padding:var(--space-13) var(--space-34) var(--space-13) var(--space-36);border:var(--line-width) solid var(--palette-neutral-100-b);border-radius:var(--radius-lg);font-size:var(--text-3xs);color:var(--palette-neutral-800);background:var(--color-surface-muted);outline:none;transition:border-color var(--duration-3),background var(--duration-3)}
-.ss-search-input:focus{border-color:var(--color-brand);background:var(--color-surface)}
+.ss-search-input:focus{border-color:var(--field-border-focus);background:var(--color-surface)}
 .ss-search-input::placeholder{color:var(--palette-neutral-250-b)}
 .ss-subjects-scroll{padding-top:var(--space-25)}
 .ss-subjects-scroll::-webkit-scrollbar{width:var(--size-7)}
@@ -1256,7 +1256,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .ss-date-input-wrap{position:relative}
 .ss-date-icon{position:absolute;left:var(--size-15);top:50%;transform:translateY(-50%);pointer-events:none}
 .ss-date-input{width:100%;padding:var(--space-13) var(--space-14) var(--space-13) var(--space-35);border:var(--line-width) solid var(--palette-neutral-100-b);border-radius:var(--radius-lg);font-size:var(--text-4xs);color:var(--palette-neutral-800);background:var(--color-surface-muted);outline:none;font-family:inherit;transition:border-color var(--duration-3),background var(--duration-3);cursor:pointer}
-.ss-date-input:focus{border-color:var(--color-brand);background:var(--color-surface)}
+.ss-date-input:focus{border-color:var(--field-border-focus);background:var(--color-surface)}
 .ss-date-input::-webkit-calendar-picker-indicator{opacity:0;position:absolute;right:0;width:100%;cursor:pointer}
 .ss-right-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-19)}
 .ss-right-title{font-size:var(--text-2xl);font-weight:var(--weight-bold);color:var(--color-text-heading);display:flex;align-items:center;gap:var(--space-9)}
@@ -1647,7 +1647,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .site-footer__input{flex:1;min-width:0;border:0;background:transparent;padding:0 var(--space-17);color:var(--color-on-dark);font-size:var(--text-3xs)}
 .site-footer__input::placeholder{color:var(--color-on-dark-muted)}
 .site-footer__input:focus{outline:none}
-.site-footer__field:focus-within{border-color:var(--color-brand)}
+.site-footer__field:focus-within{border-color:var(--field-border-focus)}
 @media (max-width: 991px){
   .site-footer__inner{grid-template-columns:1fr 1fr}
   .site-footer__subscribe{grid-column:1 / -1}
@@ -1831,7 +1831,7 @@ p,li,blockquote{text-wrap:pretty}
 .ss-date-input.ss-date-input{cursor:pointer;caret-color:transparent}
 .ss-date-input::placeholder{color:var(--color-text-muted)}
 .ss-date-input[aria-expanded="true"]{border-color:var(--color-brand);background:var(--color-surface)}
-.ss-date-input:focus-visible{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--border-width-3)}
+.ss-date-input:focus-visible{outline:0!important}
 /* Empty state for "Your subjects" */
 .ss-no-selected{display:flex;flex-direction:column;align-items:center;padding:var(--space-21) var(--space-19);border:0;background:var(--color-surface-subtle);border-radius:var(--radius-lg)}
 .ss-empty-art{display:flex;flex-direction:column;gap:var(--space-7);width:100%;max-width:var(--size-87);margin-bottom:var(--space-14)}
@@ -2460,7 +2460,7 @@ html.has-page-modal{overflow:hidden}
 .contact-form-section .text-label-boarding{font-size:var(--text-3xs)!important;font-weight:var(--weight-regular)!important;color:var(--color-text-heading)!important}
 .contact-form-section .profile-input{border-radius:var(--radius-5xl);background:var(--color-surface)}
 .contact-form-section select.profile-input{background-color:var(--color-surface)!important}
-.contact-form-section .profile-input:focus,.contact-form-section .profile-input:focus-within{border-color:var(--color-brand)!important;box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
+.contact-form-section .profile-input:focus,.contact-form-section .profile-input:focus-within{border-color:var(--field-border-focus)!important;box-shadow:var(--field-ring);outline:0}
 .btn-send-form{height:var(--size-51);border-radius:var(--radius-21xl);font-size:var(--text-base);font-weight:var(--weight-medium);transition:background .3s var(--ease-out-expo)}
 .btn-send-form:hover{background-color:var(--color-brand-strong)}
 .contact-form-section .col-md-6.d-md-block{padding:0!important}
@@ -2523,7 +2523,7 @@ html.has-page-modal{overflow:hidden}
 .login-card h1.r-h{margin-top:var(--space-12)!important;font-size:var(--text-21xl)!important;font-weight:var(--weight-bold)!important;line-height:1.15;letter-spacing:var(--tracking-display);text-align:center;color:var(--color-text-heading)!important}
 .login-card .label-color{margin-bottom:var(--space-6);font-size:var(--text-3xs)!important;font-weight:var(--weight-regular)!important;color:var(--color-text-heading)!important}
 .login-card .login-input,.login-card .profile-input{height:var(--auth-control-h);border-radius:var(--auth-field-radius);font-size:var(--auth-control-font);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
-.login-card .login-input:focus,.login-card .profile-input:focus,.login-card .profile-input:focus-within{border-color:var(--color-brand);box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
+.login-card .login-input:focus,.login-card .profile-input:focus,.login-card .profile-input:focus-within{border-color:var(--field-border-focus);box-shadow:var(--field-ring);outline:0}
 .login-btn{border-radius:var(--auth-btn-radius);font-size:var(--auth-control-font);font-weight:var(--weight-medium);transition:background .3s var(--ease-out-expo),transform .3s var(--ease-out-expo)}
 .login-btn:hover:not(:disabled){background-color:var(--color-brand-strong)}
 .btn-social-login{height:var(--auth-control-h);border-radius:var(--auth-btn-radius);border-color:var(--color-border)}
@@ -2538,7 +2538,7 @@ html.has-page-modal{overflow:hidden}
   .login-card.login-card{padding:var(--space-29) var(--space-21)!important;border-radius:var(--radius-9xl)}
 }
 .login-card .otp-input{border-radius:var(--auth-field-radius);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
-.login-card .otp-input:focus{border-color:var(--color-brand);box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
+.login-card .otp-input:focus{border-color:var(--field-border-focus);box-shadow:var(--field-ring);outline:0}
 
 /* ======================================================================
    App shell (learner, parent, booking) in the home language
@@ -2625,7 +2625,7 @@ html.has-page-modal{overflow:hidden}
 :is(.ss-search-input,.ss-date-input,.input-search,.input-range):is(.ss-search-input,.ss-date-input,.input-search,.input-range){height:var(--field-height-sm);padding-top:0;padding-bottom:0;font-size:var(--text-3xs)}
 :is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input)::placeholder{color:var(--ink-500);opacity:1;font-weight:var(--weight-regular)}
 :is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input):hover:not(:focus):not(:disabled){border-color:var(--field-border-hover)}
-:is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input):is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input):focus{border-color:var(--color-brand);box-shadow:var(--field-ring);background-color:var(--field-bg);outline:0}
+:is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input):is(.login-input,.profile-input,.tel-field,.ss-search-input,.ss-date-input,.input-search,.input-range,.otp-input):focus{border-color:var(--field-border-focus);box-shadow:var(--field-ring);background-color:var(--field-bg);outline:0}
 :is(.login-input,.profile-input,.tel-field,.otp-input):disabled{background-color:var(--field-bg-disabled);color:var(--color-text-subtle);cursor:not-allowed}
 textarea.profile-input.profile-input{height:auto;min-height:calc(var(--field-height) * 3);padding:var(--space-17) var(--field-pad-x);line-height:1.5;resize:vertical}
 select.profile-input.profile-input,select.login-input.login-input{-webkit-appearance:none;appearance:none;padding-right:var(--size-46);background-image:var(--icon-chevron-down)!important;background-repeat:no-repeat;background-position:right var(--space-19) center;background-size:var(--size-27);cursor:pointer}
@@ -2662,7 +2662,7 @@ div.error{display:flex;align-items:center;gap:var(--space-6);margin-top:var(--sp
 .btn-social-login.btn-social-login:disabled{opacity:.6;cursor:not-allowed}
 /* Phone: the container is the field, the country button and the input sit inside it */
 .react-international-phone-input-container.profile-input.profile-input{align-items:center;gap:var(--space-6);padding:0 var(--space-6) 0 var(--space-12);overflow:hidden}
-.react-international-phone-input-container.profile-input:focus-within{border-color:var(--color-brand);box-shadow:var(--field-ring)}
+.react-international-phone-input-container.profile-input:focus-within{border-color:var(--field-border-focus);box-shadow:var(--field-ring)}
 .react-international-phone-input-container.profile-input .react-international-phone-input{flex:1;min-width:0;height:100%!important;padding:0 var(--space-6);background:transparent;color:var(--color-text-heading)}
 .react-international-phone-input-container.profile-input .react-international-phone-country-selector-button{height:var(--size-41);padding:0 var(--space-6);border-radius:var(--radius-lg);background:transparent}
 /* Legal footnote under the OTP card reads as body copy */
@@ -2673,7 +2673,7 @@ div.error{display:flex;align-items:center;gap:var(--space-6);margin-top:var(--sp
 :is(.input-search,.input-range):is(.input-search,.input-range){padding-left:var(--size-46)}
 .range-input .input-range{margin-right:0!important}
 .appointment-bar .react-datepicker__input-container input.input-range{height:var(--field-height-sm)!important;padding:0 var(--field-pad-x) 0 var(--size-46)!important;border-radius:var(--field-radius)!important;border:var(--line-width) solid var(--field-border)!important}
-.appointment-bar .react-datepicker__input-container input.input-range:focus{border-color:var(--color-brand)!important}
+.appointment-bar .react-datepicker__input-container input.input-range:focus{border-color:var(--field-border-focus)!important}
 
 /* Auth split: the green field is the page background; the white form card floats on it at the right */
 main:has(>.flex-1>.side-section){position:relative;isolation:isolate;overflow:hidden;background:var(--color-stat-base)}
@@ -2706,7 +2706,7 @@ a.register-text-color,a.resend-text-color,a.link-legal,.consent-label a{text-dec
 .otp-input.otp-input{width:var(--auth-control-h);height:var(--auth-control-h);margin:0;font-size:var(--auth-control-font);font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;caret-color:var(--color-brand)}
 .otp-input.otp-input:not(:placeholder-shown){border-color:var(--field-border)}
 .otp-input.otp-input.is-filled{border-color:var(--color-brand);background:var(--color-brand-soft)}
-.otp-input.otp-input:focus{border-color:var(--color-brand)}
+.otp-input.otp-input:focus{border-color:var(--field-border-focus)}
 .login-card:has(.otp-input) .form-section{margin-top:var(--space-12)!important}
 @media (max-width:575px){.login-card:has(.otp-input)>div:has(>.otp-input){gap:var(--space-12)}}
 
@@ -2735,7 +2735,7 @@ div:has(>.auth-tab){display:flex;gap:0!important;width:100%;padding:var(--segmen
 /* Phone field: one field like every other input; the country picker is a quiet segment inside it, split by a hairline */
 .react-tel-input .tel-field.tel-field{height:var(--auth-control-h);padding-left:calc(var(--size-55) + var(--space-17));border:var(--border-width-1) solid var(--field-border);border-radius:var(--auth-field-radius);background:var(--field-bg);font-family:var(--font-body);font-size:var(--auth-control-font);color:var(--color-text-heading);transition:border-color var(--duration-5),box-shadow var(--duration-5)}
 .react-tel-input .tel-field.tel-field:hover:not(:focus){border-color:var(--field-border-hover)}
-.react-tel-input .tel-field.tel-field:focus{border-color:var(--color-brand);box-shadow:var(--field-ring);outline:0}
+.react-tel-input .tel-field.tel-field:focus{border-color:var(--field-border-focus);box-shadow:var(--field-ring);outline:0}
 .react-tel-input .flag-dropdown.flag-dropdown{top:var(--border-width-1);bottom:var(--border-width-1);left:var(--border-width-1);padding:0;border:0;border-radius:var(--auth-field-radius) 0 0 var(--auth-field-radius);background:transparent}
 .react-tel-input .flag-dropdown.flag-dropdown::after{content:"";position:absolute;top:var(--space-17);bottom:var(--space-17);right:0;width:var(--border-width-1);background:var(--field-border);pointer-events:none}
 .react-tel-input .selected-flag.selected-flag{display:flex;align-items:center;gap:var(--space-9);width:var(--size-55);height:100%;padding:0 0 0 var(--space-21);border-radius:inherit;background:transparent;transition:background-color var(--duration-5)}
@@ -2772,7 +2772,7 @@ div:has(>.auth-tab){display:flex;gap:0!important;width:100%;padding:var(--segmen
 textarea.profile-input.profile-input{height:auto!important}
 :is(.login-input,.profile-input,.react-tel-input .tel-field,.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*):not(:focus){border:var(--border-width-1) solid var(--field-border)!important}
 :is(.login-input,.profile-input,.react-tel-input .tel-field,.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*):hover:not(:focus):not(:disabled){border-color:var(--field-border-hover)!important}
-:is(.login-input,.profile-input,.react-tel-input .tel-field,.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*):focus{border:var(--border-width-1) solid var(--color-brand)!important;box-shadow:var(--control-focus)!important;outline:0}
+:is(.login-input,.profile-input,.react-tel-input .tel-field,.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*):focus{border:var(--border-width-1) solid var(--field-border-focus)!important;box-shadow:var(--field-ring)!important;outline:0}
 .react-tel-input .flag-dropdown.flag-dropdown{border-radius:var(--field-radius-ctl) 0 0 var(--field-radius-ctl)}
 .react-tel-input .flag-dropdown.flag-dropdown::after{top:var(--space-12);bottom:var(--space-12)}
 /* links: one colour, the brand teal; never blue */
@@ -2869,14 +2869,52 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
   .price-hero-section.price-hero-section .title-sm{font-size:var(--text-base)!important}
 }
 
-/* Breadcrumbs: reusable trail, injected by components.js */
-.breadcrumbs{margin:0 0 var(--space-21);font-size:var(--text-3xs);line-height:1.4;color:var(--color-text-subtle)}
-.breadcrumbs ol,.breadcrumbs__list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12);margin:0;padding:0;list-style:none}
-.breadcrumbs li,.breadcrumbs__item{display:inline-flex;align-items:center;gap:var(--space-12);margin:0}
-.breadcrumbs li+li::before{content:"";width:var(--space-8);height:var(--space-8);border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);opacity:.7}
-.breadcrumbs a,.breadcrumbs__link{color:var(--color-text-secondary);text-decoration:none;transition:color var(--duration-5)}
-.breadcrumbs a:hover,.breadcrumbs__link:hover{color:var(--color-brand-strong);text-decoration:underline;text-underline-offset:3px}
-.breadcrumbs [aria-current="page"]{color:var(--color-text-subtle)}
+/* ======================================================================
+   Breadcrumbs: own component (.crumbs), markup from crumbsNav() in components.js, used by the page header
+   (app pages) and the public page heads. 11px muted text, 8px chevron separators (.crumbs__sep),
+   links muted, last item = current page (aria-current, not a link). One line: each item truncates with
+   an ellipsis; phones fold the middle items into "…" (Home / … / Current).
+   ====================================================================== */
+.crumbs{min-width:0;margin:0;color:var(--crumbs-color);font-size:var(--crumbs-font);line-height:var(--crumbs-line)}
+.crumbs__list{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--crumbs-gap);min-width:0;margin:0;padding:0;overflow:hidden;list-style:none}
+.crumbs__item{display:inline-flex;flex:0 1 auto;align-items:center;gap:var(--crumbs-gap);min-width:0;margin:0;white-space:nowrap}
+.crumbs__sep{display:inline-flex;flex:none;color:var(--crumbs-color)}
+.crumbs__sep svg{display:block;width:var(--crumbs-sep-size);height:var(--crumbs-sep-size)}
+.crumbs__link,.crumbs__current{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumbs__link{color:var(--crumbs-link);text-decoration:none;transition:color var(--duration-5)}
+.crumbs__link:hover{color:var(--crumbs-link-hover);text-decoration:underline;text-underline-offset:3px}
+.crumbs__current{color:var(--crumbs-current)}
+.crumbs__item--more{display:none}
+@media (max-width:767px){
+  .crumbs__item.crumbs__item--more{display:inline-flex}
+  .crumbs__item--more~.crumbs__item:not(:last-child){display:none}
+}
+/* public page heads (pricing, FAQ, value code): space under the trail before the display title */
+:is(.price-hero-section,.value-code) .crumbs{margin-bottom:var(--crumbs-space-hero)}
+
+/* ======================================================================
+   Page header (app pages): <template data-part="page-head"> (components.js). Its own component, not a card:
+   no .block / .block__header / .block__icon, no icon tile. The one H1 of every inner app page (not the dashboard),
+   as wide as the content, above the page columns. Title on top, breadcrumbs (the .crumbs component) under it,
+   --page-head-gap between them, --page-head-pad-y equal top and bottom; optional actions on the right.
+   Gap to the content below = --page-head-space (= the gap between cards).
+   Phones: actions drop under the text (the crumbs fold and truncate by themselves).
+   ====================================================================== */
+.page-head{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--page-head-pad-x);box-sizing:border-box;width:100%;min-width:0;margin:0 0 var(--page-head-space);padding:var(--page-head-pad-y) var(--page-head-pad-x);border:0;border-radius:var(--page-head-radius);background:var(--page-head-surface)}
+.main-all-wraper>.page-head{flex:none}
+.page-head__main{display:flex;flex:1 1 auto;flex-direction:column;gap:var(--page-head-gap);min-width:0}
+.page-head__title{min-width:0;margin:0;color:var(--page-head-title-color);font-size:var(--page-head-title);font-weight:var(--page-head-title-weight);letter-spacing:var(--tracking-title);line-height:1.3}
+.page-head__crumbs{max-width:100%}
+.page-head__actions{display:flex;flex:none;align-items:center;gap:var(--space-12)}
+/* a page head on top of <main>: main stacks it over the page; full-height pages (messages, classroom) fill what is left */
+.main-all-wraper:has(>.page-head){display:flex;flex-direction:column}
+.main-all-wraper:has(>.page-head)>.h-100{flex:1 0 auto;height:auto!important}
+.main-all-wraper.main-all-wraper:has(>.page-head)>section:has(.chat-messages){flex:1 1 0;min-height:0;height:auto!important}
+@media (max-width:767px){
+  :root{--page-head-space:var(--page-head-space-phone)}
+  .page-head{flex-wrap:wrap}
+  .page-head__title{font-size:var(--page-head-title-phone)}
+}
 
 /* ======================================================================
    Pricing features: one calm grid (3 / 2 / 1 columns)
@@ -2977,7 +3015,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .contact-form-section.contact-form-section .text-label-boarding{display:block;margin:0 0 var(--space-12)!important;font-size:var(--text-3xs)!important;font-weight:var(--weight-medium)!important;line-height:1.4;color:var(--color-text-heading)!important}
 .contact-form-section.contact-form-section textarea.profile-input.profile-input{height:calc(var(--control-h) * 3)!important;min-height:calc(var(--control-h) * 3);padding:var(--space-17) var(--field-pad-x)!important;resize:vertical}
 /* phone: the container carries the border, so it takes the focus ring when its input is focused */
-.contact-form-section.contact-form-section .react-international-phone-input-container.profile-input:focus-within{border:var(--border-width-1) solid var(--color-brand)!important;box-shadow:var(--control-focus)!important}
+.contact-form-section.contact-form-section .react-international-phone-input-container.profile-input:focus-within{border:var(--border-width-1) solid var(--field-border-focus)!important;box-shadow:var(--field-ring)!important}
 .contact-form-section.contact-form-section .react-international-phone-input-container .react-international-phone-input:focus{outline:0;box-shadow:none}
 .contact-form-section.contact-form-section .col-md-8>.row>.col-md-12:last-child{margin-top:var(--space-12)!important}
 .contact-form-section.contact-form-section .btn-send-form{display:flex;width:100%}
@@ -3043,20 +3081,20 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
   .sb-bell:hover{background:var(--color-surface-block);color:var(--color-text-heading)}
   .sb-bell:focus-visible{outline:none;box-shadow:var(--control-focus)}
   .dashboard-sidebar .side-links.side-links{margin-top:var(--space-30)!important}
-  .dashboard-sidebar .small-screen-links{display:flex;flex-direction:column;gap:var(--space-6);margin:0;padding:0}
+  .dashboard-sidebar .small-screen-links{display:flex;flex-direction:column;gap:var(--nav-list-gap);margin:0;padding:0}
   .dashboard-sidebar .small-screen-links>li{margin:0;padding:0}
-  .dashboard-sidebar .side-link.side-link,.dashboard-sidebar .side-link.side-link:hover,.dashboard-sidebar .side-link.side-link.active-link{position:relative;display:flex;align-items:center;width:100%;height:var(--control-h-sm);margin:0!important;padding:0 var(--space-17);gap:0;border-radius:var(--radius-xl);background:transparent;transition:background-color var(--duration-3),color var(--duration-3)}
-  .dashboard-sidebar .side-link .d-md-flex{gap:var(--space-14)!important;min-width:0}
+  .dashboard-sidebar .side-link.side-link,.dashboard-sidebar .side-link.side-link:hover,.dashboard-sidebar .side-link.side-link.active-link{position:relative;display:flex;align-items:center;width:100%;height:var(--nav-item-h);margin:0!important;padding:0 var(--nav-item-pad-x);gap:0;border-radius:var(--nav-item-radius);background:transparent;transition:background-color var(--duration-3),color var(--duration-3)}
+  .dashboard-sidebar .side-link .d-md-flex{gap:var(--nav-item-gap)!important;min-width:0}
   .dashboard-sidebar .small-position,.dashboard-sidebar .link-icon{display:flex;align-items:center;margin:0!important}
-  .dashboard-sidebar .link-icon.link-icon{font-size:var(--size-27)!important;color:var(--color-text-secondary)!important}
+  .dashboard-sidebar .link-icon.link-icon{font-size:var(--nav-item-icon)!important;color:var(--nav-item-color)!important}
   .dashboard-sidebar .link-icon iconify-icon{display:flex}
-  .dashboard-sidebar .link-text.link-text{color:var(--color-text-secondary)!important;font-size:var(--text-3xs)!important;font-weight:var(--weight-regular)!important;line-height:1;letter-spacing:normal}
-  .dashboard-sidebar .side-link.side-link:hover{background:var(--color-surface-block)}
-  .dashboard-sidebar .side-link.side-link:hover .link-text,.dashboard-sidebar .side-link.side-link:hover .link-icon{color:var(--color-text-heading)!important}
-  .dashboard-sidebar .side-link.side-link.active-link{background:var(--color-brand-soft)}
-  .dashboard-sidebar .side-link.side-link.active-link .link-text,.dashboard-sidebar .side-link.side-link.active-link .link-icon{color:var(--color-brand-strong)!important}
+  .dashboard-sidebar .link-text.link-text{color:var(--nav-item-color)!important;font-size:var(--nav-item-font)!important;font-weight:var(--weight-regular)!important;line-height:1;letter-spacing:normal}
+  .dashboard-sidebar .side-link.side-link:hover{background:var(--nav-item-hover-bg)}
+  .dashboard-sidebar .side-link.side-link:hover .link-text,.dashboard-sidebar .side-link.side-link:hover .link-icon{color:var(--nav-item-hover-color)!important}
+  .dashboard-sidebar .side-link.side-link.active-link{background:var(--nav-item-active-bg)}
+  .dashboard-sidebar .side-link.side-link.active-link .link-text,.dashboard-sidebar .side-link.side-link.active-link .link-icon{color:var(--nav-item-active-color)!important}
   .dashboard-sidebar .side-link.side-link.active-link .link-text{font-weight:var(--weight-medium)!important}
-  .dashboard-sidebar .side-link.active-link::before{content:"";position:absolute;left:0;top:50%;width:var(--size-4);height:var(--size-23);margin-top:calc(var(--size-23) / -2);border-radius:0 var(--radius-3xs) var(--radius-3xs) 0;background:var(--color-brand)}
+  .dashboard-sidebar .side-link.active-link::before{content:"";position:absolute;left:0;top:50%;width:var(--nav-item-indicator-w);height:var(--nav-item-indicator-h);margin-top:calc(var(--nav-item-indicator-h) / -2);border-radius:0 var(--radius-3xs) var(--radius-3xs) 0;background:var(--color-brand)}
   .dashboard-sidebar .side-link:focus-visible{outline:none;box-shadow:var(--control-focus)}
   /* Book Session: Button component (.vbtn--primary --md --block); only display, width and margin are added here */
   .dashboard-sidebar .btn-request.btn-request{display:flex!important;width:100%!important;margin:var(--space-21) 0 0!important;padding:0 var(--space-17)!important} /* full-width pill, so side padding only guards the icon + label (114px) inside the 168px card */
@@ -3111,14 +3149,14 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
            .chat-history .details-content .transaction-content .create-session
    headers .activity-section>.row:first-child  .table-section>.container>.acivity-text  .scholar-rewards-header
            .appointment-bar>.d-flex:first-child  .history-heading
-           .transaction-content>h1.r-h  .create-session>.container>.fs-md-24
+           .transaction-content>h2.r-h  .create-session>.container>.fs-md-24
    stat    .scholar-rewards-stat */
 :is(.block,.activity-section,.table-section,.scholar-rewards-panel,.appointment-bar,.chat-messages,.chat-history,.details-content,.transaction-content,.create-session):is(*){padding:var(--block-pad-y) var(--block-pad-x)!important;border:0!important;border-radius:var(--block-radius)!important;background:var(--block-surface)!important;box-shadow:none!important}
 :is(.table-section,.create-session)>.container{padding:0!important;max-width:none}
-:is(.block,.activity-section,.table-section,.scholar-rewards-panel,.appointment-bar,.chat-messages,.chat-history,.details-content,.transaction-content,.create-session):has(:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)):is(*){padding-top:0!important}
-:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):not(#block-header-wins){position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--space-17);box-sizing:border-box;height:var(--block-header-h)!important;min-height:var(--block-header-h);margin:0 calc(var(--block-pad-x) * -1) var(--block-pad-y)!important;padding:0 var(--block-header-pad-x)!important}
-:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)>*{margin-top:0!important;margin-bottom:0!important}
-:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)::after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:var(--border-width-1) solid var(--block-divider);pointer-events:none}
+:is(.block,.activity-section,.table-section,.scholar-rewards-panel,.appointment-bar,.chat-messages,.chat-history,.details-content,.transaction-content,.create-session):has(:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24)):is(*){padding-top:0!important}
+:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24):not(#block-header-wins){position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--space-17);box-sizing:border-box;height:var(--block-header-h)!important;min-height:var(--block-header-h);margin:0 calc(var(--block-pad-x) * -1) var(--block-pad-y)!important;padding:0 var(--block-header-pad-x)!important}
+:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24)>*{margin-top:0!important;margin-bottom:0!important}
+:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24)::after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:var(--border-width-1) solid var(--block-divider);pointer-events:none}
 /* one-row header: title left, secondary text or actions right */
 .scholar-rewards-header>div:first-child{display:contents}
 :is(.block__subtitle,.scholar-rewards-subtitle):is(*){order:2;margin:0 0 0 auto!important;color:var(--color-text-secondary)!important;font-size:var(--text-3xs)!important;line-height:1.3;text-align:right;min-width:0;white-space:normal}
@@ -3136,7 +3174,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .block--plain:has(>.block__header){padding-top:var(--block-pad-y)!important}
 .block--plain>.block__header::after{content:none}
 .block__body{min-width:0}
-:is(.block__title,.acivity-text,.scholar-rewards-title,.appointment-bar>.d-flex:first-child .appoint-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):is(*){margin:0!important;color:var(--color-text-heading)!important;font-size:var(--text-2xl)!important;font-weight:var(--block-title-weight)!important;letter-spacing:normal!important;line-height:1.3!important}
+:is(.block__title,.acivity-text,.scholar-rewards-title,.appointment-bar>.d-flex:first-child .appoint-text,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24):is(*){margin:0!important;color:var(--color-text-heading)!important;font-size:var(--text-2xl)!important;font-weight:var(--block-title-weight)!important;letter-spacing:normal!important;line-height:1.3!important}
 .block--empty>.block__body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-12);min-height:var(--size-80);text-align:center;color:var(--color-text-secondary)}
 :is(.block--stat,.scholar-rewards-stat):is(*){padding:var(--space-17) var(--space-17)!important;border:0!important;border-radius:var(--radius-5xl)!important;background:var(--color-surface-block)!important;box-shadow:none!important}
 /* decorative title icons are not part of the block header */
@@ -3156,7 +3194,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .select-inline.select-inline.select-inline:focus-visible{outline:none;box-shadow:var(--control-focus)!important}
 
 /* Block icon: one slot left of every block title (icons come from the BLOCK_ICONS map in components.js) */
-:is(.block__title,.acivity-text,.scholar-rewards-title,.appointment-bar>.d-flex:first-child .appoint-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):has(>.block__icon){display:flex!important;align-items:center;gap:var(--block-icon-gap)!important}
+:is(.block__title,.acivity-text,.scholar-rewards-title,.appointment-bar>.d-flex:first-child .appoint-text,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24):has(>.block__icon){display:flex!important;align-items:center;gap:var(--block-icon-gap)!important}
 .block__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--block-icon-size);height:var(--block-icon-size);border-radius:var(--radius-xl);background:var(--block-icon-bg);color:var(--block-icon-fg)}
 .block__icon svg{display:block;width:var(--size-27);height:var(--size-27)}
 
@@ -3278,8 +3316,9 @@ img.avatar{display:block}
 .appt__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-9)}
 .appt__subject{overflow:hidden;color:var(--color-text-heading);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
 .appt__tutor{display:flex;align-items:center;gap:var(--space-9);min-width:0;color:var(--color-text-body);font-size:var(--text-4xs);line-height:1.3}
-.appt__time{display:flex;align-items:center;gap:var(--space-6);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:1.3}
-.appt__time svg{flex:none;width:var(--size-21);height:var(--size-21)}
+/* icon + label meta line (time, child): one shared pattern */
+.appt__time,.bx-appt__child{display:flex;align-items:center;gap:var(--space-6);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:1.3}
+.appt__time svg,.bx-appt__child svg{flex:none;width:var(--size-21);height:var(--size-21)}
 /* regular rows: date chip | title / tutor | status pill over time, right-aligned (head flattens into the body grid; the Next card keeps its own stack) */
 .appt:not(.appt--next) .appt__body{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"subject status" "tutor time";align-items:center;column-gap:var(--space-12);row-gap:var(--space-6)}
 .appt:not(.appt--next) .appt__head{display:contents}
@@ -3292,7 +3331,7 @@ img.avatar{display:block}
 /* person line: avatar + name on one line, long names ellipsize (block box so text-overflow applies) */
 .appt .appt__tutor{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .appt .appt__tutor>.avatar{display:inline-flex;margin-right:var(--space-9);vertical-align:middle}
-.appt:not(.appt--next) .appt__body>.bx-appt__child{grid-column:1/-1}
+.appt:not(.appt--next) .appt__body>.bx-appt__child{grid-column:1/-1;justify-self:start;max-width:100%}
 /* list row with an action (View Details, Recording): chip | content | action; the list is the container, so the action
    drops under the content (left-aligned) when the list is narrow, and tutor/time stack under 340px */
 .list:has(>.appt:not(.bx-appt)){container:appt-list/inline-size}
@@ -3381,7 +3420,7 @@ img.avatar{display:block}
 .d-md-flex.d-md-flex:has(>.dashboard-sidebar) :where(
   .block__title,.acivity-text,.scholar-rewards-title,
   .appointment-bar>.d-flex:first-child .appoint-text,
-  .history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24,
+  .history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24,
   .side-link.active-link .link-text,
   .scholar-rewards-stat strong,.card-box.fs-30,
   .calendar-text,.cal-event__time,.mcal__agenda-num,.mcal__empty-title,.mcal__agenda-title,
@@ -3390,9 +3429,9 @@ img.avatar{display:block}
 ){font-weight:var(--dash-weight-strong)!important}
 .d-md-flex.d-md-flex:has(>.dashboard-sidebar) :where(.cal-event,.mcal__date){font-weight:var(--dash-weight-text)!important}
 /* headers that are the title themselves (no right slot): icon and text start together */
-:is(.table-section>.container>.acivity-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):is(*){justify-content:flex-start!important}
+:is(.table-section>.container>.acivity-text,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24):is(*){justify-content:flex-start!important}
 /* block title never wraps; a long subtitle wraps on the right instead */
-:is(.block__title,.acivity-text,.scholar-rewards-title,.appoint-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):is(*){flex:none;white-space:nowrap}
+:is(.block__title,.acivity-text,.scholar-rewards-title,.appoint-text,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24):is(*){flex:none;white-space:nowrap}
 
 /* ===== Button =====
    The one button component. Hug by default (width = label + generous side padding); --block goes full width.
@@ -3441,7 +3480,7 @@ img.avatar{display:block}
    - the appointments rail matches the left column on desktop; the Help button never covers the last block */
 
 /* divider → first content */
-:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)+*,
+:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24)+*,
 .block__body>:first-child{margin-top:0!important}
 .activity-section .chart-container.chart-container{margin-top:0!important;margin-bottom:0!important}
 /* a table list in a card adds no space of its own above the table (hidden empty states may sit before it);
@@ -3816,8 +3855,8 @@ html.has-bx-modal{overflow:hidden}
 
 /* My Bookings card: child line, join timer, actions */
 .appt.bx-appt{flex-wrap:wrap;row-gap:var(--space-12)}
-.bx-appt__child{display:flex;align-items:center;gap:var(--space-9);min-width:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:1.3}
-.bx-appt__child b{color:var(--color-text-body);font-weight:var(--weight-medium)}
+.bx-appt__child{min-width:0;overflow:hidden;white-space:nowrap}
+.bx-appt__child b{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--color-text-body);font-weight:var(--weight-medium)}
 .appt.bx-appt>.appt__footer{flex-wrap:wrap;row-gap:var(--space-12);padding-left:calc(var(--size-46) + var(--space-14))}
 .bx-join{display:flex;align-items:center;gap:var(--space-9);min-width:0;color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular);line-height:1.4}
 .bx-join svg{flex:none;width:var(--size-21);height:var(--size-21)}
@@ -3880,6 +3919,8 @@ html.has-bx-modal{overflow:hidden}
 .set-content{display:flex;flex-direction:column;gap:var(--block-gap);min-width:0}
 /* Settings fields are compact: map the field tokens like .login-card does (also covers .set-form inside a .bx-modal); OTP cells follow */
 .set-shell,.set-form{--control-h:var(--set-field-h);--field-height:var(--set-field-h);--auth-control-h:var(--set-field-h)}
+@media (min-width:768px){.set-shell,.set-form{--control-font:var(--set-field-font);--auth-control-font:var(--set-field-font)}}
+:is(.set-shell,.set-form) .bx-field{gap:var(--set-field-gap)}
 .set-profile{display:flex;flex-direction:column;align-items:center;gap:var(--rhythm-related);text-align:center}
 .set-profile__text{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
 .set-profile__name{margin:0;color:var(--color-text-heading);font-size:var(--text-2xl);font-weight:var(--dash-weight-strong);line-height:1.3}
@@ -3887,18 +3928,30 @@ html.has-bx-modal{overflow:hidden}
 .set-profile__photo{margin-top:var(--rhythm-tight)}
 .set-stat{display:flex;align-items:center;justify-content:space-between;gap:var(--rhythm-related);width:100%;margin-top:var(--rhythm-related);padding-top:var(--rhythm-row);border-top:var(--line-width) solid var(--block-divider);color:var(--color-text-secondary);font-size:var(--text-3xs)}
 .set-stat>strong{color:var(--color-text-heading);font-weight:var(--dash-weight-strong);font-variant-numeric:tabular-nums}
-.set-menu{display:flex;flex-direction:column;gap:var(--rhythm-tight);margin-top:var(--rhythm-group);padding-top:var(--rhythm-row);border-top:var(--line-width) solid var(--block-divider)}
-.set-menu__link{display:flex;align-items:center;gap:var(--rhythm-related);min-height:var(--size-42);padding:0 var(--space-17);border-radius:var(--radius-lg);color:var(--color-text-secondary);font-size:var(--text-3xs);text-decoration:none;transition:background-color .2s,color .2s}
-.set-menu__link svg{flex:none;width:var(--size-27);height:var(--size-27)}
-.set-menu__link:hover{background:var(--color-surface-muted);color:var(--color-text-heading)}
-.set-menu__link[aria-current=page]{background:var(--color-brand-wash);color:var(--color-brand-strong);font-weight:var(--dash-weight-strong)}
-.set-menu__link:focus-visible{outline:0;box-shadow:var(--control-focus)}
+/* Divider 12px above and below, like the app sidebar's section dividers */
+.set-menu{display:flex;flex-direction:column;gap:var(--nav-list-gap);margin-top:var(--space-17);padding-top:var(--space-17);border-top:var(--line-width) solid var(--block-divider)}
+/* === Nav item: one vertical menu row (icon + label). Same --nav-item-* tokens as the app sidebar's .side-link,
+   so the settings menu (.nav-item.set-menu__link) reads exactly like the left main menu: 40px row, 12px sides, 10px gap,
+   20px icon, secondary text, grey hover, teal-soft active with brand-strong text and the 4x16 bar on the left edge. */
+.nav-item{position:relative;display:flex;align-items:center;gap:var(--nav-item-gap);height:var(--nav-item-h);padding:0 var(--nav-item-pad-x);border-radius:var(--nav-item-radius);color:var(--nav-item-color);font-size:var(--nav-item-font);font-weight:var(--weight-regular);line-height:1;text-decoration:none;transition:background-color var(--duration-3),color var(--duration-3)}
+.nav-item svg{flex:none;width:var(--nav-item-icon);height:var(--nav-item-icon)}
+.nav-item:hover{background:var(--nav-item-hover-bg);color:var(--nav-item-hover-color)}
+.nav-item[aria-current=page]{background:var(--nav-item-active-bg);color:var(--nav-item-active-color);font-weight:var(--weight-medium)}
+.nav-item[aria-current=page]::before{content:"";position:absolute;left:0;top:50%;width:var(--nav-item-indicator-w);height:var(--nav-item-indicator-h);margin-top:calc(var(--nav-item-indicator-h) / -2);border-radius:0 var(--radius-3xs) var(--radius-3xs) 0;background:var(--color-brand)}
+.nav-item:focus-visible{outline:0;box-shadow:var(--control-focus)}
 /* visually hidden file inputs (the label is the visible control) */
 .set-file{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 @media (min-width:1024px){
-  .set-shell{grid-template-columns:var(--set-side-w) minmax(0,1fr)}
-  .set-side{position:sticky;top:var(--block-sticky-top)}
+  /* Content wraps the side card: the card floats left; each content card is its own BFC (flow-root), so cards beside it
+     narrow next to it and cards below it take the full width under it. Vertical gaps stay --block-gap. No sticky (float). */
+  .set-shell{display:flow-root}
+  .set-side{float:left;width:var(--set-side-w);margin:0 var(--block-gap) var(--block-gap) 0}
+  .set-content{display:block}
+  .set-content>*{display:flow-root;margin:0 0 var(--block-gap)}
+  .set-content>:last-child{margin-bottom:0}
+  /* menu rows sit --nav-list-inset from the card edge (as in the sidebar card), not at the block's content inset */
+  .set-menu>.nav-item{margin-inline:calc(var(--nav-list-inset) - var(--block-pad-x))}
 }
 @media (max-width:1023.98px){
   .set-profile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:var(--rhythm-row);text-align:left}
@@ -3912,6 +3965,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
   .set-menu__link svg{display:none}
   .set-menu__link:hover{background:none}
   .set-menu__link[aria-current=page]{border-bottom-color:var(--color-brand);background:none}
+  .set-menu__link[aria-current]::before{display:none}
 }
 
 /* === Settings: form grid (fields are .bx-field: label + .profile-input) === */
@@ -4034,46 +4088,42 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
              > .status-banner__icon[--plain] (svg)
              + .status-banner__text > .status-banner__title (may hold a .pill) + .status-banner__body (p, or ul.status-banner__list)
              + .status-banner__actions (small .vbtn buttons)
-   Tones: default neutral · --brand (info) · --warning · --success · --danger. The tinted icon chip takes the pill tone tokens.
-   Appearance: default = white card (block surface, block radius): a standalone banner between dashboard blocks, spaced by --block-gap.
-               --outline = 1px --banner-line, 12px concentric radius: a banner inside a white card or content area (danger: tone line).
-   Layout: --compact = slim inline strip inside a card: 8/12px padding, 32px chip, title and body on one line (wrapping on phones).
+   Tones: default neutral · --brand (info) · --warning · --success · --danger. The banner fills with the tone tint (--pill-*-bg),
+          the icon sits on a white chip (--banner-chip-bg) in the tone colour (--pill-*-fg). No border on any variant.
+   Rhythm: one inset on all four sides (--banner-pad 16 / --banner-compact-pad 8), chip-to-text gap = the inset. The chip is a
+           circle in every modifier; banner radius 24 (default), 12 (--outline, --compact). Chip, text column and actions are top-aligned rows of chip height, so a
+           one-line banner centres its text and buttons on the chip (height = chip + 2 × inset: 72 / 48px) and a multi-line one
+           keeps the chip at the top inset. Title and body share a 20px line box (--banner-line).
+   Appearance: default = 24px radius: a standalone banner between dashboard blocks, spaced by --block-gap.
+               --outline = the same filled banner (no line), 12px radius for a banner inside a card.
+   Layout: --compact = slim inline strip inside a card: 8px inset, 32px chip, 12px radius, title and body on one line (wrapping on phones).
            --flow = block margin (--banner-flow-gap) for a banner dropped into content with no gap parent (booking states).
-   Icon: tinted chip with a glyph, or __icon--plain for a brand mark (Google) with no tint.
+   Icon: white chip with a glyph. __icon--plain (brand mark, e.g. Google) gets the same white chip; its svg keeps its own fills.
    Actions sit on the right; ≤767 they move under the text, aligned with it. Tokens: --banner-* in tokens.css. */
-.status-banner{--banner-tone-bg:var(--pill-neutral-bg);--banner-tone-fg:var(--pill-neutral-fg);--banner-_icon:var(--banner-icon);--banner-_gap:var(--banner-gap);box-sizing:border-box;display:flex;align-items:center;gap:var(--banner-_gap);width:100%;margin:0;padding:var(--banner-pad-y) var(--banner-pad-x);border-radius:var(--banner-radius);background:var(--banner-surface);color:var(--color-text-heading)}
-.status-banner__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--banner-_icon);height:var(--banner-_icon);border-radius:var(--banner-icon-radius);background:var(--banner-tone-bg);color:var(--banner-tone-fg)}
+.status-banner{--banner-tone-bg:var(--pill-neutral-bg);--banner-tone-fg:var(--pill-neutral-fg);--banner-_icon:var(--banner-icon);--banner-_gap:var(--banner-gap);--banner-_pad:var(--banner-pad);--banner-_icon-radius:var(--banner-icon-radius);box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--banner-_gap);width:100%;margin:0;padding:var(--banner-_pad);border:0;border-radius:var(--banner-radius);background:var(--banner-tone-bg);color:var(--banner-title-fg)}
+.status-banner__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--banner-_icon);height:var(--banner-_icon);border-radius:var(--banner-_icon-radius);background:var(--banner-chip-bg);color:var(--banner-tone-fg)}
 .status-banner__icon svg{display:block;width:var(--banner-icon-glyph);height:var(--banner-icon-glyph)}
-.status-banner__icon--plain{border-radius:0;background:none}
-.status-banner__icon--plain svg{width:100%;height:100%}
-.status-banner:has(>.status-banner__icon--plain){--banner-_icon:var(--banner-icon-plain)}
-.status-banner__text{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
-.status-banner__title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related);margin:0;color:var(--color-text-heading);font-size:var(--banner-title-size);font-weight:var(--weight-medium);line-height:1.3}
-.status-banner__body{margin:0;color:var(--color-text-secondary);font-size:var(--banner-body-size);font-weight:var(--weight-regular);line-height:1.45}
+.status-banner__text{display:flex;flex:1;flex-direction:column;justify-content:center;gap:var(--rhythm-tight);min-width:0;min-height:var(--banner-_icon)}
+.status-banner__title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related);margin:0;color:var(--banner-title-fg);font-size:var(--banner-title-size);font-weight:var(--weight-medium);line-height:var(--banner-line)}
+.status-banner__body{margin:0;color:var(--banner-body-fg);font-size:var(--banner-body-size);font-weight:var(--weight-regular);line-height:var(--banner-line)}
 .status-banner__list{margin:0;padding-left:var(--space-21)}
 .status-banner__list a{color:inherit;text-decoration:underline}
-.status-banner__actions{display:flex;flex:none;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related)}
+.status-banner__actions{display:flex;flex:none;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related);min-height:var(--banner-_icon)}
 .status-banner--brand{--banner-tone-bg:var(--pill-brand-bg);--banner-tone-fg:var(--pill-brand-fg)}
 .status-banner--warning{--banner-tone-bg:var(--pill-warning-bg);--banner-tone-fg:var(--pill-warning-fg)}
 .status-banner--success{--banner-tone-bg:var(--pill-success-bg);--banner-tone-fg:var(--pill-success-fg)}
 .status-banner--danger{--banner-tone-bg:var(--pill-danger-bg);--banner-tone-fg:var(--pill-danger-fg)}
-.status-banner--outline{border:var(--line-width) solid var(--banner-line);border-radius:var(--banner-radius-inset)}
-.status-banner--outline.status-banner--danger{border-color:var(--banner-line-danger)}
+.status-banner--outline{border-radius:var(--banner-radius-inset)}
 .status-banner--flow{margin-block:var(--banner-flow-gap)}
-.status-banner--compact{--banner-_icon:var(--banner-compact-icon);--banner-_gap:var(--banner-compact-gap);padding:var(--banner-compact-pad-y) var(--banner-compact-pad-end) var(--banner-compact-pad-y) var(--banner-compact-pad-start)}
-.status-banner--compact .status-banner__icon{border-radius:var(--banner-compact-icon-radius)}
+.status-banner--compact{--banner-_icon:var(--banner-compact-icon);--banner-_gap:var(--banner-compact-gap);--banner-_pad:var(--banner-compact-pad);border-radius:var(--banner-compact-radius)}
 .status-banner--compact .status-banner__icon svg{width:var(--banner-compact-icon-glyph);height:var(--banner-compact-icon-glyph)}
-.status-banner--compact .status-banner__icon--plain{border-radius:0}
-.status-banner--compact .status-banner__icon--plain svg{width:100%;height:100%}
-.status-banner--compact .status-banner__text{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:var(--rhythm-related);row-gap:var(--rhythm-tight)}
+.status-banner--compact .status-banner__text{flex-direction:row;flex-wrap:wrap;align-content:center;align-items:baseline;justify-content:flex-start;column-gap:var(--rhythm-related);row-gap:var(--rhythm-tight)}
 .status-banner--compact .status-banner__title{font-size:var(--banner-compact-title-size)}
 .status-banner[hidden]{display:none}
-@media (min-width:768px) and (max-width:1023.98px){.status-banner:not(.status-banner--compact){padding-left:var(--banner-pad-x-tablet);padding-right:var(--banner-pad-x-tablet)}}
 @media (max-width:767px){
-  .status-banner{flex-wrap:wrap;align-items:flex-start;row-gap:var(--rhythm-related)}
-  .status-banner:not(.status-banner--compact){padding-left:var(--banner-pad-x-phone);padding-right:var(--banner-pad-x-phone)}
-  .status-banner__text,.status-banner--compact .status-banner__text{flex-direction:column;flex-basis:calc(100% - var(--banner-_icon) - var(--banner-_gap))}
-  .status-banner__actions{flex-basis:100%;padding-left:calc(var(--banner-_icon) + var(--banner-_gap))}
+  .status-banner{flex-wrap:wrap;row-gap:var(--rhythm-related)}
+  .status-banner__text,.status-banner--compact .status-banner__text{flex-direction:column;justify-content:center;flex-basis:calc(100% - var(--banner-_icon) - var(--banner-_gap))}
+  .status-banner__actions{flex-basis:100%;min-height:0;padding-left:calc(var(--banner-_icon) + var(--banner-_gap))}
 }
 
 /* === Tutor: verification (.verify-status, .feature-list) ===
@@ -4357,11 +4407,11 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 :is(.set-side,.bx-modal) [hidden]{display:none!important}
 /* invalid fields: the shared resting border would otherwise hide the error tone */
 .profile-input.profile-input[aria-invalid=true],.otp-input.otp-input[aria-invalid=true]{border-color:var(--color-danger)!important}
-.profile-input.profile-input[aria-invalid=true]:focus,.otp-input.otp-input[aria-invalid=true]:focus{border-color:var(--color-danger)!important;box-shadow:var(--field-ring-error)!important}
+.profile-input.profile-input[aria-invalid=true]:focus,.otp-input.otp-input[aria-invalid=true]:focus{border-color:var(--field-border-error)!important;box-shadow:var(--field-ring-error)!important}
 /* OTP cells inside settings: one field family (hover, focus ring, disabled) */
 .set-otp .otp-input.otp-input{margin:0}
 .set-otp .otp-input.otp-input:hover:not(:focus):not(:disabled):not([aria-invalid=true]){border-color:var(--field-border-hover)}
-.set-otp .otp-input.otp-input:focus{outline:0;box-shadow:var(--control-focus)}
+.set-otp .otp-input.otp-input:focus{outline:0;box-shadow:var(--field-ring)}
 @media (max-width:575px){.set-otp{gap:var(--space-12)}.set-otp .otp-input.otp-input{flex:1 1 0;width:auto;min-width:0}}
 /* busy button: keeps its tone, shows a spinner, ignores clicks */
 .vbtn.vbtn[aria-busy=true]{pointer-events:none;cursor:progress}
@@ -4383,10 +4433,10 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .child-row__name[title]{cursor:default}
 /* checkbox focus: the brand ring, never the legacy blue */
 .set-form .form-check-input:focus{box-shadow:none}
-.set-form .form-check-input:focus-visible{border-color:var(--color-brand);box-shadow:var(--control-focus);outline:0}
+.set-form .form-check-input:focus-visible{border-color:var(--field-border-focus);box-shadow:var(--field-ring);outline:0}
 .set-form .form-check-input:hover:not(:disabled):not(:checked){border-color:var(--field-border-hover)}
 /* settings menu: pressed */
-.set-menu__link:active{background:var(--color-brand-wash);color:var(--color-brand-strong)}
+.nav-item:active{background:var(--nav-item-active-bg);color:var(--nav-item-active-color)}
 /* switch: hover, pressed, disabled, saving + its status line */
 .switch__input:hover:not(:disabled):not(:checked){background:var(--color-text-muted)}
 .switch__input:checked:hover:not(:disabled){background:var(--color-brand-strong)}
@@ -4487,8 +4537,8 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .chat-bubble__retry:focus-visible{outline:none;box-shadow:var(--control-focus);border-radius:var(--radius-5xs)}
 .chat-composer{display:flex;flex:none;align-items:center;gap:var(--rhythm-related);padding:var(--rhythm-group) var(--block-pad-x);border-top:var(--line-width) solid var(--block-divider)}
 .chat-composer__input{flex:1;min-width:0;height:var(--control-h-sm);padding:0 var(--rhythm-group);border:var(--line-width) solid var(--color-border-strong);border-radius:var(--control-radius);background:var(--color-surface);color:var(--color-text-heading);font:inherit;font-size:var(--text-3xs)}
-.chat-composer__input:hover{border-color:var(--color-text-muted)}
-.chat-composer__input:focus{outline:none;border-color:var(--color-brand);box-shadow:var(--control-focus)}
+.chat-composer__input:hover{border-color:var(--field-border-hover)}
+.chat-composer__input:focus{outline:none;border-color:var(--field-border-focus);box-shadow:var(--field-ring)}
 .chat-composer__input:disabled{background:var(--field-bg-disabled);cursor:not-allowed}
 
 .rec-player{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radius-3xl);background:var(--color-text-heading);object-fit:cover}
@@ -4849,3 +4899,57 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 @media (prefers-reduced-motion:reduce){.mcal--popover.mcal--popover{animation:none}}
 .mcal__quick{display:flex;flex-wrap:wrap;gap:var(--rhythm-related);padding-top:var(--rhythm-group);border-top:var(--line-width) solid var(--mcal-line)}
 
+
+/* ==========================================================================
+   Select (.vsel): one component for every form <select>, built by components.js "Select"
+   .vsel                 wrapper that replaces the <select> in the flow (block, full width)
+   .vsel__native         the original <select>: stays in the DOM (form value, validation, change events), visually hidden
+   .vsel__trigger        button[role=combobox] carrying the select's own classes (.profile-input / .login-input), so it IS the field:
+                         same --control-h (40 in settings, 48 in auth / booking), radius, 1px border, hover, focus ring, error, disabled.
+                         .vsel__value (.is-placeholder when the empty first option is chosen) + .vsel__chevron (turns while open)
+   .vsel__panel          listbox surface: white, 1px line, --shadow-popover, 12px radius, 4px inset, max 320px then scroll;
+                         fixed under the field (--vsel-top / -left / -width / -maxh set by the script), .vsel__panel--up above it.
+                         --static: in the flow (design-system specimens). Phones: moved into the shared bottom sheet (.sb-sheet.vsel-sheet)
+   .vsel__search         filter field at the top when there are more than 10 options (or [data-select-search])
+   .vsel__option         40px row, field padding, field font; .is-active (hover / keyboard) faint teal; [aria-selected=true] medium + check;
+                         [aria-disabled=true] muted. .vsel__group optgroup label, .vsel__empty "No results"
+   ========================================================================== */
+.vsel{position:relative;display:block;width:100%;min-width:0}
+.vsel__native.vsel__native{position:absolute;inset:0;width:100%;height:100%!important;margin:0;padding:0;border:0!important;opacity:0;pointer-events:none;clip-path:inset(50%)}
+.vsel__trigger.vsel__trigger.vsel__trigger{position:relative;display:flex;align-items:center;width:100%;min-width:0;margin:0;padding-right:calc(var(--vsel-chevron-inset) + var(--vsel-chevron) + var(--space-12));background-color:var(--field-bg);background-image:none;color:var(--color-text-heading);font-family:inherit;line-height:1.25;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.vsel__trigger.vsel__trigger.vsel__trigger:disabled{background-color:var(--field-bg-disabled);color:var(--color-text-subtle);cursor:not-allowed}
+.vsel__value{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vsel__value.is-placeholder{color:var(--ink-500);font-weight:var(--weight-regular)}
+.vsel__chevron{position:absolute;top:50%;right:var(--vsel-chevron-inset);display:flex;width:var(--vsel-chevron);height:var(--vsel-chevron);margin-top:calc(var(--vsel-chevron) / -2);color:var(--vsel-chevron-color);pointer-events:none;transition:transform var(--duration-4) var(--ease-out-expo)}
+.vsel__chevron svg{width:100%;height:100%}
+.vsel.is-open .vsel__chevron{transform:rotate(180deg)}
+.vsel__trigger:disabled .vsel__chevron{opacity:.5}
+.vsel__panel{box-sizing:border-box;position:fixed;top:var(--vsel-top,0);left:var(--vsel-left,0);z-index:var(--vsel-layer);display:flex;flex-direction:column;width:var(--vsel-width,auto);min-width:var(--vsel-panel-min-w);max-width:calc(100vw - var(--vsel-panel-edge) * 2);max-height:var(--vsel-maxh,var(--vsel-panel-maxh));padding:var(--vsel-panel-pad);border:var(--line-width) solid var(--vsel-panel-line);border-radius:var(--vsel-panel-radius);background:var(--vsel-panel-bg);box-shadow:var(--vsel-panel-shadow);color:var(--vsel-option-fg);font-family:var(--font-body);font-size:var(--control-font);text-align:left;transform-origin:top center;animation:mcal-pop-in var(--duration-6) var(--ease-out-expo)}
+.vsel__panel[hidden]{display:none}
+.vsel__panel--up{transform-origin:bottom center;animation-name:mcal-pop-in-up}
+.vsel__panel--static{position:relative;top:auto;left:auto;z-index:auto;width:100%;min-width:0;max-width:none;margin-top:var(--vsel-panel-gap);animation:none}
+.vsel__list{flex:1 1 auto;min-height:0;margin:0;padding:0;list-style:none;overflow-y:auto;overscroll-behavior:contain;outline:0}
+.vsel__option{display:flex;align-items:center;gap:var(--space-12);min-height:var(--vsel-option-h);padding:var(--space-6) calc(var(--field-pad-x) - var(--vsel-panel-pad));border-radius:var(--vsel-option-radius);color:var(--vsel-option-fg);font-weight:var(--weight-regular);line-height:1.3;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--duration-2)}
+.vsel__option+.vsel__option{margin-top:var(--border-width-1)}
+.vsel__option-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.vsel__check{display:flex;flex:none;width:var(--vsel-option-check-size);height:var(--vsel-option-check-size);color:var(--vsel-option-check);visibility:hidden}
+.vsel__check svg{width:100%;height:100%}
+.vsel__option:hover,.vsel__option.is-active{background:var(--vsel-option-bg-hover)}
+.vsel__option[aria-selected="true"]{font-weight:var(--weight-medium)}
+.vsel__option[aria-selected="true"] .vsel__check{visibility:visible}
+.vsel__option[aria-disabled="true"]{color:var(--vsel-option-off-fg);background:transparent;cursor:not-allowed}
+.vsel__option[hidden],.vsel__group[hidden],.vsel__empty[hidden]{display:none}
+.vsel__group{padding:var(--space-12) calc(var(--field-pad-x) - var(--vsel-panel-pad)) var(--space-6);color:var(--vsel-group-fg);font-size:var(--vsel-group-size);font-weight:var(--weight-medium);line-height:1.2}
+.vsel__empty{padding:var(--space-17) calc(var(--field-pad-x) - var(--vsel-panel-pad));color:var(--vsel-empty-fg);font-size:var(--text-3xs)}
+.vsel__search{position:relative;flex:none;margin:calc(var(--vsel-panel-pad) * -1) calc(var(--vsel-panel-pad) * -1) var(--vsel-panel-pad);padding:var(--vsel-panel-pad);border-bottom:var(--line-width) solid var(--vsel-search-line)}
+.vsel__search-icon{position:absolute;top:50%;left:calc(var(--field-pad-x));display:flex;width:var(--vsel-option-check-size);height:var(--vsel-option-check-size);margin-top:calc(var(--vsel-option-check-size) / -2);color:var(--color-text-subtle);pointer-events:none}
+.vsel__search-icon svg{width:100%;height:100%}
+.vsel__search-input.vsel__search-input{box-sizing:border-box;display:block;width:100%;height:var(--vsel-search-h);padding:0 calc(var(--field-pad-x) - var(--vsel-panel-pad)) 0 calc(var(--field-pad-x) + var(--vsel-option-check-size) + var(--space-6));border:0;border-radius:var(--vsel-option-radius);background:transparent;color:var(--color-text-heading);font:inherit;font-size:var(--control-font);outline:0;box-shadow:none}
+.vsel__search-input::placeholder{color:var(--ink-500);opacity:1}
+.vsel__search-input:focus-visible{background:var(--vsel-option-bg-hover)}
+/* phones: the panel sits in the shared bottom sheet (.sb-sheet markup, "More sheet"), titled with the field label */
+.vsel-sheet .vsel__panel{position:static;width:auto;min-width:0;max-width:none;max-height:none;flex:1 1 auto;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;animation:none}
+.vsel-sheet .vsel__search{margin:0 0 var(--space-6);padding:0 0 var(--space-6)}
+.vsel-sheet .vsel__option{min-height:var(--size-46)}
+.vsel-sheet .sb-sheet__panel{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.vsel__panel{animation:none}.vsel__chevron{transition:none}}
