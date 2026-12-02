@@ -3840,7 +3840,7 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
   .has-sb-profile .toggle-container #dropdown-basic:focus-visible{outline:0;box-shadow:var(--control-focus)}
   .has-sb-profile .login-user{display:flex;align-items:center;justify-content:center}
   /* content column: the scroll area runs from the app bar to the tab bar; rhythm gap on top, --fab-clear under the last block */
-  .header-container.has-sb-profile+.main-all-wraper.main-all-wraper{height:calc(100vh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-total));height:calc(100dvh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-total));padding:var(--rhythm-group) var(--app-bar-pad-x) var(--fab-clear)!important}
+  .header-container.has-sb-profile+.main-all-wraper.main-all-wraper{height:calc(100vh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-total));height:calc(100dvh - var(--app-bar-h) - var(--safe-top) - var(--bottom-nav-total));padding:var(--dash-gutter-phone) var(--dash-gutter-phone) var(--fab-clear)!important}
   .has-sb-profile .credential-wraper{display:none!important}
 }
 /* tablet (768-1023): same app bar and tab bar as phones; the content keeps the tablet --shell-gap gutters, the app bar lines up with them */
@@ -4176,7 +4176,7 @@ html.has-bx-modal{overflow:hidden}
 label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 @media (min-width:1024px){
   .set-shell{grid-template-columns:var(--set-side-w) minmax(0,1fr)}
-  .set-side{position:sticky;top:var(--rhythm-group)}
+  .set-side{position:sticky;top:var(--block-sticky-top)}
 }
 @media (max-width:1023.98px){
   .set-profile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:var(--rhythm-row);text-align:left}
@@ -4451,7 +4451,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .ta-split__main,.ta-split__aside{display:flex;flex-direction:column;gap:var(--block-gap);min-width:0}
 @media (min-width:1024px){
   .ta-split{display:grid;grid-template-columns:minmax(0,1fr) var(--ta-aside-w);align-items:start}
-  .ta-split__aside{position:sticky;top:var(--block-gap)}
+  .ta-split__aside{position:sticky;top:var(--block-sticky-top)}
 }
 .ta-intro{display:flex;flex-direction:column;gap:var(--rhythm-related);margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:1.5}
 .ta-intro p{margin:0}
@@ -4522,7 +4522,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .ta-exc__none{margin:0;color:var(--color-text-muted);font-size:var(--text-3xs)}
 .ta-exc [hidden]{display:none!important}
 .ta-add-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--rhythm-related)}
-.ta-add-row .set-field{flex:0 1 var(--size-91)}
 .scholar-rewards-stats--stack.scholar-rewards-stats--stack{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
 .scholar-rewards-stats--stack>.scholar-rewards-stat.scholar-rewards-stat{grid-row:auto;grid-template-columns:var(--stat-chip) minmax(0,1fr) auto;grid-template-rows:none;grid-template-areas:"icon label value";padding:var(--rhythm-row) var(--stat-pad)!important}
 .scholar-rewards-stats--stack>.scholar-rewards-stat+.scholar-rewards-stat.scholar-rewards-stat{border-left:0!important;border-top:var(--border-width-1) solid var(--stat-divider)!important}
@@ -4840,3 +4839,57 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
 .appt-materials-option:focus-visible .appt-materials-radio{border-color:var(--bx-option-on);box-shadow:var(--field-ring)}
 .appt-materials-option[aria-checked="true"] .appt-materials-radio{border-color:var(--bx-option-on)}
 .appt-materials-option[aria-checked="true"] .appt-materials-radio::after{content:"";position:absolute;top:50%;left:50%;width:var(--bx-option-dot);height:var(--bx-option-dot);border-radius:50%;background:var(--bx-option-on);transform:translate(-50%,-50%)}
+
+/* ── App pages: block spacing = dashboard ─────────────────────────────────────
+   One rhythm on every page inside the app shell (.has-sb-profile + .main-all-wraper):
+   shell inset and gap between blocks = --block-gap (8 at ≥768, 4 on phones), side-by-side
+   columns = --block-gap, --fab-clear under the last block, sticky side columns at
+   --block-sticky-top. Legacy per-child margins (10/16/20/70/80/100) are zeroed here. */
+[hidden]{display:none!important}
+.has-sb-profile+.main-all-wraper.main-all-wraper :is(.calendar-section,.transaction-content,.create-session,.details-content,.bars-visible,.consid-margin,.card-box-small):is(*){margin-top:0!important;margin-bottom:0!important}
+.has-sb-profile+.main-all-wraper.main-all-wraper .details-page.gap-4{gap:var(--block-gap)!important}
+.has-sb-profile+.main-all-wraper.main-all-wraper section.d-md-flex:has(>.bars-visible){gap:var(--block-gap)!important}
+.has-sb-profile+.main-all-wraper.main-all-wraper .ss-layout{gap:var(--block-gap)}
+.has-sb-profile+.main-all-wraper.main-all-wraper .ss-right{top:var(--block-sticky-top)}
+@media (min-width:1024px){
+  /* a lone dashboard-main (no appointments column) keeps the same 8px inset on both sides */
+  .has-sb-profile+.main-all-wraper.main-all-wraper .dashboard-main.dashboard-main:not(:has(+.appointment-bar)){padding-right:0!important}
+}
+@media (min-width:768px){
+  /* messages: chat + history columns sit --block-gap apart, no extra 24px on the right */
+  .has-sb-profile+.main-all-wraper.main-all-wraper section.pe-md-4:has(.chat-messages){padding-right:0!important}
+  .has-sb-profile+.main-all-wraper.main-all-wraper div.pe-md-4:has(>.chat-messages){padding-right:var(--block-gap)!important}
+  /* booking match / tutor: no side inset on the grey section, --block-gap between the columns */
+  .has-sb-profile+.main-all-wraper.main-all-wraper section.bg-grey:has(.chat-messages-recommended){padding-left:0!important;padding-right:0!important}
+  .has-sb-profile+.main-all-wraper.main-all-wraper div.ps-md-4:has(>.chat-messages-recommended){padding-left:var(--block-gap)!important}
+}
+@media (min-width:768px) and (max-width:1023.98px){
+  /* my-bookings: list and details stay top-aligned (the dashboard rail margin must not leak here) */
+  .has-sb-profile+.main-all-wraper.main-all-wraper .bars-visible.appointment-bar{margin-top:0!important}
+}
+@media (max-width:767px){
+  .has-sb-profile+.main-all-wraper.main-all-wraper .bars-visible+.details-content{margin-top:var(--block-gap)!important}
+  .has-sb-profile+.main-all-wraper.main-all-wraper section.bg-grey:has(.chat-messages-recommended){padding-left:0!important;padding-right:0!important}
+  .has-sb-profile+.main-all-wraper.main-all-wraper .chat-history-recommended{margin-top:0;margin-bottom:var(--block-gap)}
+}
+
+/* === Inner alignment ===
+   Alignment inside blocks (not between them). One rule per component family. */
+/* fields: label → control → hint on one rhythm step (8); a fieldset legend matches the field label so radio rows and inputs share a top edge */
+.bx-field{gap:var(--rhythm-related)}
+.bx-choice__legend{margin-bottom:var(--rhythm-related)}
+.ta-fields .bx-choice__legend{color:var(--color-text-heading);font-size:var(--text-4xs);font-weight:var(--weight-medium);line-height:1.4}
+.ta-add-row .bx-field{flex:0 1 var(--size-91)}
+/* data tables (≥480 columns): numbers right-aligned in their column with tabular figures */
+.data-table__cell--num{font-variant-numeric:tabular-nums}
+@container data-table (min-width:480px){
+  .data-table__cell--num{justify-content:flex-end;text-align:right}
+}
+/* unread dot / skeleton dot: centred on the first line of the 14px title (line-height 1.4) */
+.notif-item__dot,.skel--dot{margin-top:calc((var(--text-3xs) * 1.4 - var(--notif-dot)) / 2)}
+/* checkbox rows: the 16px box centred on the first text line */
+.ta-check{--check-lh:calc(var(--text-3xs) * 1.5)}
+.ta-check--muted{--check-lh:calc(var(--text-4xs) * 1.5)}
+.ta-check .consent-check{margin-top:calc((var(--check-lh) - var(--size-21)) / 2)}
+/* empty states: icon → title → text → action on one stack gap (12) */
+.minimal-no-data,.no-invite-credentials,.block--empty>.block__body,.bx-state,.bx-done,.chat-thread__empty{gap:var(--rhythm-row)}

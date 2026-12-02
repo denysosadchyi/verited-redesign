@@ -87,6 +87,7 @@
   --dash-gutter-phone: 4px;             /* ≤767: dashboard content inset from the screen edges and under the app bar */
   --block-gap: var(--shell-gap);        /* ≥768: gap between dashboard blocks, side by side and stacked (8) */
   --block-gap-phone: 4px;               /* ≤767: gap between stacked dashboard blocks */
+  --block-sticky-top: 0px;              /* sticky side column (settings nav, availability aside, booking summary): 0 = rests at the shell inset (--block-gap), like the dashboard rail */
   --month-nav-top: var(--rhythm-group);  /* block divider → month nav row (16) */
   --month-nav-list: var(--rhythm-row);   /* month nav row → first appointment (12) */
   /* Stat group: one outlined row of stats split by 1px dividers (rows on phones) */
