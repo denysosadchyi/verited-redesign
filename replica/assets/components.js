@@ -21,6 +21,19 @@ window.ssState=(function(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0);});else setTimeout(run,0);
   return {list:list,is:is,on:function(n,fn){if(done){if(is(n))fn();}else reg.push({n:n,fn:fn});}};
 })();
+/* === BP: breakpoints. The one list of widths is the --bp-* tokens in assets/tokens.css
+   (--bp-340 --bp-480 --bp-576 --bp-640 --bp-720 --bp-768 --bp-880 --bp-992 --bp-1024 --bp-1200 --bp-1280 --bp-1400 --bp-1440;
+   names --bp-sm --bp-md --bp-lg --bp-xl --bp-xxl --bp-app-desktop). Media queries cannot read custom properties, so the widths
+   are written out here exactly as components.css writes them: (max-width:N-0.02px) = below N, (min-width:Npx) = N and up.
+   Every width check in this file passes a BP entry to window.matchMedia, never a raw number. === */
+var BP={
+  narrow:'(max-width:639.98px)',                          /* below --bp-640 */
+  phone:'(max-width:767.98px)',                           /* below --bp-768 */
+  tabletUp:'(min-width:768px)',                           /* --bp-768 and up */
+  tablet:'(min-width:768px) and (max-width:1023.98px)',   /* --bp-768 up to below --bp-app-desktop */
+  lgUp:'(min-width:992px)',                               /* --bp-992 and up */
+  railAuto:'(max-width:1279.98px)'                        /* below --bp-1280: the sidebar rail starts collapsed */
+};
 /* === UI: shared internal helpers. One copy for every block below: reuse them, do not redefine them in a block. ===
    UI.q(sel,root) / UI.qa(sel,root)   querySelector / querySelectorAll as an array (root defaults to document)
    UI.each(list,fn)                   forEach over a NodeList or array
@@ -30,7 +43,8 @@ window.ssState=(function(){
    UI.submit(form,bubbles)            requestSubmit, or a cancelable submit event where it is missing
    UI.photo(img,src,dropSrc)          avatar photo vs placeholder (svg / initials); dropSrc also drops src when cleared
    UI.iso(d) / UI.addDays(d,n)        YYYY-MM-DD key of a local date / a copy shifted by n days
-   UI.dismiss({isOpen,inside,close,prevent})  click outside -> close(false); Escape -> close(true) (prevent: preventDefault) */
+   UI.dismiss({isOpen,inside,close,prevent})  click outside -> close(false); Escape -> close(true) (prevent: preventDefault)
+   UI.tokPx(el,name,fb)               a length token (--x, tokens.css) as px, read from el's computed style; fb without CSS (tests) */
 var UI=(function(){
   var q=function(s,r){return (r||document).querySelector(s);};
   var qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
@@ -43,6 +57,7 @@ var UI=(function(){
     photo:function(img,src,dropSrc){if(!img)return;var ph=img.parentNode.querySelector('svg,.avatar__initials');if(src){img.src=src;img.hidden=false;if(ph)ph.hidden=true;}else{if(dropSrc)img.removeAttribute('src');img.hidden=true;if(ph)ph.hidden=false;}},
     iso:function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());},
     addDays:function(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;},
+    tokPx:function(el,name,fb){var v=parseFloat(getComputedStyle(el||document.documentElement).getPropertyValue(name));return isNaN(v)?fb:v;},
     dismiss:function(o){
       document.addEventListener('click',function(e){if(o.isOpen()&&!o.inside(e.target))o.close(false);});
       document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o.isOpen()){if(o.prevent)e.preventDefault();o.close(true);}});}
@@ -331,7 +346,7 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
     if(lgo&&!sb.querySelector('.side-mark')){var mk=document.createElement('img');mk.className='side-mark';mk.alt=lgo.getAttribute('alt')||'VeritEd';
       mk.src=lgo.getAttribute('src').replace(/[^\/]*$/,'verited-mark.svg');lgo.parentNode.insertBefore(mk,lgo.nextSibling);}
     function pref(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
-    function apply(){var p=pref(),c=p==null?window.innerWidth<1280:p==='1';
+    function apply(){var p=pref(),c=p==null?window.matchMedia(BP.railAuto).matches:p==='1';
       sb.classList.toggle('sb--collapsed',c);tg.setAttribute('aria-expanded',c?'false':'true');var lb=c?'Expand sidebar':'Collapse sidebar';tg.setAttribute('aria-label',lb);tg.title=lb;var tt=tg.querySelector('.sb-tip');if(tt)tt.textContent=lb;}
     apply();requestAnimationFrame(function(){requestAnimationFrame(function(){sb.classList.add('sb--ready');});});
     tg.addEventListener('click',function(){var c=!sb.classList.contains('sb--collapsed');try{localStorage.setItem(KEY,c?'1':'0');}catch(e){}apply();});
@@ -373,7 +388,7 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
     /* Tablet (768-1023) account menu: no More tab there, so the app-bar avatar opens a popover under itself (right-aligned)
        with the profile row + the sidebar items the tab bar does not show (Account Settings). Closes on outside click, Esc, item tap. */
     if(dd){
-      var tab=window.matchMedia('(min-width:768px) and (max-width:1023.98px)');
+      var tab=window.matchMedia(BP.tablet);
       var acct=document.createElement('div');acct.className='sb-acct';acct.id='sb-acct';acct.hidden=true;
       var apr=panel.querySelector('.sb-sheet__profile');if(apr)acct.appendChild(apr.cloneNode(true));
       var al=document.createElement('ul');al.className='sb-sheet__list';
@@ -394,7 +409,7 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
       acct.addEventListener('click',function(e){if(e.target.closest('a[href]'))acctOpen(false);});
       if(tab.addEventListener)tab.addEventListener('change',acctAria);else if(tab.addListener)tab.addListener(acctAria);
     }
-    var mq=window.matchMedia('(min-width:768px)');var onMq=function(){if(mq.matches)close(false);};
+    var mq=window.matchMedia(BP.tabletUp);var onMq=function(){if(mq.matches)close(false);};
     if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
   });
 })();
@@ -458,7 +473,7 @@ function statIcons(){document.querySelectorAll('.scholar-rewards-stat,.block--st
   s.insertBefore(i,s.firstChild);});}
 statIcons();
 /* JS-computed inline styles that the live site sets differently on phones (e.g. swiper slide widths), captured at 390px */
-function applyMobile(){var m=window.innerWidth<640;
+function applyMobile(){var m=window.matchMedia(BP.narrow).matches;
   ['style','class','src','data-scroll','value','width','height','srcset'].forEach(function(k){
     document.querySelectorAll('[data-m-'+k+']').forEach(function(e){
       var dk='data-d-'+k;
@@ -676,7 +691,7 @@ if(ssRoot){
     new IntersectionObserver(function(en){mbar.classList.toggle('is-hidden',en[0].isIntersecting);}).observe(sum);
   }
   /* Phones: the picker runs as 3 steps (category -> subjects of that category -> review & match) instead of one long accordion */
-  var ssPhone=function(){return matchMedia('(max-width:767px)').matches;};
+  var ssPhone=function(){return matchMedia(BP.phone).matches;};
   var BACK='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></svg>';
   var stepsEl=document.createElement('div');stepsEl.className='ss-steps';
   stepsEl.innerHTML='<div class="ss-steps__row"><button type="button" class="ss-steps__back" aria-label="Back">'+BACK+'</button><div class="ss-steps__text"><span class="ss-steps__count"></span><span class="ss-steps__title" aria-live="polite"></span></div></div><div class="ss-steps__bar" aria-hidden="true"><span></span><span></span><span></span></div>';
@@ -743,7 +758,7 @@ if(wh&&!EMBED&&!wh.querySelector('.web-header__burger')){(function(){
   menu.querySelector('.mnav__close').addEventListener('click',function(){setOpen(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('is-open'))setOpen(false);});
   menu.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
-  matchMedia('(min-width:992px)').addEventListener('change',function(m){if(m.matches&&menu.classList.contains('is-open'))setOpen(false);});
+  matchMedia(BP.lgUp).addEventListener('change',function(m){if(m.matches&&menu.classList.contains('is-open'))setOpen(false);});
 })();}
 })();
 (function(){var q=new URLSearchParams(location.search);if(window.ssFocus&&(q.get('cat')||q.get('subject')))setTimeout(function(){window.ssFocus(q.get('cat'),q.get('subject'));},0);})();
@@ -2481,7 +2496,7 @@ function dsResponsive(pages,cur){
     wrap.appendChild(pop);init(pop);inp.mcalPop=pop;
     var cal=pop.mcal;
     function place(){
-      var GAP=8,EDGE=12,r=inp.getBoundingClientRect(),vh=window.innerHeight,vw=document.documentElement.clientWidth;
+      var GAP=UI.tokPx(pop,'--mcal-popover-clear',8),EDGE=UI.tokPx(pop,'--mcal-popover-edge',12),r=inp.getBoundingClientRect(),vh=window.innerHeight,vw=document.documentElement.clientWidth;
       /* keep clear of sticky/fixed page headers */
       var topEdge=EDGE;[].forEach.call(document.querySelectorAll('.find-tutor-page__bar,.web-header,.fixed-top'),function(hd){var cs=getComputedStyle(hd),b=hd.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='sticky')&&b.top<=0&&b.bottom>0)topEdge=Math.max(topEdge,b.bottom+GAP);});
       pop.classList.remove('mcal--popover-up','mcal--popover-fixed');
@@ -2533,7 +2548,7 @@ function dsResponsive(pages,cur){
   var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   var LENS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   var XM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-  var SEARCH_MIN=10,GAP=6,EDGE=12,seq=0;
+  var SEARCH_MIN=10,GAP=UI.tokPx(null,'--vsel-panel-gap',6),EDGE=UI.tokPx(null,'--vsel-panel-edge',12),seq=0;
   var P=window.HTMLSelectElement&&HTMLSelectElement.prototype;if(!P)return;
   var DV=Object.getOwnPropertyDescriptor(P,'value'),DI=Object.getOwnPropertyDescriptor(P,'selectedIndex');
   /* select.value = … / selectedIndex = … from page scripts repaint the upgraded trigger */
@@ -2541,7 +2556,7 @@ function dsResponsive(pages,cur){
     Object.defineProperty(P,'value',{configurable:true,enumerable:DV.enumerable,get:DV.get,set:function(v){DV.set.call(this,v);if(this._vselPaint)this._vselPaint();}});
     Object.defineProperty(P,'selectedIndex',{configurable:true,enumerable:DI.enumerable,get:DI.get,set:function(v){DI.set.call(this,v);if(this._vselPaint)this._vselPaint();}});
   }catch(x){}}
-  var phone=function(){return !!(window.matchMedia&&window.matchMedia('(max-width:767.98px)').matches);};
+  var phone=function(){return !!(window.matchMedia&&window.matchMedia(BP.phone).matches);};
   var px=function(v){return Math.round(v)+'px';};
   function upgrade(sel){
     if(sel.vsel||sel.multiple||sel.size>1||sel.hasAttribute('data-native')||!sel.parentNode)return;
@@ -2761,7 +2776,7 @@ function dsResponsive(pages,cur){
   var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var H0=8,H1=22,phone=window.matchMedia('(max-width:767px)');
+  var H0=8,H1=22,phone=window.matchMedia(BP.phone);
   var view='month',anchor=null,selDay=null;
   var pad=function(n){return (n<10?'0':'')+n;};
   var keyOf=UI.iso;

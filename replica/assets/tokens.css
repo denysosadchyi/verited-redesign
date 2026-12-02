@@ -536,6 +536,7 @@
   --pill-font-lg: var(--text-3xs);        /* 14px */
   --pill-weight: var(--weight-medium);    /* 500, never heavier */
   --pill-radius: var(--radius-21xl);      /* 999px */
+  --pill-dur: .35s;                       /* .pill--interactive hover */
   --pill-border: var(--line-width);
   --pill-neutral-bg: var(--color-surface-block);
   --pill-neutral-fg: var(--color-text-secondary);
@@ -679,11 +680,28 @@
   --leading-5: 28px;
   --leading-6: 30px;
   --leading-7: 32px;
+  /* unitless line-height ratios (scale with the font size) */
+  --line-ratio-100: 1;
+  --line-ratio-105: 1.05;
+  --line-ratio-108: 1.08;
+  --line-ratio-110: 1.1;
+  --line-ratio-115: 1.15;
+  --line-ratio-120: 1.2;
+  --line-ratio-125: 1.25;
+  --line-ratio-130: 1.3;
+  --line-ratio-140: 1.4;
+  --line-ratio-145: 1.45;
+  --line-ratio-150: 1.5;
+  --line-ratio-155: 1.55;
+  --line-ratio-160: 1.6;
+  --line-ratio-165: 1.65;
 
   /* Letter spacing */
   --tracking-1: .01rem;
   --tracking-2: .408px;
   --tracking-3: .75px;
+  --tracking-display: -0.025em; /* display / title headings */
+  --tracking-title: -0.012em; /* display / title headings */
 
   /* Spacing (margin / padding / gap) */
   --space-1: 1px;
@@ -963,21 +981,30 @@
   --duration-8: .5s;
   --duration-9: 1s;
 
-  /* Breakpoints (reference only) */
+  /* Breakpoints: the one list of widths. CSS cannot read custom properties inside @media / @container, so
+     components.css and design-system.css write these widths as literals and components.js mirrors them in its
+     BP object; all three must match this list (gate rule raw-values checks the CSS). One pair per width N:
+     (max-width:N-0.02px) is "below N", (min-width:Npx) is "N and up", so no width matches both sides. */
+  --bp-340: 340px;
   --bp-480: 480px;
-  --bp-sm: 576px;
-  --bp-600: 600px;
-  --bp-639.98: 639.98px;
+  --bp-576: 576px;
   --bp-640: 640px;
-  --bp-767: 767px;
-  --bp-md: 768px;
-  --bp-991: 991px;
-  --bp-lg: 992px;
+  --bp-720: 720px;
+  --bp-768: 768px;
+  --bp-880: 880px;
+  --bp-992: 992px;
   --bp-1024: 1024px;
-  --bp-xl: 1200px;
-  --bp-app-desktop: 1024px; /* dashboard shell: sidebar + 2-column dashboard from here; app bar + bottom tab bar below (768-1023) */
-  --bp-xxl: 1400px;
+  --bp-1200: 1200px;
+  --bp-1280: 1280px;
+  --bp-1400: 1400px;
   --bp-1440: 1440px;
+  /* names for the common ones */
+  --bp-sm: var(--bp-576);
+  --bp-md: var(--bp-768);
+  --bp-lg: var(--bp-992);
+  --bp-xl: var(--bp-1200);
+  --bp-xxl: var(--bp-1400);
+  --bp-app-desktop: var(--bp-1024); /* dashboard shell: sidebar + 2-column dashboard from here; app bar + bottom tab bar below (768-1023) */
 
   /* Design-system responsive previews (.ds-resp__stage): iframe viewport widths, height and fit scales */
   --ds-vp-phone: 390px;
@@ -1050,6 +1077,7 @@
   --bx-modal-divided-line: var(--kv-line);        /* the same 1px row line as .kv-list */
   --bx-modal-section-gap: var(--rhythm-related);  /* 8px section label to content */
   --bx-modal-close-size: var(--size-38);           /* 36px ghost icon button, top aligned */
+  --bx-modal-dur: .28s;
   --bx-toast-bg: var(--color-text-heading);
   --bx-toast-fg: var(--color-surface);
   --bx-toast-icon: var(--color-success);
@@ -1060,6 +1088,8 @@
   --bx-loader-size: var(--size-46);               /* 48px */
   --bx-loader-track: var(--color-brand-soft);
   --bx-loader-arc: var(--color-brand);
+  --bx-loader-dur: .9s;
+  --bx-loader-dur-2: 2.4s;
   --bx-danger-bg: var(--color-danger);
   --bx-danger-fg: var(--color-surface);
 }
@@ -1114,6 +1144,8 @@
   --bx-skel-slot-h: var(--size-55);               /* 64px slot card */
   --bx-spin-size: var(--size-23);                 /* 16px */
   --bx-spin-track: color-mix(in srgb, currentColor 30%, transparent);
+  --bx-spin-dur: .8s;
+  --bx-spin-dur-2: 2.4s;
   --bx-option-on: var(--color-brand);
   --bx-option-dot: var(--size-14);                /* 8px inner dot */
 }
@@ -1248,6 +1280,8 @@
   --mcal-popover-shadow: var(--shadow-popover);      /* .mcal--popover: the date picker floating under a date field */
   --mcal-popover-radius: var(--radius-7xl);
   --mcal-popover-gap: var(--space-9);                /* field to popover */
+  --mcal-popover-clear: var(--space-12);             /* components.js: room kept between field and popover when it picks above / below */
+  --mcal-popover-edge: var(--space-17);              /* components.js: keep 12px off the viewport edges */
   --mcal-popover-min-w: var(--size-96);
   --mcal-popover-layer: 30;
   /* select (.vsel): every form <select> upgraded by components.js. Trigger = the field itself (--control-h, --field-radius-ctl,
@@ -1287,4 +1321,148 @@
   --cal-event-line: var(--color-brand);
   --cal-event-live-line: var(--color-success);
   --cal-event-done-opacity: .6;                      /* completed session: the subject chip fades, keeps its colours */
+}
+/* === Component values: off-scale lengths and durations lifted out of components.css, one group per component
+   (no scale step has the exact value; snapping to the nearest step would change the look). === */
+:root{
+  /* code (element) */
+  --base-code-fs: 1em;
+  --base-code-fs-2: .875em;
+  /* .form-control */
+  --form-control-h: 1.5em;
+  /* .form-check */
+  --form-check-pad-l: 1.5em;
+  --form-check-ml: 1.5em;
+  /* .form-check-input */
+  --form-check-input-w: 1em;
+  --form-check-input-h: 1em;
+  --form-check-input-mt: .25em;
+  --form-check-input-radius: .25em;
+  /* .dropdown-toggle */
+  --dropdown-toggle-ml: .255em;
+  --dropdown-toggle-valign: .255em;
+  --dropdown-toggle-border: .3em;
+  /* .web-header */
+  --web-header-icon-w: 1.1em;
+  --web-header-icon-h: 1.1em;
+  --web-header-icon-valign: .15em;
+  /* .btn-icon */
+  --btn-icon-w: 1.15em;
+  --btn-icon-h: 1.15em;
+  /* .appt-section-label */
+  --appt-section-label-ls: .06em;
+  /* .slot-status-label */
+  --slot-status-label-ls: .04em;
+  /* .otp-input */
+  --otp-input-m: .5em;
+  --otp-input-fs: 1.2em;
+  /* .site-footer */
+  --site-footer-tagline-max-w: 34ch;
+  --site-footer-heading-ls: .06em;
+  /* .ss-empty-text */
+  --ss-empty-text-max-w: 32ch;
+  /* .how-work */
+  --how-work-dur: .6s;
+  --how-work-dur-2: .35s;
+  --how-work-arrow-dur: 1.2s;
+  --how-work-dur-3: .9s;
+  /* .page-modal */
+  --page-modal-dur: .32s;
+  --page-modal-dur-2: .18s;
+  /* .subject-tile */
+  --subject-tile-dur: .35s;
+  --subject-tile-arrow-dur: .35s;
+  --subject-tile-arrow-dur-2: .45s;
+  --subject-tile-count-dur: .4s;
+  --subject-tile-name-dur: .35s;
+  /* .ss-subject-chip */
+  --ss-subject-chip-dur: 1.6s;
+  /* .subject-marquee */
+  --subject-marquee-dur: 50s;
+  /* .choose-verited */
+  --choose-verited-dur: 18s;
+  --choose-verited-dur-2: .4s;
+  /* .trust */
+  --trust-copy-dur: 20s;
+  --trust-text-max-w: 44ch;
+  --trust-dur: .4s;
+  --trust-photo-dur: 2.4s;
+  --trust-shield-dur: 2.4s;
+  --trust-title-dur: .8s;
+  --trust-tick-dur: .6s;
+  --trust-chip-dur: 5s;
+  --trust-chip-dur-2: 1.6s;
+  --trust-delay: .4s;
+  --trust-tick-delay: .9s;
+  --trust-chip-delay: .7s;
+  --trust-tick-delay-2: 1.1s;
+  --trust-chip-delay-2: .9s;
+  --trust-chip-delay-3: 2.4s;
+  --trust-tick-delay-3: 1.3s;
+  --trust-dur-2: 22s;
+  /* .mission */
+  --mission-title-ls: .08em;
+  --mission-text-max-w: 30ch;
+  --mission-mark-pad: .08em;
+  --mission-mark-dur: 1.2s;
+  --mission-mark-delay: .7s;
+  --mission-text-max-w-2: 44ch;
+  --mission-sub-max-w: 60ch;
+  --mission-mark-delay-2: .8s;
+  /* .cta-band */
+  --cta-band-dur: 16s;
+  --cta-band-face-dur: .6s;
+  --cta-band-text-max-w: 44ch;
+  --cta-band-dur-2: .4s;
+  --cta-band-face-dur-2: .9s;
+  --cta-band-face-dur-3: .7s;
+  --cta-band-more-dur: .6s;
+  /* .swiper */
+  --swiper-dur: 40s;
+  /* .sr */
+  --sr-dur: .9s;
+  --sr-dur-2: 1.1s;
+  --sr-delay: 90ms;
+  --sr-dur-3: .6s;
+  /* .icon-box */
+  --icon-box-dur: .6s;
+  /* .mnav */
+  --mnav-dur: .4s;
+  --mnav-link-w: 1.1em;
+  --mnav-link-h: 1.1em;
+  --mnav-btn-w: 1.1em;
+  --mnav-btn-h: 1.1em;
+  /* .value-card */
+  --value-card-text-max-w: 72ch;
+  --value-card-text-max-w-2: 60ch;
+  /* .register-text-color */
+  --register-text-color-underline-offset: .18em;
+  /* .login-card */
+  --login-card-max-w: 28ch;
+  /* .price-hero-section */
+  --price-hero-section-max-w: 60ch;
+  /* .pricing-feature-card */
+  --pricing-feature-card-col-gap: .28em;
+  /* .value-code */
+  --value-code-max-w: 60ch;
+  /* .sb-sheet */
+  --sb-sheet-icon-w: 1em;
+  --sb-sheet-icon-h: 1em;
+  /* .bx-upload */
+  --bx-upload-label-underline-offset: .18em;
+  /* .bx-join */
+  --bx-join-underline-offset: .18em;
+  /* .vbtn */
+  --vbtn-underline-offset: .18em;
+  --vbtn-dur: .8s;
+  --vbtn-dur-2: 2.4s;
+  --vbtn-dur-3: .7s;
+  --vbtn-dur-4: 2s;
+  /* .bx-state */
+  --bx-state-title-max-w: 32ch;
+  --bx-state-text-max-w: 46ch;
+  /* .ta-pop */
+  --ta-pop-title-ls: .06em;
+  /* .ref-balance */
+  --ref-balance-text-max-w: 32ch;
 }

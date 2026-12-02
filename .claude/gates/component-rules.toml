@@ -126,3 +126,31 @@ mode = "warn"
 [rules.params]
 start_marker = "/* ==================== COMPONENTS"   # base/layout rules above this line are skipped
 count_js_dynamic_prefixes = true                        # 'x--'+kind in components.js uses every .x--*
+
+[[rules]]
+id = "raw-values"
+description = "Lengths, radii, type sizes, shadows, timings, layers and breakpoints in CSS come from tokens (var(--x)), not raw literals"
+enabled = true
+mode = "off"
+[rules.params]
+files = ["replica/assets/components.css", "replica/assets/design-system.css"]
+# properties checked (full-match regexes); every custom property (--x) is checked too, except vendor_var_prefixes
+properties = ['padding(-.*)?', 'margin(-.*)?', '(row-|column-|grid-)?gap', 'inset(-.*)?', 'top', 'right', 'bottom', 'left',
+              'border(-.*)?-radius', 'font-size', 'line-height', 'letter-spacing',
+              '(min-|max-)?(width|height)', '(min-|max-)?(inline|block)-size', 'flex', 'flex-basis',
+              'grid-(template|auto)-(columns|rows)', 'box-shadow', '(-webkit-|-moz-|-o-)?transition(-.*)?',
+              '(-webkit-)?animation(-.*)?', 'z-index', 'border(-(top|right|bottom|left|inline|block)(-start|-end)?)?(-width)?',
+              'outline(-width|-offset)?', 'text-underline-offset', 'text-decoration-thickness', 'text-indent',
+              'scroll-(margin|padding)(-.*)?', 'vertical-align', 'background-position', 'background-size',
+              '(-webkit-)?mask(-size|-position)?', 'column-width']
+check_custom_properties = true
+allowed_values = ["0"]                                   # numbers always fine (keywords like auto are never numbers)
+allowed_units = ["%", "fr", "vw", "vh", "dvh", "svh", "lvh", "deg", "turn", "x"]
+unitless_props = ["line-height", "z-index"]             # elsewhere a bare number is a count / ratio (flex:1, repeat(3,…))
+allow_calc_operands = true                               # calc(var(--x) * -1), calc(var(--x) / 2)
+flag_easing_functions = true                             # cubic-bezier()/steps() must be --ease-* tokens
+vendor_var_prefixes = ["bs", "fa", "swal2", "react-international-phone"]
+vendor_selector_regex = '\.(?:fa|fa[srbldt]|fa-[\w-]+|swal2-[\w-]+|iti[\w-]*|react-international-phone-[\w-]+)\b'   # rule exempt when every selector matches
+vendor_keyframes_regex = '@(?:-webkit-)?keyframes\s+(?:fa-|swal2-)'
+# canonical widths (the --bp-N tokens): @media / @container may only use (min-width:Npx) and (max-width:N-0.02px)
+breakpoints = [340, 480, 576, 640, 720, 768, 880, 992, 1024, 1200, 1280, 1400, 1440]

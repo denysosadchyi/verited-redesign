@@ -20,7 +20,8 @@ A = lambda *p: os.path.join(D, 'assets', *p)
 read = lambda p: open(p, encoding='utf-8').read() if os.path.exists(p) else ''
 SOURCES = ['assets/tokens.css', 'assets/components.css']
 VIEWPORTS = [390, 768, 1280]
-STANDARD = [480, 576, 640, 768, 992, 1024, 1200, 1400, 1440]
+# the canonical widths: every --bp-N: Npx token in tokens.css (the one list; CSS and components.js BP must match it)
+STANDARD = sorted({int(m) for m in re.findall(r'--bp-(\d+)\s*:\s*\1px', read(A('tokens.css')))})
 
 
 # ------------------------------------------------------------------ CSS parsing
@@ -465,8 +466,12 @@ def main():
     js = read(A('components.js'))
     heads = [(m.start(), m.group(1).strip(), CLASS.findall(m.group(1))) for m in re.finditer(r'/\* === ([^\n]*?)(?: ===|\n)', js)]
     js_queries = []
-    for m in re.finditer(r"matchMedia\(\s*'([^']+)'\s*\)", js):
-        w = width_cond('@media ' + m.group(1))
+    # BP object (one place for every width query): BP.name -> its literal query
+    bpm = re.search(r'\bvar BP\s*=\s*\{(.*?)\};', js, re.S)
+    BPQ = dict(re.findall(r"(\w+)\s*:\s*'([^']+)'", strip_comments(bpm.group(1)))) if bpm else {}
+    for m in re.finditer(r"matchMedia\(\s*(?:'([^']+)'|BP\.(\w+))\s*\)", js):
+        q = m.group(1) if m.group(1) else BPQ.get(m.group(2), '')
+        w = width_cond('@media ' + q)
         if not w:
             continue
         line = js.count('\n', 0, m.start()) + 1
@@ -506,7 +511,7 @@ def main():
         elif f'max-width:{b}px' in s:
             issues.append(f'max-width:{b}px includes {b}px, while the rest of the CSS treats {b} as the first width of the next range')
         used = {float(k.split(':')[1][:-2]) for k in s}
-        missing = sorted(fmt(u) for u in used if u not in tok_px)
+        missing = sorted(fmt(u) for u in used if u not in tok_px and round(u + .02, 2) not in tok_px)
         if missing:
             issues.append('not in the --bp-* tokens: ' + ', '.join(m + 'px' for m in missing))
         if issues:
