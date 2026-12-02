@@ -1032,6 +1032,15 @@
   --bx-danger-fg: var(--color-surface);
 }
 
+/* === Booking detail (components.css "Booking detail"): My Bookings detail modal + list === */
+:root{
+  --bk-modal-w: 560px;                            /* detail dialog: facts need a wider column than the 480px forms */
+  --bk-danger-fg: var(--pill-danger-fg);          /* ghost Cancel: text only */
+  --bk-row-hover: var(--color-surface-block);
+  --bk-file-icon: var(--color-text-secondary);
+  --bx-foot-fill-gap: var(--space-12);           /* gap between full-width footer actions */
+}
+
 /* === States: booking (components.css "States: booking"): skeletons, busy spinner, picked study-material option === */
 :root{
   --bx-skel-line: var(--size-19);                 /* 12px text line */

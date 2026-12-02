@@ -217,6 +217,10 @@ a.sb-sheet__profile.ds-focus{outline:0;border-radius:var(--radius-xl);box-shadow
 .bx-stars__star.ds-hover{transform:scale(1.08)}
 .bx-stars__input.ds-focus+.bx-stars__star{box-shadow:var(--control-focus)}
 @media (prefers-reduced-motion:reduce){.bx-stars__star.ds-hover{transform:none}}
+.bk-row.ds-hover .bk-open{color:var(--color-brand-strong)}
+.bk-row .bk-open.ds-focus{outline:0;box-shadow:var(--control-focus)}
+.vbtn.vbtn--ghost.bk-danger.ds-hover:not(:disabled){color:var(--bk-danger-fg)!important;text-decoration:underline;text-underline-offset:.18em}
+.bx-modal--booking .session-detail__name.ds-focus{outline:0}
 .nav-item.ds-hover{background:var(--nav-item-hover-bg);color:var(--nav-item-hover-color)}
 .nav-item.ds-focus{outline:0;box-shadow:var(--control-focus)}
 label.vbtn:has(>.set-file.ds-focus){box-shadow:var(--btn-focus)!important}

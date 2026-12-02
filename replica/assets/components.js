@@ -945,6 +945,9 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
                               focus goes back to the opener. Forms inside are handled by data-bx-form:
      add-child                validates "Add child's name", appends a .bx-child row to [data-bx-children] lists, toast.
      cancel                   cancels the opener's booking card (pill → Cancelled), toast.
+   [data-bk-list]             My Bookings: rows li[data-bk] (data-bk-status/-date/-time/-length/-subject/-person/-for/-price/-materials/
+                              -rating/-review/-note/-opens-in/-state …) render their footer and open dialog#booking-detail (row click, or
+                              Enter on [data-bk-open]); Cancel / Rate dialogs are injected here for families; ?state=<data-bk-state> opens one.
    [data-bx-rate]             star rating + feedback form (modal or the rate.html page); errors per the live copy, toast.
    [data-bx-who]              "Seeking tutoring for?": Select Children reveals the child list; Next waits for a child.
    [data-bx-pick]             any single-choice step (grade): Next waits for a pick.
@@ -964,6 +967,113 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
   function err(form,key,on){return UI.err('bx',form,key,on);}
 
+  /* booking detail (components.css "Booking detail"): My Bookings rows li[data-bk] carry the booking (data-bk-*), the list
+     container [data-bk-list="parent|learner|tutor"]. One dialog#booking-detail renders the clicked row; the row footer
+     (status hint + actions) renders from the same data, so the row and the modal never disagree. */
+  var BKP={
+    clock:'M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8',
+    video:'M251.77 73a8 8 0 0 0-8.21.39L208 97.05V72a16 16 0 0 0-16-16H32a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16v-25l35.56 23.71A8 8 0 0 0 256 176V80a8 8 0 0 0-4.23-7M192 184H32V72h160Zm48-22.95l-32-21.33v-23.44L240 95Z',
+    ended:'M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-50.34-85.66L139.31 140.69l18.35 18.35a8 8 0 0 1-11.32 11.32L128 152l-18.34 18.34a8 8 0 0 1-11.32-11.32L116.69 140.69L98.34 122.34a8 8 0 0 1 11.32-11.32L128 129.37l18.34-18.35a8 8 0 0 1 11.32 11.32',
+    x:'M165.66 101.66L139.31 128l26.35 26.34a8 8 0 0 1-11.32 11.32L128 139.31l-26.34 26.35a8 8 0 0 1-11.32-11.32L116.69 128l-26.35-26.34a8 8 0 0 1 11.32-11.32L128 116.69l26.34-26.35a8 8 0 0 1 11.32 11.32M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88',
+    check:'M173.66 98.34a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88',
+    file:'M213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-32-80a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8m0 32a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8',
+    copy:'M216 32H88a8 8 0 0 0-8 8v40H40a8 8 0 0 0-8 8v128a8 8 0 0 0 8 8h128a8 8 0 0 0 8-8v-40h40a8 8 0 0 0 8-8V40a8 8 0 0 0-8-8m-56 176H48V96h112Zm48-48h-32V88a8 8 0 0 0-8-8H96V48h112Z',
+    close:'M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z',
+    star:STAR.match(/d="([^"]+)"/)[1]
+  };
+  function bkSvg(k){return '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="'+BKP[k]+'"/></svg>';}
+  var BK_CLOSE='<button type="button" class="bx-modal__close" data-bx-close aria-label="Close">'+bkSvg('close')+'</button>';
+  var BK_PILL={live:['Live','success'],upcoming:['Confirmed','brand'],pending:['Awaiting confirmation','warning'],ended:['Ended','neutral'],completed:['Completed','neutral'],cancelled:['Cancelled','danger'],absent:['Absent','warning']};
+  var bkList=document.querySelector('[data-bk-list]'),bkRole=bkList?bkList.getAttribute('data-bk-list'):'',bkTutor=bkRole==='tutor',bkModal=null,bkCur=null;
+  if(bkList){
+    /* shared markup: the detail dialog, plus Cancel / Rate for families (one copy for every My Bookings page) */
+    var bkHost=document.querySelector('dialog.bx-modal');
+    var bkPut=function(h){if(bkHost)bkHost.insertAdjacentHTML('beforebegin',h);else document.body.insertAdjacentHTML('beforeend',h);};
+    bkPut('<dialog class="bx-modal bx-modal--booking" id="booking-detail" aria-labelledby="bk-title"><div class="bx-modal__form" data-bk-body></div></dialog>');
+    if(!bkTutor&&!document.getElementById('cancel-session'))bkPut('<dialog class="bx-modal" id="cancel-session" aria-labelledby="cancel-title" aria-describedby="cancel-desc"><form class="bx-modal__form" data-bx-form="cancel" novalidate><div class="bx-modal__head"><div><h2 class="bx-modal__title" id="cancel-title">Cancel session?</h2><p class="bx-modal__desc" data-bx-session></p></div>'+BK_CLOSE+'</div><p class="bx-modal__desc" id="cancel-desc">Cancellation is possible if initiated 12 or more hours before the session starts. Within 12 hours of the start time the session can no longer be cancelled.</p><div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Keep session</button><button type="submit" class="vbtn vbtn--primary vbtn--md bx-danger">Cancel session</button></div></form></dialog>');
+    if(!bkTutor&&!document.getElementById('rate-tutor')){
+      var bkStarsIn='';for(var bi=1;bi<=5;bi++)bkStarsIn+='<input class="bx-stars__input" type="radio" name="rating" id="rm-'+bi+'" value="'+bi+'"><label class="bx-stars__star" for="rm-'+bi+'"><span class="visually-hidden">'+bi+' star'+(bi>1?'s':'')+'</span></label>';
+      bkPut('<dialog class="bx-modal" id="rate-tutor" aria-labelledby="rate-title" aria-describedby="rate-desc"><form class="bx-modal__form bx-rate" data-bx-rate novalidate><div class="bx-modal__head"><div><h2 class="bx-modal__title" id="rate-title">Rate your tutor</h2><p class="bx-modal__desc" id="rate-desc">Enjoyed your session? Rate your tutor from 1-5 stars and share feedback</p></div>'+BK_CLOSE+'</div><fieldset class="bx-field"><legend class="bx-field__label">Select Rating</legend><div class="bx-stars" data-bx-field="rating" aria-describedby="rm-rating-err">'+bkStarsIn+'</div><div class="error" id="rm-rating-err" data-bx-error="rating" hidden>Please give rating to your tutor</div></fieldset><div class="bx-field"><label class="bx-field__label" for="rm-fb">Additional Feedback</label><textarea class="profile-input" id="rm-fb" rows="4" placeholder="Write your feedback" data-bx-field="feedback" aria-describedby="rm-fb-err"></textarea><div class="error" id="rm-fb-err" data-bx-error="feedback" hidden>Please give your feedback</div></div><div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Cancel</button><button type="submit" class="vbtn vbtn--primary vbtn--md">Submit Feedback</button></div></form></dialog>');
+    }
+    bkModal=document.getElementById('booking-detail');
+  }
+  function bkDur(m){m=Math.ceil(m);return m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''):m+' min';}
+  /* the one status line: [modifier, icon, text]; the same muted meta style everywhere, only Live is brand */
+  function bkHint(d){
+    var s=d.bkStatus,m=parseFloat(d.bkOpensIn);
+    if(s==='live')return ['live','video','Class is live'];
+    if(s==='upcoming')return ['','clock',isNaN(m)?'Join opens 30 min before the start':m>0?'Join opens in '+bkDur(m):'Join is open'];
+    if(s==='pending')return ['','clock',bkTutor?'Confirm at least 2 hours before the start':'Waiting for the tutor to confirm'];
+    if(s==='ended')return ['','ended','Class has ended'];
+    if(s==='completed')return d.bkRating?['','star',(bkTutor?'Rated ':'You rated ')+d.bkRating+' of 5']:['','check',bkTutor?'Completed':'Completed · not rated yet'];
+    return ['','x',d.bkNote||(s==='absent'?'Marked absent':'Cancelled')];
+  }
+  function bkHintHtml(d,tag){var h=bkHint(d);return '<'+tag+' class="bx-join'+(h[0]?' bx-join--'+h[0]:'')+'">'+bkSvg(h[1])+'<span>'+esc(h[2])+'</span></'+tag+'>';}
+  function bkRowActions(d){
+    var s=d.bkStatus;
+    if(s==='live')return '<a class="vbtn vbtn--primary vbtn--sm" href="classroom.html?state=live">Join</a>';
+    if(s==='upcoming')return '<button type="button" class="vbtn vbtn--ghost vbtn--sm bk-danger" data-bx-open="cancel-session">Cancel</button><a class="vbtn vbtn--secondary vbtn--sm" href="../booking/reschedule.html">Reschedule</a>';
+    if(s==='completed'&&!d.bkRating)return '<button type="button" class="vbtn vbtn--secondary vbtn--sm" data-bx-open="rate-tutor">Rate tutor</button>';
+    return '';
+  }
+  function bkPill(r,s){var p=BK_PILL[s],el=r.querySelector('.pill');if(!p||!el)return;el.textContent=p[0];el.className=el.className.replace(/\bpill--(neutral|brand|success|warning|danger|outline)\b/g,'').replace(/\s+/g,' ').trim()+' pill--'+p[1];}
+  function bkRenderRow(r){var f=r.querySelector('[data-bk-foot]');if(!f)return;var a=bkRowActions(r.dataset);f.innerHTML=bkHintHtml(r.dataset,'p')+(a?'<div class="bx-actions">'+a+'</div>':'');}
+  function bkFact(k,v,note){return '<div class="session-facts__item"><dt>'+k+'</dt><dd>'+esc(v)+(note?'<span class="session-facts__note">'+esc(note)+'</span>':'')+'</dd></div>';}
+  function bkRenderModal(r){
+    var d=r.dataset,s=d.bkStatus,av=r.querySelector('.avatar'),pill=r.querySelector('.pill'),h='';
+    var avH=av?av.outerHTML.replace(/\bavatar--(xs|sm|md|lg)\b/,'avatar--xl'):'';
+    var sub=bkTutor?d.bkSubject+(d.bkGrade?' · '+d.bkGrade:''):d.bkSubject+' · '+(d.bkFor?'For '+d.bkFor:'For you');
+    h+='<div class="bx-modal__head"><div class="session-detail__head">'+avH+'<div class="session-detail__who"><h2 class="session-detail__name" id="bk-title" tabindex="-1"><span>Session with '+esc(d.bkPerson)+'</span>'+(pill?pill.outerHTML:'')+'</h2><p class="session-detail__sub">'+esc(sub)+'</p></div></div>'+BK_CLOSE+'</div>';
+    h+=bkHintHtml(d,'p');
+    h+='<dl class="session-facts session-facts--rows">'+bkFact('When',d.bkDate+' · '+d.bkTime,d.bkLength);
+    h+=bkFact(bkTutor?'Student':'Tutor',d.bkPerson);
+    if(d.bkFor)h+=bkFact('Booked for',d.bkFor);
+    h+=bkFact('Subject',d.bkSubject+(bkTutor&&d.bkGrade?' · '+d.bkGrade:''));
+    h+=bkFact(bkTutor?'Your earnings':'Price',d.bkPrice,bkTutor?d.bkPriceNote:'');
+    h+='</dl><p class="bk-id"><span>Session ID '+esc(d.bk)+'</span><button type="button" class="vbtn vbtn--ghost vbtn--sm vbtn--icon" data-copy="'+esc(d.bk)+'" aria-label="Copy session ID" title="Copy session ID">'+bkSvg('copy')+'</button></p>';
+    if(bkTutor&&d.bkAttend){
+      h+='<section class="attendance'+(d.bkAttend!=='pending'?' attendance--'+d.bkAttend:'')+'" aria-labelledby="bk-attend"><h3 class="attendance__title" id="bk-attend">Will you be attending this session?</h3><p class="attendance__text">Please confirm at least 2 hours before the start time so the family knows you are ready.</p>'+
+        '<div class="attendance__actions"><button type="button" class="vbtn vbtn--primary vbtn--md" data-attend="confirm">Confirm attendance</button><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-open="unable-modal">Unable to attend</button></div>'+
+        '<p class="attendance__done attendance__done--confirmed" tabindex="-1" role="status">'+bkSvg('check')+'You have confirmed your attendance for this session.</p>'+
+        '<p class="attendance__done attendance__done--declined" tabindex="-1" role="status">'+bkSvg('x')+'You marked yourself unable to attend. The session is cancelled and the family has been refunded.</p></section>';
+    }
+    var files=(d.bkMaterials||'').split('|').filter(Boolean);
+    h+='<section class="bk-section" aria-labelledby="bk-mat"><h3 class="bk-section__title" id="bk-mat">Study materials</h3>'+(files.length?'<ul class="bk-files">'+files.map(function(f){return '<li class="bk-file">'+bkSvg('file')+'<span>'+esc(f)+'</span></li>';}).join('')+'</ul>':'<p class="bk-section__empty">'+esc(d.bkMaterialsEmpty||'No study materials shared yet')+'</p>')+'</section>';
+    if(s==='completed'){
+      var n=+d.bkRating||0,stars='';for(var i=1;i<=5;i++)stars+='<span class="bk-stars__star'+(i<=n?' is-on':'')+'">'+bkSvg('star')+'</span>';
+      h+='<section class="bk-section" aria-labelledby="bk-rate"><h3 class="bk-section__title" id="bk-rate">'+(bkTutor?'Student rating':'Your rating')+'</h3>'+
+        (n?'<div class="bk-rating"><span class="bk-stars" role="img" aria-label="'+n+' of 5 stars">'+stars+'</span><span class="bk-rating__text">'+n+' of 5</span></div>'+(d.bkReview?'<p class="bk-rating__quote">'+esc(d.bkReview)+'</p>':'')
+          :'<p class="bk-section__empty">'+(bkTutor?'The family has not rated this session yet.':'You have not rated this session yet.')+'</p>')+'</section>';
+    }
+    var chat='<a class="vbtn vbtn--secondary vbtn--md" href="'+(bkTutor?'messages.html':'messages.html?state=thread')+'">Chat with '+(bkTutor?'family':'tutor')+'</a>';
+    var again=bkTutor?'':'<a class="vbtn vbtn--primary vbtn--md" href="../booking/create.html">Book again</a>',f;
+    if(s==='live')f=chat+'<a class="vbtn vbtn--primary vbtn--md" href="classroom.html?state=live">Join class</a>';
+    else if(s==='upcoming')f=bkTutor?chat:'<button type="button" class="vbtn vbtn--ghost vbtn--md bk-danger" data-bx-open="cancel-session">Cancel booking</button>'+chat+'<a class="vbtn vbtn--primary vbtn--md" href="../booking/reschedule.html">Reschedule</a>';
+    else if(s==='pending')f=chat;
+    else if(s==='completed'&&!d.bkRating&&!bkTutor)f=chat+'<button type="button" class="vbtn vbtn--primary vbtn--md" data-bx-open="rate-tutor">Rate session</button>';
+    else f=chat+again;
+    h+='<div class="bx-modal__foot bx-modal__foot--fill">'+f+'</div>';
+    bkModal.querySelector('[data-bk-body]').innerHTML=h;
+  }
+  function bkRender(r){bkRenderRow(r);if(bkModal&&bkModal.open&&bkCur===r)bkRenderModal(r);}
+  function bkRowOf(o){if(!o||!o.closest)return null;return o.closest('[data-bk-list] [data-bk]')||(o.closest('#booking-detail')?bkCur:null);}
+  function bkFocusTitle(){var t=bkModal&&bkModal.querySelector('#bk-title');if(t)t.focus();return t;}
+  function bkOpen(r,opener){
+    if(!bkModal)return;bkCur=r;bkRenderModal(r);
+    if(!bkModal.open)openModal(bkModal,opener||r.querySelector('[data-bk-open]'));
+    bkFocusTitle();
+  }
+  window.bxBooking={open:bkOpen,render:bkRender};
+  if(bkList){
+    [].forEach.call(document.querySelectorAll('[data-bk-list] [data-bk]'),bkRenderRow);
+    /* the whole row opens the detail; its own links / buttons (Join, Reschedule, Cancel, Rate) keep their job */
+    document.addEventListener('click',function(e){
+      var r=e.target.closest('[data-bk-list] [data-bk]');if(!r)return;
+      var c=e.target.closest('a,button,input,label,select,textarea');if(c&&!c.hasAttribute('data-bk-open'))return;
+      e.preventDefault();bkOpen(r,r.querySelector('[data-bk-open]'));
+    });
+  }
+
   /* modals */
   function openModal(d,opener){
     if(!d||typeof d.showModal!=='function'||d.open)return;
@@ -977,7 +1087,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   function closeModal(d){if(d&&d.open)d.close();}
   [].forEach.call(document.querySelectorAll('dialog.bx-modal'),function(d){
     d.addEventListener('close',function(){
-      document.documentElement.classList.remove('has-bx-modal');
+      if(!document.querySelector('dialog.bx-modal[open]'))document.documentElement.classList.remove('has-bx-modal');
       var o=d._bxOpener;d._bxOpener=null;if(o&&document.contains(o)&&typeof o.focus==='function')o.focus();
     });
     d.addEventListener('click',function(e){if(e.target===d)closeModal(d);});
@@ -1002,7 +1112,10 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
       if(!rated){if(inputs[0])inputs[0].focus();return;}
       if(!fb){ta.focus();return;}
       var d=form.closest('dialog');
-      if(d){var o=d._bxOpener;if(o&&o.closest('.appt')){var tag=document.createElement('span');tag.className='pill pill--sm pill--success';tag.tabIndex=-1;tag.textContent='Rated';o.replaceWith(tag);d._bxOpener=tag;}closeModal(d);}
+      var bkR=d&&bkRowOf(d._bxOpener);
+      if(bkR){var val=0;inputs.forEach(function(i){if(i.checked)val=+i.value;});bkR.setAttribute('data-bk-rating',val);bkR.setAttribute('data-bk-review',fb);bkRender(bkR);
+        d._bxOpener=bkModal.open&&bkCur===bkR?bkModal.querySelector('#bk-title'):bkR.querySelector('[data-bk-open]');closeModal(d);}
+      else if(d){var o=d._bxOpener;if(o&&o.closest('.appt')){var tag=document.createElement('span');tag.className='pill pill--sm pill--success';tag.tabIndex=-1;tag.textContent='Rated';o.replaceWith(tag);d._bxOpener=tag;}closeModal(d);}
       else{var done=form.parentNode.querySelector('.bx-done');if(done){form.hidden=true;done.hidden=false;var h=done.querySelector('[tabindex="-1"]');if(h)h.focus();}}
       form.reset();paint();toast('Thanks for your feedback');
     });
@@ -1036,9 +1149,11 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   /* cancel session */
   [].forEach.call(document.querySelectorAll('[data-bx-form="cancel"]'),function(form){
     var d=form.closest('dialog');
-    if(d)d._bxPrep=function(o){var c=o.closest('.appt'),s=c&&c.querySelector('.appt__subject'),t=c&&c.querySelector('.appt__time'),out=form.querySelector('[data-bx-session]');if(out&&s)out.textContent=s.textContent.trim()+(t?' · '+t.textContent.trim():'');};
+    if(d)d._bxPrep=function(o){var r=bkRowOf(o),out=form.querySelector('[data-bx-session]');if(r){if(out)out.textContent=r.dataset.bkSubject+' · '+r.dataset.bkDate+' · '+r.dataset.bkTime;return;}var c=o.closest('.appt'),s=c&&c.querySelector('.appt__subject'),t=c&&c.querySelector('.appt__time'),out=form.querySelector('[data-bx-session]');if(out&&s)out.textContent=s.textContent.trim()+(t?' · '+t.textContent.trim():'');};
     form.addEventListener('submit',function(e){
-      e.preventDefault();var o=d&&d._bxOpener,card=o&&o.closest('.appt');
+      e.preventDefault();var o=d&&d._bxOpener,r=bkRowOf(o),card=!r&&o&&o.closest('.appt');
+      if(r){r.setAttribute('data-bk-status','cancelled');r.setAttribute('data-bk-note','Cancelled by you · refund of '+r.dataset.bkPrice+' on its way');bkPill(r,'cancelled');bkRender(r);
+        d._bxOpener=bkModal.open&&bkCur===r?bkModal.querySelector('#bk-title'):r.querySelector('[data-bk-open]');}
       if(card){var p=card.querySelector('.appt__head .pill');if(p){p.textContent='Cancelled';p.className='pill pill--sm pill--neutral';}var a=card.querySelector('.appt__footer');if(a)a.hidden=true;card.tabIndex=-1;d._bxOpener=card;}
       closeModal(d);toast('Session cancelled successfully');
     });
@@ -1100,6 +1215,31 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
         setSummary('');},700);
     });
     setSummary('');
+  });
+  /* booking detail: tutor attendance (Confirm / Unable to attend via the shared #unable-modal) */
+  if(bkTutor){
+    document.addEventListener('click',function(e){
+      var a=e.target.closest('#booking-detail [data-attend="confirm"]');if(!a||!bkCur)return;
+      bkCur.setAttribute('data-bk-attend','confirmed');bkCur.setAttribute('data-bk-status','upcoming');bkPill(bkCur,'upcoming');bkRender(bkCur);
+      var m=bkModal.querySelector('.attendance__done--confirmed');if(m)m.focus();
+    });
+    var unable=document.getElementById('unable-modal');
+    if(unable)unable.addEventListener('click',function(e){
+      if(!e.target.closest('[data-attend-decline]')||!bkCur)return;var r=bkCur;
+      r.setAttribute('data-bk-attend','declined');r.setAttribute('data-bk-status','cancelled');r.setAttribute('data-status','cancelled');
+      r.setAttribute('data-bk-note','You were unable to attend · the family has been refunded');bkPill(r,'cancelled');bkRender(r);
+      unable._bxOpener=bkModal.open?bkModal.querySelector('.attendance__done--declined'):null;closeModal(unable);
+      var box=document.querySelector('[data-sessions]');if(box)box.dispatchEvent(new CustomEvent('sessions:refresh'));
+    });
+  }
+  /* booking detail: ?state=<name> opens the row marked data-bk-state="<name>" on its tab (attend-declined also runs the decline) */
+  var bkS=window.ssState;
+  if(bkList&&bkS)[].forEach.call(document.querySelectorAll('[data-bk-state]'),function(r){
+    r.getAttribute('data-bk-state').split(/\s+/).forEach(function(n){if(n)bkS.on(n,function(){
+      var p=r.closest('[data-bx-panel]'),tab=p?document.querySelector('[data-bx-filter="'+p.getAttribute('data-bx-panel')+'"]'):document.querySelector('[data-filter="'+r.getAttribute('data-status')+'"]');
+      if(tab)tab.click();bkOpen(r);
+      if(n==='attend-declined'){var b=bkModal.querySelector('[data-bx-open="unable-modal"]');if(b){b.click();var y=document.querySelector('#unable-modal [data-attend-decline]');if(y)y.click();}}
+    });});
   });
 })();
 
@@ -1231,8 +1371,8 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
    Verification: [data-verify-state] (banner + modal) carries Not started / Under Review / Verified / Failed / Expired; ?verify=<state> previews one,
      [data-verify-start] simulates a submitted check (→ Under Review).
    Rewards: ?rewards=active shows the Tutor Rewards panel without the paused notice. Stat chip "level" for the Level stat.
-   Bookings ([data-sessions]): status tabs [data-filter] + name search filter li[data-status]; .session-card[data-session] selects its
-     .session-detail[data-session-detail] (phones swap list and detail); attendance confirm / decline (via bx-modal #unable-modal); join timer
+   Bookings ([data-sessions]): status tabs [data-filter] + name search filter li[data-status] (sessions:refresh re-applies); the detail opens in
+     the shared booking modal (Booking extras "booking detail"), attendance included; join timer (classroom)
      .join-timer[data-join-opens-in][data-join-ends-in] (minutes from page load): locked countdown → open Join → "Class has ended"; [data-copy] copies. */
 (function(){
   var root=document.documentElement,q=new URLSearchParams(location.search);
@@ -1271,34 +1411,6 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
       tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-pressed',on?'true':'false');x.classList.toggle('auth-tab--active',on);});apply();});});
     if(search)search.addEventListener('input',apply);
     box.addEventListener('sessions:refresh',apply);apply();
-  });
-  /* bookings: select a session (phones swap list and detail) */
-  var list=document.querySelector('[data-sessions]'),detail=document.querySelector('.details-content');
-  function select(id,focus){var card=null;
-    document.querySelectorAll('.session-card[data-session]').forEach(function(c){var on=c.getAttribute('data-session')===id;c.setAttribute('aria-current',on?'true':'false');if(on)card=c;});
-    var any=false;document.querySelectorAll('[data-session-detail]').forEach(function(d){var on=d.getAttribute('data-session-detail')===id;d.hidden=!on;if(on){any=true;
-      if(focus){if(list)list.classList.remove('open');if(detail)detail.classList.add('is-open');var h=d.querySelector('.session-detail__name');if(h){h.setAttribute('tabindex','-1');h.focus();}}}});
-    document.querySelectorAll('.session-detail-empty').forEach(function(x){x.hidden=any;});return card;}
-  document.addEventListener('click',function(e){
-    var c=e.target.closest('.session-card[data-session]');if(c){select(c.getAttribute('data-session'),true);return;}
-    var b=e.target.closest('.session-detail__back');if(b){if(detail)detail.classList.remove('is-open');if(list)list.classList.add('open');
-      var d=b.closest('[data-session-detail]'),k=d&&document.querySelector('.session-card[data-session="'+d.getAttribute('data-session-detail')+'"]');if(k)k.focus();}
-  });
-  /* bookings: attendance */
-  var unable=document.getElementById('unable-modal');
-  function card(sec){var d=sec.closest('[data-session-detail]');return d?document.querySelector('.session-card[data-session="'+d.getAttribute('data-session-detail')+'"]'):null;}
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('[data-attend]');if(!a)return;var sec=a.closest('.attendance');if(!sec)return;
-    if(a.getAttribute('data-attend')==='confirm'){sec.classList.add('attendance--confirmed');var c=card(sec);if(c)tone(c.querySelector('.pill'),'Confirmed','success');
-      var m=sec.querySelector('.attendance__done--confirmed');if(m)m.focus();}
-  });
-  if(unable)unable._bxPrep=function(o){unable._section=o.closest('.attendance');};
-  if(unable)unable.addEventListener('click',function(e){if(!e.target.closest('[data-attend-decline]'))return;var sec=unable._section;if(!sec)return;
-    sec.classList.add('attendance--declined');var d=sec.closest('[data-session-detail]');
-    if(d){tone(d.querySelector('[data-session-status]'),'Cancelled','danger');var j=d.querySelector('.join-timer');if(j)j.hidden=true;}
-    var c=card(sec);if(c){tone(c.querySelector('.pill'),'Cancelled','danger');var li=c.closest('li');if(li)li.setAttribute('data-status','cancelled');}
-    unable._bxOpener=sec.querySelector('.attendance__done--declined');unable.close();
-    var box=document.querySelector('[data-sessions]');if(box)box.dispatchEvent(new CustomEvent('sessions:refresh'));
   });
   /* bookings: join timer */
   document.querySelectorAll('.join-timer[data-join-opens-in]').forEach(function(t){
