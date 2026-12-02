@@ -4826,7 +4826,7 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
    Full bleed: .mcal__month cancels the card's side inset (margin 0 -var(--block-pad-x)), so the grid runs edge to edge of the card.
              No outer frame: the 1px gap lines live only between cells, plus one 1px rule under the weekday row. ≥768 the grid is the
              last part, the card drops its bottom padding and .mcal__weeks takes the card radius on its bottom corners (clips the cells);
-             first/last column content (weekday label, date, chips) keeps the card's --block-pad-x inset, middle columns --mcal-cell-pad.
+             every column (first and last included) uses the same --mcal-cell-pad, so labels, dates and chips sit at one offset.
              ≤767 the compact grid also bleeds (square ends, 1px rule above and below); agenda, CTA and empty card keep the card padding.
              Help button clearance (--fab-clear) is the page's bottom padding, outside the card.
    Widths: ≥1024 cells --mcal-cell-min; 768-1023 --mcal-cell-min-tablet; ≤767 compact: 48px cells, centred 32px dates, chips become
@@ -4941,9 +4941,6 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
 @media (min-width:768px){
   /* the grid is the card's last part: no bottom padding, the bleeding grid closes the card */
   .block.mcal.mcal{padding-bottom:0!important}
-  /* outer columns keep the card content inset, so "Sun" and the dates line up with the title */
-  .mcal__dow-cell:first-child,.mcal__day:first-child{padding-left:var(--block-pad-x)}
-  .mcal__dow-cell:last-child,.mcal__day:last-child{padding-right:var(--block-pad-x)}
 }
 @media (max-width:1023.98px){
   .mcal{--mcal-cell-h:var(--mcal-cell-min-tablet)}
