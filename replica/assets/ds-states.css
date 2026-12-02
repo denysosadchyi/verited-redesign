@@ -17,11 +17,7 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .btn:first-child.ds-active,:not(.btn-check)+.btn.ds-active{color:var(--bs-btn-active-color);background-color:var(--bs-btn-active-bg);border-color:var(--bs-btn-active-border-color)}
 .btn:first-child.ds-active.ds-focus,:not(.btn-check)+.btn.ds-active.ds-focus{box-shadow:var(--bs-btn-focus-box-shadow)}
 .btn-social-login.ds-hover{background:var(--Secondary, var(--color-brand-strong));transition:all var(--duration-7) ease-in-out;color:var(--color-surface)!important}
-.btn-primary.ds-focus{background-color:var(--color-surface)!important}
 .btn:first-child.ds-active.btn,:not(.btn-check)+.btn.ds-active.btn{color:var(--bs-btn-active-color);background-color:var(--color-surface);border-color:var(--color-surface)}
-.btn-primary.ds-focus{background-color:var(--color-surface)}
-.btn-primary.ds-active{background-color:var(--color-surface)}
-.btn-primary.ds-hover{background-color:var(--palette-teal-650-d);box-shadow:var(--shadow-24)}
 .accordion-button.ds-hover{z-index:var(--layer-2)}
 .accordion-button.ds-focus{z-index:var(--layer-3);outline:0;box-shadow:var(--bs-accordion-btn-focus-box-shadow)}
 .dropdown-item.ds-focus,.dropdown-item.ds-hover{color:var(--bs-dropdown-link-hover-color);background-color:var(--bs-dropdown-link-hover-bg)}
@@ -42,14 +38,9 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .calendar-nav-btn.ds-hover{border-color:var(--color-brand);color:var(--color-brand);background:var(--color-brand-wash)}
 .calendar-nav-btn.ds-hover{background:var(--color-brand-soft);border-color:var(--color-brand);color:var(--color-brand);box-shadow:var(--shadow-18)}
 .cal-nav-btn.ds-hover:not(:disabled){background:var(--color-surface-sunken)}
-.Sign-in-btn.ds-hover{background:var(--Secondary, var(--color-brand-strong))!important;color:var(--palette-neutral-50-c)!important;transition:all var(--duration-7) ease-in-out!important}
-.Sign-in-btn.bg-theme.ds-hover{background:var(--Secondary, var(--color-brand-strong))!important;color:var(--palette-neutral-50-c)!important;border:none}
-@media (max-width: 767px){.Sign-in-btn.ds-hover{background-color:var(--palette-teal-650-b)!important;color:var(--palette-neutral-50-c)!important;transition:all var(--duration-7) ease-in-out!important}
-.Sign-in-btn.bg-theme.ds-hover{background-color:var(--palette-teal-650-b)!important;color:var(--palette-neutral-50-c)!important;border:none}}
 .hero-section button.ds-hover,.about-hero-section button.ds-hover{background:var(--color-brand-strong)!important}
 .learn-btn button.ds-hover{background:var(--color-brand-strong);color:var(--color-on-dark)}
 .book-btn button.ds-hover{background:var(--color-brand-strong);color:var(--color-on-dark)}
-.black-btn button.ds-hover{background:var(--color-brand-strong)!important;color:var(--color-on-dark)}
 .side-link.ds-hover{cursor:pointer;opacity:1;display:flex;padding:var(--space-19) var(--space-24);gap:var(--space-17);width:100%;border-radius:var(--radius-7xl);background:var(--Grey, var(--color-brand-soft))}
 .side-link.ds-hover .link-icon,.side-link.ds-hover .link-text{color:var(--color-brand)!important}
 @media (max-width: 767px){.side-link.ds-hover{cursor:pointer;opacity:1;display:flex;padding:var(--space-13);gap:var(--space-17);width:100%;border-radius:var(--radius-7xl);background:var(--color-surface)}}
@@ -76,8 +67,8 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .site-footer__input.ds-focus{outline:none}
 .site-footer__field.ds-focus{border-color:var(--color-brand)}
 .sub-footer a.ds-hover{color:var(--color-on-dark)}
-.learn-btn button.ds-focus,.book-btn button.ds-focus,.black-btn button.ds-focus,.hero-section button.ds-focus{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
-.learn-btn button.ds-active,.book-btn button.ds-active,.black-btn button.ds-active,.hero-section button.ds-active{transform:translateY(1px)}
+.learn-btn button.ds-focus,.book-btn button.ds-focus,.hero-section button.ds-focus{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
+.learn-btn button.ds-active,.book-btn button.ds-active,.hero-section button.ds-active{transform:translateY(1px)}
 .ss-subject-chip.ds-focus,.ss-clear.ds-focus,.ss-selected-remove.ds-focus,.ss-special-needs-row.ds-focus,.ss-match-btn.ds-focus,.ss-mobile-bar__btn.ds-focus{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--space-3)}
 .ss-subject-chip--selected.ds-hover{background:var(--color-brand-tint)}
 .ss-clear.ds-hover{color:var(--color-text)}

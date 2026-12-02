@@ -12,7 +12,6 @@
   --ink-600: #5b696b;
   --ink-500: #687578;
   --ink-400: #97a3a5;
-  --ink-300: #bac3c4;
 }
 /* VeritEd replica design tokens.
    Every value is extracted from the live verited.com stylesheets and computed styles; components.css uses only these.
@@ -54,9 +53,7 @@
   --mesh-glance-blur: var(--space-47);
   --mesh-glance-arcs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='white' stroke-opacity='.12' stroke-width='1.2'%3E%3Ccircle cx='1300' cy='620' r='140'/%3E%3Ccircle cx='1300' cy='620' r='240'/%3E%3Ccircle cx='1300' cy='620' r='340'/%3E%3Ccircle cx='1300' cy='620' r='440'/%3E%3Ccircle cx='1300' cy='620' r='540'/%3E%3Ccircle cx='1300' cy='620' r='640'/%3E%3Ccircle cx='80' cy='-40' r='120'/%3E%3Ccircle cx='80' cy='-40' r='220'/%3E%3Ccircle cx='80' cy='-40' r='320'/%3E%3C/g%3E%3C/svg%3E"); /* thin white 12% concentric arcs */
   --icon-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M216 48v112h-36.69a8 8 0 0 0-5.66 2.34l-19.31 19.32a8 8 0 0 1-5.66 2.34h-41.37a8 8 0 0 1-5.66-2.34l-19.31-19.32a8 8 0 0 0-5.66-2.34H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8' opacity='.2'/%3E%3Cpath d='M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 16v104h-28.7a15.86 15.86 0 0 0-11.3 4.69L148.69 176h-41.38L88 156.68A15.9 15.9 0 0 0 76.69 152H48V48Zm0 160H48v-40h28.69L96 187.32a15.9 15.9 0 0 0 11.31 4.68h41.38a15.86 15.86 0 0 0 11.31-4.69L179.31 168H208z'/%3E%3C/g%3E%3C/svg%3E"); /* empty-state glyph (mask) */
-  --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M216 56v144a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16' opacity='.2'/%3E%3Cpath d='M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8'/%3E%3C/g%3E%3C/svg%3E"); /* compact Book Session on the tablet rail (mask) */
   --icon-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M224 128a96 96 0 0 1-144.07 83.11l-37.39 12.47a8 8 0 0 1-10.12-10.12l12.47-37.39A96 96 0 1 1 224 128' opacity='.2'/%3E%3Cpath d='M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-4-1.08a7.9 7.9 0 0 0-2.53.42L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12'/%3E%3C/g%3E%3C/svg%3E"); /* empty chat glyph (mask) */
-  --rail-width: var(--size-64); /* app sidebar collapsed to icons, 768-1023 */
   --shell-gap: 8px; /* app shell: inset of the sidebar card and content from the viewport, and gap between dashboard cards */
   --dash-content-max: 1440px; /* ≥1024: dashboard content (main + appointments column) caps here and centres beside the sidebar on huge screens */
   --sidebar-w: 192px; /* app sidebar (dashboard-sidebar), expanded width ≥1024 (inner 168px after 12px sides); collapses to --sidebar-w-rail */
@@ -315,12 +312,8 @@
   --palette-neutral-800-b: var(--ink-800);
   --palette-green-850: #0a3622;
   --palette-teal-800: #055160;
-  --palette-teal-900-a80: rgba(3, 52, 60, 0.8);
   --palette-teal-950-a90: rgba(2, 36, 42, 0.9);
-  --palette-teal-750-a86: rgba(0, 104, 116, 0.86);
-  --palette-mint-700-a82: rgba(8, 112, 92, 0.82);
   --palette-neutral-0-a88: rgba(255, 255, 255, 0.88);
-  --palette-teal-700-a55: rgba(0, 134, 148, 0.55);
   --palette-yellow-800: #664d03;
   --palette-red-800: #58151c;
   --palette-blue-100-c: #cfe2ff;
@@ -434,8 +427,6 @@
   --palette-teal-850: #005962;
   --control-h: var(--size-46);            /* 48px: default buttons and fields */
   --control-h-sm: var(--size-41);         /* 40px: compact (toolbars, filters, chips, footer) */
-  --control-pad-x: var(--btn-pad-x-lg);  /* buttons take their side padding from the Button component */
-  --control-pad-x-sm: var(--btn-pad-x-md);
   --control-font: var(--text-base);
   --control-font-sm: var(--text-3xs);
   --control-radius: var(--radius-21xl);   /* buttons are pills */
@@ -471,7 +462,6 @@
   --btn-font-size-sm: var(--text-4xs);    /* 13px */
   --btn-font-size-md: var(--text-3xs);    /* 14px */
   --btn-font-size-lg: var(--text-base);   /* 16px */
-  --btn-font-size: var(--btn-font-size-md);
   --btn-weight: var(--weight-medium);     /* 500, never heavier */
   --btn-focus: var(--control-focus);
   --btn-ghost-fg: var(--color-text-heading);   /* ghost: text button, no box, zero side padding */
@@ -547,9 +537,6 @@
   --bottom-nav-label-size: 10px;          /* tab label, phone and tablet bar */
   --bottom-nav-label-lh: 12px;
   --bottom-nav-label: var(--bottom-nav-label-size); /* one line, no ellipsis */
-  /* Content clearance on phones: the scroll area ends at the tab bar, the Help button floats 16px above it,
-     so the same --fab-clear (80px) keeps the last block clear of it */
-  --dash-clear-mobile: var(--fab-clear);
   --app-bar-icon: var(--size-27);         /* 20px bell glyph */
   /* More sheet (phones) */
   --sheet-radius: var(--radius-9xl);      /* 24px top corners */
@@ -997,7 +984,6 @@
 
 /* === States: booking (components.css "States: booking"): skeletons, busy spinner, picked study-material option === */
 :root{
-  --bx-skel-radius: var(--radius-sm);             /* 7px */
   --bx-skel-line: var(--size-19);                 /* 12px text line */
   --bx-skel-avatar: var(--size-46);               /* 48px tutor photo */
   --bx-skel-avatar-lg: var(--size-66);            /* 100px profile photo */
@@ -1019,7 +1005,6 @@
   --switch-thumb-bg: var(--color-surface);
   --color-danger-soft: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
   --notif-dot: var(--size-14);
-  --notif-unread-bg: var(--color-brand-wash);
 }
 
 /* === Tutor availability/earnings: tokens (tutor/availability, tutor/earnings, tutor/session-requests) === */
