@@ -1,0 +1,178 @@
+{
+ "about": "Curated, human-written behaviour per component and breakpoint for the design system's Responsive panels. Keys of \"components\" are DS page slugs (the h3 without its (variant) part). \"roots\" pins the component's root classes when the specimen text does not name them; \"bps\" keys are the breakpoint labels from ds-responsive.json (≤767, ≥1024, 768–1023, @container data-table ≤479 …). Each note fills the Layout / Size or spacing / Hides or collapses cells; a cell with no note shows the raw property changes from the CSS. A label not present in the CSS is shown as a behaviour driven by components.js.",
+ "components": {
+  "button": {
+   "bps": {
+    "≤767": {"layout": "Buttons in action rows and forms go full width (flex 1 1 100%) and stack", "size": "Width 100%, height unchanged (--control-h)"},
+    "@container data-table ≤719": {"layout": "Row action buttons in a narrow data table become 40px round icon buttons", "hides": "The text label is visually hidden (still read by screen readers)"}
+   }
+  },
+  "select": {
+   "roots": ["vsel"],
+   "bps": {
+    "≤767": {"layout": "Opens as a bottom sheet (.sb-sheet.vsel-sheet) instead of the popover under the field", "size": "Sheet spans the screen width, options keep their 40px rows", "hides": "The anchored popover is not used on phones"}
+   }
+  },
+  "subject-search": {"roots": ["ss-search-wrap", "ss-cat-scroll", "ss-steps"]},
+  "category-chip": {
+   "roots": ["ss-cat-chip", "ss-cat-scroll"],
+   "bps": {
+    "≤991": {"layout": "The chip row stops wrapping and scrolls sideways with snap points", "hides": "Scrollbar hidden; chips that do not fit are reached by swiping"}
+   }
+  },
+  "subject-chip": {
+   "roots": ["ss-chips"],
+   "bps": {
+    "≤575": {"layout": "Chip grid drops from auto-fill 220px columns to 2, then 1 column"},
+    "≤767": {"layout": "Phones run the subject picker as 3 steps (category → subjects → review); the chip grid shows only inside the active step"}
+   }
+  },
+  "otp-code": {
+   "bps": {
+    "≤575": {"size": "Cells share the row equally (flex 1 1 0), gap 12 → 8"}
+   }
+  },
+  "card": {
+   "bps": {
+    "≤767": {"layout": "Headers with --stack-phone wrap: the subtitle drops to its own line under the title, aligned past the icon tile", "size": "Header keeps 56px rhythm: vertical padding (56 − 32) / 2"},
+    "≥768": {"size": "Calendar cards (.block.mcal) lose their bottom padding"}
+   }
+  },
+  "highlight-card": {"bps": {"≤767": {"size": "Radius 24 → 14, height 461 → 320, padding 0 → 14"}}},
+  "step-card": {"bps": {"≤767": {"size": "Radius 24 → 14, height 461 → 320, padding 0 → 14"}}},
+  "pricing-card": {
+   "bps": {
+    "≤767": {"layout": "Image and text stack into one centred column, text first", "size": "Min height 300 → 250, radius 32 → 16, padding 24 → 16, title 32 → 24"},
+    "≤479": {"size": "Min height 250 → 200, radius 16 → 12"},
+    "≥768": {"layout": "Two columns side by side, text left-aligned"}
+   }
+  },
+  "footer": {
+   "roots": ["site-footer"],
+   "bps": {
+    "≤1199": {"size": "Side padding 16"},
+    "≤991": {"layout": "Three columns → two; the subscribe block spans the full row"},
+    "≤575": {"layout": "One column", "size": "Gap 80 → 40, side padding 32 → 16"}
+   }
+  },
+  "public-header": {
+   "bps": {
+    "≤1199": {"size": "Width 91% → full width minus 16px each side"},
+    "≤991": {"layout": "Burger | logo | sign-in grid: the burger opens the menu, sign-in becomes a 44px round icon", "hides": "The inline nav links move into the burger menu"},
+    "≤767": {"layout": "Floating white pill with blur behind", "size": "Padding 10/12 → 5, radius 24"},
+    "≥992": {"layout": "Nav links centred absolutely in the bar; an open burger menu closes itself (components.js)"}
+   }
+  },
+  "header-sign-up": {"roots": ["web-header"]},
+  "header-sign-in": {"roots": ["web-header"]},
+  "dashboard-sidebar": {
+   "bps": {
+    "≥1024": {"layout": "Sticky floating sidebar card (8px inset, 24 radius), collapsible to 72px", "size": "Width 192 (--sb-w), height 100vh − 16"},
+    "≤1023": {"layout": "Becomes the fixed bottom tab bar (icons over labels)", "size": "Height 48 + safe area", "hides": "Items beyond the tab bar move into the More sheet (phones) or the avatar menu (tablets)"},
+    "≤767": {"layout": "Bottom tab bar keeps 5 tabs", "hides": "Tablet-only tabs (Calendar, Transactions, Classroom) live in the More sheet"}
+   }
+  },
+  "dashboard-topbar": {
+   "bps": {
+    "≥1024": {"hides": "The app bar is hidden; the sidebar carries the profile"},
+    "≤1023": {"layout": "App bar: logo left, bell + avatar right, sticky white bar", "size": "Height 56 + safe area, side padding 14"},
+    "768–1023": {"layout": "The avatar opens an account popover under itself (components.js)", "size": "Side padding 8 + 24"}
+   }
+  },
+  "breadcrumbs": {
+   "bps": {
+    "≤767": {"layout": "Only the current page stays; the middle levels fold into one “…” item", "hides": "Every item except the last (and the “…” fold)"}
+   }
+  },
+  "page-header": {
+   "bps": {
+    "≤767": {"layout": "Title and actions wrap onto separate lines", "size": "H1 22 → 20"}
+   }
+  },
+  "help-chat-launcher": {
+   "bps": {
+    "≤1023": {"layout": "Lifts above the bottom tab bar (bottom = tab bar height + safe area)", "hides": "Hidden while the More sheet is open"}
+   }
+  },
+  "auth-method-tabs": {"bps": {"≤767": {"size": "Tab inline padding → 8, gap between tabs 8 → 2"}}},
+  "segmented-control-small": {"roots": ["auth-tab"], "bps": {"≤767": {"size": "Tab inline padding → 8, gap between tabs 8 → 2"}}},
+  "modal-shell": {
+   "bps": {
+    "≤767": {"layout": "Bottom sheet: full width, anchored to the bottom, top corners rounded only; --fill footers stack their buttons full width (primary on top)", "size": "Width min(480, 100vw − 32) → 100%, max height 100dvh − 32, inset 24 → 16 (+ safe area at the end)"},
+    "≥768": {"layout": "Centred dialog; .bx-modal--wide widens to min(720, 100vw − 32)"}
+   }
+  },
+  "sign-up-modal": {
+   "bps": {
+    "≥992": {"layout": "Card turns into a plain 448px column on the split auth layout", "hides": "Card surface (background, radius, padding) is removed"},
+    "≤991": {"size": "Padding 80/64 → 40/24, H1 32 → 24"},
+    "≤767": {"size": "Padding → 24/16, radius 32 → 24"}
+   }
+  },
+  "booking-detail": {
+   "roots": ["bx-modal", "status-banner"],
+   "bps": {
+    "≤767": {"layout": "Opens as the modal bottom sheet; the status banner wraps its actions under the text; --fill footer buttons stack full width"}
+   }
+  },
+  "section-label": {"roots": ["section-label"]},
+  "key-value-list": {"roots": ["kv-list"]},
+  "file-row": {"roots": ["file-row", "file-list"]},
+  "rating-display": {"roots": ["rating-display"]},
+  "pill": {"roots": ["pill"]},
+  "dashboard-table": {
+   "bps": {
+    "≤767": {"layout": "Scrolls sideways instead of clipping", "size": "Padding 24/18 → 18, radius 16 → 30, top gap 24 → 16"},
+    "≥1024": {"size": "Top gap → 8 next to the stats"}
+   }
+  },
+  "data-table": {
+   "bps": {
+    "@container data-table ≤479": {"layout": "Each row becomes a stacked card: avatar left, name + subtitle, then the numbers below", "hides": "The column header row"},
+    "@container data-table 480–719": {"layout": "Tighter column template", "size": "Gap → 16", "hides": "The date column"},
+    "@container data-table ≤719": {"hides": "Row action labels (visually hidden, the button turns into a round icon)"},
+    "@container data-table ≥480": {"layout": "Numbers right-aligned", "size": "Cell min height 64 − 12"}
+   }
+  },
+  "skeleton": {"bps": {"≤767": {"layout": "Slot skeleton: auto-fill 260px → 2 columns"}}},
+  "month-calendar": {
+   "bps": {
+    "≤767": {"layout": "Compact month: centred 32px dates, events as dots; the agenda list for the chosen day shows under the grid; the head CTA moves into the body", "size": "Cell height 112 → 48", "hides": "Event text, the now-line and the Today button"},
+    "≤1023": {"size": "Cell height 112 → 96"}
+   }
+  },
+  "date-picker": {"roots": ["mcal"]},
+  "date-field": {"roots": ["mcal"]},
+  "slot-grid": {
+   "bps": {
+    "≤767": {"layout": "Grid 4 → 2 columns"},
+    "768–991": {"layout": "Grid 4 → 3 columns"}
+   }
+  },
+  "banner": {
+   "bps": {
+    "≤767": {"layout": "Wraps: text stays next to the icon, the actions drop onto a full-width row under it, indented past the icon", "size": "Row gap 8"}
+   }
+  },
+  "avatar": {
+   "bps": {
+    "≤1023": {"size": "Avatar size → 40"},
+    "@container data-table ≤479": {"layout": "Pinned to the first column of the stacked table row"}
+   }
+  },
+  "notification-alert": {"bps": {"≤1023": {"layout": "Bell moves into the app bar as a round icon button"}}},
+  "online-status": {"bps": {"≤767": {"size": "Dot offset bottom −2 → −6, right −2 → 1"}}},
+  "chat-history-panel": {
+   "bps": {
+    "≤767": {"layout": "Full-width list; opening a thread replaces the list", "size": "Width 380 → 100%, side padding 44 → 20"},
+    "768–1023": {"size": "Width 380 → 100%"}
+   }
+  },
+  "messages-empty-state": {
+   "bps": {
+    "≤767": {"layout": "Full screen; the thread replaces the list when one is open", "size": "Radius → 0, side padding 15"},
+    "≥768": {"layout": "List and thread side by side", "hides": "The thread's back button"}
+   }
+  }
+ }
+}

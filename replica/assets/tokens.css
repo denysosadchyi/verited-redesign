@@ -484,15 +484,17 @@
   --btn-primary-bg: var(--color-brand-strong);
   --btn-primary-bg-hover: var(--palette-teal-800-c);
   --btn-primary-bg-active: var(--palette-teal-850);
-  /* Accent buttons: a light sheen (brighter teal top, deeper teal bottom) laid over the solid primary fill.
-     Hover/active swap only the fill colour underneath (background-color), so the change still transitions smoothly. */
-  --btn-accent-sheen: linear-gradient(180deg, color-mix(in srgb, var(--palette-teal-650) 25%, transparent) 0%, color-mix(in srgb, var(--palette-teal-850) 40%, transparent) 100%);
+  /* Accent buttons: a light sheen (brighter teal left, deeper teal right) laid over the solid primary fill.
+     Hover/active swap only the fill colour underneath (background-color), so the change still transitions smoothly.
+     --btn-gradient-dir: the one direction for every button gradient (90deg = horizontal, left to right). */
+  --btn-gradient-dir: 90deg;
+  --btn-accent-sheen: linear-gradient(var(--btn-gradient-dir),color-mix(in srgb, var(--palette-teal-650) 25%, transparent) 0%, color-mix(in srgb, var(--palette-teal-850) 40%, transparent) 100%);
   --btn-accent-bg: var(--btn-accent-sheen), var(--btn-primary-bg);
   --btn-accent-bg-hover: var(--btn-accent-sheen), var(--btn-primary-bg-hover);
   --btn-primary-fg: var(--color-surface);
-  --btn-secondary-bg: var(--color-surface);
-  --btn-secondary-bg-hover: var(--color-surface-muted);
-  --btn-secondary-bg-active: var(--palette-neutral-100-b);
+  --btn-secondary-bg: transparent;                         /* no fill: 1px border + text only, on white cards and the grey modal shell */
+  --btn-secondary-bg-hover: var(--palette-neutral-1000-a4);  /* 4% black wash: visible on white and on grey alike */
+  --btn-secondary-bg-active: var(--palette-neutral-1000-a8); /* pressed: one step deeper wash */
   --btn-secondary-border: var(--field-border);
   --btn-secondary-border-hover: var(--field-border-hover);
   --btn-secondary-fg: var(--color-text-heading);
@@ -976,6 +978,18 @@
   --bp-app-desktop: 1024px; /* dashboard shell: sidebar + 2-column dashboard from here; app bar + bottom tab bar below (768-1023) */
   --bp-xxl: 1400px;
   --bp-1440: 1440px;
+
+  /* Design-system responsive previews (.ds-resp__stage): iframe viewport widths, height and fit scales */
+  --ds-vp-phone: 390px;
+  --ds-vp-tablet: 768px;
+  --ds-vp-desktop: 1280px;
+  --ds-vp-height: 720px;
+  --ds-vp-scale-phone: 1;
+  --ds-vp-scale-tablet: .75;
+  --ds-vp-scale-desktop: .5;
+  --ds-vp-scale-phone-sm: .7;
+  --ds-vp-scale-tablet-sm: .4;
+  --ds-vp-scale-desktop-sm: .25;
 }
 :root{
   --cat-1-fg: #0e7c86;
@@ -1031,6 +1045,7 @@
   --bx-modal-shell-inset: var(--space-12);         /* 8px grey on each side of the body card */
   --bx-modal-body-radius: calc(var(--bx-modal-radius) - var(--bx-modal-shell-inset)); /* concentric: 24 - 8 = 16px */
   --bx-modal-close-hover-bg: var(--color-surface); /* close hover: white circle on the grey head */
+  --bx-modal-head-pill-neutral-bg: var(--bx-modal-body-bg); /* neutral status pill on the grey head: white, so it reads as a pill */
   --bx-modal-divided-pad-y: var(--kv-pad-y);      /* 12px above / below every 1px line in .bx-modal__body--divided */
   --bx-modal-divided-line: var(--kv-line);        /* the same 1px row line as .kv-list */
   --bx-modal-section-gap: var(--rhythm-related);  /* 8px section label to content */
@@ -1072,9 +1087,10 @@
   --file-row-gap: var(--rhythm-row);
   --file-row-pad: var(--rhythm-related);
   --file-row-radius: var(--radius-xl);
-  --file-row-hover: var(--color-surface-block);
-  --file-row-tile: var(--block-icon-size);        /* 32px type tile, same chip as block headers */
-  --file-row-tile-bg: var(--block-icon-bg);
+  --file-row-bg: var(--color-surface-block);      /* resting: the row is a grey rounded slab by default */
+  --file-row-hover: var(--palette-neutral-100-b); /* hover: one step darker (#ebebeb) */
+  --file-row-tile: var(--block-icon-size);        /* 32px type slot, keeps the text column aligned */
+  --file-row-tile-bg: transparent;                /* no chip: the glyph sits straight on the grey row */
   --file-row-tile-fg: var(--block-icon-fg);
   --file-row-glyph: var(--size-27);               /* 20px */
   /* Rating display (.rating-display) */

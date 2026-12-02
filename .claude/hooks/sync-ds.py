@@ -5,6 +5,8 @@ Runs after every Write/Edit/Bash. Whenever a component or a page that a specimen
 changes, the design system is rebuilt from it, so an edit made through any instance shows up
 in design-system.html without anyone copying markup by hand:
   - assets/components.css changed  -> build-ds-states.py  (forced :hover/:focus/:active copies)
+  - components.css / tokens.css / components.js / design-system.html / ds-responsive-notes.json
+    changed -> build-ds-responsive.py  (assets/ds-responsive.json for the Responsive panels)
   - any page / components.js / components.css changed -> build-ds-specimens.mjs  (in the
     background, ~25 s; needs the dev server on :8786, started here if it is down)
   - always -> build-ds-nav.py  (one nav link per token group and component)
@@ -22,6 +24,15 @@ except Exception: pass
 css = os.path.join(R, 'assets/components.css')
 if mt(css) > mt(os.path.join(R, 'assets/ds-states.css')):
     run('python3', 'build-ds-states.py')
+# responsive rules per component (Responsive panels + Breakpoints page): rebuilt when the CSS, the
+# matchMedia calls, the specimens or the curated notes change; touched afterwards because the
+# generator leaves an unchanged JSON alone
+resp = os.path.join(R, 'assets/ds-responsive.json')
+resp_src = [css] + [os.path.join(R, f) for f in ('assets/tokens.css', 'assets/components.js', 'design-system.html',
+                                                 'assets/ds-responsive-notes.json', 'build-ds-responsive.py')]
+if max(mt(p) for p in resp_src) > mt(resp):
+    run('python3', 'build-ds-responsive.py')
+    if os.path.exists(resp): os.utime(resp, None)
 run('python3', 'build-ds-nav.py')
 
 SKIP = {'design-system.html', 'app.html', 'nav.html'}

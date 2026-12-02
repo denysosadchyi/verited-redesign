@@ -3886,9 +3886,10 @@ html.has-bx-modal{overflow:hidden}
    .bk-list       rows list; two-up when its [data-bk-list] container is ≥ 880px, rows keep 1px top dividers.
    .bk-row        .appt.bx-appt row that opens the modal: whole row clickable, subject is the button (.bk-open, Enter opens);
                   footer = .bx-join hint (single line, ellipsis) + .bx-actions, min-height = small button so rows line up.
-   .bx-modal--booking  dialog#booking-detail: head (.session-detail__head: avatar xl, "Session with X" + pill, subject · for whom),
-                  compact .status-banner, .kv-list (last row Session ID .kv-list__row--copy), .bx-modal__section (.section-label,
-                  .bx-modal__empty) with .file-list / .rating-display; body is .bx-modal__body--divided; foot.
+   .bx-modal--booking  dialog#booking-detail: head (.session-detail__head: avatar xl, "Session with X", sub line = status pill
+                  first + subject · for whom), compact .status-banner, .kv-list (last row Session ID .kv-list__row--copy),
+                  .bx-modal__section (.section-label, .bx-modal__empty) with .file-list, rated: .rating-display (a .kv-list row
+                  "Your rating" with the stars right, then the quote); body is .bx-modal__body--divided; foot.
    Shared pieces it is built from: .kv-list, .section-label, .file-row, .rating-display, .bx-modal__body--divided.
    .bx-modal__foot--fill  footer modifier: every action flex:1 across the full width; phones: stacked, primary on top.
    .bk-danger     ghost destructive action (Cancel / Cancel booking): danger text, no box. */
@@ -3917,6 +3918,11 @@ html.has-bx-modal{overflow:hidden}
 .bx-modal--booking .session-detail__head{align-items:center}
 .bx-modal--booking .session-detail__name{font-size:var(--text-2xl);font-weight:var(--weight-medium)}
 .bx-modal--booking .session-detail__name:focus{outline:0}
+/* status pill leads the subtitle line ("[Completed] Georgian · For Daniel N."), 8px gap, centred; on the grey head the
+   neutral tone turns white (--bx-modal-head-pill-neutral-bg) so it reads as a pill, tinted tones keep their own bg */
+.bx-modal--booking .session-detail__sub{display:flex;align-items:center;gap:var(--rhythm-related);min-width:0}
+.bx-modal--booking .session-detail__sub>span:not(.pill){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx-modal__head .pill--neutral{background:var(--bx-modal-head-pill-neutral-bg)}
 /* .bx-modal__foot--fill: actions share the full row equally (primary last = right); phones stack them full width, primary on top */
 .bx-modal__foot.bx-modal__foot--fill{flex-wrap:nowrap;justify-content:stretch;gap:var(--bx-foot-fill-gap)}
 .bx-modal__foot--fill>.vbtn{flex:1 1 0;min-width:0;justify-content:center}
@@ -3932,6 +3938,7 @@ html.has-bx-modal{overflow:hidden}
 .kv-list__row+.kv-list__row{border-top:var(--kv-line)}
 .kv-list__row:first-child{padding-top:0}
 .kv-list__row:last-child{padding-bottom:0}
+.kv-list__row--center{align-items:center}   /* value is a widget, not text (rating stars): centre it on the label */
 .kv-list__label{display:flex;flex:none;align-items:center;gap:var(--kv-icon-gap);margin:0;color:var(--kv-label-fg);font-size:var(--kv-size);font-weight:var(--weight-regular);line-height:1.3}
 .kv-list__icon{flex:none;width:var(--kv-icon);height:var(--kv-icon);color:var(--kv-icon-fg)}
 .kv-list__value{display:flex;align-items:center;justify-content:flex-end;gap:var(--kv-copy-gap);min-width:0;margin:0;color:var(--kv-value-fg);font-size:var(--kv-size);font-weight:var(--weight-medium);line-height:1.3;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
@@ -3948,7 +3955,7 @@ html.has-bx-modal{overflow:hidden}
 .bx-modal__empty svg{flex:none;width:var(--size-23);height:var(--size-23)}
 /* ── File row (.file-row in ul.file-list): the whole row is one button: 32px type tile + name (ellipsis) / meta + action glyph ── */
 .file-list{display:flex;flex-direction:column;gap:var(--file-list-gap);margin:0;padding:0;list-style:none}
-.file-row{display:flex;align-items:center;gap:var(--file-row-gap);width:100%;min-width:0;margin:0;padding:var(--file-row-pad);border:0;border-radius:var(--file-row-radius);background:none;color:var(--color-text-heading);font:inherit;text-align:left;cursor:pointer;transition:background-color var(--duration-3)}
+.file-row{display:flex;align-items:center;gap:var(--file-row-gap);width:100%;min-width:0;margin:0;padding:var(--file-row-pad);border:0;border-radius:var(--file-row-radius);background:var(--file-row-bg);color:var(--color-text-heading);font:inherit;text-align:left;cursor:pointer;transition:background-color var(--duration-3)}
 .file-row:hover{background:var(--file-row-hover)}
 .file-row:focus-visible{outline:0;box-shadow:var(--control-focus)}
 .file-row__tile{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--file-row-tile);height:var(--file-row-tile);border-radius:var(--radius-xl);background:var(--file-row-tile-bg);color:var(--file-row-tile-fg)}
@@ -3960,7 +3967,8 @@ html.has-bx-modal{overflow:hidden}
 .file-row__action svg{width:var(--file-row-glyph);height:var(--file-row-glyph)}
 .file-row:hover .file-row__action{color:var(--color-text-heading)}
 /* ── Rating display (.rating-display): read-only stars + "N of 5"; __quote = calm review (muted glyph + muted text, no bar).
-   Inside one block the quote sits under the stars row with the same 1px row line. (.bx-stars is the input, .rating the 1-star summary.) */
+   Inside one block the quote sits under the stars row with the same 1px row line. In a modal the stars row is the value of a
+   .kv-list row (label "Your rating" left, stars right, .kv-list__row--center): .rating-display > dl.kv-list + __quote. (.bx-stars is the input, .rating the 1-star summary.) */
 .rating-display{display:flex;flex-direction:column;min-width:0}
 .rating-display__row{display:flex;align-items:center;gap:var(--rating-display-gap)}
 .rating-display__stars{display:inline-flex;gap:var(--rating-display-star-gap)}
@@ -3971,7 +3979,7 @@ html.has-bx-modal{overflow:hidden}
 .rating-display__quote{display:flex;align-items:flex-start;gap:var(--rating-display-gap);margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:1.5}
 .rating-display__quote svg{flex:none;width:var(--size-27);height:var(--size-27);color:var(--rating-display-quote-fg)}
 .rating-display__quote p{margin:0}
-.rating-display__row+.rating-display__quote{margin-top:var(--rating-display-line-pad);padding-top:var(--rating-display-line-pad);border-top:var(--rating-display-line)}
+.rating-display>*+.rating-display__quote{margin-top:var(--rating-display-line-pad);padding-top:var(--rating-display-line-pad);border-top:var(--rating-display-line)}
 
 /* searching / no-match */
 .bx-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-17);min-height:var(--size-103);padding:var(--space-34) var(--space-21);text-align:center}
