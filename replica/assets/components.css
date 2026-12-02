@@ -4816,7 +4816,7 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
              from the category) + time (500) + who/what (400) on one line, ellipsis; subject pill tint (--cat-bg) with the subject colour
              on the icon (--cat-fg). --live = 1px green ring, --done = faded (--cal-event-done-opacity). .cal-more "+N more" line;
              .cal-event--row = agenda row (40px, 14px).
-   Views: .mcal__views (Month / Week / Day, 1px bordered segmented control in the header). Week and Day add .mcal--week / .mcal--day
+   Views: Month / Week / Day use the shared segmented control (.auth-tab) in the header. Week and Day add .mcal--week / .mcal--day
              on the card, hide .mcal__month and show .mcal-time, built by components.js from the same chips:
              .mcal-time > __head (gutter corner + .mcal-time__dh "Thu 26", today = teal circle) + __scroll (hours 8 AM-10 PM, scrolls past
              --mcal-time-max-h) > __grid > __gutter (.mcal-time__hour) + __col per day (1px hour rules, lighter half-hour rules) >
@@ -4836,14 +4836,8 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
 .mcal__body{display:flex;flex-direction:column;gap:var(--rhythm-group)}
 .mcal__nav.mcal__nav{gap:var(--rhythm-tight)}
 .mcal .block__title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* view switch: plain segmented control, 1px frame and 1px dividers */
-.mcal__views{display:inline-flex;flex:none;margin-right:var(--rhythm-related);border:var(--line-width) solid var(--mcal-line);border-radius:var(--radius-md);overflow:hidden}
-.mcal__view{height:calc(var(--btn-h-sm) - 2 * var(--line-width));padding:0 var(--btn-pad-x-sm);border:0;background:var(--color-surface);color:var(--color-text-secondary);font:inherit;font-size:var(--btn-font-size-sm);font-weight:var(--weight-regular);line-height:1;cursor:pointer;transition:color var(--duration-3)}
-.mcal__view+.mcal__view{border-left:var(--line-width) solid var(--mcal-line)}
-.mcal__view:hover{color:var(--color-text-heading)}
-.mcal__view[aria-pressed=true]{color:var(--color-brand-strong);font-weight:var(--weight-medium);box-shadow:inset 0 calc(var(--line-width) * -2) 0 var(--color-brand)}
-.mcal__view:focus{outline:none}
-.mcal__view:focus-visible{box-shadow:var(--control-focus)}
+/* view switch: the shared segmented control (.auth-tab); in the header it sizes to its tabs instead of filling the row */
+.mcal__nav>div:has(>.auth-tab){width:auto;flex:none;margin-right:var(--rhythm-related)}
 .mcal .mcal__cta--head.vbtn{margin-left:var(--rhythm-related)}
 .mcal .mcal__cta--body.vbtn{display:none}
 /* slim sync notice */
@@ -4957,8 +4951,8 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
   .mcal .mcal__events .cal-event{width:var(--mcal-dot);height:var(--mcal-dot);padding:0;border-radius:50%;background:var(--cat-fg,var(--cal-event-line));box-shadow:none;font-size:0;line-height:0}
   .mcal .mcal__events :is(.cal-event__icon,.cal-event__time,.cal-event__text),.mcal .mcal__events .cal-more{display:none}
   .mcal .mcal__today.vbtn{display:none}
-  .mcal__views{margin-right:var(--space-3)}
-  .mcal__view{padding:0 var(--space-9)}
+  .mcal__nav>div:has(>.auth-tab){margin-right:var(--space-3)}
+  .mcal__nav .auth-tab.auth-tab.auth-tab{padding-inline:var(--space-12)}
   .mcal--week .mcal-time__head,.mcal--week .mcal-time__scroll{display:none}
   .mcal-time__scroll{max-height:none;border-radius:0;border-bottom:var(--line-width) solid var(--mcal-line)}
   .mcal__weeks{border-bottom:var(--line-width) solid var(--mcal-line);border-radius:0}

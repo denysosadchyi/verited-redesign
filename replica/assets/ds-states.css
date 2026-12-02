@@ -291,9 +291,6 @@ button.month-cal-cell.ds-active:not(:disabled){background:var(--color-brand-tint
 .appt-materials-option.ds-focus{outline:0}
 .appt-materials-option.ds-hover .appt-materials-radio{border-color:var(--bx-option-on)}
 .appt-materials-option.ds-focus .appt-materials-radio{border-color:var(--bx-option-on);box-shadow:var(--field-ring)}
-.mcal__view.ds-hover{color:var(--color-text-heading)}
-.mcal__view.ds-focus{outline:none}
-.mcal__view.ds-focus{box-shadow:var(--control-focus)}
 .mcal__day.ds-hover{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-hover-line)}
 .mcal__date.ds-focus{outline:none}
 .mcal__date.ds-focus{box-shadow:var(--control-focus)}

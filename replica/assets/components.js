@@ -1992,7 +1992,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
    .cal-event[data-subject][data-cat][data-who][data-start][data-end] inside .mcal__day[data-date]; week, day and agenda read them,
    so the three views never disagree.
    Subject      every chip gets its category modifier (.ss-cat--N, the find-a-tutor colours) and the category icon (.cal-event__icon).
-   Views        .mcal__views [data-mcal-view] Month / Week / Day (also ?state=week, ?state=day). Week/Day add .mcal--week/.mcal--day,
+   Views        segmented control (.auth-tab, .auth-tab--active follows aria-pressed) [data-mcal-view] Month / Week / Day (also ?state=week, ?state=day). Week/Day add .mcal--week/.mcal--day,
                 hide .mcal__month and build .mcal-time; prev/next move by a week or a day and the title follows
                 ("November 2026", "Nov 22 – 28, 2026", "Thursday, Nov 26"). Blocks copy the chip's link / [data-bx-open] + data-fill-*.
    Day select   a .mcal__date click marks its cell .is-selected (aria-selected) and narrows the agenda to that day;
@@ -2122,7 +2122,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     return total;}
   function render(){
     cal.classList.toggle('mcal--week',view==='week');cal.classList.toggle('mcal--day',view==='day');
-    views.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mcal-view')===view?'true':'false');});
+    views.forEach(function(b){var on=b.getAttribute('data-mcal-view')===view;b.classList.toggle('auth-tab--active',on);b.setAttribute('aria-pressed',on?'true':'false');});
     if(monthBox)monthBox.hidden=view!=='month';time.hidden=view==='month';
     setTitle();
     if(view==='month'){
