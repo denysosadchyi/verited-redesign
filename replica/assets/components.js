@@ -1987,54 +1987,174 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     var f=row||(list&&list.querySelector('.chat-item'));if(f)f.focus();
   });
 })();
-/* === Calendar: month view (.mcal on parent/learner/tutor calendar.html; components.css "Month calendar") ===
-   Runs once the ?state= switch has shown or hidden the session chips.
+/* === Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; components.css "Month calendar") ===
+   Runs once the ?state= switch has shown or hidden the session chips. The month chips are the only session data:
+   .cal-event[data-subject][data-cat][data-who][data-start][data-end] inside .mcal__day[data-date]; week, day and agenda read them,
+   so the three views never disagree.
+   Subject      every chip gets its category modifier (.ss-cat--N, the find-a-tutor colours) and the category icon (.cal-event__icon).
+   Views        .mcal__views [data-mcal-view] Month / Week / Day (also ?state=week, ?state=day). Week/Day add .mcal--week/.mcal--day,
+                hide .mcal__month and build .mcal-time; prev/next move by a week or a day and the title follows
+                ("November 2026", "Nov 22 – 28, 2026", "Thursday, Nov 26"). Blocks copy the chip's link / [data-bx-open] + data-fill-*.
    Day select   a .mcal__date click marks its cell .is-selected (aria-selected) and narrows the agenda to that day;
-                a second click (or "Show month") shows the whole month again. "Today" selects today's cell.
-   Agenda       .mcal__agenda (shown on phones): the visible .cal-event chips grouped by day, cloned as .cal-event--row;
-                links and [data-bx-open] keep working through the shared handlers.
-   Empty        no visible chip in the month → the .mcal__empty card is shown (also the default parent/learner month).
+                a second click (or "Show month") shows the whole month again. "Today" selects today's cell / jumps to today.
+   Agenda       .mcal__agenda (shown on phones): the visible chips grouped by day, cloned as .cal-event--row (month, and the 7 days of Week).
+   Empty        no visible chip → the .mcal__empty card (month) or its copy .mcal-time__empty (week / day).
+   Now          the "now" line on today's column sits at [data-now] on the card (HH:MM), default 16:20 (the prototype's live session).
    Compact      on phones the grid chips are dots: they leave the tab order (the agenda rows carry the links). */
 (function(){
   var cal=document.querySelector('[data-mcal]');if(!cal)return;
+  var S=window.ssState||{is:function(){return false;}};
+  var CATS=['English and Writing','General (K-8)','Languages','Math','Science','Social Studies & History','Technology & Programming','Test Prep'];
   var agenda=cal.querySelector('[data-mcal-agenda]'),empty=cal.querySelector('.mcal__empty'),todayBtn=cal.querySelector('.mcal__today');
-  var title=cal.querySelector('.block__title'),month=((title&&title.textContent)||'').trim().split(/\s+/)[0]||'this month';
-  var selDay=null,WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],phone=window.matchMedia('(max-width:767px)');
+  var title=cal.querySelector('.block__title'),monthTitle=((title&&title.textContent)||'').trim(),month=monthTitle.split(/\s+/)[0]||'this month';
+  var monthBox=cal.querySelector('.mcal__month'),nav=cal.querySelector('.mcal__nav');
+  var prevBtn=nav&&nav.querySelector('[aria-label^="Previous"]'),nextBtn=nav&&nav.querySelector('[aria-label^="Next"]');
+  var views=[].slice.call(cal.querySelectorAll('[data-mcal-view]'));
+  var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var H0=8,H1=22,phone=window.matchMedia('(max-width:767px)');
+  var view='month',anchor=null,selDay=null;
+  var pad=function(n){return (n<10?'0':'')+n;};
+  var keyOf=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+  var parse=function(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2]);};
+  var add=function(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;};
+  var mins=function(t){var p=String(t||'').split(':');return (+p[0]||0)*60+(+p[1]||0);};
+  var hm=function(m){var h=Math.floor(m/60),mm=m%60;return {t:(h%12||12)+(mm?':'+pad(mm):''),ap:h>=12?'PM':'AM'};};
+  var range=function(a,b){var x=hm(a),y=hm(b);return x.t+(x.ap===y.ap?'':' '+x.ap)+' – '+y.t+' '+y.ap;};
+  var icon=function(cat,cls){return window.veCatIcon?window.veCatIcon(cat,cls):'';};
+  /* subject colour + icon on every chip; the label text gets its own span so it ellipsizes */
+  [].forEach.call(cal.querySelectorAll('.cal-event'),function(c){
+    var cat=c.getAttribute('data-cat'),ci=CATS.indexOf(cat);if(ci>=0)c.classList.add('ss-cat--'+(ci+1));
+    [].slice.call(c.childNodes).forEach(function(n){if(n.nodeType===3&&n.textContent.trim()){var sp=document.createElement('span');sp.className='cal-event__text';sp.textContent=n.textContent;c.replaceChild(sp,n);}});
+    if(cat&&!c.querySelector('.cal-event__icon'))c.insertAdjacentHTML('afterbegin',icon(cat,'cal-event__icon'));});
   var days=function(){return [].slice.call(cal.querySelectorAll('.mcal__day'));};
   var chips=function(d){return [].filter.call(d.querySelectorAll('.mcal__events .cal-event'),function(c){return !c.hidden;});};
-  var dateOf=function(d){var p=d.getAttribute('data-date').split('-');return new Date(+p[0],+p[1]-1,+p[2]);};
-  function render(){
-    if(!agenda)return;
-    var sel=selDay,any=days().some(function(d){return chips(d).length;});
-    if(empty&&!any)empty.hidden=false;
-    agenda.textContent='';
-    if(!any&&!sel){agenda.hidden=true;return;}
-    agenda.hidden=false;
+  var dateOf=function(d){return parse(d.getAttribute('data-date'));};
+  var cellOf=function(k){return cal.querySelector('.mcal__day[data-date="'+k+'"]');};
+  var todayKey=function(){var t=cal.querySelector('.mcal__day.is-today');return t?t.getAttribute('data-date'):null;};
+  function sessionsOn(k){var d=cellOf(k);if(!d)return [];
+    return chips(d).map(function(c){var s=mins(c.getAttribute('data-start')),e=c.getAttribute('data-end')?mins(c.getAttribute('data-end')):s+60;return {s:s,e:Math.max(e,s+15),el:c};})
+      .sort(function(a,b){return a.s-b.s;});}
+  function weekKeys(d){var a=add(d,-d.getDay()),out=[];for(var i=0;i<7;i++)out.push(keyOf(add(a,i)));return out;}
+  /* title + prev/next labels */
+  function setTitle(){if(!title)return;var txt=monthTitle;
+    if(view==='week'){var a=add(anchor,-anchor.getDay()),b=add(a,6);
+      txt=MON[a.getMonth()]+' '+a.getDate()+' – '+(a.getMonth()===b.getMonth()?'':MON[b.getMonth()]+' ')+b.getDate()+', '+b.getFullYear();
+      if(a.getFullYear()!==b.getFullYear())txt=MON[a.getMonth()]+' '+a.getDate()+', '+a.getFullYear()+' – '+MON[b.getMonth()]+' '+b.getDate()+', '+b.getFullYear();}
+    else if(view==='day')txt=(phone.matches?WD:WDL)[anchor.getDay()]+', '+MON[anchor.getMonth()]+' '+anchor.getDate();
+    [].slice.call(title.childNodes).forEach(function(n){if(n.nodeType===3)title.removeChild(n);});
+    title.appendChild(document.createTextNode(txt));
+    var u=view==='month'?'month':view;
+    if(prevBtn)prevBtn.setAttribute('aria-label','Previous '+u);if(nextBtn)nextBtn.setAttribute('aria-label','Next '+u);}
+  /* agenda (phones) */
+  function agendaFor(keys,heading,withAll,keepEmpty){
+    agenda.textContent='';agenda.hidden=false;var tk=todayKey();
     var head=document.createElement('div');head.className='mcal__agenda-head';
-    var h=document.createElement('h2');h.className='mcal__agenda-title';
-    h.textContent=sel?dateOf(sel).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):'Sessions in '+month;head.appendChild(h);
-    if(sel){var all=document.createElement('button');all.type='button';all.className='vbtn vbtn--ghost vbtn--sm';all.textContent='Show month';
+    var h=document.createElement('h2');h.className='mcal__agenda-title';h.textContent=heading;head.appendChild(h);
+    if(withAll){var all=document.createElement('button');all.type='button';all.className='vbtn vbtn--ghost vbtn--sm';all.textContent='Show month';
       all.addEventListener('click',function(){pick(null);});head.appendChild(all);}
     agenda.appendChild(head);
     var ul=document.createElement('ul');ul.className='mcal__agenda-list';
-    (sel?[sel]:days().filter(function(d){return chips(d).length;})).forEach(function(d){
-      var dt=dateOf(d),li=document.createElement('li');li.className='mcal__agenda-day'+(d.classList.contains('is-today')?' is-today':'');
+    keys.forEach(function(k){
+      var dt=parse(k),li=document.createElement('li');li.className='mcal__agenda-day'+(k===tk?' is-today':'');
       li.innerHTML='<span class="mcal__agenda-date"><span class="mcal__agenda-wd"></span><span class="mcal__agenda-num"></span></span><div class="mcal__agenda-events"></div>';
       li.querySelector('.mcal__agenda-wd').textContent=WD[dt.getDay()];li.querySelector('.mcal__agenda-num').textContent=dt.getDate();
-      var box=li.querySelector('.mcal__agenda-events'),cs=chips(d);
-      if(!cs.length){var p=document.createElement('p');p.className='mcal__agenda-none';p.textContent='No sessions on this day.';box.appendChild(p);}
-      cs.forEach(function(c){var k=c.cloneNode(true);
-        ['hidden','id','tabindex','data-state-click','data-state-show','data-state-hide','data-state-class'].forEach(function(a){k.removeAttribute(a);});
-        k.classList.add('cal-event--row');box.appendChild(k);});
+      var box=li.querySelector('.mcal__agenda-events'),ss=sessionsOn(k);
+      if(!ss.length){if(!keepEmpty&&keys.length>1)return;var p=document.createElement('p');p.className='mcal__agenda-none';p.textContent='No sessions on this day.';box.appendChild(p);}
+      ss.forEach(function(x){var k2=x.el.cloneNode(true);
+        ['hidden','id','tabindex','data-state-click','data-state-show','data-state-hide','data-state-class'].forEach(function(a){k2.removeAttribute(a);});
+        k2.classList.add('cal-event--row');box.appendChild(k2);});
       ul.appendChild(li);});
-    agenda.appendChild(ul);
-  }
-  function pick(day){selDay=day||null;days().forEach(function(d){var on=d===day;d.classList.toggle('is-selected',on);d.setAttribute('aria-selected',on?'true':'false');});render();}
+    agenda.appendChild(ul);}
+  /* week / day time grid */
+  var time=document.createElement('div');time.className='mcal-time';time.hidden=true;
+  time.innerHTML='<div class="mcal-time__head"><span class="mcal-time__corner" aria-hidden="true"></span></div><div class="mcal-time__scroll"><div class="mcal-time__grid"></div></div>';
+  var tHead=time.querySelector('.mcal-time__head'),tScroll=time.querySelector('.mcal-time__scroll'),tGrid=time.querySelector('.mcal-time__grid');
+  var tEmpty=null,tEmptyTitle=null;
+  if(empty){tEmpty=empty.cloneNode(true);tEmpty.removeAttribute('data-state-show');tEmpty.classList.add('mcal-time__empty');tEmpty.hidden=true;
+    tEmptyTitle=tEmpty.querySelector('.mcal__empty-title');time.appendChild(tEmpty);}
+  if(monthBox)monthBox.parentNode.insertBefore(time,monthBox.nextSibling);
+  function lanes(list){var cl=[],ends=[],cEnd=-1;
+    function flush(){cl.forEach(function(x){x.n=ends.length;});cl=[];ends=[];cEnd=-1;}
+    list.forEach(function(x){if(cl.length&&x.s>=cEnd)flush();var i=0;while(i<ends.length&&ends[i]>x.s)i++;ends[i]=x.e;x.lane=i;cl.push(x);cEnd=Math.max(cEnd,x.e);});
+    flush();return list;}
+  function block(x){
+    var c=x.el,isA=c.tagName==='A',b=document.createElement(isA?'a':'button');
+    if(isA)b.setAttribute('href',c.getAttribute('href'));else b.type='button';
+    [].forEach.call(c.attributes,function(a){if(/^data-(bx-open|fill-)/.test(a.name))b.setAttribute(a.name,a.value);});
+    var live=c.classList.contains('cal-event--live'),done=c.classList.contains('cal-event--done');
+    b.className='mcal-time__ev'+(live?' mcal-time__ev--live':'')+(done?' mcal-time__ev--done':'')+(x.e-x.s<=30?' mcal-time__ev--short':'');
+    [].forEach.call(c.classList,function(n){if(/^ss-cat--/.test(n))b.classList.add(n);});
+    var s=Math.max(x.s,H0*60),e=Math.max(Math.min(x.e,H1*60),s+15);
+    b.style.setProperty('--start',String(s-H0*60));b.style.setProperty('--dur',String(e-s));
+    b.style.setProperty('--lane',String(x.lane));b.style.setProperty('--lanes',String(x.n));
+    var subj=c.getAttribute('data-subject')||'',who=c.getAttribute('data-who')||'',rg=range(x.s,x.e);
+    b.innerHTML=icon(c.getAttribute('data-cat'),'mcal-time__icon')+'<span class="mcal-time__body"><span class="mcal-time__subj"></span><span class="mcal-time__meta"></span></span>';
+    b.querySelector('.mcal-time__subj').textContent=subj||who;
+    b.querySelector('.mcal-time__meta').textContent=view==='day'?rg+(who?' · with '+who:''):rg+(who?' · '+who:'');
+    b.setAttribute('aria-label',[subj,who,rg].filter(Boolean).join(', ')+(live?', live now':done?', completed':''));
+    if(view==='day'){var act=document.createElement('span');act.className='mcal-time__act vbtn vbtn--sm '+(live?'vbtn--primary':'vbtn--secondary');
+      act.setAttribute('aria-hidden','true');act.textContent=live?'Join':'View details';b.appendChild(act);}
+    return b;}
+  function buildTime(keys){
+    var tk=todayKey(),now=mins(cal.getAttribute('data-now')||'16:20'),total=0,first=null;
+    [].slice.call(tHead.querySelectorAll('.mcal-time__dh')).forEach(function(n){tHead.removeChild(n);});
+    tGrid.textContent='';
+    var g=document.createElement('div');g.className='mcal-time__gutter';g.setAttribute('aria-hidden','true');
+    for(var h=H0;h<H1;h++){var l=document.createElement('span');l.className='mcal-time__hour';var f=hm(h*60);l.textContent=f.t+' '+f.ap;g.appendChild(l);}
+    tGrid.appendChild(g);
+    keys.forEach(function(k){
+      var d=parse(k),we=d.getDay()===0||d.getDay()===6,isT=k===tk;
+      var dh=document.createElement('div');dh.className='mcal-time__dh'+(isT?' is-today':'')+(we?' is-weekend':'');
+      dh.innerHTML='<span class="mcal-time__wd"></span><span class="mcal-time__num"></span>';
+      dh.firstChild.textContent=(view==='day'?WDL:WD)[d.getDay()];dh.lastChild.textContent=d.getDate();
+      if(isT)dh.setAttribute('aria-current','date');tHead.appendChild(dh);
+      var col=document.createElement('div');col.className='mcal-time__col'+(isT?' is-today':'');
+      col.setAttribute('role','group');col.setAttribute('aria-label',d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
+      var list=lanes(sessionsOn(k));total+=list.length;
+      list.forEach(function(x){col.appendChild(block(x));if(first===null||x.s<first)first=x.s;});
+      if(isT&&now>=H0*60&&now<=H1*60){var nl=document.createElement('span');nl.className='mcal-time__now';nl.setAttribute('aria-hidden','true');
+        nl.style.setProperty('--start',String(now-H0*60));col.appendChild(nl);if(first===null)first=now;}
+      tGrid.appendChild(col);});
+    if(tEmpty){tEmpty.hidden=total>0;if(tEmptyTitle)tEmptyTitle.textContent=view==='week'?'No sessions this week':'No sessions on this day';}
+    var colEl=tGrid.querySelector('.mcal-time__col'),hourPx=colEl?colEl.offsetHeight/(H1-H0):0;
+    tScroll.scrollTop=first===null||!hourPx?0:Math.max(0,(first-H0*60-60)*hourPx/60);
+    return total;}
+  function render(){
+    cal.classList.toggle('mcal--week',view==='week');cal.classList.toggle('mcal--day',view==='day');
+    views.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mcal-view')===view?'true':'false');});
+    if(monthBox)monthBox.hidden=view!=='month';time.hidden=view==='month';
+    setTitle();
+    if(view==='month'){
+      var sel=selDay,any=days().some(function(d){return chips(d).length;});
+      if(empty&&!any)empty.hidden=false;
+      if(!agenda)return;
+      if(!any&&!sel){agenda.textContent='';agenda.hidden=true;return;}
+      agendaFor(sel?[sel.getAttribute('data-date')]:days().filter(function(d){return chips(d).length;}).map(function(d){return d.getAttribute('data-date');}),
+        sel?dateOf(sel).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):'Sessions in '+month,!!sel,true);
+      return;}
+    var keys=view==='week'?weekKeys(anchor):[keyOf(anchor)],total=buildTime(keys);
+    if(!agenda)return;
+    if(view==='week'&&total)agendaFor(keys,'This week',false,true);else{agenda.textContent='';agenda.hidden=true;}}
+  function pick(day){selDay=day||null;if(day)anchor=dateOf(day);
+    days().forEach(function(d){var on=d===day;d.classList.toggle('is-selected',on);d.setAttribute('aria-selected',on?'true':'false');});render();}
   function tabs(){[].forEach.call(cal.querySelectorAll('.mcal__events .cal-event'),function(c){if(phone.matches)c.setAttribute('tabindex','-1');else c.removeAttribute('tabindex');});}
-  cal.addEventListener('click',function(e){var b=e.target.closest('.mcal__date');if(!b)return;var d=b.closest('.mcal__day');pick(d===selDay?null:d);});
-  if(todayBtn)todayBtn.addEventListener('click',function(){var t=cal.querySelector('.mcal__day.is-today');if(t){pick(t);var b=t.querySelector('.mcal__date');if(b)b.focus();}});
-  if(phone.addEventListener)phone.addEventListener('change',tabs);else if(phone.addListener)phone.addListener(tabs);
-  function init(){days().forEach(function(d){d.setAttribute('aria-selected','false');if(d.classList.contains('is-today'))d.setAttribute('aria-current','date');else d.removeAttribute('aria-current');});tabs();render();}
+  function startDay(){var t=todayKey();if(t)return parse(t);var d=days().filter(function(x){return !x.classList.contains('mcal__day--out');})[0];return d?dateOf(d):new Date();}
+  cal.addEventListener('click',function(e){
+    var v=e.target.closest('[data-mcal-view]');
+    if(v){view=v.getAttribute('data-mcal-view');if(selDay)anchor=dateOf(selDay);render();return;}
+    var b=e.target.closest('.mcal__date');if(!b)return;var d=b.closest('.mcal__day');pick(d===selDay?null:d);});
+  function step(dir){if(view==='month'||!anchor)return;anchor=add(anchor,dir*(view==='week'?7:1));render();}
+  if(prevBtn)prevBtn.addEventListener('click',function(){step(-1);});
+  if(nextBtn)nextBtn.addEventListener('click',function(){step(1);});
+  if(todayBtn)todayBtn.addEventListener('click',function(){
+    if(view!=='month'){anchor=startDay();render();return;}
+    var t=cal.querySelector('.mcal__day.is-today');if(t){pick(t);var b=t.querySelector('.mcal__date');if(b)b.focus();}});
+  function onPhone(){tabs();if(view==='day')setTitle();}
+  if(phone.addEventListener)phone.addEventListener('change',onPhone);else if(phone.addListener)phone.addListener(onPhone);
+  function init(){
+    days().forEach(function(d){d.setAttribute('aria-selected','false');if(d.classList.contains('is-today'))d.setAttribute('aria-current','date');else d.removeAttribute('aria-current');});
+    anchor=startDay();view=S.is('day')?'day':S.is('week')?'week':'month';tabs();render();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0);});else setTimeout(init,0);
 })();
 
