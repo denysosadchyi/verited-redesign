@@ -1,0 +1,128 @@
+# Component gate rules: read by .claude/hooks/component-gate.py.
+# Owner's rule: «все має збиратися на компонентах». Change these rules only when the user asks.
+# After a change:
+#   python3 .claude/hooks/component-gate.py --rules      check the result
+#   python3 .claude/hooks/component-gate.py --baseline   re-baseline, needed when a rule gets stricter or is turned on
+# mode: "block" means new violations stop the tool call, "warn" means they are shown but don't stop it,
+#       "off" means the rule doesn't run. enabled = false is the same as mode = "off".
+# Regex lists are Python regexes, fully matched against a class name (no leading dot).
+# Paths are relative to the project root (/home/hp/verited); page paths are relative to `root`.
+
+[gate]
+root = "replica"
+components_css = "replica/assets/components.css"
+components_js = "replica/assets/components.js"
+tokens_css = "replica/assets/tokens.css"
+design_system = "replica/design-system.html"
+extra_ds_css = ["replica/assets/design-system.css"]       # also searched for var() uses
+baseline = ".claude/gates/component-baseline.json"
+cache_dir = "~/.cache/verited-component-gate"
+max_listed = 25                                            # violations listed in one block message
+
+# pages = every *.html under root, minus these (glob on the path relative to root)
+exempt_paths = [
+  "assets/**",              # vendor folders and generated files (fontawesome, ext, site, ds-states.css)
+  "app.html", "nav.html",   # prototype shell
+  "design-system.html",     # checked as the specimen source, not as a page
+]
+# any folder name matching one of these globs is skipped (scratch dirs such as rhythm-/tmp)
+exempt_dir_globs = [".*", "*-", "tmp", "node_modules"]
+
+# attributes whose values hold classes applied at runtime ("state:class" or "state:-class")
+runtime_class_attrs = ["data-class", "data-state-class"]
+
+# classes that never need a definition in components.css (state, JS hooks, vendor)
+allow_classes = [
+  '(?:is|has|js)-[\w-]+',                              # state / JS hooks
+  'fa|fas|far|fab|fal|fad|fa-[\w-]+',                  # fontawesome
+  'ph|ph-[\w-]+',                                      # phosphor
+  'active|show|open|collapsed|collapsing|fade|disabled|selected',   # bootstrap / runtime states
+  'iconify|iconify--[\w-]+',                           # iconify
+  '(?:swiper|react-datepicker|react-international-phone|PhoneInput|apexcharts|fc)[\w-]*',  # vendor widgets
+  'ds-[\w-]+',                                         # design-system chrome (design-system.css)
+]
+
+# utility classes: ignored in structure signatures and never "page-scoped"
+utility_classes = [
+  '[mp][trblxyse]?-(?:n?\d+|auto)', '[mp][trblxyse]?-(?:sm|md|lg|xl|xxl)-(?:n?\d+|auto)',
+  'd-(?:\w+-)?\w+', 'flex-[\w-]+', 'flex-\d', 'align-[\w-]+', 'justify-[\w-]+', 'gap-[\w-]+', 'g[xy]?-\d+',
+  'w-\d+', 'h-\d+', 'mw-\d+', 'mh-\d+', 'vw-\d+', 'vh-\d+', 'position-\w+', '(?:top|start|end|bottom)-\d+',
+  'text-[\w-]+', 'fw-[\w-]+', 'fs-[\w-]+', 'lh-[\w-]+', 'bg-[\w-]+', 'border(?:-[\w-]+)?', 'rounded(?:-[\w-]+)?',
+  'overflow-[\w-]+', 'order-[\w-]+', 'col(?:-[\w-]+)?', 'row(?:-[\w-]+)?', 'container(?:-[\w-]+)?',
+  'shadow(?:-[\w-]+)?', 'opacity-\d+', 'cursor-\w+', 'pointer', 'index-\d+', 'r-h', 'ms-auto', 'me-auto', 'mx-auto',
+  '(?:is|has|js)-[\w-]+', 'active', 'show', 'open',
+]
+
+# ------------------------------------------------------------------------------------------------
+[[rules]]
+id = "undefined-class"
+description = "Every class used on a page or emitted by components.js is defined in components.css"
+enabled = true
+mode = "block"
+[rules.params]
+check_pages = true
+check_components_js = true
+allow_js_hooks = true          # classes components.js queries (querySelector/closest/matches/contains) are hooks
+
+[[rules]]
+id = "missing-specimen"
+description = "Every component block in components.css has a specimen in design-system.html"
+enabled = true
+mode = "block"
+[rules.params]
+bem_separators = ["__", "--"]                     # .x is a component root when .x__* or .x--* exists
+check_sections = true                              # also "/* ---------- name ---------- */" sections
+section_header_regex = '/\*\s*-{4,}\s*([^*]+?)\s*-{4,}\s*\*/'
+section_closer_regex = '/\*\s*={4,}'               # a "====" banner also ends a section
+section_min_classes = 3                            # smaller sections are not treated as components
+
+[[rules]]
+id = "page-scoped-class"
+description = "No one-off page-scoped classes: a page-prefixed class used on one page only and not in the DS"
+enabled = true
+mode = "block"
+[rules.params]
+max_pages = 1                     # flagged when used on at most this many pages
+derive_prefixes = true            # derive page prefixes from page/folder names (acronyms, word starts, abbreviations)
+extra_prefixes = []               # always page-scoped, e.g. ["bk", "set", "dash"]
+ignore_prefixes = []              # never page-scoped
+min_prefix_len = 2
+abbrev_max_len = 3                # "bk" ~ booking: only prefixes this short are matched as abbreviations
+min_slug_word_len = 4
+match_own_slug = true             # also flag a class whose name holds its own page's slug word (.data-table--requests)
+slug_stop_words = ["my", "a", "an", "the", "for", "of", "to", "us", "in", "up", "no",
+                   "filled", "empty", "error", "loading", "success"]
+
+[[rules]]
+id = "duplicate-markup"
+description = "No repeated nested markup that is not a component (same structure on 2+ pages or 2+ times on a page)"
+enabled = true
+mode = "block"
+[rules.params]
+min_depth = 3                     # levels in the repeated structure
+min_elements = 3
+min_repeat = 2                    # occurrences across different screens, or within one file
+collapse_repeated_siblings = true # a list of 3 items matches a list of 5
+skip_tags = ["html", "head", "body", "svg", "script", "style", "template"]
+state_suffixes = ['filled', 'empty', 'error', 'loading', 'success', '\d+']   # page-x-filled = same screen as page-x
+component_wrappers_ok = true      # .act-menu-wrap around component .act-menu counts as the component
+
+[[rules]]
+id = "token-drift"
+description = "var(--x) in components.css is defined in tokens.css, and every token is used"
+enabled = true
+mode = "warn"
+[rules.params]
+report_undefined = true
+report_unused = true
+vendor_var_prefixes = ["fa", "bs", "swiper", "react-international-phone", "rdp", "apex"]
+allow_js_set_vars = true          # vars set by components.js via style.setProperty are fine
+
+[[rules]]
+id = "orphan-css"
+description = "Component classes in components.css are used somewhere (pages, components.js, DS)"
+enabled = true
+mode = "warn"
+[rules.params]
+start_marker = "/* ==================== COMPONENTS"   # base/layout rules above this line are skipped
+count_js_dynamic_prefixes = true                        # 'x--'+kind in components.js uses every .x--*
