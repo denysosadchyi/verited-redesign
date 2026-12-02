@@ -136,7 +136,6 @@
 .r-btn-a{display:inline-block;box-sizing:border-box;text-align:center;text-decoration:none;color:buttontext;background-color:buttonface;border:var(--line-width) outset buttonborder;border-radius:0;padding:var(--space-1) var(--space-9);margin:0;font-weight:var(--weight-regular);font-style:normal;letter-spacing:normal;word-spacing:normal;text-indent:0;text-shadow:none;align-items:flex-start}
 .r-btn-a:hover{color:buttontext;text-decoration:none}
 .r-label{display:block;margin:0}
-.r-fieldset{border:0;margin:0;padding:0;min-width:0}
 
 /* ---------- elements ---------- */
 :root{--bs-blue:var(--color-link);--bs-indigo:var(--palette-indigo-500);--bs-purple:var(--palette-indigo-500-b);--bs-pink:var(--palette-pink-500);--bs-red:var(--color-danger);--bs-orange:var(--palette-orange-450);--bs-yellow:var(--palette-yellow-500);--bs-green:var(--color-success);--bs-teal:var(--palette-green-550);--bs-cyan:var(--palette-teal-500);--bs-black:var(--color-black);--bs-white:var(--color-surface);--bs-gray:var(--color-neutral);--bs-gray-dark:var(--palette-neutral-750-c);--bs-gray-100:var(--palette-sky-50);--bs-gray-200:var(--palette-sky-50-b);--bs-gray-300:var(--palette-sky-100-b);--bs-gray-400:var(--palette-sky-150);--bs-gray-500:var(--palette-neutral-300);--bs-gray-600:var(--color-neutral);--bs-gray-700:var(--palette-neutral-700);--bs-gray-800:var(--palette-neutral-750-c);--bs-gray-900:var(--color-ink);--bs-primary:var(--color-link);--bs-secondary:var(--color-neutral);--bs-success:var(--color-success);--bs-info:var(--palette-teal-500);--bs-warning:var(--palette-yellow-500);--bs-danger:var(--color-danger);--bs-light:var(--palette-sky-50);--bs-dark:var(--color-ink);--bs-primary-rgb:13,110,253;--bs-secondary-rgb:108,117,125;--bs-success-rgb:25,135,84;--bs-info-rgb:13,202,240;--bs-warning-rgb:255,193,7;--bs-danger-rgb:220,53,69;--bs-light-rgb:248,249,250;--bs-dark-rgb:33,37,41;--bs-primary-text-emphasis:var(--palette-blue-800-b);--bs-secondary-text-emphasis:var(--palette-neutral-800-b);--bs-success-text-emphasis:var(--palette-green-850);--bs-info-text-emphasis:var(--palette-teal-800);--bs-warning-text-emphasis:var(--palette-yellow-800);--bs-danger-text-emphasis:var(--palette-red-800);--bs-light-text-emphasis:var(--palette-neutral-700);--bs-dark-text-emphasis:var(--palette-neutral-700);--bs-primary-bg-subtle:var(--palette-blue-100-c);--bs-secondary-bg-subtle:var(--palette-neutral-100-d);--bs-success-bg-subtle:var(--palette-green-150);--bs-info-bg-subtle:var(--palette-teal-100-b);--bs-warning-bg-subtle:var(--palette-yellow-100);--bs-danger-bg-subtle:var(--palette-red-100);--bs-light-bg-subtle:var(--palette-neutral-0-b);--bs-dark-bg-subtle:var(--palette-sky-150);--bs-primary-border-subtle:var(--palette-blue-200);--bs-secondary-border-subtle:var(--palette-neutral-200-f);--bs-success-border-subtle:var(--palette-green-250-b);--bs-info-border-subtle:var(--palette-teal-200);--bs-warning-border-subtle:var(--palette-yellow-200);--bs-danger-border-subtle:var(--palette-red-200);--bs-light-border-subtle:var(--palette-sky-50-b);--bs-dark-border-subtle:var(--palette-neutral-300);--bs-white-rgb:255,255,255;--bs-black-rgb:0,0,0;--bs-font-sans-serif:var(--font-body);--bs-font-monospace:var(--font-mono);--bs-gradient:linear-gradient(180deg, var(--palette-neutral-0-a15), var(--palette-neutral-0-a0));--bs-body-font-family:var(--bs-font-sans-serif);--bs-body-font-size:var(--size-24);--bs-body-font-weight:400;--bs-body-line-height:1.5;--bs-body-color:var(--color-ink);--bs-body-color-rgb:33,37,41;--bs-body-bg:var(--color-surface);--bs-body-bg-rgb:255,255,255;--bs-emphasis-color:var(--color-black);--bs-emphasis-color-rgb:0,0,0;--bs-secondary-color:var(--palette-neutral-850-a75);--bs-secondary-color-rgb:33,37,41;--bs-secondary-bg:var(--palette-sky-50-b);--bs-secondary-bg-rgb:233,236,239;--bs-tertiary-color:var(--palette-neutral-850-a50);--bs-tertiary-color-rgb:33,37,41;--bs-tertiary-bg:var(--palette-sky-50);--bs-tertiary-bg-rgb:248,249,250;--bs-heading-color:inherit;--bs-link-color:var(--color-link);--bs-link-color-rgb:13,110,253;--bs-link-decoration:underline;--bs-link-hover-color:var(--palette-blue-600);--bs-link-hover-color-rgb:10,88,202;--bs-code-color:var(--palette-pink-500);--bs-highlight-color:var(--color-ink);--bs-highlight-bg:var(--palette-yellow-100);--bs-border-width:var(--size-1);--bs-border-style:solid;--bs-border-color:var(--palette-sky-100-b);--bs-border-color-translucent:var(--palette-neutral-1000-a18);--bs-border-radius:var(--radius-2xs);--bs-border-radius-sm:var(--radius-6xs);--bs-border-radius-lg:var(--radius-md);--bs-border-radius-xl:var(--radius-6xl);--bs-border-radius-xxl:var(--radius-12xl);--bs-border-radius-2xl:var(--bs-border-radius-xxl);--bs-border-radius-pill:var(--radius-20xl);--bs-box-shadow:var(--shadow-1);--bs-box-shadow-sm:var(--shadow-2);--bs-box-shadow-lg:var(--shadow-3);--bs-box-shadow-inset:var(--shadow-4);--bs-focus-ring-width:var(--size-6);--bs-focus-ring-opacity:0.25;--bs-focus-ring-color:var(--palette-blue-500-a25);--bs-form-valid-color:var(--color-success);--bs-form-valid-border-color:var(--color-success);--bs-form-invalid-color:var(--color-danger);--bs-form-invalid-border-color:var(--color-danger)}
@@ -789,8 +788,6 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .faq-accordian-section .accordion-body{background-color:var(--color-surface-block)!important;padding:0 var(--space-25) var(--space-25) var(--space-49)!important;color:var(--palette-blue-650-c)!important;font-size:var(--text-base)!important;border-radius:0!important}
 
 /* ---------- deatals ---------- */
-.deatals-text{color:var(--color-text-muted)!important}
-.deatals-text.r-btn{width:auto}
 
 /* ---------- mac ---------- */
 .mac-section{padding:var(--space-41) var(--space-51);background:var(--color-brand)!important;height:calc(100vh - var(--size-90))}
@@ -820,28 +817,9 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .label-color{color:var(--Greyscale-500, var(--color-text-muted))!important}
 .label-color::placeholder{color:var(--black, var(--color-text-body)) !}
 
-/* ---------- radio: role cards ----------
-   Native radio stays in the DOM (keyboard, screen readers, form value); the label is the whole hit area.
-   Indicator sits before the text, selection is :checked only (never :focus), focus gets its own ring. */
-.radio-custom-auth{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
-.radio-custom-label-auth{display:flex;align-items:center;justify-content:center;gap:var(--space-12);width:100%;min-height:var(--size-48);margin:0;padding:var(--space-12) var(--space-6);border:0;border-radius:var(--radius-21xl);background:transparent;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:1.2;white-space:nowrap;cursor:pointer;user-select:none;transition:border-color .2s var(--ease-out-expo),background .2s var(--ease-out-expo),color .2s var(--ease-out-expo)}
-.radio-custom-label-auth::before{content:"";flex:none;box-sizing:border-box;width:var(--size-27);height:var(--size-27);border:var(--line-width) solid var(--color-border-strong);border-radius:50%;background:var(--color-surface);transition:border-width .2s var(--ease-out-expo),border-color .2s var(--ease-out-expo)}
-.radio-custom-label-auth:hover::before{border-color:var(--color-brand)}
-.radio-custom-label-auth:hover::before{border-color:var(--color-brand)}
-.radio-custom-auth:checked+.radio-custom-label-auth,.radio-custom-label-auth.active{background:transparent;color:var(--color-brand-strong)}
-.radio-custom-auth:checked+.radio-custom-label-auth::before,.radio-custom-label-auth.active::before{border-width:var(--space-7);border-color:var(--color-brand)}
-.radio-custom-auth:focus-visible+.radio-custom-label-auth{outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-4)}
-.radio-custom-auth:disabled+.radio-custom-label-auth{opacity:.5;cursor:not-allowed}
-.r-fieldset{margin:0;padding:0;border:0;min-width:0}
-.r-fieldset>div{flex:1 1 0;min-width:0}
-@media (max-width: 479.98px){
-  .r-fieldset.d-flex{flex-direction:column}
-  .r-fieldset .radio-custom-label-auth{justify-content:flex-start}
-}
-
 /* ---------- login ---------- */
 .login-input{width:100%;height:var(--size-48);padding:0 var(--space-25);align-items:center;gap:var(--space-17);border-radius:var(--radius-3xl);border:var(--border-width-1) solid var(--Greyscale-400, var(--color-border-strong))}
-.login-btn{width:100%;display:flex;height:var(--size-52);padding:var(--space-6) var(--space-21);justify-content:center;align-items:center;gap:var(--space-14);align-self:stretch;border-radius:var(--radius-3xl);font-size:var(--text-2xl);font-weight:var(--weight-bold);color:var(--color-surface);background:var(--Secondary, var(--color-brand-strong))}
+.login-btn{width:100%;display:flex;height:var(--auth-control-h);padding:var(--space-6) var(--space-21);justify-content:center;align-items:center;gap:var(--space-14);align-self:stretch;border-radius:var(--radius-3xl);font-size:var(--text-2xl);font-weight:var(--weight-bold);color:var(--color-surface);background:var(--Secondary, var(--color-brand-strong))}
 .login-card{display:inline-flex;padding:var(--space-47) var(--space-47) var(--space-34);flex-direction:column;align-items:center;gap:var(--space-21);border-radius:var(--radius-7xl);background:var(--white, var(--color-surface));width:100%;box-shadow:var(--shadow-15)}
 .login-card>.r-a>img,.login-card>img:first-child{height:var(--size-47)} /* wordmark at its 49px raster height */
 .login-section{height:calc(100vh - var(--size-4))!important;overflow-y:auto;overflow-x:hidden;background:var(--Light, var(--palette-neutral-50-d))!important}
@@ -1214,7 +1192,6 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 }
 
 /* ---------- active ---------- */
-.active-filter{color:var(--Prime, var(--color-brand))!important;border-bottom:var(--line-width) solid var(--Prime, var(--color-brand))}
 
 /* ---------- date ---------- */
 .date-image{position:absolute;top:var(--size-12);left:var(--size-15);font-size:var(--text-2xl);color:var(--palette-neutral-400-b)}
@@ -2602,13 +2579,15 @@ html.has-page-modal{overflow:hidden}
 .login-section>.row{flex:none;margin-top:0!important}
 .login-section>.visible-range{margin-top:var(--space-21)!important}
 .login-card.login-card{gap:var(--space-17);padding:var(--space-50) var(--space-47) var(--space-43);border-radius:var(--radius-13xl)}
+/* auth controls: buttons (primary, Google) and fields (text, password, phone, OTP) all read the --auth-control-* tokens */
+.login-card{--btn-h-lg:var(--auth-control-h);--btn-font-size-lg:var(--auth-control-font);--btn-radius:var(--auth-btn-radius);--control-h:var(--auth-control-h);--control-font:var(--auth-control-font);--field-height:var(--auth-control-h);--field-radius:var(--auth-field-radius);--field-radius-ctl:var(--auth-field-radius)}
 .login-card h1.r-h{margin-top:var(--space-12)!important;font-size:var(--text-21xl)!important;font-weight:var(--weight-bold)!important;line-height:1.15;letter-spacing:var(--tracking-display);text-align:center;color:var(--color-text-heading)!important}
 .login-card .label-color{margin-bottom:var(--space-6);font-size:var(--text-3xs)!important;font-weight:var(--weight-regular)!important;color:var(--color-text-heading)!important}
-.login-card .login-input,.login-card .profile-input{height:var(--size-52);border-radius:var(--radius-5xl);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
+.login-card .login-input,.login-card .profile-input{height:var(--auth-control-h);border-radius:var(--auth-field-radius);font-size:var(--auth-control-font);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
 .login-card .login-input:focus,.login-card .profile-input:focus,.login-card .profile-input:focus-within{border-color:var(--color-brand);box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
-.login-btn{border-radius:var(--radius-21xl);font-size:var(--text-base);font-weight:var(--weight-medium);transition:background .3s var(--ease-out-expo),transform .3s var(--ease-out-expo)}
+.login-btn{border-radius:var(--auth-btn-radius);font-size:var(--auth-control-font);font-weight:var(--weight-medium);transition:background .3s var(--ease-out-expo),transform .3s var(--ease-out-expo)}
 .login-btn:hover:not(:disabled){background-color:var(--color-brand-strong)}
-.btn-social-login{height:var(--size-52);border-radius:var(--radius-21xl);border-color:var(--color-border)}
+.btn-social-login{height:var(--auth-control-h);border-radius:var(--auth-btn-radius);border-color:var(--color-border)}
 .btn-social-login:hover{background:var(--color-brand-wash);color:var(--color-text-heading)!important;border-color:var(--color-brand)}
 @media (max-width:991.98px){
   .login-section{height:auto!important;min-height:100vh;padding:var(--space-21)}
@@ -2619,8 +2598,7 @@ html.has-page-modal{overflow:hidden}
   .login-section{padding:var(--space-12)}
   .login-card.login-card{padding:var(--space-29) var(--space-21)!important;border-radius:var(--radius-9xl)}
 }
-.login-card .r-fieldset>div{flex:1;min-width:0}
-.login-card .otp-input{border-radius:var(--radius-5xl);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
+.login-card .otp-input{border-radius:var(--auth-field-radius);border-color:var(--color-border);transition:border-color .2s,box-shadow .2s}
 .login-card .otp-input:focus{border-color:var(--color-brand);box-shadow:0 0 0 var(--space-6) var(--color-brand-tint);outline:0}
 
 /* ======================================================================
@@ -2723,7 +2701,7 @@ select.profile-input:invalid{color:var(--ink-500)}
 /* Error: field next to an .error message, or aria-invalid */
 :is(.mb-3,.form-group):has(div.error) :is(.login-input,.profile-input,.tel-field),[aria-invalid="true"]:is(.login-input,.profile-input,.tel-field){border-color:var(--color-danger)}
 :is(.mb-3,.form-group):has(div.error) :is(.login-input,.profile-input,.tel-field):focus,[aria-invalid="true"]:focus{box-shadow:var(--field-ring-error)}
-:is(.mb-3,.form-group):has(div.error) .radio-custom-label-auth::before{border-color:var(--color-danger)}
+:is(.mb-3,.form-group):has(div.error) .bx-radio{border-color:var(--color-danger)}
 div.error{display:flex;align-items:center;gap:var(--space-6);margin-top:var(--space-6);color:var(--color-danger);font-size:var(--text-5xs);font-weight:var(--weight-medium)}
 .error-icon-auth{display:inline-flex;font-size:var(--text-2xl);color:var(--color-danger)!important}
 /* Checkbox: custom box on the native input, same edge and ring as fields */
@@ -2738,7 +2716,7 @@ div.error{display:flex;align-items:center;gap:var(--space-6);margin-top:var(--sp
 /* Copy around the auth form: secondary text readable, not hint-grey */
 .login-card .text-grey{color:var(--color-text-secondary)!important}
 /* Social sign-in: outlined secondary button, shows its accessible name next to the logo */
-.btn-social-login.btn-social-login{height:var(--field-height);gap:var(--space-12);border:var(--line-width) solid var(--field-border);border-radius:var(--radius-21xl);background:var(--field-bg);color:var(--color-text-heading)!important;font-size:var(--text-3xs);font-weight:var(--weight-medium)}
+.btn-social-login.btn-social-login{height:var(--field-height);gap:var(--space-12);border:var(--line-width) solid var(--field-border);border-radius:var(--auth-btn-radius);background:var(--field-bg);color:var(--color-text-heading)!important;font-size:var(--text-3xs);font-weight:var(--weight-medium)}
 .btn-social-login[aria-label]::after{content:attr(aria-label)}
 .btn-social-login .socio-img{width:var(--size-27);height:var(--size-27)}
 .btn-social-login.btn-social-login:hover:not(:disabled){border-color:var(--color-brand);background:var(--color-brand-mist)}
@@ -2786,12 +2764,12 @@ a.register-text-color,a.resend-text-color,a.link-legal,.consent-label a{text-dec
 /* OTP card: calm intro, large code cells that only turn brand when focused or filled */
 .login-card:has(.otp-input)>h1+div{max-width:28ch;font-size:var(--text-base)!important;line-height:1.55;color:var(--color-text-secondary)}
 .login-card:has(.otp-input)>div:has(>.otp-input){gap:var(--space-17);margin:var(--space-12) 0}
-.otp-input.otp-input{width:var(--size-55);height:var(--size-55);margin:0;font-size:var(--text-13xl);font-weight:var(--weight-semibold);font-variant-numeric:tabular-nums;caret-color:var(--color-brand)}
+.otp-input.otp-input{width:var(--auth-control-h);height:var(--auth-control-h);margin:0;font-size:var(--auth-control-font);font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;caret-color:var(--color-brand)}
 .otp-input.otp-input:not(:placeholder-shown){border-color:var(--field-border)}
 .otp-input.otp-input.is-filled{border-color:var(--color-brand);background:var(--color-brand-soft)}
 .otp-input.otp-input:focus{border-color:var(--color-brand)}
 .login-card:has(.otp-input) .form-section{margin-top:var(--space-12)!important}
-@media (max-width:575px){.otp-input.otp-input{width:var(--size-51);height:var(--size-51)}.login-card:has(.otp-input)>div:has(>.otp-input){gap:var(--space-12)}}
+@media (max-width:575px){.login-card:has(.otp-input)>div:has(>.otp-input){gap:var(--space-12)}}
 
 /* Auth, desktop: the white block is the whole right column inset 32px from the top, bottom and side,
    same height on every auth page; the form (and its fine print) sits centred inside it */
@@ -2816,10 +2794,10 @@ div:has(>.auth-tab){display:flex;gap:0!important;width:100%;padding:var(--segmen
 .login-card div:has(>.auth-tab)+.form-section{margin-top:var(--space-12)!important}
 
 /* Phone field: one field like every other input; the country picker is a quiet segment inside it, split by a hairline */
-.react-tel-input .tel-field.tel-field{height:var(--size-52);padding-left:calc(var(--size-55) + var(--space-17));border:var(--border-width-1) solid var(--field-border);border-radius:var(--radius-5xl);background:var(--field-bg);font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text-heading);transition:border-color var(--duration-5),box-shadow var(--duration-5)}
+.react-tel-input .tel-field.tel-field{height:var(--auth-control-h);padding-left:calc(var(--size-55) + var(--space-17));border:var(--border-width-1) solid var(--field-border);border-radius:var(--auth-field-radius);background:var(--field-bg);font-family:var(--font-body);font-size:var(--auth-control-font);color:var(--color-text-heading);transition:border-color var(--duration-5),box-shadow var(--duration-5)}
 .react-tel-input .tel-field.tel-field:hover:not(:focus){border-color:var(--field-border-hover)}
 .react-tel-input .tel-field.tel-field:focus{border-color:var(--color-brand);box-shadow:var(--field-ring);outline:0}
-.react-tel-input .flag-dropdown.flag-dropdown{top:var(--border-width-1);bottom:var(--border-width-1);left:var(--border-width-1);padding:0;border:0;border-radius:var(--radius-5xl) 0 0 var(--radius-5xl);background:transparent}
+.react-tel-input .flag-dropdown.flag-dropdown{top:var(--border-width-1);bottom:var(--border-width-1);left:var(--border-width-1);padding:0;border:0;border-radius:var(--auth-field-radius) 0 0 var(--auth-field-radius);background:transparent}
 .react-tel-input .flag-dropdown.flag-dropdown::after{content:"";position:absolute;top:var(--space-17);bottom:var(--space-17);right:0;width:var(--border-width-1);background:var(--field-border);pointer-events:none}
 .react-tel-input .selected-flag.selected-flag{display:flex;align-items:center;gap:var(--space-9);width:var(--size-55);height:100%;padding:0 0 0 var(--space-21);border-radius:inherit;background:transparent;transition:background-color var(--duration-5)}
 .react-tel-input .selected-flag.selected-flag:hover,.react-tel-input .selected-flag.selected-flag:focus-visible{background:var(--color-surface-muted)}
@@ -2904,7 +2882,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 @media (min-width:1024px){.appointment-bar--hug.appointment-bar--hug.appointment-bar--hug{position:sticky;top:0}}
 /* block side inset: one token for header, body and footer (24 desktop / 20 tablet / 16 phone); dividers stay full-bleed */
 @media (max-width:1023.98px){:root{--block-pad-x:var(--block-pad-x-tablet)}}
-@media (max-width:767px){:root{--block-pad-x:var(--block-pad-x-phone);--block-head-pad-x:var(--block-head-pad-x-phone);--block-header-pad-x:var(--block-head-pad-x)}}
+@media (max-width:767px){:root{--block-pad-x:var(--block-pad-x-phone)}}
 /* Weekly Activity header is a bootstrap .row: its columns add their own gutters and widths, so the select drifted off the inset */
 .activity-section>.row:first-child>[class*="col"]{flex:0 1 auto;width:auto;max-width:none;min-width:0;padding:0}
 .activity-section>.row:first-child>[class*="col"]:last-child{margin-left:auto}
@@ -3471,7 +3449,7 @@ img.avatar{display:block}
   button,.btn,[role=button],[class*="btn-"],
   button *,.btn *,[role=button] *,[class*="btn-"] *
 ){font-weight:var(--dash-weight-strong)!important}
-.d-md-flex.d-md-flex:has(>.dashboard-sidebar) :where(.deatals-text,.deatals-text *,.cal-event,.mcal__date){font-weight:var(--dash-weight-text)!important}
+.d-md-flex.d-md-flex:has(>.dashboard-sidebar) :where(.cal-event,.mcal__date){font-weight:var(--dash-weight-text)!important}
 /* headers that are the title themselves (no right slot): icon and text start together */
 :is(.table-section>.container>.acivity-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):is(*){justify-content:flex-start!important}
 /* block title never wraps; a long subtitle wraps on the right instead */
@@ -3580,7 +3558,6 @@ img.avatar{display:block}
   .data-table__action-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 }
 
-}
 /* the dashboard scrolls past the fixed Help button: keep its height clear under the last block at every width */
 .header-container+.main-all-wraper:has(.dashboard-main).main-all-wraper{padding-bottom:var(--fab-clear)!important}
 
@@ -3799,6 +3776,7 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
    Pages: booking/for-whom, for-whom-empty, grade, searching, no-match, reschedule, rate; parent/my-bookings.
    .bx-step     one booking step inside the .create-session block: __head (back + __title/__desc), body, __actions (Next).
    .bx-choice   plain radio group (fieldset): __legend + __item (native input.bx-radio + label). Circle + label only, no fills.
+                --row: options side by side, wrapping (auth role "Learner / Parent / Tutor", availability 30 / 60 min).
    .bx-children nested "List of children" under "Select Children": __head (__title + Add Child), .bx-choice of .bx-child rows
                 (radio + avatar + name), .bx-empty when none. [hidden] until "Select Children" is picked (components.js).
    .bx-modal    <dialog> opened by [data-bx-open="id"] (showModal): __form > __head(__title, __desc, __close), body, __foot.
@@ -3821,6 +3799,9 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 @media (max-width:767px){.bx-step__actions>.vbtn{flex:1}}
 
 .bx-choice{display:flex;flex-direction:column;gap:var(--space-6);min-width:0;margin:0;padding:0;border:0}
+.bx-choice--row{flex-direction:row;flex-wrap:wrap;column-gap:var(--rhythm-section);row-gap:0}
+.bx-choice--row>.bx-choice__legend{flex:0 0 100%}
+.bx-choice--row>.bx-choice__item{min-height:var(--control-h)}
 .bx-choice__legend{float:none;width:auto;margin:0 0 var(--space-6);padding:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:1.4}
 .bx-choice__item{display:flex;align-items:center;gap:var(--space-12);min-height:var(--size-46);margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-regular);line-height:1.3;cursor:pointer}
 .bx-choice__item:has(.bx-radio:disabled){cursor:not-allowed;opacity:.5}
@@ -4257,7 +4238,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    .ta-intro            page lead text; __meta line (time zone + edit link).
    required-fields warning: .status-banner--warning with __title + __list (Banner).
    .ta-fields           3 settings fields (1 col phone, 3 cols ≥768); .ta-affix wraps an input with a __text prefix ($) or suffix (min).
-   .ta-choice-row       .bx-choice laid out in a row (30 / 60 min).
    .ta-week > .ta-day   weekday row: __head (.switch + name, Copy button) + __body (.ta-range rows, Add Time Slot) or __off text.
    .ta-range            start – end time fields + remove icon button.  .ta-pop  popover (role=dialog) under its opener: Copy times to…
    .ta-chips > .ta-chip exception dates with a remove button; .ta-add-row date field + Add exception.
@@ -4289,9 +4269,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .ta-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rhythm-section) var(--rhythm-group)}
 @media (min-width:768px){.ta-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ta-fields .bx-choice__legend{color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular)}
-.ta-choice-row.ta-choice-row{flex-direction:row;flex-wrap:wrap;column-gap:var(--rhythm-section);row-gap:0}
-.ta-choice-row .bx-choice__legend{flex:0 0 100%}
-.ta-choice-row .bx-choice__item{min-height:var(--control-h)}
 .ta-affix{position:relative;display:flex;align-items:center}
 .ta-affix .profile-input{width:100%;max-width:none}
 .ta-affix__text{position:absolute;top:50%;color:var(--color-text-secondary);font-size:var(--text-3xs);transform:translateY(-50%);pointer-events:none}
@@ -4393,9 +4370,23 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
   :is(.data-table--payouts,.data-table--requests) .ta-cell--when{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 var(--rhythm-tight)}
 }
 
+/* === Skeleton ===
+   The one loading placeholder: every skeleton piece carries .skel (fill --skel-bg, --skel-h line, --skel-radius) and pulses its opacity
+   1 → --skel-pulse-min → 1 over --skel-pulse-dur (--skel-pulse-ease, infinite); no shimmer gradient. Static under prefers-reduced-motion.
+   Shapes are modifiers/elements on top of .skel, declared after this base:
+     .skel--dot .skel--title .skel--line .skel--short   notifications list
+     .skel--bar (.skel--h1 .skel--h3)                     chart column
+     .state-skel__dot .state-skel__bar(--short)           [data-state-region] rows (States: tutor)
+     .bx-skel__line .bx-skel__avatar .bx-skel__block      booking layouts (States: booking)
+   The loading chart's legend placeholder (.bar-chart[aria-busy] ::after) takes the same fill and pulse. */
+.skel{display:block;height:var(--skel-h);border-radius:var(--skel-radius)}
+.skel,.bar-chart[aria-busy="true"]:not(:has(.bar-chart__legend))::after{background:var(--skel-bg);animation:skel-pulse var(--skel-pulse-dur) var(--skel-pulse-ease) infinite}
+@keyframes skel-pulse{0%,100%{opacity:1}50%{opacity:var(--skel-pulse-min)}}
+@media (prefers-reduced-motion:reduce){.skel,.bar-chart[aria-busy="true"]:not(:has(.bar-chart__legend))::after{animation:none}}
+
 /* === States: tutor ===
    Named UI states (components.js "States: tutor", ?state=…) and the interactive states the tutor components were missing.
-   .state-skel            loading skeleton rows (avatar dot + two bars); the shimmer stops under reduced motion.
+   .state-skel            loading skeleton rows (avatar dot + two bars) on the shared .skel (see "Skeleton").
    .state-error           "Couldn't load …" card with a Retry button (role=alert).
    .vbtn.is-busy          submitting: inline spinner, label stays, no pointer.
    .bx-field__req         required-field mark after a .bx-field__label.
@@ -4406,9 +4397,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .state-skel__lines{flex:1;display:flex;flex-direction:column;gap:var(--rhythm-related);min-width:0}
 .state-skel__bar{display:block;height:var(--state-skel-bar);border-radius:var(--state-skel-bar);width:70%}
 .state-skel__bar--short{width:40%}
-.state-skel__dot,.state-skel__bar{background:linear-gradient(90deg,var(--state-skel-base) 0%,var(--state-skel-shine) 50%,var(--state-skel-base) 100%);background-size:200% 100%;animation:state-skel 1.4s ease-in-out infinite}
-@keyframes state-skel{from{background-position:100% 0}to{background-position:-100% 0}}
-@media (prefers-reduced-motion:reduce){.state-skel__dot,.state-skel__bar{animation:none;background:var(--state-skel-base)}}
 .state-error{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rhythm-related);padding:var(--rhythm-group);border:var(--line-width) solid var(--color-border-muted);border-left-color:var(--color-danger);border-radius:var(--block-radius)}
 .state-error__title{margin:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:1.4}
 .state-error__text{margin:0 0 var(--rhythm-tight);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:1.5}
@@ -4419,7 +4407,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 /* interactive states the tutor lists were missing: hover, focus-visible, long names */
 .notif-item:hover{background:var(--color-surface-subtle)}
 .data-table__body .data-table__row:hover{background:var(--color-surface-subtle)}
-.deatals-text:focus-visible{outline:0;box-shadow:var(--btn-focus)}
 .data-table__title{white-space:nowrap}
 /* === States: settings ===
    UI states for account settings (profile, security, preferences, referrals, support) and the notifications page.
@@ -4475,14 +4462,11 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .act-menu__item:active{background:var(--color-brand-wash)}
 .act-menu__item--danger:is(:hover,:focus-visible,:active){background:var(--color-danger-soft)}
 .act-menu__item:disabled{background:none;color:var(--color-text-muted);cursor:not-allowed}
-/* notifications: loading skeleton (4 rows in the list shape) */
-.skel{display:block;height:var(--space-14);border-radius:var(--radius-sm);background:var(--color-surface-muted);animation:skel-pulse 1.4s ease-in-out infinite}
+/* notifications: loading skeleton (4 rows in the list shape), shapes on the shared .skel (see "Skeleton") */
 .skel--dot{width:var(--notif-dot);height:var(--notif-dot);margin-top:var(--space-7);border-radius:50%}
 .skel--title{width:40%}
 .skel--line{width:100%}
 .skel--short{width:20%;height:var(--space-12)}
-@keyframes skel-pulse{50%{opacity:.45}}
-@media (prefers-reduced-motion:reduce){.skel{animation:none}}
 /* referrals: zero-credit hint */
 .ref-balance__text .set-hint{max-width:32ch}
 
@@ -4495,7 +4479,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    .chat-list/.chat-item(--unread, .is-active, __badge)  conversation list;  .chat-thread(__head, __body, __empty) + .chat-bubble(--in/--out,
                      --sending, --failed, __meta, __retry) + .chat-composer  open conversation.
    .rec-player       16:9 recording video inside a .bx-modal.
-   Control states completed here: booking tabs (.deatals-text), calendar arrows/title, inline select, bell. */
+   Control states completed here: calendar arrows/title, inline select, bell. */
 [data-state-show][hidden],[data-state-hide][hidden]{display:none!important}
 
 .notif-pop{position:fixed;top:var(--size-61);right:var(--rhythm-section);z-index:var(--layer-12);width:min(var(--size-103),calc(100vw - var(--rhythm-group) * 2));padding:var(--rhythm-group);border:var(--line-width) solid var(--block-divider);border-radius:var(--radius-5xl);background:var(--color-surface);box-shadow:var(--shadow-popover)}
@@ -4512,7 +4496,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .skel--bar.skel--h1{height:25%}.skel--bar.skel--h3{height:75%}
 .bar-chart__col .skel--bar{margin:0 auto}
 /* loading chart keeps the legend row as a skeleton bar, so the card does not jump ~30px when the data lands */
-.bar-chart[aria-busy="true"]:not(:has(.bar-chart__legend))::after{content:"";order:2;align-self:center;width:min(100%,calc(var(--size-80) * 1.5));height:max(var(--size-15),calc(var(--text-5xs) * 1.3));border-radius:var(--radius-sm);background:var(--color-surface-muted);animation:skel-pulse 1.4s ease-in-out infinite}
+.bar-chart[aria-busy="true"]:not(:has(.bar-chart__legend))::after{content:"";order:2;align-self:center;width:min(100%,calc(var(--size-80) * 1.5));height:max(var(--size-15),calc(var(--text-5xs) * 1.3));border-radius:var(--skel-radius)}
 @media (prefers-reduced-motion:reduce){.bar-chart[aria-busy="true"]::after{animation:none}}
 
 .bar-chart--month .bar-chart__cols,.bar-chart--month .bar-chart__days{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -4569,12 +4553,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 @media (min-width:768px){.bx-modal--wide{width:min(var(--size-113),calc(100vw - var(--space-34)))}}
 .class-stage{display:flex;flex-direction:column;gap:var(--rhythm-group);width:100%;max-width:var(--size-115);margin:var(--rhythm-section) auto 0}
 
-/* control states missing on booking tabs, calendar toolbar, inline select, bell */
-.deatals-text{border-radius:var(--radius-lg) var(--radius-lg) 0 0;transition:color var(--duration-4),background-color var(--duration-4)}
-.deatals-text:hover{background:var(--color-surface-muted);color:var(--color-text-heading)!important}
-.deatals-text:focus{outline:none}
-.deatals-text:active{background:var(--color-brand-wash)}
-.deatals-text:disabled,.deatals-text[aria-disabled="true"]{background:none;color:var(--color-text-muted)!important;opacity:.5;cursor:not-allowed}
+/* control states missing on calendar toolbar, inline select, bell */
 .select-inline.select-inline.select-inline:active,.select-inline.select-inline.select-inline:active .select-inline__icon{color:var(--color-brand-strong)!important}
 .select-inline.select-inline.select-inline[aria-disabled="true"]{color:var(--color-text-muted)!important;pointer-events:none;opacity:.5}
 .noti.noti:focus{outline:none}

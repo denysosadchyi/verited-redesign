@@ -1053,7 +1053,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   var tabs=[].slice.call(document.querySelectorAll('[data-bx-filter]'));
   tabs.forEach(function(b){b.addEventListener('click',function(){
     var k=b.getAttribute('data-bx-filter');
-    tabs.forEach(function(x){var on=x===b;x.classList.toggle('active-filter',on);x.setAttribute('aria-pressed',on?'true':'false');});
+    tabs.forEach(function(x){var on=x===b;x.classList.toggle('auth-tab--active',on);x.setAttribute('aria-pressed',on?'true':'false');});
     [].forEach.call(document.querySelectorAll('[data-bx-panel]'),function(p){p.hidden=p.getAttribute('data-bx-panel')!==k;});
   });});
 
@@ -1255,7 +1255,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
       box.querySelectorAll('.session-list>li').forEach(function(li){var ok=(!cur||li.getAttribute('data-status')===cur)&&(!term||li.textContent.toLowerCase().indexOf(term)>-1);li.hidden=!ok;if(ok)n++;});
       if(empty)empty.hidden=n>0;}
     tabs.forEach(function(t){t.addEventListener('click',function(){cur=t.getAttribute('data-filter');
-      tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-pressed',on?'true':'false');x.classList.toggle('active-filter',on);});apply();});});
+      tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-pressed',on?'true':'false');x.classList.toggle('auth-tab--active',on);});apply();});});
     if(search)search.addEventListener('input',apply);
     box.addEventListener('sessions:refresh',apply);apply();
   });
@@ -1484,7 +1484,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     cover(el);var box=document.createElement('div');box.setAttribute('data-state-gen','');
     if(mode==='loading'){el.setAttribute('aria-busy','true');el.classList.add('is-loading');box.className='state-skel';box.setAttribute('aria-hidden','true');
       var n=parseInt(el.getAttribute('data-state-rows'),10)||3,h='';
-      for(var i=0;i<n;i++)h+='<div class="state-skel__row"><span class="state-skel__dot"></span><span class="state-skel__lines"><span class="state-skel__bar"></span><span class="state-skel__bar state-skel__bar--short"></span></span></div>';
+      for(var i=0;i<n;i++)h+='<div class="state-skel__row"><span class="skel state-skel__dot"></span><span class="state-skel__lines"><span class="skel state-skel__bar"></span><span class="skel state-skel__bar state-skel__bar--short"></span></span></div>';
       box.innerHTML=h;el.appendChild(box);
       var sr=document.createElement('p');sr.className='visually-hidden';sr.setAttribute('data-state-gen','');sr.setAttribute('role','status');sr.textContent='Loading '+noun+'…';el.appendChild(sr);return;}
     box.className='state-error';box.setAttribute('role','alert');

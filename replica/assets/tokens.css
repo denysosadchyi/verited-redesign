@@ -69,8 +69,7 @@
   --block-icon-size: 32px;
   --block-icon-bg: var(--color-surface-block);   /* neutral chip, retint here */
   --block-icon-fg: var(--color-text-secondary);
-  --block-head-pad-x: 16px;             /* block header row side inset (icon … right meta), desktop and tablet; tighter than the body */
-  --block-head-pad-x-phone: 12px;       /* ≤767 */
+  --block-head-pad-x: calc((var(--block-header-h) - var(--block-icon-size)) / 2); /* header side inset = icon's top/bottom gap (56-32)/2 = 12px at every breakpoint; left and right */
   --block-header-pad-x: var(--block-head-pad-x); /* used by the header rule; the divider stays full-bleed */
   --block-header-h: 56px;               /* one fixed header band in every block; divider on its bottom edge */
   --block-title-weight: 500;            /* block titles stay 500 */
@@ -431,6 +430,11 @@
   --control-font-sm: var(--text-3xs);
   --control-radius: var(--radius-21xl);   /* buttons are pills */
   --field-radius-ctl: var(--radius-3xl);  /* fields are 12px */
+  /* Auth form (login, signup, OTP, tutor signup): every button and field in .login-card is one height, one type size */
+  --auth-control-h: var(--control-h);           /* 48px: primary, Google, text, phone, password, OTP */
+  --auth-control-font: var(--control-font);     /* 16px */
+  --auth-field-radius: var(--field-radius-ctl); /* 12px: all auth fields incl. phone and OTP cells */
+  --auth-btn-radius: var(--auth-field-radius);  /* 12px: primary and Google match the fields */
   --btn-primary-bg: var(--color-brand-strong);
   --btn-primary-bg-hover: var(--palette-teal-800-c);
   --btn-primary-bg-active: var(--palette-teal-850);
@@ -1064,10 +1068,18 @@
   --session-card-pad: var(--rhythm-row);           /* 12px row inset in the bookings list */
 }
 
+/* === Skeleton (components.css "Skeleton"): one loading placeholder for every skeleton, a gentle opacity pulse; static under reduced motion === */
+:root{
+  --skel-bg: var(--color-surface-muted);           /* placeholder fill */
+  --skel-radius: var(--radius-sm);                 /* default bar corner */
+  --skel-h: var(--space-14);                       /* default bar height (one text line) */
+  --skel-pulse-dur: 1.5s;                          /* one full pulse, ease-in-out, infinite */
+  --skel-pulse-ease: ease-in-out;
+  --skel-pulse-min: .5;                            /* opacity at the dim end of the pulse (1 → .5 → 1) */
+}
+
 /* === States: tutor — skeleton, error card, busy button === */
 :root{
-  --state-skel-base: var(--color-surface-muted);   /* skeleton bar fill */
-  --state-skel-shine: var(--color-surface-subtle); /* moving highlight across the bar */
   --state-skel-dot: var(--size-41);                /* 40px avatar placeholder */
   --state-skel-bar: var(--rhythm-row);             /* 12px bar height */
   --state-busy-spin: 14px;                         /* spinner inside a busy .vbtn */
