@@ -2174,13 +2174,16 @@ html.has-page-modal{overflow:hidden}
 /* Stat band v3: wrapper carries the bleed, mesh and a faint classroom photo; list inside is just the grid */
 .choose-verited .stat-band{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:var(--space-37);margin:var(--space-47) 0 calc(var(--space-47) * -1);padding:var(--space-50) var(--space-47);background:var(--mesh-glance-base)}
 .choose-verited .stat-band::before{content:"";position:absolute;inset:-20%;z-index:calc(var(--layer-2) * -1);pointer-events:none;background:var(--mesh-glance-layers);filter:blur(var(--mesh-glance-blur));animation:stat-mesh var(--choose-verited-dur) ease-in-out infinite alternate}
-.choose-verited .stat-band::after{content:"";position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);pointer-events:none;background:url(site/images/tutor_home.webp) center 30%/cover no-repeat;opacity:.14;mix-blend-mode:luminosity}
+@media (prefers-reduced-motion:reduce){.choose-verited .stat-band::before{animation:none}}
+/* Rings (.deco-rings): thin white concentric hairline rings (--mesh-glance-arcs) on a ::after layer behind the content.
+   One source for the home "VeritEd at a glance" stat band and the auth side panel (.side-section.deco-rings); the host keeps its own background. */
+.deco-rings{position:relative;isolation:isolate;overflow:hidden}
+:is(.deco-rings,.choose-verited .stat-band)::after{content:"";position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);pointer-events:none;background:var(--mesh-glance-arcs) center/cover no-repeat}
 .choose-verited .stat-band .stat-strip{margin:0;padding:0;background:transparent;overflow:visible}
 .choose-verited .stat-band .stat-strip::before{display:none}
 .stat-band__title{margin:0;text-align:center;font-size:var(--text-24xl);font-weight:var(--weight-bold);line-height:var(--line-ratio-108);letter-spacing:var(--tracking-display);color:var(--color-on-dark)}
 .choose-verited .stat-strip__label{font-weight:var(--weight-bold);color:var(--color-on-dark)}
 @media (max-width:767.98px){.choose-verited .stat-band{margin:var(--space-37) 0 calc(var(--space-37) * -1);padding:var(--space-37) var(--space-29);gap:var(--space-25)}.stat-band__title{font-size:var(--text-13xl)}}
-@media (prefers-reduced-motion:reduce){.choose-verited .stat-band::before{animation:none}}
 
 /* No white gap above the full-bleed trust block */
 .choose-verited:has(> .trust:first-child){padding-top:0}
@@ -2188,7 +2191,6 @@ html.has-page-modal{overflow:hidden}
 /* Floating header: full pill */
 .web-header.web-header:not(.is-stuck):not(:has(.navbar-collapse.show)){border-radius:var(--radius-21xl)!important}
 @media (min-width:1200px){.trust__photo{-webkit-mask-image:linear-gradient(90deg,transparent 0%,var(--palette-neutral-1000-a15) 7%,var(--palette-neutral-1000-a50) 15%,var(--palette-neutral-850-a75) 22%,var(--color-black) 32%);mask-image:linear-gradient(90deg,transparent 0%,var(--palette-neutral-1000-a15) 7%,var(--palette-neutral-1000-a50) 15%,var(--palette-neutral-850-a75) 22%,var(--color-black) 32%)}}
-.choose-verited .stat-band::after{opacity:.1}
 .how-work--plain .swiper-wrapper{align-items:stretch}
 .how-work--plain .testimonial__bubble{flex:1}
 
@@ -2213,8 +2215,6 @@ html.has-page-modal{overflow:hidden}
 .cta-band::before{z-index:calc(var(--layer-2) * -1)}
 .cta-band::after{content:"";position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);pointer-events:none;background:url(site/images/tutoring.webp) center 35%/cover no-repeat;opacity:.16;mix-blend-mode:luminosity}
 
-/* Stat band: calm abstract backdrop (concentric hairline rings) instead of the busy photo */
-.choose-verited .stat-band::after{background:var(--mesh-glance-arcs) center/cover no-repeat;opacity:1;mix-blend-mode:normal;-webkit-mask:none;mask:none}
 
 /* Subject pills grow on hover */
 .subject-pill:hover,.subject-pill:focus-visible{transform:scale(1.08);box-shadow:var(--shadow-2);position:relative;z-index:var(--layer-1)}
@@ -2507,8 +2507,7 @@ html.has-page-modal{overflow:hidden}
 .flex-1:has(>.side-section){background:var(--palette-neutral-50-d)}
 .side-section{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - var(--space-21) * 2)!important;margin:var(--space-21);border-radius:var(--radius-13xl);background:var(--color-stat-base)}
 .side-section::before{content:"";position:absolute;inset:-25%;z-index:calc(var(--layer-1) * -1);background:radial-gradient(36% 40% at 20% 20%,var(--color-stat-aqua),transparent 72%),radial-gradient(40% 46% at 85% 75%,var(--color-stat-mint),transparent 72%),radial-gradient(28% 32% at 55% 50%,var(--color-stat-teal),transparent 70%);opacity:.7}
-.side-section .mac-section{flex:1;min-height:0;height:auto;padding:var(--space-50) var(--space-47) var(--space-21);background:transparent!important}
-.side-section .mac-section img{max-height:100%;object-fit:contain;filter:drop-shadow(0 var(--space-29) var(--space-37) var(--color-stat-deep))}
+.side-section .mac-section{flex:1;min-height:0;height:auto;container-type:size;padding:var(--space-50) var(--space-47) var(--space-21);background:transparent!important}
 .side-section .verit-section{padding:var(--space-37) var(--space-47) var(--space-47);background:transparent}
 .side-section .verit-section img{max-width:var(--size-91)}
 .side-section .k-12{color:var(--color-on-dark-soft)!important;font-size:var(--text-6xl);font-weight:var(--weight-medium)}
@@ -5061,3 +5060,68 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .vsel-sheet .vsel__option{min-height:var(--size-46)}
 .vsel-sheet .sb-sheet__panel{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.vsel__panel{animation:none}.vsel__chevron{transition:none}}
+
+/* ======================================================================
+   Laptop mockup (.device-laptop): a reusable device frame with a screen slot.
+   Drawn:  .device-laptop > .device-laptop__lid (dark bezel, camera dot) > .device-laptop__screen (16:10 slot) > .device-laptop__view (iframe)
+                            + .device-laptop__base (slim aluminium base, hinge, notch); ::after = contact shadow.
+   Image:  .device-laptop.device-laptop--image > img.device-laptop__frame + .device-laptop__screen (absolutely placed by %) > .device-laptop__view.
+   The view lays out at --device-viewport-w x --device-viewport-h and is scaled to the slot by --device-scale
+   (100cqw / viewport width in CSS; components.js writes a number on the slot where typed calc is unsupported).
+   Width: fills its container up to --device-laptop-max-w and never taller than a size container allows (--device-laptop-fit-w).
+   Composition with a phone and a pop card, and the left bleed: .device-stage (below).
+   ====================================================================== */
+.device-laptop{position:relative;flex:none;width:min(100%,var(--device-laptop-max-w),var(--device-laptop-fit-w));margin:0}
+.device-laptop__lid{position:relative;z-index:var(--layer-1);width:var(--device-laptop-lid-w);margin:0 auto;padding:var(--device-laptop-bezel-top) var(--device-laptop-bezel) var(--device-laptop-bezel);box-sizing:border-box;border-radius:var(--device-laptop-lid-radius);background:var(--device-laptop-lid-bg);box-shadow:0 0 0 var(--line-width) var(--device-laptop-rim),var(--device-laptop-shadow)}
+.device-laptop__lid::before{content:"";position:absolute;top:0;margin-top:calc(var(--device-laptop-bezel-top) * var(--device-laptop-camera-y));left:50%;width:var(--device-laptop-camera-size);aspect-ratio:1;border-radius:50%;background:var(--device-laptop-camera);transform:translate(-50%,-50%)}
+.device-laptop__screen{position:relative;overflow:hidden;aspect-ratio:16 / 10;container-type:inline-size;border-radius:var(--device-laptop-screen-radius);background:var(--color-surface)}
+.device-laptop__view{display:block;width:var(--device-viewport-w);height:var(--device-viewport-h);max-width:none;border:0;background:var(--color-surface);pointer-events:none;transform-origin:0 0;transform:scale(var(--device-scale))}
+/* --image: the device is a picture (img.device-laptop__frame, alt=""); the screen slot sits over its screen area by the --device-laptop-screen-* percentage tokens */
+.device-laptop--image .device-laptop__frame{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
+.device-laptop--image .device-laptop__screen{position:absolute;top:var(--device-laptop-screen-top);left:var(--device-laptop-screen-left);width:var(--device-laptop-screen-width);height:var(--device-laptop-screen-height);aspect-ratio:auto;border-radius:var(--device-laptop-screen-radius-image)}
+.device-laptop--image::after{content:none}
+.device-laptop__base{position:relative;z-index:var(--layer-1);aspect-ratio:var(--device-laptop-base-ratio);border-radius:var(--device-laptop-base-radius);background:var(--device-laptop-base-bg);box-shadow:var(--device-laptop-shadow)}
+.device-laptop__base::before{content:"";position:absolute;top:0;left:50%;width:var(--device-laptop-notch-w);height:var(--device-laptop-notch-h);border-radius:var(--device-laptop-notch-radius);background:var(--device-laptop-notch-bg);transform:translateX(-50%)}
+.device-laptop::after{content:"";position:absolute;left:0;right:0;bottom:0;aspect-ratio:var(--device-laptop-ground-ratio);transform:translateY(50%);background:var(--device-laptop-ground);pointer-events:none}
+.device-stage>.device-laptop{width:100%}
+
+/* ==========================================================================
+   Phone mockup (.device-phone): a phone with a page in its screen (an iframe laid out at --device-phone-viewport-w x -h, scaled to the slot).
+   Drawn:  .device-phone (dark body, bezel) > .device-phone__screen (390:895 slot) > .device-phone__view (iframe).
+   Image:  .device-phone.device-phone--image > .device-phone__screen (placed by %) + img.device-phone__frame ON TOP (the picture's screen is
+           transparent and carries the camera hole), pointer-events:none.
+   ========================================================================== */
+.device-phone{position:relative;flex:none;width:min(100%,var(--device-phone-max-w));container-type:inline-size;padding:var(--device-phone-bezel);box-sizing:border-box;border-radius:var(--device-phone-radius);background:var(--device-phone-body);box-shadow:0 0 0 var(--line-width) var(--device-phone-rim);filter:drop-shadow(var(--device-phone-shadow))}
+.device-phone__screen{position:relative;overflow:hidden;aspect-ratio:var(--device-phone-viewport-w) / var(--device-phone-viewport-h);container-type:inline-size;border-radius:var(--device-phone-screen-radius);background:var(--color-surface)}
+.device-phone__view{display:block;width:var(--device-phone-viewport-w);height:var(--device-phone-viewport-h);max-width:none;border:0;background:var(--color-surface);pointer-events:none;transform-origin:0 0;transform:scale(var(--device-phone-scale))}
+.device-phone--image{padding:0;border-radius:0;background:none;box-shadow:none}
+.device-phone--image .device-phone__screen{position:absolute;top:var(--device-phone-screen-top);left:var(--device-phone-screen-left);width:var(--device-phone-screen-width);height:var(--device-phone-screen-height);aspect-ratio:auto}
+.device-phone--image .device-phone__frame{position:relative;z-index:var(--layer-1);display:block;width:100%;height:auto;pointer-events:none;user-select:none}
+
+/* ==========================================================================
+   Pop card (.device-pop): a real component (filled from a shared part) lifted off a device screen: modal shadow, slight scale-up,
+   not interactive (aria-hidden + inert in the markup). It lays out at --device-pop-w; inside a .device-stage it is scaled to --device-pop-share of it.
+   Only the first two list rows show (the next session + one), so the card ends on its own padding.
+   ========================================================================== */
+.device-pop{width:var(--device-pop-w);pointer-events:none;user-select:none;border-radius:var(--block-radius);box-shadow:var(--device-pop-shadow)}
+.device-pop>.appointment-bar{width:100%!important;margin:0!important;position:static!important}
+.device-pop .appt:nth-child(n + 3){display:none}
+
+/* ==========================================================================
+   Device stage (.device-stage): laptop + pop card + phone as one picture. The laptop sets the size; the pop card sits over the right of
+   its screen and rises above the lid; the phone stands in front of its front-right corner. The whole picture shrinks to fit a size
+   container's height (--device-stage-fit-w); margins make room for what rises above / drops below the laptop.
+   --bleed: larger, the laptop's left part runs past the container's left edge (--device-stage-bleed share; the container clips it).
+   ========================================================================== */
+.device-stage{position:relative;flex:none;width:var(--device-stage-w);margin:var(--device-stage-margin);container-type:inline-size}
+.device-stage>.device-pop{position:absolute;z-index:var(--layer-2);top:var(--device-stage-pop-top);right:var(--device-stage-pop-right);transform-origin:100% 0;transform:scale(var(--device-pop-scale))}
+.device-stage>.device-phone{position:absolute;z-index:var(--layer-3);right:var(--device-stage-phone-right);bottom:var(--device-stage-phone-bottom);width:var(--device-stage-phone-w)}
+.device-stage--bleed{width:var(--device-stage-bleed-w);margin:var(--device-stage-bleed-margin)}
+
+/* Mockup mode (html.is-mockup, from ?mockup=1 in components.js): a page shown as a still picture inside .device-laptop.
+   No help launcher, toasts or dialogs, no motion, no scrollbars, scroll-reveal blocks shown at rest. */
+.is-mockup{scrollbar-width:none}
+.is-mockup ::-webkit-scrollbar{display:none}
+.is-mockup :is(.help-tab-dock,.sm-chat,.sm-chat-home,.bx-toast,dialog){display:none!important}
+.is-mockup *,.is-mockup *::before,.is-mockup *::after{animation:none!important;transition:none!important}
+.is-mockup .sr{opacity:1;transform:none;filter:none;clip-path:none}

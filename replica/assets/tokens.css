@@ -1466,3 +1466,83 @@
   /* .ref-balance */
   --ref-balance-text-max-w: 32ch;
 }
+:root{
+  /* Laptop mockup (.device-laptop): a dark lid with a 16:10 screen slot over a slim aluminium base.
+     The screen shows a live page in an iframe laid out at a desktop viewport and scaled down to fit. */
+  --device-viewport-w: var(--bp-1280);                 /* the embedded page lays out at 1280 x 800 (16:10) */
+  --device-viewport-h: 800px;
+  --device-scale: calc(100cqw / var(--device-viewport-w)); /* screen width / viewport width (typed calc); components.js sets a number where unsupported */
+  --device-laptop-ratio: 1836 / 1091;                 /* whole device, width / height: the device-laptop.webp picture (the drawn frame is close to it) */
+  --device-laptop-max-w: 720px;
+  --device-laptop-fit-w: calc(100cqh * var(--device-laptop-ratio)); /* widest that still fits the height of a size container */
+  --device-laptop-lid-w: 86%;                          /* lid, of the base width */
+  --device-laptop-bezel: 1.6%;                         /* side + bottom bezel, of the device width */
+  --device-laptop-bezel-top: 2.4%;                     /* top bezel holds the camera */
+  --device-laptop-lid-radius: var(--radius-4xl) var(--radius-4xl) var(--radius-xs) var(--radius-xs);
+  --device-laptop-screen-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  --device-laptop-lid-bg: linear-gradient(180deg, var(--ink-900), var(--ink-950));
+  --device-laptop-rim: var(--palette-neutral-200-f);   /* thin aluminium edge around the black bezel */
+  --device-laptop-camera: var(--ink-700);
+  --device-laptop-camera-size: 0.7%;
+  --device-laptop-camera-y: 0.58;                      /* camera centre in the top bezel: margin % reads the lid width (86% of the device), so 0.5 / 0.86 */
+  --device-laptop-base-ratio: 100 / 3.2;               /* slim base: about 3% of the device width tall */
+  --device-laptop-base-radius: 0 0 12% 12% / 0 0 100% 100%;
+  --device-laptop-base-bg: linear-gradient(180deg, var(--ink-800) 0 14%, var(--palette-neutral-50-e) 14% 34%, var(--palette-neutral-200-f) 70%, var(--palette-neutral-400) 100%);
+  --device-laptop-notch-w: 14%;
+  --device-laptop-notch-h: 42%;
+  --device-laptop-notch-radius: 0 0 40% 40% / 0 0 100% 100%;
+  --device-laptop-notch-bg: linear-gradient(180deg, var(--palette-neutral-400), var(--palette-neutral-200-f));
+  --device-laptop-shadow-color: var(--color-stat-deep);
+  --device-laptop-shadow: 0 1px 2px color-mix(in srgb, var(--device-laptop-shadow-color) 18%, transparent), 0 4px 8px color-mix(in srgb, var(--device-laptop-shadow-color) 16%, transparent), 0 12px 24px color-mix(in srgb, var(--device-laptop-shadow-color) 18%, transparent), 0 24px 48px color-mix(in srgb, var(--device-laptop-shadow-color) 22%, transparent), 0 48px 96px color-mix(in srgb, var(--device-laptop-shadow-color) 26%, transparent);
+  --device-laptop-ground: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--device-laptop-shadow-color) 55%, transparent), transparent 70%);
+  --device-laptop-ground-ratio: 100 / 6;               /* contact shadow under the base: 6% of the device width tall */
+  /* .device-laptop--image: device-laptop.webp (1836 x 1091, transparent, black 16:10 screen; carries its own contact shadow) */
+  --device-laptop-screen-top: 3.758%;
+  --device-laptop-screen-left: 12.8%;
+  --device-laptop-screen-width: 74.401%;
+  --device-laptop-screen-height: 78.277%;
+  --device-laptop-screen-radius-image: 0;
+
+  /* Phone mockup (.device-phone): the same idea as the laptop; the page lays out at a phone viewport and is scaled to the slot */
+  --device-phone-viewport-w: 390px;
+  --device-phone-viewport-h: 895px;                    /* 390 / 895 = the 0.436 screen of the picture, so the page fills it edge to edge */
+  --device-phone-scale: calc(100cqw / var(--device-phone-viewport-w)); /* components.js sets a number where typed calc is unsupported */
+  --device-phone-max-w: 260px;                         /* standalone width cap */
+  --device-phone-bezel: 4.831%;                        /* drawn fallback frame: bezel, of the phone width */
+  --device-phone-radius: 14% / 6.5%;                   /* drawn fallback frame corners */
+  --device-phone-body: var(--device-laptop-lid-bg);
+  --device-phone-rim: var(--device-laptop-rim);
+  --device-phone-shadow: 0 16px 28px color-mix(in srgb, var(--device-laptop-shadow-color) 45%, transparent);
+  /* .device-phone--image: device-phone.webp (828 x 1781); its screen is transparent and the frame (with the camera hole) sits on top */
+  --device-phone-screen-top: 1.797%;
+  --device-phone-screen-left: 4.831%;
+  --device-phone-screen-width: 90.459%;
+  --device-phone-screen-height: 96.463%;
+  --device-phone-screen-radius: 6.875cqw;              /* 7.6% of the screen width, read off the phone width (90.459%) */
+
+  /* Pop card (.device-pop): a real component lifted off a device screen; laid out at its own width, scaled to a share of the stage */
+  --device-pop-w: var(--size-104);                     /* the card's dashboard width */
+  --device-pop-share: 0.4;                             /* shown width, of the stage (laptop) width */
+  --device-pop-lift: 1.04;                             /* slight scale-up over the screen */
+  --device-pop-scale: calc(100cqw * var(--device-pop-share) * var(--device-pop-lift) / var(--device-pop-w));
+  --device-pop-shadow: var(--shadow-modal);
+
+  /* Stage (.device-stage): laptop + pop card + phone as one picture; all offsets in % of the laptop */
+  --device-stage-pop-top: -6%;                         /* of the laptop height: the card rises above the lid */
+  --device-stage-pop-right: 5%;                        /* of the laptop width */
+  --device-stage-phone-w: 17%;                         /* of the laptop width */
+  --device-stage-phone-right: -3%;                     /* past the laptop's right edge */
+  --device-stage-phone-bottom: -4%;                    /* below the base: in front of the laptop's front-right corner */
+  --device-stage-rise: 0.06;                           /* = -pop-top, as a share of the laptop height */
+  --device-stage-drop: 0.04;                           /* = -phone-bottom, as a share of the laptop height */
+  --device-stage-overhang: 0.03;                       /* = -phone-right, as a share of the laptop width */
+  --device-stage-fit-w: calc(100cqh * var(--device-laptop-ratio) / (1 + var(--device-stage-rise) + var(--device-stage-drop))); /* widest whose whole picture fits a size container's height */
+  --device-stage-w: min(100%, var(--device-stage-fit-w));
+  --device-stage-margin: calc(var(--device-stage-w) * var(--device-stage-rise) / (var(--device-laptop-ratio))) 0 calc(var(--device-stage-w) * var(--device-stage-drop) / (var(--device-laptop-ratio)));
+
+  /* .device-stage--bleed: larger; the laptop's left part runs off the container's left edge (the auth side panel clips it) */
+  --device-stage-bleed: 0.18;                          /* share of the laptop width past the left edge: the bezel (12.8%) and ~7% of the screen */
+  --device-stage-bleed-inset: var(--space-47);         /* the container's own left/right padding, crossed to reach its edge */
+  --device-stage-bleed-w: min(var(--device-stage-fit-w), calc((100cqw + var(--device-stage-bleed-inset)) / (1 - var(--device-stage-bleed) + var(--device-stage-overhang))));
+  --device-stage-bleed-margin: calc(var(--device-stage-bleed-w) * var(--device-stage-rise) / (var(--device-laptop-ratio))) 0 calc(var(--device-stage-bleed-w) * var(--device-stage-drop) / (var(--device-laptop-ratio))) calc(var(--device-stage-bleed-inset) * -1 - var(--device-stage-bleed-w) * var(--device-stage-bleed));
+}
