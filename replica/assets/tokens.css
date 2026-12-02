@@ -997,6 +997,10 @@
   --color-rule-soft: color-mix(in srgb, var(--color-border-muted) 70%, var(--color-surface));
 }
 :root{
+  /* Modal elevation: six stacked low-alpha layers in the ink tint (not pure black); deep, soft, realistic. --up = the same, cast upward */
+  --shadow-modal-color: var(--ink-950);
+  --shadow-modal: 0 1px 2px color-mix(in srgb, var(--shadow-modal-color) 4%, transparent), 0 4px 8px color-mix(in srgb, var(--shadow-modal-color) 4%, transparent), 0 12px 24px color-mix(in srgb, var(--shadow-modal-color) 5%, transparent), 0 24px 48px color-mix(in srgb, var(--shadow-modal-color) 6%, transparent), 0 48px 96px color-mix(in srgb, var(--shadow-modal-color) 8%, transparent), 0 80px 160px color-mix(in srgb, var(--shadow-modal-color) 8%, transparent);
+  --shadow-modal-up: 0 -1px 2px color-mix(in srgb, var(--shadow-modal-color) 4%, transparent), 0 -4px 8px color-mix(in srgb, var(--shadow-modal-color) 4%, transparent), 0 -12px 24px color-mix(in srgb, var(--shadow-modal-color) 5%, transparent), 0 -24px 48px color-mix(in srgb, var(--shadow-modal-color) 6%, transparent), 0 -48px 96px color-mix(in srgb, var(--shadow-modal-color) 8%, transparent), 0 -80px 160px color-mix(in srgb, var(--shadow-modal-color) 8%, transparent);
   --shadow-popover: 0 0 0 var(--size-1) var(--palette-neutral-1000-a6), 0 var(--size-7) var(--size-11) var(--palette-neutral-1000-a5), 0 var(--size-30) var(--size-55) calc(var(--size-19) * -1) var(--palette-neutral-1000-a15);
   --ease-out-expo: cubic-bezier(.16,1,.3,1);
 }
@@ -1013,11 +1017,24 @@
   --bx-step-max-w: 640px;                         /* step column (who-for, grade, rate) */
   --bx-radio-size: var(--size-27);                /* 20px plain radio circle */
   --bx-modal-w: 480px;                            /* dialog width on tablet / desktop */
-  --bx-modal-pad: var(--space-29);                /* 24px */
-  --bx-modal-pad-phone: var(--space-21);          /* 16px */
-  --bx-modal-radius: var(--radius-5xl);           /* 16px */
-  --bx-modal-backdrop: var(--color-overlay);
-  --bx-modal-shadow: var(--shadow-popover);
+  --bx-modal-pad: var(--rhythm-section);         /* 24px: head / foot padding; body pads 24 - shell inset 8 = 16 */
+  --bx-modal-pad-phone: var(--rhythm-group);      /* 16px phones: body pads 16 - 8 = 8 */
+  --bx-modal-radius: var(--radius-9xl);           /* 24px outer; phones round the top corners only */
+  --bx-modal-backdrop: color-mix(in srgb, var(--color-overlay) 70%, transparent); /* 30% lighter than the overlay: ~21% black */
+  --bx-modal-shadow: var(--shadow-modal);
+  --bx-toast-shadow: var(--shadow-popover);       /* toast keeps the lighter popover elevation */
+  --bx-modal-shadow-sheet: var(--shadow-modal-up);  /* phone bottom sheet: the same stack, cast upward */
+  --bx-modal-shell-bg: var(--color-surface-block); /* grey shell (#f5f5f5, one step under surface-muted); white secondary buttons still read */
+  --bx-modal-head-bg: var(--bx-modal-shell-bg);    /* header sits on the shell grey */
+  --bx-modal-foot-bg: var(--bx-modal-shell-bg);    /* footer sits on the shell grey */
+  --bx-modal-body-bg: var(--color-surface);        /* white body card */
+  --bx-modal-shell-inset: var(--space-12);         /* 8px grey on each side of the body card */
+  --bx-modal-body-radius: calc(var(--bx-modal-radius) - var(--bx-modal-shell-inset)); /* concentric: 24 - 8 = 16px */
+  --bx-modal-close-hover-bg: var(--color-surface); /* close hover: white circle on the grey head */
+  --bx-modal-divided-pad-y: var(--kv-pad-y);      /* 12px above / below every 1px line in .bx-modal__body--divided */
+  --bx-modal-divided-line: var(--kv-line);        /* the same 1px row line as .kv-list */
+  --bx-modal-section-gap: var(--rhythm-related);  /* 8px section label to content */
+  --bx-modal-close-size: var(--size-38);           /* 36px ghost icon button, top aligned */
   --bx-toast-bg: var(--color-text-heading);
   --bx-toast-fg: var(--color-surface);
   --bx-toast-icon: var(--color-success);
@@ -1036,8 +1053,40 @@
 :root{
   --bk-modal-w: 560px;                            /* detail dialog: facts need a wider column than the 480px forms */
   --bk-danger-fg: var(--pill-danger-fg);          /* ghost Cancel: text only */
-  --bk-row-hover: var(--color-surface-block);
-  --bk-file-icon: var(--color-text-secondary);
+  /* Key / value list (.kv-list) */
+  --kv-pad-y: var(--rhythm-row);                  /* 12px above / below each row line */
+  --kv-gap: var(--rhythm-row);                    /* 12px label to value */
+  --kv-line: var(--border-width-1) solid var(--block-divider);
+  --kv-size: var(--text-3xs);                     /* 14px label and value */
+  --kv-label-fg: var(--color-text-secondary);
+  --kv-value-fg: var(--color-text-strong);
+  --kv-icon: var(--size-23);                      /* 16px glyph before each label */
+  --kv-icon-gap: var(--rhythm-related);           /* 8px glyph to label */
+  --kv-icon-fg: var(--kv-label-fg);
+  --kv-copy: var(--size-30);                      /* 24px copy hit area */
+  --kv-copy-glyph: var(--size-23);                /* 16px copy glyph */
+  --kv-copy-gap: var(--rhythm-tight);             /* 4px value to copy button */
+  --kv-copy-hover-bg: var(--color-surface-block);
+  /* File row (.file-row / .file-list) */
+  --file-list-gap: var(--rhythm-tight);
+  --file-row-gap: var(--rhythm-row);
+  --file-row-pad: var(--rhythm-related);
+  --file-row-radius: var(--radius-xl);
+  --file-row-hover: var(--color-surface-block);
+  --file-row-tile: var(--block-icon-size);        /* 32px type tile, same chip as block headers */
+  --file-row-tile-bg: var(--block-icon-bg);
+  --file-row-tile-fg: var(--block-icon-fg);
+  --file-row-glyph: var(--size-27);               /* 20px */
+  /* Rating display (.rating-display) */
+  --rating-display-star: var(--size-23);          /* 16px */
+  --rating-display-star-gap: var(--space-3);
+  --rating-display-gap: var(--rhythm-related);
+  --rating-display-quote-fg: var(--color-text-muted);
+  --rating-display-line-pad: var(--kv-pad-y);
+  --rating-display-line: var(--kv-line);
+  /* Section label (.section-label): muted overline over a group */
+  --section-label-size: var(--text-5xs);          /* 12px */
+  --section-label-fg: var(--color-text-secondary);
   --bx-foot-fill-gap: var(--space-12);           /* gap between full-width footer actions */
 }
 

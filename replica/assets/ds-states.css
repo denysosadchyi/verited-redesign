@@ -209,7 +209,7 @@ a.sb-sheet__profile.ds-focus{outline:0;border-radius:var(--radius-xl);box-shadow
 .dashboard-sidebar.sb--collapsed :is(.side-link,.btn-request,.sb-profile,.sb-collapse):is(.ds-hover,.ds-focus)>.sb-tip{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}}
 .bx-radio.ds-hover:not(:disabled){border-color:var(--color-brand)}
 .bx-radio.ds-focus{outline:0;box-shadow:var(--field-ring)}
-.bx-modal__close.ds-hover{background:var(--color-surface-block);color:var(--color-text-heading)}
+.bx-modal__close.ds-hover{background:var(--bx-modal-close-hover-bg);color:var(--color-text-heading)}
 .bx-modal__close.ds-focus{outline:0;box-shadow:var(--control-focus)}
 .bx-upload.ds-hover .bx-upload__label{text-decoration:underline;text-underline-offset:.18em}
 .bx-upload.ds-focus{outline:0;box-shadow:var(--control-focus)}
@@ -221,6 +221,11 @@ a.sb-sheet__profile.ds-focus{outline:0;border-radius:var(--radius-xl);box-shadow
 .bk-row .bk-open.ds-focus{outline:0;box-shadow:var(--control-focus)}
 .vbtn.vbtn--ghost.bk-danger.ds-hover:not(:disabled){color:var(--bk-danger-fg)!important;text-decoration:underline;text-underline-offset:.18em}
 .bx-modal--booking .session-detail__name.ds-focus{outline:0}
+.kv-list__copy.ds-hover{background:var(--kv-copy-hover-bg);color:var(--color-text-heading)}
+.kv-list__copy.ds-focus{outline:0;box-shadow:var(--control-focus)}
+.file-row.ds-hover{background:var(--file-row-hover)}
+.file-row.ds-focus{outline:0;box-shadow:var(--control-focus)}
+.file-row.ds-hover .file-row__action{color:var(--color-text-heading)}
 .nav-item.ds-hover{background:var(--nav-item-hover-bg);color:var(--nav-item-hover-color)}
 .nav-item.ds-focus{outline:0;box-shadow:var(--control-focus)}
 label.vbtn:has(>.set-file.ds-focus){box-shadow:var(--btn-focus)!important}

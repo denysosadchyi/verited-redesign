@@ -979,8 +979,68 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     file:'M213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-32-80a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8m0 32a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8',
     copy:'M216 32H88a8 8 0 0 0-8 8v40H40a8 8 0 0 0-8 8v128a8 8 0 0 0 8 8h128a8 8 0 0 0 8-8v-40h40a8 8 0 0 0 8-8V40a8 8 0 0 0-8-8m-56 176H48V96h112Zm48-48h-32V88a8 8 0 0 0-8-8H96V48h112Z',
     close:'M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z',
-    star:STAR.match(/d="([^"]+)"/)[1]
+    star:STAR.match(/d="([^"]+)"/)[1],
+    /* Phosphor Regular (viewBox 0 0 256 256): modal footer buttons, booking facts, files, quote */
+    'chat-circle':'M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z',
+    'calendar-plus':'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z',
+    'video-camera':'M251.77,73a8,8,0,0,0-8.21.39L208,97.05V72a16,16,0,0,0-16-16H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V159l35.56,23.71A8,8,0,0,0,248,184a8,8,0,0,0,8-8V80A8,8,0,0,0,251.77,73ZM192,184H32V72H192V184Zm48-22.95-32-21.33V116.28L240,95Z',
+    'clock-clockwise':'M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm88-24a8,8,0,0,0-8,8V82c-6.35-7.36-12.83-14.45-20.12-21.83a96,96,0,1,0-2,137.7,8,8,0,0,0-11-11.64A80,80,0,1,1,184.54,71.4C192.68,79.64,199.81,87.58,207,96H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V64A8,8,0,0,0,224,56Z',
+    'x-circle':'M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
+    'paper-plane-tilt':'M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z',
+    'check':'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
+    'arrow-left':'M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z',
+    'plus':'M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z',
+    'floppy-disk':'M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM168,208H88V152h80Zm40,0H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z',
+    'trash':'M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z',
+    'headset':'M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z',
+    'shield-check':'M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z',
+    'play':'M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z',
+    'calendar-blank':'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z',
+    'chalkboard-teacher':'M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z',
+    'user':'M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z',
+    'book-open':'M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z',
+    'student':'M226.53,56.41l-96-32a8,8,0,0,0-5.06,0l-96,32A8,8,0,0,0,24,64v80a8,8,0,0,0,16,0V75.1L73.59,86.29a64,64,0,0,0,20.65,88.05c-18,7.06-33.56,19.83-44.94,37.29a8,8,0,1,0,13.4,8.74C77.77,197.25,101.57,184,128,184s50.23,13.25,65.3,36.37a8,8,0,0,0,13.4-8.74c-11.38-17.46-27-30.23-44.94-37.29a64,64,0,0,0,20.65-88l44.12-14.7a8,8,0,0,0,0-15.18ZM176,120A48,48,0,1,1,89.35,91.55l36.12,12a8,8,0,0,0,5.06,0l36.12-12A47.89,47.89,0,0,1,176,120ZM128,87.57,57.3,64,128,40.43,198.7,64Z',
+    'wallet':'M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z',
+    'hash':'M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z',
+    'receipt':'M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z',
+    'currency-dollar':'M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z',
+    'file-pdf':'M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z',
+    'file-text':'M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z',
+    'download-simple':'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z',
+    'quotes':'M100,56H40A16,16,0,0,0,24,72v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,100,56Zm0,80H40V72h60ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Zm0,80H156V72h60Z'
   };
+  /* Modal footer buttons ALWAYS carry a leading icon. One map: action id -> [label match, BKP icon key]. bxBtnIcons() injects the
+     svg into every .bx-modal__foot button without one (any modal, now or later); data-bx-icon="key" on a button overrides the
+     match; an unmatched label gets a console.warn and the fallback icon. Order matters: specific labels before generic ones. */
+  var MODAL_BTN_ICONS={
+    'chat':[/^chat\b/i,'chat-circle'],
+    'book-again':[/^book again/i,'calendar-plus'],
+    'join':[/^join\b/i,'video-camera'],
+    'reschedule':[/^reschedule/i,'clock-clockwise'],
+    'cancel-booking':[/^cancel (booking|session)$/i,'x-circle'],
+    'rate':[/^rate\b/i,'star'],
+    'submit':[/^submit\b/i,'paper-plane-tilt'],
+    'confirm':[/^confirm\b/i,'check'],
+    'unable':[/unable|cannot attend/i,'x-circle'],
+    'back':[/^(keep\b|go back|back\b)/i,'arrow-left'],
+    'dismiss':[/^(cancel|close)$/i,'close'],
+    'add':[/^add\b/i,'plus'],
+    'save':[/^save\b/i,'floppy-disk'],
+    'delete':[/^delete\b/i,'trash'],
+    'support':[/support/i,'headset'],
+    'verify':[/verif/i,'shield-check'],
+    'watch':[/^(watch|play)\b/i,'play']
+  };
+  var MODAL_BTN_FALLBACK='check';
+  function bxBtnIcons(root){
+    [].forEach.call((root||document).querySelectorAll('.bx-modal__foot>.vbtn'),function(b){
+      if(b.querySelector('svg'))return;
+      var k=b.getAttribute('data-bx-icon'),t=b.textContent.replace(/\s+/g,' ').trim();
+      if(!k||!BKP[k])for(var id in MODAL_BTN_ICONS){if(MODAL_BTN_ICONS[id][0].test(t)){k=MODAL_BTN_ICONS[id][1];break;}}
+      if(!k||!BKP[k]){console.warn('[bx-modal] no footer icon mapped for "'+t+'", add it to MODAL_BTN_ICONS');k=MODAL_BTN_FALLBACK;}
+      b.insertAdjacentHTML('afterbegin',bkSvg(k));
+    });
+  }
   function bkSvg(k){return '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="'+BKP[k]+'"/></svg>';}
   var BK_CLOSE='<button type="button" class="bx-modal__close" data-bx-close aria-label="Close">'+bkSvg('close')+'</button>';
   var BK_PILL={live:['Live','success'],upcoming:['Confirmed','brand'],pending:['Awaiting confirmation','warning'],ended:['Ended','neutral'],completed:['Completed','neutral'],cancelled:['Cancelled','danger'],absent:['Absent','warning']};
@@ -1008,6 +1068,10 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     if(s==='completed')return d.bkRating?['','star',(bkTutor?'Rated ':'You rated ')+d.bkRating+' of 5']:['','check',bkTutor?'Completed':'Completed · not rated yet'];
     return ['','x',d.bkNote||(s==='absent'?'Marked absent':'Cancelled')];
   }
+  /* modal: the same status as a compact status banner at the top of the body, toned by status */
+  var BK_TONE={live:'success',upcoming:'brand',pending:'warning',absent:'warning'};
+  function bkBannerHtml(d){var h=bkHint(d),tone=BK_TONE[d.bkStatus];
+    return '<div class="status-banner status-banner--compact'+(tone?' status-banner--'+tone:'')+'" role="status"><span class="status-banner__icon" aria-hidden="true">'+bkSvg(h[1])+'</span><div class="status-banner__text"><p class="status-banner__title">'+esc(h[2])+'</p></div></div>';}
   function bkHintHtml(d,tag){var h=bkHint(d);return '<'+tag+' class="bx-join'+(h[0]?' bx-join--'+h[0]:'')+'">'+bkSvg(h[1])+'<span>'+esc(h[2])+'</span></'+tag+'>';}
   function bkRowActions(d){
     var s=d.bkStatus;
@@ -1018,32 +1082,38 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   }
   function bkPill(r,s){var p=BK_PILL[s],el=r.querySelector('.pill');if(!p||!el)return;el.textContent=p[0];el.className=el.className.replace(/\bpill--(neutral|brand|success|warning|danger|outline)\b/g,'').replace(/\s+/g,' ').trim()+' pill--'+p[1];}
   function bkRenderRow(r){var f=r.querySelector('[data-bk-foot]');if(!f)return;var a=bkRowActions(r.dataset);f.innerHTML=bkHintHtml(r.dataset,'p')+(a?'<div class="bx-actions">'+a+'</div>':'');}
-  function bkFact(k,v,note){return '<div class="session-facts__item"><dt>'+k+'</dt><dd>'+esc(v)+(note?'<span class="session-facts__note">'+esc(note)+'</span>':'')+'</dd></div>';}
+  /* shared .kv-list row (components.css "Key / value list"): icon = BKP key (16px muted glyph before the label); note = muted tail on
+     the same line ("Mon, Nov 23 · 4:00 PM · 60 min"); copy = value gets a .kv-list__copy button (.kv-list__row--copy). */
+  function kvRow(icon,k,v,note,copy){return '<div class="kv-list__row'+(copy?' kv-list__row--copy':'')+'"><dt class="kv-list__label">'+bkSvg(icon).replace('<svg','<svg class="kv-list__icon"')+'<span>'+k+'</span></dt><dd class="kv-list__value"><span>'+esc(v)+(note?'<span class="kv-list__note"> · '+esc(note)+'</span>':'')+'</span>'+
+    (copy?'<button type="button" class="kv-list__copy" data-copy="'+esc(v)+'" aria-label="Copy '+esc(copy)+'" title="Copy '+esc(copy)+'">'+bkSvg('copy')+'</button>':'')+'</dd></div>';}
+  function bkFile(f){var pdf=/\.pdf$/i.test(f),ext=(f.match(/\.([a-z0-9]+)$/i)||['',''])[1].toUpperCase();
+    return '<li><button type="button" class="file-row" data-file-download="'+esc(f)+'"><span class="file-row__tile" aria-hidden="true">'+bkSvg(pdf?'file-pdf':'file-text')+'</span><span class="file-row__text"><span class="file-row__name">'+esc(f)+'</span>'+(ext?'<span class="file-row__meta">'+ext+' file</span>':'')+'</span><span class="file-row__action" aria-hidden="true">'+bkSvg('download-simple')+'</span><span class="visually-hidden">Download</span></button></li>';}
   function bkRenderModal(r){
     var d=r.dataset,s=d.bkStatus,av=r.querySelector('.avatar'),pill=r.querySelector('.pill'),h='';
     var avH=av?av.outerHTML.replace(/\bavatar--(xs|sm|md|lg)\b/,'avatar--xl'):'';
     var sub=bkTutor?d.bkSubject+(d.bkGrade?' · '+d.bkGrade:''):d.bkSubject+' · '+(d.bkFor?'For '+d.bkFor:'For you');
     h+='<div class="bx-modal__head"><div class="session-detail__head">'+avH+'<div class="session-detail__who"><h2 class="session-detail__name" id="bk-title" tabindex="-1"><span>Session with '+esc(d.bkPerson)+'</span>'+(pill?pill.outerHTML:'')+'</h2><p class="session-detail__sub">'+esc(sub)+'</p></div></div>'+BK_CLOSE+'</div>';
-    h+=bkHintHtml(d,'p');
-    h+='<dl class="session-facts session-facts--rows">'+bkFact('When',d.bkDate+' · '+d.bkTime,d.bkLength);
-    h+=bkFact(bkTutor?'Student':'Tutor',d.bkPerson);
-    if(d.bkFor)h+=bkFact('Booked for',d.bkFor);
-    h+=bkFact('Subject',d.bkSubject+(bkTutor&&d.bkGrade?' · '+d.bkGrade:''));
-    h+=bkFact(bkTutor?'Your earnings':'Price',d.bkPrice,bkTutor?d.bkPriceNote:'');
-    h+='</dl><p class="bk-id"><span>Session ID '+esc(d.bk)+'</span><button type="button" class="vbtn vbtn--ghost vbtn--sm vbtn--icon" data-copy="'+esc(d.bk)+'" aria-label="Copy session ID" title="Copy session ID">'+bkSvg('copy')+'</button></p>';
+    /* status notes first, as a compact banner; completed + rated: the rating section already says it, so no banner */
+    if(!(s==='completed'&&d.bkRating))h+=bkBannerHtml(d);
     if(bkTutor&&d.bkAttend){
       h+='<section class="attendance'+(d.bkAttend!=='pending'?' attendance--'+d.bkAttend:'')+'" aria-labelledby="bk-attend"><h3 class="attendance__title" id="bk-attend">Will you be attending this session?</h3><p class="attendance__text">Please confirm at least 2 hours before the start time so the family knows you are ready.</p>'+
-        '<div class="attendance__actions"><button type="button" class="vbtn vbtn--primary vbtn--md" data-attend="confirm">Confirm attendance</button><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-open="unable-modal">Unable to attend</button></div>'+
+        '<div class="attendance__actions"><button type="button" class="vbtn vbtn--primary vbtn--md" data-attend="confirm">'+bkSvg('check')+'Confirm attendance</button><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-open="unable-modal">'+bkSvg('x-circle')+'Unable to attend</button></div>'+
         '<p class="attendance__done attendance__done--confirmed" tabindex="-1" role="status">'+bkSvg('check')+'You have confirmed your attendance for this session.</p>'+
         '<p class="attendance__done attendance__done--declined" tabindex="-1" role="status">'+bkSvg('x')+'You marked yourself unable to attend. The session is cancelled and the family has been refunded.</p></section>';
     }
+    h+='<dl class="kv-list">'+kvRow('calendar-blank','When',d.bkDate+' · '+d.bkTime,d.bkLength);
+    h+=kvRow(bkTutor?'student':'chalkboard-teacher',bkTutor?'Student':'Tutor',d.bkPerson);
+    if(d.bkFor)h+=kvRow('user','Booked for',d.bkFor);
+    h+=kvRow('book-open','Subject',d.bkSubject+(bkTutor&&d.bkGrade?' · '+d.bkGrade:''));
+    h+=kvRow(bkTutor?'wallet':'receipt',bkTutor?'Your earnings':'Price',d.bkPrice,bkTutor?d.bkPriceNote:'');
+    h+=kvRow('hash','Session ID',d.bk,'','session ID')+'</dl>';
     var files=(d.bkMaterials||'').split('|').filter(Boolean);
-    h+='<section class="bk-section" aria-labelledby="bk-mat"><h3 class="bk-section__title" id="bk-mat">Study materials</h3>'+(files.length?'<ul class="bk-files">'+files.map(function(f){return '<li class="bk-file">'+bkSvg('file')+'<span>'+esc(f)+'</span></li>';}).join('')+'</ul>':'<p class="bk-section__empty">'+esc(d.bkMaterialsEmpty||'No study materials shared yet')+'</p>')+'</section>';
+    h+='<section class="bx-modal__section" aria-labelledby="bk-mat"><h3 class="section-label" id="bk-mat">Study materials</h3>'+(files.length?'<ul class="file-list">'+files.map(bkFile).join('')+'</ul>':'<p class="bx-modal__empty">'+bkSvg('file')+'<span>'+esc(d.bkMaterialsEmpty||'No study materials shared yet')+'</span></p>')+'</section>';
     if(s==='completed'){
-      var n=+d.bkRating||0,stars='';for(var i=1;i<=5;i++)stars+='<span class="bk-stars__star'+(i<=n?' is-on':'')+'">'+bkSvg('star')+'</span>';
-      h+='<section class="bk-section" aria-labelledby="bk-rate"><h3 class="bk-section__title" id="bk-rate">'+(bkTutor?'Student rating':'Your rating')+'</h3>'+
-        (n?'<div class="bk-rating"><span class="bk-stars" role="img" aria-label="'+n+' of 5 stars">'+stars+'</span><span class="bk-rating__text">'+n+' of 5</span></div>'+(d.bkReview?'<p class="bk-rating__quote">'+esc(d.bkReview)+'</p>':'')
-          :'<p class="bk-section__empty">'+(bkTutor?'The family has not rated this session yet.':'You have not rated this session yet.')+'</p>')+'</section>';
+      var n=+d.bkRating||0,stars='';for(var i=1;i<=5;i++)stars+='<span class="rating-display__star'+(i<=n?' is-on':'')+'">'+bkSvg('star')+'</span>';
+      h+='<section class="bx-modal__section" aria-labelledby="bk-rate"><h3 class="section-label" id="bk-rate">'+(bkTutor?'Student rating':'Your rating')+'</h3>'+
+        (n?'<div class="rating-display"><div class="rating-display__row"><span class="rating-display__stars" role="img" aria-label="'+n+' of 5 stars">'+stars+'</span><span class="rating-display__text">'+n+' of 5</span></div>'+(d.bkReview?'<blockquote class="rating-display__quote">'+bkSvg('quotes')+'<p>'+esc(d.bkReview)+'</p></blockquote>':'')+'</div>'
+          :'<p class="bx-modal__empty">'+bkSvg('star')+'<span>'+(bkTutor?'The family has not rated this session yet.':'You have not rated this session yet. Rate it below.')+'</span></p>')+'</section>';
     }
     var chat='<a class="vbtn vbtn--secondary vbtn--md" href="'+(bkTutor?'messages.html':'messages.html?state=thread')+'">Chat with '+(bkTutor?'family':'tutor')+'</a>';
     var again=bkTutor?'':'<a class="vbtn vbtn--primary vbtn--md" href="../booking/create.html">Book again</a>',f;
@@ -1053,7 +1123,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     else if(s==='completed'&&!d.bkRating&&!bkTutor)f=chat+'<button type="button" class="vbtn vbtn--primary vbtn--md" data-bx-open="rate-tutor">Rate session</button>';
     else f=chat+again;
     h+='<div class="bx-modal__foot bx-modal__foot--fill">'+f+'</div>';
-    bkModal.querySelector('[data-bk-body]').innerHTML=h;
+    var bkF=bkModal.querySelector('[data-bk-body]');bkF.innerHTML=h;bxWrapBody(bkF);var bkB=bkF.querySelector(':scope>.bx-modal__body');if(bkB)bkB.classList.add('bx-modal__body--divided');bxBtnIcons(bkF);
   }
   function bkRender(r){bkRenderRow(r);if(bkModal&&bkModal.open&&bkCur===r)bkRenderModal(r);}
   function bkRowOf(o){if(!o||!o.closest)return null;return o.closest('[data-bk-list] [data-bk]')||(o.closest('#booking-detail')?bkCur:null);}
@@ -1075,8 +1145,19 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   }
 
   /* modals */
+  /* grey shell + white body card: wrap everything between __head (first child) and __foot (last child) in .bx-modal__body.
+     Idempotent; forms without that head ... foot shape are left as they are. */
+  function bxWrapBody(form){
+    if(!form||form.querySelector(':scope>.bx-modal__body'))return;
+    var h=form.firstElementChild,f=form.lastElementChild;
+    if(!h||!f||h===f||!h.classList.contains('bx-modal__head')||!f.classList.contains('bx-modal__foot'))return;
+    var b=document.createElement('div');b.className='bx-modal__body';
+    while(h.nextSibling&&h.nextSibling!==f)b.appendChild(h.nextSibling);
+    form.insertBefore(b,f);
+  }
   function openModal(d,opener){
     if(!d||typeof d.showModal!=='function'||d.open)return;
+    [].forEach.call(d.querySelectorAll('.bx-modal__form'),bxWrapBody);bxBtnIcons(d);
     d._bxOpener=opener||document.activeElement;
     [].forEach.call(d.querySelectorAll('[data-bx-error]'),function(x){x.hidden=true;});
     [].forEach.call(d.querySelectorAll('[aria-invalid]'),function(x){x.setAttribute('aria-invalid','false');});
@@ -1085,6 +1166,9 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     var f=d.querySelector('[autofocus],input:not([type=hidden]):not(.bx-stars__input):not([type=file]),textarea,.bx-stars__input');if(f)f.focus();
   }
   function closeModal(d){if(d&&d.open)d.close();}
+  [].forEach.call(document.querySelectorAll('.bx-modal__form'),bxWrapBody);bxBtnIcons(document);
+  /* study material rows: the whole row downloads (prototype: a toast) */
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-file-download]');if(b)toast('Downloading '+b.getAttribute('data-file-download'));});
   [].forEach.call(document.querySelectorAll('dialog.bx-modal'),function(d){
     d.addEventListener('close',function(){
       if(!document.querySelector('dialog.bx-modal[open]'))document.documentElement.classList.remove('has-bx-modal');
