@@ -1062,18 +1062,17 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     var cur=root.getAttribute('data-bx-current')||'',grid=root.querySelector('.slot-grid'),none=root.querySelector('.bx-slots-empty'),day=root.querySelector('[data-bx-day]'),count=root.querySelector('[data-bx-count]');
     var val=root.querySelector('.bx-summary__value'),btn=root.querySelector('[data-bx-submit]'),pickedDay='';
     var setSummary=function(t){if(!val)return;val.textContent=t||'No slot selected yet';val.classList.toggle('is-empty',!t);if(btn)btn.disabled=!t;};
-    var render=function(cell){
-      [].forEach.call(root.querySelectorAll('.month-cal-cell-selected'),function(c){c.classList.remove('month-cal-cell-selected');c.removeAttribute('aria-pressed');});
-      cell.classList.add('month-cal-cell-selected');cell.setAttribute('aria-pressed','true');
-      pickedDay=cell.getAttribute('data-label')||'';if(day)day.textContent=pickedDay;
-      var slots=(cell.getAttribute('data-slots')||'').split(',').filter(Boolean);
+    /* the date picker (.mcal--picker, "Calendar: date picker") fires mcal-pick with the day's label and slots */
+    var render=function(d){
+      pickedDay=d.label||'';if(day)day.textContent=pickedDay;
+      var slots=d.slots||[];
       if(count)count.textContent=slots.length?slots.length+' slot'+(slots.length>1?'s':'')+' available':'';
       grid.innerHTML=slots.map(function(s){var isCur=cur===pickedDay+'|'+s;
         return '<div class="tooltip-container"><button class="slot-card '+(isCur?'is-current':'slot-available-card pointer')+' r-btn" type="button"'+(isCur?' disabled':'')+' data-slot="'+esc(s)+'"><div class="slot-time">'+esc(s)+'</div><div class="slot-duration">60 min</div><div class="slot-status-label">'+(isCur?'Already selected':'')+'</div></button></div>';}).join('');
       grid.hidden=!slots.length;if(none){none.hidden=!!slots.length;none.textContent='No slots available for this date';}
       setSummary('');
     };
-    [].forEach.call(root.querySelectorAll('.month-cal-cell[data-label]'),function(c){c.addEventListener('click',function(){render(c);});});
+    root.addEventListener('mcal-pick',function(e){render(e.detail);});
     grid.addEventListener('click',function(e){
       var s=e.target.closest('.slot-card[data-slot]');if(!s||s.disabled)return;
       [].forEach.call(grid.querySelectorAll('.slot-card.is-selected'),function(x){x.classList.remove('is-selected');x.setAttribute('aria-pressed','false');x.querySelector('.slot-status-label').textContent='';});
@@ -1825,7 +1824,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
    ?state=<name> previews for booking/*.html, registered on ssState (top of this file). Every handler first finds its own
    component and does nothing when the page lacks it, so one name (selected, submitting, error…) can serve several pages.
    Live behaviour added here (any page that has the component):
-     slot picker (.month-cal + .slots-panel outside [data-bx-resched]): pick a date ("no slots" dates show the empty line),
+     slot picker (.mcal--picker + .slots-panel outside [data-bx-resched]): pick a date ("no slots" dates show the empty line),
        pick a slot ("Selected"); Add session waits for a slot.
      .appt-materials-option[role=radio]: click / Space / Enter picks one; the review Confirm waits for a pick.
      [data-bx-retry] reloads the page without ?state.  .is-busy buttons ignore clicks.
@@ -1938,34 +1937,29 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   /* slot / added (slot picker): live picking + no-date, no-slots, selected, loading, error, submitting */
   var sp=qa('.slots-panel').filter(function(p){return !p.closest('[data-bx-resched]');})[0];
   if(sp){
-    var row=sp.closest('.row')||document,cal=q('.month-cal',row),grid=sp.querySelector('.slot-grid'),add=sp.querySelector('.btn-confirm');
+    var row=sp.closest('.row')||document,cal=q('[data-mcal-picker]',row),grid=sp.querySelector('.slot-grid'),add=sp.querySelector('.btn-confirm');
     var head=sp.querySelector('.slots-panel-header'),dayEl=head&&head.children[0],cntEl=head&&head.children[1],legend=sp.querySelector('.slot-legend');
     var confirm=q('.btn-confirm[data-go$="review.html"]');
-    var title=cal&&q('.month-cal-title',cal),month=title?title.textContent.trim():'';
     var none=sp.querySelector('.bx-slots-empty');
     if(!none&&grid)none=after(grid,el('<p class="bx-slots-empty" role="status" hidden></p>'));
     var openCards=function(){return qa('.slot-card',grid).filter(function(c){return !c.classList.contains('slot-added-card')&&!c.disabled;});};
     var syncAdd=function(){if(add&&!add.classList.contains('is-busy'))add.disabled=!grid.querySelector('.slot-card.is-selected');};
     var clearPick=function(){qa('.slot-card.is-selected',grid).forEach(function(x){x.classList.remove('is-selected');x.setAttribute('aria-pressed','false');var l=x.querySelector('.slot-status-label');if(l)l.textContent='';});};
-    var label=function(cell){var d=cell.querySelector('.month-cal-date'),dt=new Date((month.split(' ')[0]||'')+' '+(d?d.textContent.trim():'')+', '+(month.split(' ')[1]||''));
-      return isNaN(dt)?'':dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});};
     var show=function(has,msg){if(grid)grid.hidden=!has;if(legend)legend.hidden=!has;if(none){none.hidden=has;if(msg)none.textContent=msg;}};
-    var cell=function(n){return cal&&qa('button.month-cal-cell',cal).filter(function(c){var d=c.querySelector('.month-cal-date');return d&&d.textContent.trim()===String(n);})[0];};
+    var pickDay=function(k){var b=cal&&q('.mcal__day[data-date="'+k+'"] .mcal__date',cal);if(b)b.click();};
     if(grid)grid.addEventListener('click',function(e){var s=e.target.closest('.slot-card');if(!s||openCards().indexOf(s)<0)return;
       var on=!s.classList.contains('is-selected');clearPick();
       if(on){s.classList.add('is-selected');s.setAttribute('aria-pressed','true');var l=s.querySelector('.slot-status-label');if(!l){l=document.createElement('div');l.className='slot-status-label';s.appendChild(l);}l.textContent='Selected';}
       syncAdd();});
     openCards().forEach(function(c){c.setAttribute('aria-pressed','false');});
-    if(cal)qa('button.month-cal-cell',cal).forEach(function(c){c.addEventListener('click',function(){
-      qa('.month-cal-cell-selected',cal).forEach(function(x){x.classList.remove('month-cal-cell-selected');x.removeAttribute('aria-pressed');});
-      c.classList.add('month-cal-cell-selected');c.setAttribute('aria-pressed','true');
-      var has=!c.querySelector('.month-cal-dot-none,.month-cal-dot-blackout'),n=openCards().length+qa('.slot-added-card',grid).length;
-      if(dayEl)dayEl.textContent=label(c);if(cntEl)cntEl.textContent=has?n+' slot'+(n===1?'':'s')+' available':'No slots';
+    if(cal)cal.addEventListener('mcal-pick',function(e){
+      var has=e.detail.has,n=openCards().length+qa('.slot-added-card',grid).length;
+      if(dayEl)dayEl.textContent=e.detail.label;if(cntEl)cntEl.textContent=has?n+' slot'+(n===1?'':'s')+' available':'No slots';
       clearPick();show(has,'No slots available for this date');syncAdd();
-    });});
-    S.on('no-date',function(){qa('.month-cal-cell-selected',cal||sp).forEach(function(x){x.classList.remove('month-cal-cell-selected');x.removeAttribute('aria-pressed');});
+    });
+    S.on('no-date',function(){if(cal&&cal.mcal)cal.mcal.clear();
       if(dayEl)dayEl.textContent='Select a date';if(cntEl)cntEl.textContent='';clearPick();show(false,'Pick a highlighted date to see available times');syncAdd();});
-    S.on('no-slots',function(){var c=cell(28);if(c)c.click();});
+    S.on('no-slots',function(){pickDay('2026-11-28');});
     S.on('selected',function(){var s=openCards()[0];if(s&&!s.classList.contains('is-selected'))s.click();});
     S.on('loading',function(){show(false);if(none)none.hidden=true;if(cntEl)cntEl.textContent='Loading slots…';after(grid,skelSlots(4));if(add)add.disabled=true;});
     S.on('error',function(){show(false);if(none)none.hidden=true;if(cntEl)cntEl.textContent='';after(grid,banner('danger',WARN,'We couldn’t load time slots','Check your connection and try again.','Try again'));if(add)add.disabled=true;});
@@ -2023,9 +2017,8 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   /* reschedule: loading, no-slots, selected, same-slot, submitting, error, success */
   var rs=q('[data-bx-resched]');
   if(rs){
-    var rDay=function(n){return qa('.month-cal-cell[data-label]',rs).filter(function(c){return (c.getAttribute('data-label')||'').indexOf('December '+n+',')>-1;})[0];};
     var rGrid=rs.querySelector('.slot-grid'),rBtn=rs.querySelector('[data-bx-submit]'),rSum=rs.querySelector('.bx-summary'),rCnt=rs.querySelector('[data-bx-count]');
-    var go=function(n){var c=rDay(n);if(c)c.click();};
+    var go=function(n){var b=q('[data-mcal-picker] .mcal__day[data-date="2026-12-'+(n<10?'0':'')+n+'"] .mcal__date',rs);if(b)b.click();};
     var rPick=function(){go(4);var s=rGrid.querySelector('.slot-card[data-slot]:not([disabled])');if(s)s.click();};
     S.on('loading',function(){go(4);rGrid.hidden=true;if(rCnt)rCnt.textContent='Loading slots…';after(rGrid,skelSlots(3));});
     S.on('no-slots',function(){go(5);});
@@ -2065,6 +2058,87 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     [].forEach.call(document.querySelectorAll('.chat-list .chat-item.is-active'),function(a){a.classList.remove('is-active');});
     var f=row||(list&&list.querySelector('.chat-item'));if(f)f.focus();
   });
+})();
+/* === Calendar: date picker (.mcal--picker: booking/slot, added, reschedule; components.css "Month calendar" > "Date picker") ===
+   The month view's grid (.mcal__dow + .mcal__weeks > .mcal__week > .mcal__day[data-date] > button.mcal__date), built here from the
+   card's data so the month can turn:
+     data-today / data-min / data-max  "YYYY-MM-DD": today ring; days before min / after max are disabled; ‹ › stop at those months
+     data-selected   the picked day (filled circle)            data-month "YYYY-MM": first month shown (default: selected, else today)
+     data-slots      JSON {"YYYY-MM-DD":["07:00 PM",…]}: a day with slots = .mcal__day--open + green mark; others have no slots
+     data-leave      "YYYY-MM-DD,…": tutor on leave = disabled + orange mark
+   Cells carry data-label ("Thursday, November 26, 2026") and data-slots ("07:00 PM,08:30 PM"); blanks pad the first / last week.
+   Pick: click / Enter / Space on an enabled day → .is-selected (aria-selected) + a bubbling "mcal-pick" event,
+         detail {date, label, slots[], has, cell}. Disabled days do nothing.
+   Keys: arrows move focus a day / a week (skipping disabled days, turning the month at its edges), PageUp / PageDown a month.
+   API:  card.mcal = {pick(key), clear(), show('YYYY-MM'), shown(), selected()}; the ?state= handlers ("States: booking") use it. */
+(function(){
+  var WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var iso=UI.iso,add=UI.addDays;
+  var parse=function(k){var m=/^(\d{4})-(\d\d)(?:-(\d\d))?$/.exec(k||'');return m?new Date(+m[1],m[2]-1,+(m[3]||1)):null;};
+  var full=function(d){return WDL[d.getDay()]+', '+MONL[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();};
+  var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');};
+  function init(root){
+    var weeks=root.querySelector('.mcal__weeks');if(root.mcal||!weeks)return;
+    var title=root.querySelector('.block__title'),prev=root.querySelector('[data-mcal-prev]'),next=root.querySelector('[data-mcal-next]');
+    var A=function(n){return root.getAttribute('data-'+n)||'';};
+    var today=A('today')||iso(new Date()),min=A('min'),max=A('max'),sel=A('selected')||null,slots={};
+    try{slots=JSON.parse(A('slots')||'{}')||{};}catch(e){slots={};}
+    var leave=A('leave').split(/[\s,]+/).filter(Boolean);
+    var shown=parse(A('month'))||parse((sel||today).slice(0,7));
+    var list=function(k){var v=slots[k];return Array.isArray(v)?v:(v?String(v).split(','):[]);};
+    var isLeave=function(k){return leave.indexOf(k)>-1;};
+    var off=function(k){return !!((min&&k<min)||(max&&k>max)||isLeave(k));};
+    var mk=function(d){return iso(d).slice(0,7);};
+    function day(d){
+      var k=iso(d),n=list(k),lv=isLeave(k),dis=off(k),now=k===today,on=k===sel;
+      var cls='mcal__day'+(n.length&&!dis?' mcal__day--open':'')+(lv?' mcal__day--leave':'')+(dis?' is-disabled':'')+(now?' is-today':'')+(on?' is-selected':'');
+      var note=lv?'tutor on leave':dis?'unavailable':n.length?n.length+' slot'+(n.length>1?'s':'')+' available':'no slots';
+      var mark=lv?'<span class="mcal__mark mcal__mark--leave" aria-hidden="true"></span>':(n.length&&!dis?'<span class="mcal__mark" aria-hidden="true"></span>':'');
+      return '<div class="'+cls+'" role="gridcell" data-date="'+k+'" data-label="'+esc(full(d))+'" data-slots="'+esc(n.join(','))+'" aria-selected="'+(on?'true':'false')+'"'+(now?' aria-current="date"':'')+'>'
+        +'<button class="mcal__date" type="button" aria-label="'+esc(full(d)+(now?', today':'')+', '+note)+'"'+(dis?' disabled':'')+'>'+d.getDate()+mark+'</button></div>';
+    }
+    function render(focusKey){
+      var y=shown.getFullYear(),m=shown.getMonth(),last=new Date(y,m+1,0).getDate(),cells=[],h='',i;
+      for(i=0;i<new Date(y,m,1).getDay();i++)cells.push('<div class="mcal__day mcal__day--blank" role="gridcell"></div>');
+      for(i=1;i<=last;i++)cells.push(day(new Date(y,m,i)));
+      while(cells.length%7)cells.push('<div class="mcal__day mcal__day--blank" role="gridcell"></div>');
+      for(i=0;i<cells.length;i+=7)h+='<div class="mcal__week" role="row">'+cells.slice(i,i+7).join('')+'</div>';
+      weeks.innerHTML=h;
+      if(title){[].slice.call(title.childNodes).forEach(function(n){if(n.nodeType===3)title.removeChild(n);});title.appendChild(document.createTextNode(MONL[m]+' '+y));}
+      var cur=mk(shown);
+      if(prev)prev.disabled=!!(min&&cur<=min.slice(0,7));
+      if(next)next.disabled=!!(max&&cur>=max.slice(0,7));
+      if(focusKey){var b=weeks.querySelector('[data-date="'+focusKey+'"] .mcal__date');if(b)b.focus();}
+    }
+    function mark(){[].forEach.call(weeks.querySelectorAll('.mcal__day[data-date]'),function(c){var on=c.getAttribute('data-date')===sel;
+      c.classList.toggle('is-selected',on);c.setAttribute('aria-selected',on?'true':'false');});}
+    function pick(k){
+      if(!k||off(k))return false;
+      sel=k;var d=parse(k);if(mk(d)!==mk(shown)){shown=parse(k.slice(0,7));render();}else mark();
+      var n=list(k);
+      root.dispatchEvent(new CustomEvent('mcal-pick',{bubbles:true,detail:{date:k,label:full(d),slots:n.slice(),has:n.length>0,cell:weeks.querySelector('[data-date="'+k+'"]')}}));
+      return true;
+    }
+    function turn(dir,focusKey){shown=new Date(shown.getFullYear(),shown.getMonth()+dir,1);render(focusKey);}
+    /* nearest enabled day from k in steps of `by` days, inside min / max; null when there is none */
+    function seek(k,by){var d=parse(k);for(var i=0;i<62;i++){d=add(d,by);var x=iso(d);if((min&&x<min)||(max&&x>max))return null;if(!off(x))return x;}return null;}
+    function go(k){if(!k)return;var d=parse(k);if(mk(d)!==mk(shown)){shown=parse(k.slice(0,7));render(k);}else{var b=weeks.querySelector('[data-date="'+k+'"] .mcal__date');if(b)b.focus();}}
+    weeks.addEventListener('click',function(e){var b=e.target.closest('.mcal__date');if(!b||b.disabled)return;pick(b.parentNode.getAttribute('data-date'));});
+    weeks.addEventListener('keydown',function(e){
+      var b=e.target.closest&&e.target.closest('.mcal__date');if(!b)return;var k=b.parentNode.getAttribute('data-date');
+      var step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+      if(step){e.preventDefault();go(seek(k,step));return;}
+      if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();var d=parse(k),t=new Date(d.getFullYear(),d.getMonth()+(e.key==='PageUp'?-1:1),1),x=iso(t);
+        var to=!off(x)?x:seek(x,1);if(to&&to.slice(0,7)===x.slice(0,7))go(to);}
+    });
+    if(prev)prev.addEventListener('click',function(){if(!prev.disabled)turn(-1);});
+    if(next)next.addEventListener('click',function(){if(!next.disabled)turn(1);});
+    root.mcal={pick:pick,clear:function(){sel=null;mark();},show:function(m){var d=parse(m);if(d){shown=d;render();}},
+      shown:function(){return mk(shown);},selected:function(){return sel;}};
+    render();
+  }
+  [].forEach.call(document.querySelectorAll('[data-mcal-picker]'),init);
 })();
 /* === Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; components.css "Month calendar") ===
    Runs once the ?state= switch has shown or hidden the session chips. The month chips are the only session data:

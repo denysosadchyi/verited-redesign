@@ -8,7 +8,8 @@ ds = open(os.path.join(D, 'design-system.html')).read()
 slug = lambda t: re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', re.sub(r'\(.*?\)', '', t).strip().lower()))
 txt = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
 groups, first = [('Tokens', [])], None
-for m in re.finditer(r'<section class="ds-section" id="([^"]+)".*?</section>', ds, re.S):
+# a ds-section runs to the next one (specimens may contain <section> themselves, so no lazy match to </section>)
+for m in re.finditer(r'<section class="ds-section" id="([^"]+)".*?(?=<section class="ds-section" |\Z)', ds, re.S):
     sid, body = m.group(1), m.group(0)
     title = txt(re.search(r'<h2[^>]*>(.*?)</h2>', body, re.S).group(1))
     h3s = re.findall(r'<article class="ds-comp"><h3 class="ds-h3">(.*?)</h3>', body, re.S)

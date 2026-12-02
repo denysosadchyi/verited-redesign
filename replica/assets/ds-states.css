@@ -37,7 +37,6 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .react-international-phone-input-container .react-international-phone-input.ds-focus{outline:none}
 .calendar-nav-btn.ds-hover{border-color:var(--color-brand);color:var(--color-brand);background:var(--color-brand-wash)}
 .calendar-nav-btn.ds-hover{background:var(--color-brand-soft);border-color:var(--color-brand);color:var(--color-brand);box-shadow:var(--shadow-18)}
-.cal-nav-btn.ds-hover:not(:disabled){background:var(--color-surface-sunken)}
 .hero-section button.ds-hover,.about-hero-section button.ds-hover{background:var(--color-brand-strong)!important}
 .learn-btn button.ds-hover{background:var(--color-brand-strong);color:var(--color-on-dark)}
 .book-btn button.ds-hover{background:var(--color-brand-strong);color:var(--color-on-dark)}
@@ -47,7 +46,6 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .current-user.ds-hover{padding:var(--space-12);cursor:pointer;border-radius:var(--radius-7xl);background:var(--Grey, var(--color-brand-soft));transition:all var(--duration-1) ease-in-out}
 .tutor-back-btn.ds-hover{border-color:var(--color-brand);color:var(--color-brand)}
 .slot-card.pointer.ds-hover{transform:translateY(calc(var(--size-4) * -1));box-shadow:var(--shadow-22)}
-.month-cal-cell.ds-hover:not(.month-cal-cell-disabled):not(.month-cal-cell-empty){background:var(--color-brand-soft)}
 .ss-search-input.ds-focus{border-color:var(--color-brand);background:var(--color-surface)}
 .ss-subject-chip.ds-hover:not(.ss-subject-chip--selected){border-color:var(--ink-400);color:var(--color-text-heading);background:var(--color-surface)}
 .ss-subject-chip.ds-hover:not(.ss-subject-chip--selected) .ss-subject-indicator{border-color:var(--ink-500)}
@@ -156,9 +154,9 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .react-tel-input .selected-flag.selected-flag.ds-hover,.react-tel-input .selected-flag.selected-flag.ds-focus{background:var(--color-surface-muted)}
 :is(.login-btn,.btn-send-form,.btn-confirm,.make-payment-btn,.btn-thomas:not(.thomas-bg),.ss-mobile-bar__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button):is(*).ds-hover:not(:disabled,.is-disabled){background-color:var(--btn-primary-bg-hover)!important}
 :is(.login-btn,.btn-send-form,.btn-confirm,.make-payment-btn,.btn-thomas:not(.thomas-bg),.ss-mobile-bar__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button):is(*).ds-active:not(:disabled,.is-disabled){background-color:var(--btn-primary-bg-active)!important;transform:scale(.98)}
-:is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.cal-nav-btn,.custom-tutor.nav-link):is(*).ds-hover:not(:disabled,.is-disabled){border-color:var(--btn-secondary-border-hover)!important;background:var(--btn-secondary-bg-hover)!important}
-:is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.cal-nav-btn,.custom-tutor.nav-link):is(*).ds-active:not(:disabled,.is-disabled){background:var(--btn-secondary-bg-active)!important;transform:scale(.98)}
-:is(.login-btn,.btn-send-form,.btn-confirm,.make-payment-btn,.btn-thomas,.ss-mobile-bar__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button,.btn-social-login,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.cal-nav-btn,.custom-tutor.nav-link):is(*).ds-focus{outline:0;box-shadow:var(--control-focus)!important}
+:is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.custom-tutor.nav-link):is(*).ds-hover:not(:disabled,.is-disabled){border-color:var(--btn-secondary-border-hover)!important;background:var(--btn-secondary-bg-hover)!important}
+:is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.custom-tutor.nav-link):is(*).ds-active:not(:disabled,.is-disabled){background:var(--btn-secondary-bg-active)!important;transform:scale(.98)}
+:is(.login-btn,.btn-send-form,.btn-confirm,.make-payment-btn,.btn-thomas,.ss-mobile-bar__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button,.btn-social-login,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.custom-tutor.nav-link):is(*).ds-focus{outline:0;box-shadow:var(--control-focus)!important}
 :is(.login-input,.profile-input,.react-tel-input .tel-field,.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*).ds-hover:not(.ds-focus):not(:disabled){border-color:var(--field-border-hover)!important}
 :is(.login-input,.profile-input,.react-tel-input .tel-field,.input-range,.input-search,.ss-date-input,.ss-search-input,.site-footer__input):is(*).ds-focus{border:var(--border-width-1) solid var(--color-brand)!important;box-shadow:var(--control-focus)!important;outline:0}
 :is(a.link-legal,.consent-label a,a.register-text-color,a.resend-text-color,.visible-range a).ds-hover{color:var(--btn-primary-bg-hover)!important}
@@ -265,8 +263,6 @@ label.vbtn:has(>.set-file.ds-focus){box-shadow:var(--btn-focus)!important}
 .noti.noti.ds-focus{outline:none;box-shadow:var(--control-focus)}
 .noti.noti.ds-active{background:var(--color-brand-wash);color:var(--color-brand-strong)}
 .bx-state__title.ds-focus{outline:0}
-button.month-cal-cell.ds-focus{outline:var(--line-width) solid var(--color-brand-strong);outline-offset:calc(var(--line-width) * -1);box-shadow:var(--control-focus)}
-button.month-cal-cell.ds-active:not(:disabled){background:var(--color-brand-tint)}
 .slot-card.pointer.ds-hover{border-color:var(--color-brand-strong)}
 .slot-card.ds-focus{outline:0;border-color:var(--color-brand-strong);box-shadow:var(--control-focus)}
 .slot-card.pointer.ds-active{transform:none;box-shadow:none;background:var(--color-brand-soft)}
@@ -284,3 +280,6 @@ button.month-cal-cell.ds-active:not(:disabled){background:var(--color-brand-tint
 .mcal-time__ev.ds-hover{box-shadow:inset 0 0 0 var(--line-width) var(--cat-fg,var(--cal-event-line));color:var(--cal-event-fg)}
 .mcal-time__ev.ds-focus{outline:none}
 .mcal-time__ev.ds-focus{box-shadow:var(--control-focus)}
+.mcal--picker .mcal__day:is(.ds-hover,.is-selected,.is-today){box-shadow:none}
+.mcal--picker .mcal__date.ds-hover:not(:disabled){box-shadow:inset 0 0 0 var(--line-width) var(--mcal-picker-hover-line)}
+.mcal--picker .mcal__date.ds-focus{box-shadow:var(--control-focus)}

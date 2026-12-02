@@ -1114,6 +1114,19 @@
   --mcal-now-line: var(--color-brand);               /* "now" line: today's column (week/day) and the marker in today's month cell */
   --mcal-now-fg: var(--color-brand-strong);          /* "4:20p" label on the month now marker */
   --mcal-empty-max: 320px;                           /* "No sessions" card over an empty month */
+  /* date picker (.mcal--picker, booking slot / reschedule): compact fixed-size day buttons inside a card */
+  --mcal-picker-cell: 40px;                          /* one week row */
+  --mcal-picker-date: 36px;                          /* round day button */
+  --mcal-picker-mark: 4px;                           /* has-slots / on-leave dot under the number */
+  --mcal-picker-mark-gap: 4px;                       /* dot to the bottom of the day button */
+  --mcal-picker-key: 8px;                            /* the same marks in the legend */
+  --mcal-picker-avail: var(--color-success);         /* day with open slots */
+  --mcal-picker-leave: var(--palette-orange-450-b);  /* tutor on leave */
+  --mcal-picker-off-fg: var(--color-text-muted);     /* past / out of range / on leave: muted number, not clickable */
+  --mcal-picker-hover-line: var(--color-brand-tint); /* hover: 1px ring, no fill */
+  --mcal-picker-today-line: var(--color-brand);      /* today: 1px ring + teal number */
+  --mcal-picker-selected-bg: var(--color-brand-strong); /* selected day: filled circle */
+  --mcal-picker-selected-fg: var(--color-on-brand);
   /* session chip (.cal-event) and week/day block (.mcal-time__ev): the subject's pill colours (.ss-cat--N: --cat-bg tint, --cat-fg icon);
      the brand values below are the fallback for a chip without a subject. live = 1px green ring, done = faded */
   --cal-event-h: 20px;
