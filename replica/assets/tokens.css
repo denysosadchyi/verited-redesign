@@ -435,6 +435,8 @@
   --auth-control-font: var(--control-font);     /* 16px */
   --auth-field-radius: var(--field-radius-ctl); /* 12px: all auth fields incl. phone and OTP cells */
   --auth-btn-radius: var(--auth-field-radius);  /* 12px: primary and Google match the fields */
+  /* Settings forms (.set-shell / .set-form): compact fields, one height with the md buttons beside them */
+  --set-field-h: var(--btn-h-md);               /* 40px: text, email, phone, password, select, copy link, OTP cells */
   --btn-primary-bg: var(--color-brand-strong);
   --btn-primary-bg-hover: var(--palette-teal-800-c);
   --btn-primary-bg-active: var(--palette-teal-850);
