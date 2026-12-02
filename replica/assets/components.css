@@ -4915,3 +4915,9 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
 .ta-check .consent-check{margin-top:calc((var(--check-lh) - var(--size-21)) / 2)}
 /* empty states: icon → title → text → action on one stack gap (12) */
 .minimal-no-data,.no-invite-credentials,.block--empty>.block__body,.bx-state,.bx-done,.chat-thread__empty{gap:var(--rhythm-row)}
+
+/* === Chat: phone back button ===
+   .chat-thread__back  40px round icon button (vbtn--secondary vbtn--icon, 1px line) injected first in .chat-thread__head by components.js;
+   phone only (an open thread replaces the list there), 8px to the avatar; display:none at ≥768 so the head does not shift. */
+.vbtn.chat-thread__back{margin-right:calc(var(--rhythm-related) - var(--rhythm-row))}
+@media (min-width:768px){.vbtn.chat-thread__back{display:none!important}}

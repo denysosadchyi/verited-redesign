@@ -1966,3 +1966,24 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     d._bxPrep=function(o){[].forEach.call(d.querySelectorAll('[data-bx-fill]'),function(f){var v=o.getAttribute('data-fill-'+f.getAttribute('data-bx-fill'));if(v!=null)f.textContent=v;});};
   });
 })();
+/* === Chat: phone back button ===
+   Every .chat-thread__head gets a [data-chat-back] icon button first (components.css hides it at ≥768). On phone an open thread
+   replaces the history list; tapping it closes the thread so the list shows again (rows link to ?state=thread and reopen it). */
+(function(){
+  var CARET='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></svg>';
+  [].forEach.call(document.querySelectorAll('.chat-thread__head'),function(h){
+    if(h.querySelector('[data-chat-back]'))return;
+    var b=document.createElement('button');b.type='button';b.className='vbtn vbtn--secondary vbtn--icon vbtn--md chat-thread__back';
+    b.setAttribute('data-chat-back','');b.setAttribute('aria-label','Back to conversations');b.innerHTML=CARET;h.insertBefore(b,h.firstChild);
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-chat-back]');if(!b)return;
+    var t=b.closest('.chat-thread'),box=t&&t.parentElement;if(!t)return;
+    e.preventDefault();t.hidden=true;
+    [].forEach.call(box.querySelectorAll(':scope>[data-state-show~="list"]'),function(p){p.hidden=false;});
+    var row=document.querySelector('.chat-list .chat-item.is-active'),list=document.querySelector('.chat-list');
+    if(list)list.hidden=false;
+    [].forEach.call(document.querySelectorAll('.chat-list .chat-item.is-active'),function(a){a.classList.remove('is-active');});
+    var f=row||(list&&list.querySelector('.chat-item'));if(f)f.focus();
+  });
+})();
