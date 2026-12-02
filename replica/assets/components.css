@@ -1827,33 +1827,11 @@ p,li,blockquote{text-wrap:pretty}
 .ss-chips .ss-subject-chip--selected,.ss-chips .ss-subject-chip--selected:hover{background:var(--cat-bg,var(--color-brand-mist));color:var(--color-text-heading)}
 .ss-chips .ss-subject-chip--selected .ss-subject-indicator--on{background:var(--cat-fg,var(--color-brand));border-color:var(--cat-fg,var(--color-brand));color:var(--color-on-dark)}
 .ss-subject-chip--selected .ss-subject-icon{background:var(--color-surface);color:var(--cat-fg,var(--color-brand-strong))}
-/* Date picker */
-.dp{position:relative}
+/* Date field: the .ss-date-input trigger; its popover is the shared date picker (.mcal--picker.mcal--popover, "Month calendar") */
 .ss-date-input.ss-date-input{cursor:pointer;caret-color:transparent}
 .ss-date-input::placeholder{color:var(--color-text-muted)}
 .ss-date-input[aria-expanded="true"]{border-color:var(--color-brand);background:var(--color-surface)}
 .ss-date-input:focus-visible{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--border-width-3)}
-.dp-pop{position:absolute;z-index:30;top:calc(100% + var(--space-9));left:0;right:0;min-width:var(--size-96);padding:var(--space-19);background:var(--color-surface);border-radius:var(--radius-7xl);box-shadow:var(--shadow-popover);transform-origin:top center;animation:dp-in var(--duration-6) var(--ease-out-expo)}
-.dp-pop[hidden]{display:none}
-@keyframes dp-in{from{opacity:0;transform:translateY(calc(var(--size-7) * -1)) scale(.98)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.dp-pop{animation:none}}
-.dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-12)}
-.dp-title{margin:0;font-size:var(--text-base);font-weight:var(--weight-bold);color:var(--color-text-heading)}
-.dp-nav{width:var(--size-35);height:var(--size-35);display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--color-text-heading);cursor:pointer;transition:background var(--duration-3)}
-.dp-nav svg{width:var(--size-25);height:var(--size-25)}
-.dp-next svg{transform:scaleX(-1)}
-.dp-nav:hover:not(:disabled){background:var(--color-surface-subtle)}
-.dp-nav:disabled{color:var(--color-border-muted);cursor:default}
-.dp-week,.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--space-3)}
-.dp-week span{text-align:center;font-size:var(--text-5xs);font-weight:var(--weight-semibold);color:var(--color-text-muted);padding:var(--space-7) 0}
-.dp-day{aspect-ratio:1;min-height:var(--size-35);display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;font-family:inherit;font-size:var(--text-3xs);font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;color:var(--color-text-heading);cursor:pointer;transition:background var(--duration-3),color var(--duration-3)}
-.dp-day:hover:not(:disabled){background:var(--color-brand-mist);color:var(--color-brand-strong)}
-.dp-day--out{color:var(--color-text-muted)}
-.dp-day:disabled{color:var(--color-border-muted);cursor:default;text-decoration:line-through;text-decoration-color:var(--color-rule-soft)}
-.dp-day--today{box-shadow:inset 0 0 0 var(--line-width) var(--color-brand);color:var(--color-brand-strong);font-weight:var(--weight-bold)}
-.dp-day--sel,.dp-day--sel:hover:not(:disabled){background:var(--color-brand);color:var(--color-on-dark);font-weight:var(--weight-bold);box-shadow:none}
-.dp-day:focus-visible,.dp-nav:focus-visible{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--border-width-2)}
-.dp-quick{display:flex;flex-wrap:wrap;gap:var(--space-9);margin-top:var(--space-14);padding-top:var(--space-14);border-top:var(--border-width-1) solid var(--color-rule-soft)}
 /* Empty state for "Your subjects" */
 .ss-no-selected{display:flex;flex-direction:column;align-items:center;padding:var(--space-21) var(--space-19);border:0;background:var(--color-surface-subtle);border-radius:var(--radius-lg)}
 .ss-empty-art{display:flex;flex-direction:column;gap:var(--space-7);width:100%;max-width:var(--size-87);margin-bottom:var(--space-14)}
@@ -1866,23 +1844,12 @@ p,li,blockquote{text-wrap:pretty}
 .ss-empty-title{font-size:var(--text-3xs);font-weight:var(--weight-bold);color:var(--color-text-heading)}
 .ss-empty-text{margin-top:var(--space-3);font-size:var(--text-4xs);color:var(--color-text-secondary);line-height:1.45;text-align:center;max-width:32ch}
 .ss-no-selected[hidden]{display:none}
-.dp-day:disabled{text-decoration:none;color:var(--color-text-muted);opacity:.4}
-.dp-day--out:not(:disabled){color:var(--color-text-muted)}
-.dp-day--today{position:relative}
-.dp-day--today::after{content:"";position:absolute;bottom:var(--space-7);left:50%;width:var(--size-7);height:var(--size-7);margin-left:calc(var(--size-7) / -2);border-radius:50%;background:currentColor}
-/* Date picker placement: below by default, flips up when there is no room, pins to the viewport when neither side fits */
-.dp-pop--up{top:auto;bottom:calc(100% + var(--space-9));transform-origin:bottom center;animation-name:dp-in-up}
-@keyframes dp-in-up{from{opacity:0;transform:translateY(var(--size-7)) scale(.98)}to{opacity:1;transform:none}}
-.dp-pop--fixed{position:fixed;top:var(--dp-top);left:var(--dp-left);right:auto;bottom:auto;width:var(--dp-width);max-height:var(--dp-maxh);overflow-y:auto;overscroll-behavior:contain}
-.dp-day{aspect-ratio:auto;height:var(--size-35);width:var(--size-35);justify-self:center}
-.dp-week,.dp-grid{row-gap:var(--space-3)}
 /* No drop shadows on blocks: flat surfaces separated by a soft rule. Floating layers (dropdowns, date picker) keep theirs. */
 .card,.card-box,.custom-shadow,.web-header.web-header,.web-header.web-header.is-stuck,.login-card,.dashboard-sidebar,.activity-section,.table-section,.slot-card.pointer:hover,.ss-left,.ss-right,.ss-mobile-bar,.ss-empty-row{box-shadow:none!important}
 .card-box,.custom-shadow,.login-card,.activity-section,.table-section,.ss-left,.ss-right{border:var(--border-width-1) solid var(--color-rule-soft)}
 .web-header.web-header{border-bottom:var(--border-width-1) solid var(--color-rule-soft)}
 .ss-mobile-bar{border-top:var(--border-width-1) solid var(--color-rule-soft)}
 .ss-empty-row{border:var(--border-width-1) solid var(--color-rule-soft)}
-.dp-day--today:not(.dp-day--sel){box-shadow:none}
 .ss-date-input[aria-expanded="true"]{outline:none!important}
 /* How it works: three numbered steps. Concentric radii (24 outer / 12 pad / 12 inner), landscape photos, step pill, arrow between steps. */
 .how-work .row{counter-reset:hw-step}
@@ -3213,7 +3180,7 @@ img.avatar{display:block}
      tone  --neutral (default) · --brand · --success · --warning · --outline · --on-dark (on the deep brand card)
    .pill--interactive  clickable chip: hover border+text take --cat-fg (a .ss-cat--N category modifier) or brand,
      :active pressed wash, :focus-visible 2px ring, selected .pill--active / [aria-pressed=true] = brand fill, disabled dims.
-   Owner classes on top (.ss-cat-chip, .dp-chip, .subject-pill, .trust__chip) only carry JS hooks, position and motion. */
+   Owner classes on top (.ss-cat-chip, .subject-pill, .trust__chip) only carry JS hooks, position and motion. */
 .pill{display:inline-flex;flex:none;align-items:center;justify-content:center;box-sizing:border-box;height:var(--pill-h-md);min-height:0;margin:0;padding:0 var(--pill-pad-x-md);border:var(--pill-border) solid transparent;border-radius:var(--pill-radius);background:var(--pill-neutral-bg);color:var(--pill-neutral-fg);font-size:var(--pill-font-md);font-weight:var(--pill-weight);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:normal;text-align:center;text-decoration:none;text-transform:none;white-space:nowrap;vertical-align:middle}
 .pill--sm{height:var(--pill-h-sm);padding:0 var(--pill-pad-x-sm);font-size:var(--pill-font-sm)}
 .pill--md{height:var(--pill-h-md);padding:0 var(--pill-pad-x-md);font-size:var(--pill-font-md)}
@@ -4727,6 +4694,9 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .mcal__date:focus{outline:none}
 .mcal__date:focus-visible{box-shadow:var(--control-focus)}
 .mcal__day:is(:first-child,:last-child) .mcal__date{color:var(--mcal-weekend-fg)}
+/* data-week-start="1" (Monday first): Sat/Sun are the 6th and 7th cells */
+:where(.mcal[data-week-start="1"]) .mcal__day:first-child .mcal__date{color:var(--color-text-heading)}
+:where(.mcal[data-week-start="1"]) .mcal__day:nth-child(6) .mcal__date{color:var(--mcal-weekend-fg)}
 .mcal__day--out .mcal__date{color:var(--mcal-out-fg)}
 .mcal__day.is-selected .mcal__date{background:var(--mcal-selected-date-bg);color:var(--color-brand-strong)}
 .mcal__day.is-today .mcal__date{background:var(--mcal-today-bg);color:var(--mcal-today-fg)}
@@ -4861,4 +4831,18 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .mcal__legend{display:flex;flex-wrap:wrap;gap:var(--rhythm-related) var(--rhythm-row);margin:0;padding:0;list-style:none;color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:1.2}
 .mcal__legend-item{display:inline-flex;align-items:center;gap:var(--space-6)}
 .mcal__legend .mcal__mark{width:var(--mcal-picker-key);height:var(--mcal-picker-key)}
+/* ----- Popover (.mcal--popover): the date picker floating under a .ss-date-input field (booking/create, georgian, find-a-tutor) -----
+   .block.mcal.mcal--picker.mcal--popover[role=dialog], built by components.js "Calendar: date picker": same header (title + ghost ‹ ›),
+   weekday row and day buttons as the picker card; .mcal__quick under the grid holds the Today / Tomorrow / Next Monday pill chips
+   above a 1px rule. The modifier only makes it float: absolute under its field (.ss-date-input-wrap is the anchor), popover shadow
+   and radius from tokens, fade-in. --up opens above the field; --fixed pins it to the viewport (JS sets --mcal-pop-top / -left /
+   -width / -maxh). */
+.mcal--popover.mcal--popover{position:absolute;z-index:var(--mcal-popover-layer);top:calc(100% + var(--mcal-popover-gap));left:0;right:0;box-sizing:border-box;min-width:var(--mcal-popover-min-w);border-radius:var(--mcal-popover-radius)!important;box-shadow:var(--mcal-popover-shadow);transform-origin:top center;animation:mcal-pop-in var(--duration-6) var(--ease-out-expo)}
+.mcal--popover[hidden]{display:none}
+.mcal--popover.mcal--popover-up{top:auto;bottom:calc(100% + var(--mcal-popover-gap));transform-origin:bottom center;animation-name:mcal-pop-in-up}
+.mcal--popover.mcal--popover-fixed{position:fixed;top:var(--mcal-pop-top);left:var(--mcal-pop-left);right:auto;bottom:auto;width:var(--mcal-pop-width);max-height:var(--mcal-pop-maxh);overflow-y:auto;overscroll-behavior:contain}
+@keyframes mcal-pop-in{from{opacity:0;transform:translateY(calc(var(--size-7) * -1)) scale(.98)}to{opacity:1;transform:none}}
+@keyframes mcal-pop-in-up{from{opacity:0;transform:translateY(var(--size-7)) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mcal--popover.mcal--popover{animation:none}}
+.mcal__quick{display:flex;flex-wrap:wrap;gap:var(--rhythm-related);padding-top:var(--rhythm-group);border-top:var(--line-width) solid var(--mcal-line)}
 

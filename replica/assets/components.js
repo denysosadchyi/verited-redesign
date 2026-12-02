@@ -654,81 +654,6 @@ if(wh&&!EMBED&&!wh.querySelector('.web-header__burger')){(function(){
   matchMedia('(min-width:992px)').addEventListener('change',function(m){if(m.matches&&menu.classList.contains('is-open'))setOpen(false);});
 })();}
 })();
-/* Date picker: replaces the native calendar on every .ss-date-input */
-(function(){
-  var inputs=document.querySelectorAll('.ss-date-input');if(!inputs.length)return;
-  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var WD=['Mo','Tu','We','Th','Fr','Sa','Su'];
-  var CHEV='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></svg>';
-  var iso=UI.iso;
-  var parse=function(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null;};
-  var nice=function(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'});};
-  var same=function(a,b){return a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();};
-  var add=UI.addDays;
-  inputs.forEach(function(inp,k){
-    var wrap=inp.parentNode;wrap.classList.add('dp');
-    var today=new Date();today.setHours(0,0,0,0);
-    var min=parse(inp.getAttribute('min'))||today;
-    var sel=parse(inp.value);
-    inp.type='text';inp.readOnly=true;inp.placeholder='Select a date';inp.value=sel?nice(sel):'';
-    if(sel)inp.dataset.iso=iso(sel);
-    var pid='dp-pop-'+k;
-    inp.setAttribute('aria-haspopup','dialog');inp.setAttribute('aria-expanded','false');inp.setAttribute('aria-controls',pid);
-    var pop=document.createElement('div');pop.className='dp-pop';pop.id=pid;pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Choose a start date');
-    pop.innerHTML='<div class="dp-head"><button type="button" class="dp-nav dp-prev" aria-label="Previous month">'+CHEV+'</button><p class="dp-title" aria-live="polite"></p><button type="button" class="dp-nav dp-next" aria-label="Next month">'+CHEV+'</button></div>'
-      +'<div class="dp-week" aria-hidden="true">'+WD.map(function(w){return '<span>'+w+'</span>';}).join('')+'</div><div class="dp-grid"></div>'
-      +'<div class="dp-quick"><button type="button" class="dp-chip pill pill--md pill--outline pill--interactive" data-q="0">Today</button><button type="button" class="dp-chip pill pill--md pill--outline pill--interactive" data-q="1">Tomorrow</button><button type="button" class="dp-chip pill pill--md pill--outline pill--interactive" data-q="mon">Next Monday</button></div>';
-    wrap.appendChild(pop);
-    var grid=pop.querySelector('.dp-grid'),title=pop.querySelector('.dp-title'),prev=pop.querySelector('.dp-prev'),next=pop.querySelector('.dp-next');
-    var view=new Date((sel||min).getFullYear(),(sel||min).getMonth(),1),focusD=sel||(min>today?min:today);
-    function draw(focusIt){
-      title.textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
-      prev.disabled=view<=new Date(min.getFullYear(),min.getMonth(),1);
-      var start=add(view,-((view.getDay()+6)%7)),h='';
-      for(var i=0;i<42;i++){var d=add(start,i),out=d.getMonth()!==view.getMonth(),dis=d<min;
-        if(i===35&&out)break;
-        h+='<button type="button" class="dp-day'+(out?' dp-day--out':'')+(same(d,today)?' dp-day--today':'')+(same(d,sel)?' dp-day--sel':'')+'" data-d="'+iso(d)+'" tabindex="'+(same(d,focusD)?0:-1)+'"'+(dis?' disabled':'')+(same(d,sel)?' aria-pressed="true"':'')+' aria-label="'+nice(d)+(same(d,today)?', today':'')+'">'+d.getDate()+'</button>';}
-      grid.innerHTML=h;
-      if(focusIt){var f=grid.querySelector('[data-d="'+iso(focusD)+'"]');if(f)f.focus();}
-    }
-    function place(){
-      var GAP=8,EDGE=12,r=inp.getBoundingClientRect(),vh=window.innerHeight,vw=document.documentElement.clientWidth;
-      /* keep clear of sticky/fixed page headers */
-      var topEdge=EDGE;[].forEach.call(document.querySelectorAll('.find-tutor-page__bar,.web-header,.fixed-top'),function(hd){var cs=getComputedStyle(hd),b=hd.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='sticky')&&b.top<=0&&b.bottom>0)topEdge=Math.max(topEdge,b.bottom+GAP);});
-      pop.classList.remove('dp-pop--up','dp-pop--fixed');pop.removeAttribute('data-top');
-      var h=pop.offsetHeight,below=vh-r.bottom-GAP-EDGE,above=r.top-GAP-topEdge;
-      if(h<=below)return;
-      if(h<=above){pop.classList.add('dp-pop--up');return;}
-      /* neither side fits: pin to the viewport, as close to the field as possible */
-      pop.classList.add('dp-pop--fixed');
-      var top=Math.max(topEdge,Math.min(r.bottom+GAP,vh-h-EDGE)),left=Math.max(EDGE,Math.min(r.left,vw-pop.offsetWidth-EDGE));
-      pop.style.setProperty('--dp-top',top+'px');pop.style.setProperty('--dp-maxh',(vh-top-EDGE)+'px');pop.style.setProperty('--dp-left',left+'px');pop.style.setProperty('--dp-width',Math.max(r.width,0)+'px');
-    }
-    function reflow(){if(!pop.hidden)place();}
-    function open(kb){if(!pop.hidden)return;pop.hidden=false;inp.setAttribute('aria-expanded','true');focusD=sel||(min>today?min:today);view=new Date(focusD.getFullYear(),focusD.getMonth(),1);draw(!!kb);place();document.addEventListener('mousedown',outside);window.addEventListener('resize',reflow);window.addEventListener('scroll',reflow,true);}
-    function close(back){pop.hidden=true;window.removeEventListener('resize',reflow);window.removeEventListener('scroll',reflow,true);inp.setAttribute('aria-expanded','false');document.removeEventListener('mousedown',outside);if(back)inp.focus();}
-    function outside(e){if(!wrap.contains(e.target))close(false);}
-    function pick(d){sel=d;inp.dataset.iso=iso(d);inp.value=nice(d);inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));close(true);}
-    function move(d){if(d<min)d=min;focusD=d;if(d.getMonth()!==view.getMonth()||d.getFullYear()!==view.getFullYear())view=new Date(d.getFullYear(),d.getMonth(),1);draw(true);}
-    inp.addEventListener('click',function(){pop.hidden?open():close(false);});
-    inp.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();open(true);}});
-    prev.addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);draw(false);place();});
-    next.addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);draw(false);place();});
-    grid.addEventListener('click',function(e){var b=e.target.closest('.dp-day');if(b&&!b.disabled)pick(parse(b.dataset.d));});
-    pop.querySelector('.dp-quick').addEventListener('click',function(e){var b=e.target.closest('.dp-chip');if(!b)return;var q=b.dataset.q,d=q==='mon'?add(today,((8-today.getDay())%7)||7):add(today,+q);pick(d<min?min:d);});
-    pop.addEventListener('keydown',function(e){
-      if(e.key==='Escape'){e.preventDefault();close(true);return;}
-      if(!e.target.classList.contains('dp-day'))return;
-      var m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
-      if(m){e.preventDefault();move(add(focusD,m));}
-      else if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();var d=new Date(focusD);d.setMonth(d.getMonth()+(e.key==='PageUp'?-1:1));move(d);place();}
-      else if(e.key==='Home'){e.preventDefault();move(add(focusD,-((focusD.getDay()+6)%7)));}
-      else if(e.key==='End'){e.preventDefault();move(add(focusD,6-((focusD.getDay()+6)%7)));}
-    });
-    draw(false);
-  });
-})();
-
 (function(){var q=new URLSearchParams(location.search);if(window.ssFocus&&(q.get('cat')||q.get('subject')))setTimeout(function(){window.ssFocus(q.get('cat'),q.get('subject'));},0);})();
 /* Landing subject showcase: category icons from the shared set */
 document.querySelectorAll('.subject-tile[data-cat]').forEach(function(t){var ic=t.querySelector('.subject-tile__icon');if(ic&&!ic.firstChild)ic.innerHTML=window.veCatIllo(t.getAttribute('data-cat'));});
@@ -1895,8 +1820,8 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   var ss=q('.ss-root'),match=ss&&ss.querySelector('.ss-match-btn');
   if(ss&&match){
     var fill=function(){if(!ss.querySelector('.ss-subject-chip--selected')){var c=ss.querySelector('.ss-subject-chip');if(c)c.click();}
-      var d=ss.querySelector('.ss-date-input');if(d&&!d.value){var t=ss.querySelector('.dp-chip[data-q="1"]');if(t)t.click();}
-      var pop=ss.querySelector('.dp-pop');if(pop)pop.hidden=true;};
+      var d=ss.querySelector('.ss-date-input');if(d&&!d.value){var t=ss.querySelector('[data-mcal-quick="1"]');if(t)t.click();}
+      var pop=ss.querySelector('.mcal--popover');if(pop&&pop.mcalClose)pop.mcalClose(false);};
     S.on('selected',fill);
     S.on('submitting',function(){fill();busy(match,'Matching…');});
     S.on('invalid',function(){
@@ -2059,18 +1984,27 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     var f=row||(list&&list.querySelector('.chat-item'));if(f)f.focus();
   });
 })();
-/* === Calendar: date picker (.mcal--picker: booking/slot, added, reschedule; components.css "Month calendar" > "Date picker") ===
+/* === Calendar: date picker (.mcal--picker: booking/slot, added, reschedule, and the .ss-date-input popover on booking/create,
+   booking/georgian, public/find-a-tutor; components.css "Month calendar" > "Date picker") ===
    The month view's grid (.mcal__dow + .mcal__weeks > .mcal__week > .mcal__day[data-date] > button.mcal__date), built here from the
    card's data so the month can turn:
      data-today / data-min / data-max  "YYYY-MM-DD": today ring; days before min / after max are disabled; ‹ › stop at those months
      data-selected   the picked day (filled circle)            data-month "YYYY-MM": first month shown (default: selected, else today)
+     data-week-start "0" Sunday (default, as the month view) | "1" Monday: the weekday row (rebuilt here) and the blanks follow it
      data-slots      JSON {"YYYY-MM-DD":["07:00 PM",…]}: a day with slots = .mcal__day--open + green mark; others have no slots
      data-leave      "YYYY-MM-DD,…": tutor on leave = disabled + orange mark
    Cells carry data-label ("Thursday, November 26, 2026") and data-slots ("07:00 PM,08:30 PM"); blanks pad the first / last week.
    Pick: click / Enter / Space on an enabled day → .is-selected (aria-selected) + a bubbling "mcal-pick" event,
          detail {date, label, slots[], has, cell}. Disabled days do nothing.
-   Keys: arrows move focus a day / a week (skipping disabled days, turning the month at its edges), PageUp / PageDown a month.
-   API:  card.mcal = {pick(key), clear(), show('YYYY-MM'), shown(), selected()}; the ?state= handlers ("States: booking") use it. */
+   Keys: arrows move focus a day / a week (skipping disabled days, turning the month at its edges), PageUp / PageDown a month,
+         Home / End the first / last enabled day of the week.
+   API:  card.mcal = {pick(key), clear(), show('YYYY-MM'), shown(), selected(), focus(key)}; the ?state= handlers ("States: booking") use it.
+   Popover (.mcal--popover): every .ss-date-input becomes a read-only text field ("Wed, 2 December 2026", ISO in data-iso) that opens
+   the same card floating under it: no legend, a .mcal__quick row of pill chips (Today / Tomorrow / Next Monday, [data-mcal-quick]).
+   min = the input's min (else today), past days disabled; data-week-start on the input passes through (default Sunday).
+   Open: click, or Enter / Space / ArrowDown on the field. Close: pick, Escape (focus back to the field), outside click (UI.dismiss).
+   Placement: below; .mcal--popover-up when only the space above fits; .mcal--popover-fixed (pinned to the viewport via
+   --mcal-pop-top / -left / -width / -maxh) when neither side fits. card.mcalClose(back) closes it from a state handler. */
 (function(){
   var WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -2078,11 +2012,13 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   var parse=function(k){var m=/^(\d{4})-(\d\d)(?:-(\d\d))?$/.exec(k||'');return m?new Date(+m[1],m[2]-1,+(m[3]||1)):null;};
   var full=function(d){return WDL[d.getDay()]+', '+MONL[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();};
   var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');};
+  var CHEV_L='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></svg>';
+  var CHEV_R='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></svg>';
   function init(root){
     var weeks=root.querySelector('.mcal__weeks');if(root.mcal||!weeks)return;
     var title=root.querySelector('.block__title'),prev=root.querySelector('[data-mcal-prev]'),next=root.querySelector('[data-mcal-next]');
     var A=function(n){return root.getAttribute('data-'+n)||'';};
-    var today=A('today')||iso(new Date()),min=A('min'),max=A('max'),sel=A('selected')||null,slots={};
+    var today=A('today')||iso(new Date()),min=A('min'),max=A('max'),sel=A('selected')||null,slots={},ws=A('week-start')==='1'?1:0;
     try{slots=JSON.parse(A('slots')||'{}')||{};}catch(e){slots={};}
     var leave=A('leave').split(/[\s,]+/).filter(Boolean);
     var shown=parse(A('month'))||parse((sel||today).slice(0,7));
@@ -2090,6 +2026,9 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     var isLeave=function(k){return leave.indexOf(k)>-1;};
     var off=function(k){return !!((min&&k<min)||(max&&k>max)||isLeave(k));};
     var mk=function(d){return iso(d).slice(0,7);};
+    var col=function(d){return (d.getDay()-ws+7)%7;};
+    var dow=root.querySelector('.mcal__dow');
+    if(dow){var hd='';for(var j=0;j<7;j++){var w=WDL[(j+ws)%7];hd+='<span class="mcal__dow-cell" role="columnheader"><abbr title="'+w+'">'+w.slice(0,3)+'</abbr></span>';}dow.innerHTML=hd;}
     function day(d){
       var k=iso(d),n=list(k),lv=isLeave(k),dis=off(k),now=k===today,on=k===sel;
       var cls='mcal__day'+(n.length&&!dis?' mcal__day--open':'')+(lv?' mcal__day--leave':'')+(dis?' is-disabled':'')+(now?' is-today':'')+(on?' is-selected':'');
@@ -2100,7 +2039,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     }
     function render(focusKey){
       var y=shown.getFullYear(),m=shown.getMonth(),last=new Date(y,m+1,0).getDate(),cells=[],h='',i;
-      for(i=0;i<new Date(y,m,1).getDay();i++)cells.push('<div class="mcal__day mcal__day--blank" role="gridcell"></div>');
+      for(i=0;i<col(new Date(y,m,1));i++)cells.push('<div class="mcal__day mcal__day--blank" role="gridcell"></div>');
       for(i=1;i<=last;i++)cells.push(day(new Date(y,m,i)));
       while(cells.length%7)cells.push('<div class="mcal__day mcal__day--blank" role="gridcell"></div>');
       for(i=0;i<cells.length;i+=7)h+='<div class="mcal__week" role="row">'+cells.slice(i,i+7).join('')+'</div>';
@@ -2129,16 +2068,73 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
       var b=e.target.closest&&e.target.closest('.mcal__date');if(!b)return;var k=b.parentNode.getAttribute('data-date');
       var step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
       if(step){e.preventDefault();go(seek(k,step));return;}
+      if(e.key==='Home'||e.key==='End'){e.preventDefault();var d0=parse(k),c=col(d0),edge=iso(add(d0,e.key==='Home'?-c:6-c)),dir=e.key==='Home'?1:-1;
+        var t2=!off(edge)?edge:seek(edge,dir);if(t2&&Math.abs(parse(t2)-d0)<7*864e5)go(t2);return;}
       if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();var d=parse(k),t=new Date(d.getFullYear(),d.getMonth()+(e.key==='PageUp'?-1:1),1),x=iso(t);
         var to=!off(x)?x:seek(x,1);if(to&&to.slice(0,7)===x.slice(0,7))go(to);}
     });
     if(prev)prev.addEventListener('click',function(){if(!prev.disabled)turn(-1);});
     if(next)next.addEventListener('click',function(){if(!next.disabled)turn(1);});
     root.mcal={pick:pick,clear:function(){sel=null;mark();},show:function(m){var d=parse(m);if(d){shown=d;render();}},
-      shown:function(){return mk(shown);},selected:function(){return sel;}};
+      shown:function(){return mk(shown);},selected:function(){return sel;},
+      /* focus a day (or the nearest enabled one after it), turning to its month */
+      focus:function(k){var to=k&&!off(k)?k:seek(k||today,1);if(to)go(to);},off:off};
     render();
   }
   [].forEach.call(document.querySelectorAll('[data-mcal-picker]'),init);
+
+  /* Popover on .ss-date-input */
+  var nice=function(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'});};
+  [].forEach.call(document.querySelectorAll('.ss-date-input'),function(inp,n){
+    if(inp.mcalPop)return;
+    var wrap=inp.parentNode,today=iso(new Date());
+    var min=parse(inp.getAttribute('min'))?inp.getAttribute('min'):today,sel=parse(inp.value)?inp.value:'';
+    inp.type='text';inp.readOnly=true;inp.placeholder='Select a date';inp.value=sel?nice(parse(sel)):'';
+    if(sel)inp.dataset.iso=sel;
+    var pid='mcal-pop-'+n;
+    inp.setAttribute('aria-haspopup','dialog');inp.setAttribute('aria-expanded','false');inp.setAttribute('aria-controls',pid);
+    var pop=document.createElement('section');
+    pop.className='block mcal mcal--picker mcal--popover';pop.id=pid;pop.hidden=true;
+    pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Choose a start date');
+    pop.setAttribute('data-mcal-picker','');pop.setAttribute('data-today',today);pop.setAttribute('data-min',min);
+    pop.setAttribute('data-week-start',inp.getAttribute('data-week-start')==='1'?'1':'0');
+    if(sel)pop.setAttribute('data-selected',sel);
+    pop.innerHTML='<div class="block__header"><h2 class="block__title" id="'+pid+'-title" aria-live="polite"></h2><div class="block__actions mcal__nav">'
+      +'<button class="vbtn vbtn--ghost vbtn--icon vbtn--sm" type="button" data-mcal-prev aria-label="Previous month">'+CHEV_L+'</button>'
+      +'<button class="vbtn vbtn--ghost vbtn--icon vbtn--sm" type="button" data-mcal-next aria-label="Next month">'+CHEV_R+'</button></div></div>'
+      +'<div class="block__body mcal__body"><div class="mcal__month"><div class="mcal__grid" role="grid" aria-labelledby="'+pid+'-title"><div class="mcal__dow" role="row"></div><div class="mcal__weeks" role="rowgroup"></div></div></div>'
+      +'<div class="mcal__quick"><button type="button" class="pill pill--md pill--outline pill--interactive" data-mcal-quick="0">Today</button><button type="button" class="pill pill--md pill--outline pill--interactive" data-mcal-quick="1">Tomorrow</button><button type="button" class="pill pill--md pill--outline pill--interactive" data-mcal-quick="mon">Next Monday</button></div></div>';
+    wrap.appendChild(pop);init(pop);inp.mcalPop=pop;
+    var cal=pop.mcal;
+    function place(){
+      var GAP=8,EDGE=12,r=inp.getBoundingClientRect(),vh=window.innerHeight,vw=document.documentElement.clientWidth;
+      /* keep clear of sticky/fixed page headers */
+      var topEdge=EDGE;[].forEach.call(document.querySelectorAll('.find-tutor-page__bar,.web-header,.fixed-top'),function(hd){var cs=getComputedStyle(hd),b=hd.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='sticky')&&b.top<=0&&b.bottom>0)topEdge=Math.max(topEdge,b.bottom+GAP);});
+      pop.classList.remove('mcal--popover-up','mcal--popover-fixed');
+      var h=pop.offsetHeight,below=vh-r.bottom-GAP-EDGE,above=r.top-GAP-topEdge;
+      if(h<=below)return;
+      if(h<=above){pop.classList.add('mcal--popover-up');return;}
+      /* neither side fits: pin to the viewport, as close to the field as possible */
+      pop.classList.add('mcal--popover-fixed');
+      var top=Math.max(topEdge,Math.min(r.bottom+GAP,vh-h-EDGE)),left=Math.max(EDGE,Math.min(r.left,vw-pop.offsetWidth-EDGE));
+      pop.style.setProperty('--mcal-pop-top',top+'px');pop.style.setProperty('--mcal-pop-maxh',(vh-top-EDGE)+'px');pop.style.setProperty('--mcal-pop-left',left+'px');pop.style.setProperty('--mcal-pop-width',Math.max(r.width,0)+'px');
+    }
+    function reflow(){if(!pop.hidden)place();}
+    function open(kb){if(!pop.hidden)return;pop.hidden=false;inp.setAttribute('aria-expanded','true');
+      var k=cal.selected()||(min>today?min:today);cal.show(k.slice(0,7));if(kb)cal.focus(k);
+      place();window.addEventListener('resize',reflow);window.addEventListener('scroll',reflow,true);}
+    function close(back){if(pop.hidden)return;pop.hidden=true;window.removeEventListener('resize',reflow);window.removeEventListener('scroll',reflow,true);inp.setAttribute('aria-expanded','false');if(back)inp.focus();}
+    pop.mcalClose=close;
+    UI.dismiss({isOpen:function(){return !pop.hidden;},inside:function(t){return wrap.contains(t);},close:close,prevent:true});
+    pop.addEventListener('mcal-pick',function(e){e.stopPropagation();var d=parse(e.detail.date);inp.dataset.iso=e.detail.date;inp.value=nice(d);
+      inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));close(true);});
+    inp.addEventListener('click',function(){pop.hidden?open():close(false);});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();open(true);}});
+    [].forEach.call(pop.querySelectorAll('[data-mcal-prev],[data-mcal-next]'),function(b){b.addEventListener('click',function(){place();});});
+    pop.querySelector('.mcal__quick').addEventListener('click',function(e){var b=e.target.closest('[data-mcal-quick]');if(!b)return;
+      var q=b.getAttribute('data-mcal-quick'),t=parse(today),d=q==='mon'?add(t,((8-t.getDay())%7)||7):add(t,+q),k=iso(d);
+      cal.pick(k<min?min:k);});
+  });
 })();
 /* === Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; components.css "Month calendar") ===
    Runs once the ?state= switch has shown or hidden the session chips. The month chips are the only session data:

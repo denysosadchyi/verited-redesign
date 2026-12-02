@@ -1127,6 +1127,11 @@
   --mcal-picker-today-line: var(--color-brand);      /* today: 1px ring + teal number */
   --mcal-picker-selected-bg: var(--color-brand-strong); /* selected day: filled circle */
   --mcal-picker-selected-fg: var(--color-on-brand);
+  --mcal-popover-shadow: var(--shadow-popover);      /* .mcal--popover: the date picker floating under a date field */
+  --mcal-popover-radius: var(--radius-7xl);
+  --mcal-popover-gap: var(--space-9);                /* field to popover */
+  --mcal-popover-min-w: var(--size-96);
+  --mcal-popover-layer: 30;
   /* session chip (.cal-event) and week/day block (.mcal-time__ev): the subject's pill colours (.ss-cat--N: --cat-bg tint, --cat-fg icon);
      the brand values below are the fallback for a chip without a subject. live = 1px green ring, done = faded */
   --cal-event-h: 20px;

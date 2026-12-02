@@ -78,10 +78,6 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .ss-expand-all.ds-focus{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--border-width-3);border-radius:var(--radius-sm)}
 .ss-chips .ss-subject-chip--selected.ds-hover{background:var(--cat-bg,var(--color-brand-mist));color:var(--color-text-heading)}
 .ss-date-input.ds-focus{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--border-width-3)}
-.dp-nav.ds-hover:not(:disabled){background:var(--color-surface-subtle)}
-.dp-day.ds-hover:not(:disabled){background:var(--color-brand-mist);color:var(--color-brand-strong)}
-.dp-day--sel.ds-hover:not(:disabled){background:var(--color-brand);color:var(--color-on-dark);font-weight:var(--weight-bold);box-shadow:none}
-.dp-day.ds-focus,.dp-nav.ds-focus{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--border-width-2)}
 .slot-card.pointer.ds-hover{box-shadow:none!important}
 .how-work .card.ds-hover{border-color:var(--color-brand-tint)!important}
 .how-work .card.ds-hover .img-box img{transform:scale(1.04)}
