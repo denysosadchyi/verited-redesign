@@ -278,7 +278,9 @@ blockIcons();
 var STAT_ICONS={
   points:'<g fill="currentColor"><path d="m229.06 108.79l-48.7 42l14.88 62.79a8.4 8.4 0 0 1-12.52 9.17L128 189.09l-54.72 33.65a8.4 8.4 0 0 1-12.52-9.17l14.88-62.79l-48.7-42A8.46 8.46 0 0 1 31.73 94l63.91-5.2l24.62-59.6a8.36 8.36 0 0 1 15.48 0l24.62 59.6l63.91 5.2a8.46 8.46 0 0 1 4.79 14.79" opacity=".2"/><path d="M239.18 97.26A16.38 16.38 0 0 0 224.92 86l-59-4.76l-22.78-55.09a16.36 16.36 0 0 0-30.27 0L90.11 81.23L31.08 86a16.46 16.46 0 0 0-9.37 28.86l45 38.83L53 211.75a16.38 16.38 0 0 0 24.5 17.82l50.5-31.08l50.53 31.08A16.4 16.4 0 0 0 203 211.75l-13.76-58.07l45-38.83a16.43 16.43 0 0 0 4.94-17.59m-15.34 5.47l-48.7 42a8 8 0 0 0-2.56 7.91l14.88 62.8a.37.37 0 0 1-.17.48c-.18.14-.23.11-.38 0l-54.72-33.65a8 8 0 0 0-8.38 0l-54.72 33.67c-.15.09-.19.12-.38 0a.37.37 0 0 1-.17-.48l14.88-62.8a8 8 0 0 0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16a8 8 0 0 0 6.72-4.94l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153 91.86a8 8 0 0 0 6.75 4.92l63.92 5.16c.15 0 .24 0 .33.29s0 .4-.16.5"/></g>',
   sessions:'<g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M173.66 98.34a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88"/></g>',
-  credit:BLOCK_ICONS.transactions
+  credit:BLOCK_ICONS.transactions,
+  level:BLOCK_ICONS.rewards,      /* tutor "Level: New Tutor" — was patched in later from another scope where STAT_ICONS is undefined, so the chip never rendered */
+  days:BLOCK_ICONS.calendar
 };
 function statIcons(){document.querySelectorAll('.scholar-rewards-stat,.block--stat').forEach(function(s){
   if(s.querySelector(':scope>.stat__icon'))return;var l=s.querySelector('span'),t=(l&&l.textContent||'').toLowerCase();
@@ -367,7 +369,10 @@ var subjIcon=function(name,cat){
 window.veSubjIcon=subjIcon;
 /* Subject lists (.subject-list__item[data-subject]): plain Phosphor icon from the same SUBJ_RULES / SUBJ_ICONS mapping, no tile */
 var subjSvg=function(name){var base=name.replace(/ in Spanish$/,'');
-  for(var i=0;i<SUBJ_RULES.length;i++){if(!SUBJ_RULES[i][0].test(base))continue;var p=SUBJ_ICONS[SUBJ_RULES[i][1]];
+  for(var i=0;i<SUBJ_RULES.length;i++){if(!SUBJ_RULES[i][0].test(base))continue;var k=SUBJ_RULES[i][1];
+    /* tile-only keys (languages, grades, test codes) have no glyph; without this "Georgian" sat iconless next to its iconed siblings */
+    if(k.charAt(0)===':')k=/^:L/.test(k)?'globe':k===':R'?'target':'cap';
+    var p=SUBJ_ICONS[k];
     return p?'<svg class="subject-list__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+p+'</svg>':'';}
   return '';};
 /* data-cat (a find-a-tutor category name) adds the shared .ss-cat--N modifier, so the icon takes that category's colour */
@@ -1153,7 +1158,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   };
   function setVerify(st){var v=VERIFY[st];if(!v)return;
     document.querySelectorAll('[data-verify-state]').forEach(function(box){box.setAttribute('data-verify-state',st);
-      if(box.classList.contains('status-banner')){box.classList.remove('status-banner--warning','status-banner--success','status-banner--danger');if(v.banner)box.classList.add('status-banner--'+v.banner);}
+      if(box.classList.contains('status-banner')){box.classList.remove('status-banner--brand','status-banner--warning','status-banner--success','status-banner--danger');if(v.banner)box.classList.add('status-banner--'+v.banner);}
       box.querySelectorAll('[data-verify-pill]').forEach(function(p){tone(p,v.pill,v.tone);});
       box.querySelectorAll('[data-verify-title]').forEach(function(t){t.textContent=v.title;});
       box.querySelectorAll('[data-verify-body]').forEach(function(t){t.textContent=v.body;});
@@ -1768,7 +1773,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   function actionBtn(a,primary){var b=document.createElement('button');b.type='button';b.className='vbtn '+(primary?'vbtn--primary':'vbtn--secondary')+' vbtn--sm';
     if(typeof a==='string'){b.textContent=a;b.setAttribute('data-bx-retry','');}else{b.textContent=a.label;b.setAttribute('data-go',a.go);}return b;}
   function banner(tone,icon,title,body,action){
-    var b=el('<div class="status-banner status-banner--'+tone+' bx-banner" role="'+(tone==='danger'?'alert':'status')+'"><span class="status-banner__icon" aria-hidden="true">'+icon+'</span><div class="status-banner__text"><p class="status-banner__title"></p><p class="status-banner__body"></p></div></div>');
+    var b=el('<div class="status-banner status-banner--'+tone+' status-banner--outline status-banner--flow" role="'+(tone==='danger'?'alert':'status')+'"><span class="status-banner__icon" aria-hidden="true">'+icon+'</span><div class="status-banner__text"><p class="status-banner__title"></p><p class="status-banner__body"></p></div></div>');
     txt(b,'.status-banner__title',title);txt(b,'.status-banner__body',body);
     if(action){var a=document.createElement('div');a.className='status-banner__actions';a.appendChild(actionBtn(action));b.appendChild(a);}
     return b;
@@ -1994,12 +1999,17 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
    Subject      every chip gets its category modifier (.ss-cat--N, the find-a-tutor colours) and the category icon (.cal-event__icon).
    Views        segmented control (.auth-tab, .auth-tab--active follows aria-pressed) [data-mcal-view] Month / Week / Day (also ?state=week, ?state=day). Week/Day add .mcal--week/.mcal--day,
                 hide .mcal__month and build .mcal-time; prev/next move by a week or a day and the title follows
-                ("November 2026", "Nov 22 – 28, 2026", "Thursday, Nov 26"). Blocks copy the chip's link / [data-bx-open] + data-fill-*.
+                (Month "Thursday, November 26, 2026" when today is in the shown month, else "November 2026"; Week "November 22 – 28, 2026";
+                Day "Thursday, November 26, 2026"; phones abbreviate weekday and month). Blocks copy the chip's link / [data-bx-open] + data-fill-*.
    Day select   a .mcal__date click marks its cell .is-selected (aria-selected) and narrows the agenda to that day;
                 a second click (or "Show month") shows the whole month again. "Today" selects today's cell / jumps to today.
    Agenda       .mcal__agenda (shown on phones): the visible chips grouped by day, cloned as .cal-event--row (month, and the 7 days of Week).
    Empty        no visible chip → the .mcal__empty card (month) or its copy .mcal-time__empty (week / day).
-   Now          the "now" line on today's column sits at [data-now] on the card (HH:MM), default 16:20 (the prototype's live session).
+   Today/now    ONE source for the whole calendar: [data-today="YYYY-MM-DD"] + [data-now="HH:MM"] on the card (defaults: the .is-today cell,
+                16:20). It sets .is-today on that cell (teal circle + 1px teal frame), the today column in Week/Day, the now line, and every
+                chip's status: before now = .cal-event--done, today and spanning now = .cal-event--live, later = upcoming (markup classes are
+                overwritten). Month: a .mcal__now marker (dot + 1px line + "4:20p") sits among today's chips in time order. Week/Day containing
+                today scroll the now line into view.
    Compact      on phones the grid chips are dots: they leave the tab order (the agenda rows carry the links). */
 (function(){
   var cal=document.querySelector('[data-mcal]');if(!cal)return;
@@ -2012,6 +2022,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   var views=[].slice.call(cal.querySelectorAll('[data-mcal-view]'));
   var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
   var H0=8,H1=22,phone=window.matchMedia('(max-width:767px)');
   var view='month',anchor=null,selDay=null;
   var pad=function(n){return (n<10?'0':'')+n;};
@@ -2031,17 +2042,38 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   var chips=function(d){return [].filter.call(d.querySelectorAll('.mcal__events .cal-event'),function(c){return !c.hidden;});};
   var dateOf=function(d){return parse(d.getAttribute('data-date'));};
   var cellOf=function(k){return cal.querySelector('.mcal__day[data-date="'+k+'"]');};
-  var todayKey=function(){var t=cal.querySelector('.mcal__day.is-today');return t?t.getAttribute('data-date'):null;};
+  /* the single "today" + "now" of the calendar */
+  var TODAY=cal.getAttribute('data-today')||(function(){var t=cal.querySelector('.mcal__day.is-today');return t?t.getAttribute('data-date'):keyOf(new Date());})();
+  var NOW=mins(cal.getAttribute('data-now')||'16:20');
+  var todayKey=function(){return TODAY;};
+  function markToday(){days().forEach(function(d){var on=d.getAttribute('data-date')===TODAY;d.classList.toggle('is-today',on);
+    if(on)d.setAttribute('aria-current','date');else d.removeAttribute('aria-current');});}
+  markToday();
+  function span(c){var s=mins(c.getAttribute('data-start')),e=c.getAttribute('data-end')?mins(c.getAttribute('data-end')):s+60;return {s:s,e:Math.max(e,s+15)};}
+  /* done / live / upcoming follow today + now, whatever the markup says */
+  function setStatus(){[].forEach.call(cal.querySelectorAll('.mcal__day .cal-event[data-start]'),function(c){
+    var k=c.closest('.mcal__day').getAttribute('data-date'),x=span(c);
+    c.classList.toggle('cal-event--done',k<TODAY||(k===TODAY&&x.e<=NOW));c.classList.toggle('cal-event--live',k===TODAY&&x.s<=NOW&&NOW<x.e);});}
+  /* month: the now marker among today's chips, in time order */
+  function nowMark(){var d=cellOf(TODAY);if(!d||d.querySelector('.mcal__now'))return;
+    var box=d.querySelector('.mcal__events');if(!box){box=document.createElement('div');box.className='mcal__events';d.appendChild(box);}
+    var m=document.createElement('span'),f=hm(NOW);m.className='mcal__now';m.setAttribute('aria-hidden','true');
+    m.innerHTML='<span class="mcal__now-time"></span>';m.firstChild.textContent=f.t+(f.ap==='PM'?'p':'a');
+    var after=[].filter.call(box.querySelectorAll('.cal-event[data-start]'),function(c){return span(c).s>NOW;})[0]||box.querySelector('.cal-more');
+    box.insertBefore(m,after||null);}
   function sessionsOn(k){var d=cellOf(k);if(!d)return [];
-    return chips(d).map(function(c){var s=mins(c.getAttribute('data-start')),e=c.getAttribute('data-end')?mins(c.getAttribute('data-end')):s+60;return {s:s,e:Math.max(e,s+15),el:c};})
+    return chips(d).map(function(c){var x=span(c);x.el=c;return x;})
       .sort(function(a,b){return a.s-b.s;});}
   function weekKeys(d){var a=add(d,-d.getDay()),out=[];for(var i=0;i<7;i++)out.push(keyOf(add(a,i)));return out;}
   /* title + prev/next labels */
-  function setTitle(){if(!title)return;var txt=monthTitle;
-    if(view==='week'){var a=add(anchor,-anchor.getDay()),b=add(a,6);
-      txt=MON[a.getMonth()]+' '+a.getDate()+' – '+(a.getMonth()===b.getMonth()?'':MON[b.getMonth()]+' ')+b.getDate()+', '+b.getFullYear();
-      if(a.getFullYear()!==b.getFullYear())txt=MON[a.getMonth()]+' '+a.getDate()+', '+a.getFullYear()+' – '+MON[b.getMonth()]+' '+b.getDate()+', '+b.getFullYear();}
-    else if(view==='day')txt=(phone.matches?WD:WDL)[anchor.getDay()]+', '+MON[anchor.getMonth()]+' '+anchor.getDate();
+  function fullDate(d){var sh=phone.matches;return (sh?WD:WDL)[d.getDay()]+', '+(sh?MON:MONL)[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();}
+  function shownMonth(){var d=days().filter(function(x){return !x.classList.contains('mcal__day--out');})[0];return d?d.getAttribute('data-date').slice(0,7):null;}
+  function setTitle(){if(!title)return;var txt=monthTitle,M=phone.matches?MON:MONL;
+    if(view==='month'){if(TODAY.slice(0,7)===shownMonth())txt=fullDate(parse(TODAY));}
+    else if(view==='week'){var a=add(anchor,-anchor.getDay()),b=add(a,6);
+      txt=M[a.getMonth()]+' '+a.getDate()+' – '+(a.getMonth()===b.getMonth()?'':M[b.getMonth()]+' ')+b.getDate()+', '+b.getFullYear();
+      if(a.getFullYear()!==b.getFullYear())txt=M[a.getMonth()]+' '+a.getDate()+', '+a.getFullYear()+' – '+M[b.getMonth()]+' '+b.getDate()+', '+b.getFullYear();}
+    else if(view==='day')txt=fullDate(anchor);
     [].slice.call(title.childNodes).forEach(function(n){if(n.nodeType===3)title.removeChild(n);});
     title.appendChild(document.createTextNode(txt));
     var u=view==='month'?'month':view;
@@ -2097,7 +2129,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
       act.setAttribute('aria-hidden','true');act.textContent=live?'Join':'View details';b.appendChild(act);}
     return b;}
   function buildTime(keys){
-    var tk=todayKey(),now=mins(cal.getAttribute('data-now')||'16:20'),total=0,first=null;
+    var tk=todayKey(),now=NOW,total=0,first=null,nowIn=false;
     [].slice.call(tHead.querySelectorAll('.mcal-time__dh')).forEach(function(n){tHead.removeChild(n);});
     tGrid.textContent='';
     var g=document.createElement('div');g.className='mcal-time__gutter';g.setAttribute('aria-hidden','true');
@@ -2114,11 +2146,13 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
       var list=lanes(sessionsOn(k));total+=list.length;
       list.forEach(function(x){col.appendChild(block(x));if(first===null||x.s<first)first=x.s;});
       if(isT&&now>=H0*60&&now<=H1*60){var nl=document.createElement('span');nl.className='mcal-time__now';nl.setAttribute('aria-hidden','true');
-        nl.style.setProperty('--start',String(now-H0*60));col.appendChild(nl);if(first===null)first=now;}
+        nl.style.setProperty('--start',String(now-H0*60));col.appendChild(nl);nowIn=true;}
       tGrid.appendChild(col);});
     if(tEmpty){tEmpty.hidden=total>0;if(tEmptyTitle)tEmptyTitle.textContent=view==='week'?'No sessions this week':'No sessions on this day';}
     var colEl=tGrid.querySelector('.mcal-time__col'),hourPx=colEl?colEl.offsetHeight/(H1-H0):0;
-    tScroll.scrollTop=first===null||!hourPx?0:Math.max(0,(first-H0*60-60)*hourPx/60);
+    /* the week / day holding today opens on the now line; otherwise on the first session */
+    var at=nowIn?now:first;
+    tScroll.scrollTop=at===null||!hourPx?0:Math.max(0,(at-H0*60-120)*hourPx/60);
     return total;}
   function render(){
     cal.classList.toggle('mcal--week',view==='week');cal.classList.toggle('mcal--day',view==='day');
@@ -2149,11 +2183,11 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   if(nextBtn)nextBtn.addEventListener('click',function(){step(1);});
   if(todayBtn)todayBtn.addEventListener('click',function(){
     if(view!=='month'){anchor=startDay();render();return;}
-    var t=cal.querySelector('.mcal__day.is-today');if(t){pick(t);var b=t.querySelector('.mcal__date');if(b)b.focus();}});
-  function onPhone(){tabs();if(view==='day')setTitle();}
+    var t=cellOf(TODAY);if(t){pick(t);var b=t.querySelector('.mcal__date');if(b)b.focus();}});
+  function onPhone(){tabs();setTitle();}
   if(phone.addEventListener)phone.addEventListener('change',onPhone);else if(phone.addListener)phone.addListener(onPhone);
   function init(){
-    days().forEach(function(d){d.setAttribute('aria-selected','false');if(d.classList.contains('is-today'))d.setAttribute('aria-current','date');else d.removeAttribute('aria-current');});
+    days().forEach(function(d){d.setAttribute('aria-selected','false');});markToday();setStatus();nowMark();
     anchor=startDay();view=S.is('day')?'day':S.is('week')?'week':'month';tabs();render();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0);});else setTimeout(init,0);
 })();

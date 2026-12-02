@@ -2760,7 +2760,7 @@ html.has-page-modal{overflow:hidden}
 .calendar-text.calendar-text{font-weight:var(--weight-bold);letter-spacing:var(--tracking-display);color:var(--color-text-heading)}
 
 /* Empty states: a soft brand disc with an inbox glyph, calm type (copy unchanged) */
-.minimal-no-data{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--space-14);padding:var(--space-29) var(--space-21);text-align:center}
+.minimal-no-data{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--space-14);margin:0;padding:var(--space-29) var(--space-21);color:var(--color-text-secondary);font-size:var(--text-2xl);text-align:center}  /* bare-text empty (<p class="minimal-no-data">) reads the same as the h1/h2 one */
 .minimal-no-data::before{content:"";width:var(--size-55);height:var(--size-55);border-radius:50%;background:var(--color-brand-wash)}
 .minimal-no-data::after{content:"";position:absolute;top:var(--space-29);left:50%;width:var(--size-55);height:var(--size-55);transform:translateX(-50%);background:var(--color-brand);-webkit-mask:var(--icon-empty) center/42% no-repeat;mask:var(--icon-empty) center/42% no-repeat}
 .minimal-no-data .title-2xl,.minimal-no-data h1,.minimal-no-data h2{margin:0!important;font-size:var(--text-2xl)!important;font-weight:var(--weight-semibold)!important;color:var(--color-text-secondary)!important;opacity:1}
@@ -3355,6 +3355,8 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 /* ===== Select inline (ghost select): text + chevron, no field. Keeps dropdown-toggle behaviour; sits in a block header's right slot. ===== */
 .select-inline.select-inline.select-inline{display:inline-flex;align-items:center;gap:var(--space-6);width:auto!important;height:auto!important;min-height:0;margin:0;padding:0!important;border:0!important;border-radius:var(--radius-sm)!important;background:transparent!important;box-shadow:none!important;color:var(--color-text-heading)!important;font-size:var(--text-3xs)!important;line-height:1.3;cursor:pointer;transition:color var(--duration-3)}
 .select-inline.select-inline.select-inline::after{content:none}
+/* the inline-flex trigger sat on the wrapper's text baseline, ~2px below the header title's centre line */
+.dropdown:has(>.select-inline){display:flex;align-items:center;justify-content:flex-end;margin-bottom:0!important}
 .select-inline .collape-btn.collape-btn{width:auto!important;height:auto;margin:0;padding:0!important;border:0!important;border-radius:0!important;gap:var(--space-6)!important}
 .select-inline .select-inline__label.select-inline__label{color:inherit!important;font-size:var(--text-3xs)}
 .select-inline__icon.select-inline__icon{display:inline-flex;margin:0!important;color:var(--color-text-secondary);font-size:var(--size-23)!important;line-height:0;transition:color var(--duration-3)}
@@ -3538,7 +3540,9 @@ img.avatar{display:block}
   .data-table__body{display:block}
   /* phone row: avatar | name (one line) / subjects / rating · sessions | round icon action; all top-aligned, 16px row inset */
   .data-table__row{display:grid;grid-template-columns:var(--avatar-size-lg) auto auto minmax(0,1fr) var(--size-41);grid-template-rows:auto auto auto;column-gap:var(--rhythm-row);row-gap:0;align-items:start;padding:var(--rhythm-group) 0;border-bottom:var(--line-width) solid var(--data-table-divider)}
-  .data-table__body .data-table__row:last-child{border-bottom:0}
+  .data-table__body .data-table__row:last-child{border-bottom:0;padding-bottom:0}
+  /* the block header already gives 24px; the first row's 16px inset on top of it left a 40px hole under the divider */
+  .data-table__body .data-table__row:first-child{padding-top:0}
   .data-table__cell{display:block;min-height:0;padding:0;border-bottom:0}
   .data-table__cell--primary{display:contents}
   .data-table__cell--primary>.avatar{grid-column:1;grid-row:1/span 3;align-self:start}
@@ -3567,7 +3571,7 @@ img.avatar{display:block}
   .history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24,
   .side-link.active-link .link-text,
   .scholar-rewards-stat strong,.card-box.fs-30,
-  .calendar-text,.cal-event__time,.mcal__agenda-num,.cal-notice__title,.mcal__empty-title,.mcal__agenda-title,
+  .calendar-text,.cal-event__time,.mcal__agenda-num,.mcal__empty-title,.mcal__agenda-title,
   button,.btn,[role=button],[class*="btn-"],
   button *,.btn *,[role=button] *,[class*="btn-"] *
 ){font-weight:var(--dash-weight-strong)!important}
@@ -4094,14 +4098,12 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .set-form>.form-check{display:flex;align-items:flex-start;gap:var(--rhythm-related);min-height:0;margin:0;padding-left:0}
 .set-form>.form-check .form-check-input{float:none;margin-left:0}
 .set-intro:last-child{margin-bottom:0}
-.set-note svg{flex:none;width:var(--size-25);height:var(--size-25)}
 .set-form .bx-field input.profile-input{padding-right:var(--field-pad-x)}
 .set-form .bx-field textarea.profile-input{height:auto;min-height:var(--size-73);padding-top:var(--space-17);padding-bottom:var(--space-17);resize:vertical}
 .set-form .bx-field .profile-input[readonly]{background-color:var(--color-surface-muted);color:var(--color-text-secondary)}
 .set-hint{margin:0;color:var(--color-text-muted);font-size:var(--text-5xs);line-height:1.4}
 .set-form__actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--rhythm-related)}
 .set-intro{margin:0 0 var(--rhythm-group);color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:1.5}
-.set-note{display:flex;gap:var(--rhythm-related);margin:0;padding:var(--space-17) var(--space-21);border-radius:var(--radius-lg);background:var(--color-warning-soft);color:var(--color-warning-text);font-size:var(--text-4xs);line-height:1.5}
 .set-attach{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-row)}
 .set-attach__name{color:var(--color-text-secondary);font-size:var(--text-4xs)}
 .set-otp{display:flex;gap:var(--rhythm-related)}
@@ -4201,27 +4203,54 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    Completes the pill tones for Failed, Expired, Cancelled, Absent (tokens --pill-danger-*). The destructive button is the shared .vbtn.bx-danger. */
 .pill--danger{background:var(--pill-danger-bg);color:var(--pill-danger-fg)}
 
-/* === Tutor: status banner (.status-banner) ===
-   Account status row above the dashboard blocks (verification, Stripe payouts): tone chip icon + __text (__title with an optional .pill, __body) + __actions.
-   Tones: default neutral (Not started) · --brand (info) · --warning (Under Review) · --success (Verified) · --danger (Failed, Expired); the chip takes the pill tone tokens.
-   White block surface and radius; phones: actions wrap under the text, aligned with it. */
-.status-banner{--banner-tone-bg:var(--pill-neutral-bg);--banner-tone-fg:var(--pill-neutral-fg);box-sizing:border-box;display:flex;align-items:center;gap:var(--rhythm-group);width:100%;padding:var(--rhythm-group) var(--block-pad-x);border-radius:var(--block-radius);background:var(--block-surface);color:var(--color-text-heading)}
-.status-banner__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--banner-icon);height:var(--banner-icon);border-radius:var(--radius-xl);background:var(--banner-tone-bg);color:var(--banner-tone-fg)}
+/* === Banner (.status-banner) ===
+   The one banner component: a horizontal strip with an icon, a message and optional actions. Used for account status above the
+   dashboard blocks (verification, Stripe payouts, missing phone, restricted messaging), the availability required-fields warning,
+   booking errors / success (components.js), the Google Calendar sync row and settings form notes.
+   Markup: .status-banner[--tone][--outline][--compact][--flow]
+             > .status-banner__icon[--plain] (svg)
+             + .status-banner__text > .status-banner__title (may hold a .pill) + .status-banner__body (p, or ul.status-banner__list)
+             + .status-banner__actions (small .vbtn buttons)
+   Tones: default neutral · --brand (info) · --warning · --success · --danger. The tinted icon chip takes the pill tone tokens.
+   Appearance: default = white card (block surface, block radius): a standalone banner between dashboard blocks, spaced by --block-gap.
+               --outline = 1px --banner-line, 12px concentric radius: a banner inside a white card or content area (danger: tone line).
+   Layout: --compact = slim inline strip inside a card: 8/12px padding, 32px chip, title and body on one line (wrapping on phones).
+           --flow = block margin (--banner-flow-gap) for a banner dropped into content with no gap parent (booking states).
+   Icon: tinted chip with a glyph, or __icon--plain for a brand mark (Google) with no tint.
+   Actions sit on the right; ≤767 they move under the text, aligned with it. Tokens: --banner-* in tokens.css. */
+.status-banner{--banner-tone-bg:var(--pill-neutral-bg);--banner-tone-fg:var(--pill-neutral-fg);--banner-_icon:var(--banner-icon);--banner-_gap:var(--banner-gap);box-sizing:border-box;display:flex;align-items:center;gap:var(--banner-_gap);width:100%;margin:0;padding:var(--banner-pad-y) var(--banner-pad-x);border-radius:var(--banner-radius);background:var(--banner-surface);color:var(--color-text-heading)}
+.status-banner__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--banner-_icon);height:var(--banner-_icon);border-radius:var(--banner-icon-radius);background:var(--banner-tone-bg);color:var(--banner-tone-fg)}
 .status-banner__icon svg{display:block;width:var(--banner-icon-glyph);height:var(--banner-icon-glyph)}
+.status-banner__icon--plain{border-radius:0;background:none}
+.status-banner__icon--plain svg{width:100%;height:100%}
+.status-banner:has(>.status-banner__icon--plain){--banner-_icon:var(--banner-icon-plain)}
 .status-banner__text{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
-.status-banner__title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related);margin:0;color:var(--color-text-heading);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:1.3}
-.status-banner__body{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular);line-height:1.45}
+.status-banner__title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related);margin:0;color:var(--color-text-heading);font-size:var(--banner-title-size);font-weight:var(--weight-medium);line-height:1.3}
+.status-banner__body{margin:0;color:var(--color-text-secondary);font-size:var(--banner-body-size);font-weight:var(--weight-regular);line-height:1.45}
+.status-banner__list{margin:0;padding-left:var(--space-21)}
+.status-banner__list a{color:inherit;text-decoration:underline}
 .status-banner__actions{display:flex;flex:none;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related)}
 .status-banner--brand{--banner-tone-bg:var(--pill-brand-bg);--banner-tone-fg:var(--pill-brand-fg)}
 .status-banner--warning{--banner-tone-bg:var(--pill-warning-bg);--banner-tone-fg:var(--pill-warning-fg)}
 .status-banner--success{--banner-tone-bg:var(--pill-success-bg);--banner-tone-fg:var(--pill-success-fg)}
 .status-banner--danger{--banner-tone-bg:var(--pill-danger-bg);--banner-tone-fg:var(--pill-danger-fg)}
+.status-banner--outline{border:var(--line-width) solid var(--banner-line);border-radius:var(--banner-radius-inset)}
+.status-banner--outline.status-banner--danger{border-color:var(--banner-line-danger)}
+.status-banner--flow{margin-block:var(--banner-flow-gap)}
+.status-banner--compact{--banner-_icon:var(--banner-compact-icon);--banner-_gap:var(--banner-compact-gap);padding:var(--banner-compact-pad-y) var(--banner-compact-pad-end) var(--banner-compact-pad-y) var(--banner-compact-pad-start)}
+.status-banner--compact .status-banner__icon{border-radius:var(--banner-compact-icon-radius)}
+.status-banner--compact .status-banner__icon svg{width:var(--banner-compact-icon-glyph);height:var(--banner-compact-icon-glyph)}
+.status-banner--compact .status-banner__icon--plain{border-radius:0}
+.status-banner--compact .status-banner__icon--plain svg{width:100%;height:100%}
+.status-banner--compact .status-banner__text{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:var(--rhythm-related);row-gap:var(--rhythm-tight)}
+.status-banner--compact .status-banner__title{font-size:var(--banner-compact-title-size)}
 .status-banner[hidden]{display:none}
-@media (min-width:768px) and (max-width:1023.98px){.status-banner{padding-left:var(--block-pad-x-tablet);padding-right:var(--block-pad-x-tablet)}}
+@media (min-width:768px) and (max-width:1023.98px){.status-banner:not(.status-banner--compact){padding-left:var(--banner-pad-x-tablet);padding-right:var(--banner-pad-x-tablet)}}
 @media (max-width:767px){
-  .status-banner{flex-wrap:wrap;align-items:flex-start;padding:var(--rhythm-group) var(--block-pad-x-phone)}
-  .status-banner__text{flex-basis:calc(100% - var(--banner-icon) - var(--rhythm-group))}
-  .status-banner__actions{flex-basis:100%;padding-left:calc(var(--banner-icon) + var(--rhythm-group))}
+  .status-banner{flex-wrap:wrap;align-items:flex-start;row-gap:var(--rhythm-related)}
+  .status-banner:not(.status-banner--compact){padding-left:var(--banner-pad-x-phone);padding-right:var(--banner-pad-x-phone)}
+  .status-banner__text,.status-banner--compact .status-banner__text{flex-direction:column;flex-basis:calc(100% - var(--banner-_icon) - var(--banner-_gap))}
+  .status-banner__actions{flex-basis:100%;padding-left:calc(var(--banner-_icon) + var(--banner-_gap))}
 }
 
 /* === Tutor: verification (.verify-status, .feature-list) ===
@@ -4241,16 +4270,11 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 
 /* === Tutor: rewards (Tutor Rewards on the Scholar Rewards panel) ===
    Same .scholar-rewards-panel; .scholar-rewards-stat--text for a word value (Level: New Tutor).
-   Paused variant: .scholar-rewards-panel--paused shows .rewards-paused under the stat group: warning-tone notice with __title, __body,
-   __metrics (Rating · Attendance · Cancellation; __metric--fail marks the failing ones) and the __reasons list from the API. */
+   Paused variant: .scholar-rewards-panel--paused shows .rewards-paused under the stat group: a .status-banner--warning.--outline (Banner)
+   whose __text adds .rewards-paused__metrics (Rating · Attendance · Cancellation; __metric--fail marks the failing ones) and the __reasons list from the API. */
 .scholar-rewards-stat.scholar-rewards-stat--text>strong{font-size:var(--text-2xl);line-height:var(--stat-value-lh)}
-.rewards-paused{display:none}
-.scholar-rewards-panel--paused .rewards-paused{display:flex;gap:var(--rhythm-row);margin-top:var(--rhythm-group);padding:var(--rhythm-row) var(--stat-pad);border-radius:var(--stat-radius);background:var(--pill-warning-bg)}
-.rewards-paused__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--stat-chip);height:var(--stat-chip);color:var(--pill-warning-fg)}
-.rewards-paused__icon svg{display:block;width:var(--size-27);height:var(--size-27)}
-.rewards-paused__text{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
-.rewards-paused__title{margin:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--stat-chip)}
-.rewards-paused__body{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:1.45}
+.rewards-paused{margin-top:var(--rhythm-group)}
+.scholar-rewards-panel:not(.scholar-rewards-panel--paused) .rewards-paused{display:none}
 .rewards-paused__metrics{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) var(--rhythm-section);margin:var(--rhythm-related) 0 0;padding:0}
 .rewards-paused__metric{display:flex;align-items:baseline;gap:var(--rhythm-tight);margin:0}
 .rewards-paused__metric dt{color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular)}
@@ -4331,7 +4355,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    .ta-demo             prototype state switch: __label + .ta-seg of buttons [data-demo-set] (aria-pressed); components.js shows
                         [data-demo-group][data-demo-show] and disables [data-demo-disable] for the picked state.
    .ta-intro            page lead text; __meta line (time zone + edit link).
-   .ta-notice--warning  required-fields warning: __title + __list.
+   required-fields warning: .status-banner--warning with __title + __list (Banner).
    .ta-fields           3 settings fields (1 col phone, 3 cols ≥768); .ta-affix wraps an input with a __text prefix ($) or suffix (min).
    .ta-choice-row       .bx-choice laid out in a row (30 / 60 min).
    .ta-week > .ta-day   weekday row: __head (.switch + name, Copy button) + __body (.ta-range rows, Add Time Slot) or __off text.
@@ -4362,11 +4386,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .ta-seg__btn[aria-pressed=true]{background:var(--color-surface);color:var(--color-text-heading);font-weight:var(--weight-medium)}
 .ta-seg__btn:focus-visible{outline:0;box-shadow:var(--control-focus)}
 [data-demo-group][hidden]{display:none!important}
-.ta-notice{display:flex;flex-direction:column;gap:var(--rhythm-related);margin:0;padding:var(--rhythm-group) var(--rhythm-section);border-radius:var(--ta-notice-radius);font-size:var(--text-3xs);line-height:1.5}
-.ta-notice--warning{background:var(--ta-notice-warning-bg);color:var(--ta-notice-warning-fg)}
-.ta-notice__title{margin:0;font-weight:var(--weight-medium)}
-.ta-notice__list{margin:0;padding-left:var(--space-21)}
-.ta-notice__list a{color:inherit;text-decoration:underline}
 .ta-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rhythm-section) var(--rhythm-group)}
 @media (min-width:768px){.ta-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ta-fields .bx-choice__legend{color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular)}
@@ -4527,8 +4546,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .set-form__status.is-saved{color:var(--color-success-text)}
 .set-form__status.is-error{color:var(--color-danger)}
 @media (max-width:767.98px){.set-form__status{flex-basis:100%;margin:0}}
-/* success note (same shape as .set-note) */
-.set-note.set-note--success{align-items:flex-start;background:var(--color-success-soft);color:var(--color-success-text)}
 /* profile photo: initials when there is no photo; upload error under the button */
 .avatar__initials{line-height:1}
 .set-profile__error{justify-content:center;text-align:center}
@@ -4595,6 +4612,9 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .skel--bar{align-self:flex-end;width:44%;max-width:var(--size-35);height:50%;border-radius:var(--radius-xs) var(--radius-xs) var(--radius-7xs) var(--radius-7xs)}
 .skel--bar.skel--h1{height:25%}.skel--bar.skel--h3{height:75%}
 .bar-chart__col .skel--bar{margin:0 auto}
+/* loading chart keeps the legend row as a skeleton bar, so the card does not jump ~30px when the data lands */
+.bar-chart[aria-busy="true"]:not(:has(.bar-chart__legend))::after{content:"";order:2;align-self:center;width:min(100%,calc(var(--size-80) * 1.5));height:max(var(--size-15),calc(var(--text-5xs) * 1.3));border-radius:var(--radius-sm);background:var(--color-surface-muted);animation:skel-pulse 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bar-chart[aria-busy="true"]::after{animation:none}}
 
 .bar-chart--month .bar-chart__cols,.bar-chart--month .bar-chart__days{grid-template-columns:repeat(5,minmax(0,1fr))}
 .act-menu__item[aria-checked="true"]{color:var(--color-brand-strong)}
@@ -4666,7 +4686,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    ?state=<name> previews for booking/*.html (components.js "States: booking", built on ssState); tokens in tokens.css "States: booking".
    .bx-skel          booking loading layouts on the shared .skel (States: settings): __line (--mid, --short), __avatar (--lg),
                      __block (slot card); .bx-skel-row = avatar + __lines; --slots lays blocks out like .slot-grid, --profile centres.
-   .bx-banner        a .status-banner placed inside booking content (errors, declined card, success): rounded, 1px line.
+   Booking errors / success banners are .status-banner--outline.status-banner--flow (components.js).
    .bx-state--error / --success   tones for the centred .bx-state (network error, payment success).
    .is-busy + .bx-spin            busy button: keeps its colour, spinner before the label, ignores clicks.
    Interaction states (1px lines): calendar cells, slot cards, tutor rows, study-material options (role=radio). */
@@ -4686,8 +4706,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .bx-skel--profile{align-items:center;padding:var(--space-29) 0}
 .bx-skel--profile .bx-skel__line{max-width:var(--size-103)}
 
-.bx-banner{margin:var(--space-17) 0;border:var(--line-width) solid var(--color-border-muted);border-radius:var(--radius-xl)}
-.status-banner--danger.bx-banner{border-color:var(--color-danger)}
 .bx-state--error .bx-state__icon{background:var(--pill-danger-bg);color:var(--pill-danger-fg)}
 .bx-state--success .bx-state__icon{background:var(--pill-success-bg);color:var(--pill-success-fg)}
 .bx-state__title:focus{outline:0}
@@ -4806,7 +4824,7 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
    The Calendar page of every role (parent, learner, tutor): one .block card in the dashboard rhythm.
    .block.mcal > .block__header      month title (block icon "calendar") + .mcal__nav: Today, prev/next (ghost icons), role CTA .mcal__cta--head
                > .block__body.mcal__body   column, --rhythm-group between the parts:
-                   .cal-notice[--connected]  slim Google Calendar sync row: mark, title + one-line sub, one small action
+                   .status-banner--outline.--compact  Google Calendar sync row (Banner): plain Google mark, title + body, one small action; connected = --success
                    .mcal__month > .mcal__grid[role=grid] > .mcal__dow (weekday row) + .mcal__weeks[role=rowgroup] (1px hairline grid,
                                   12px frame) > .mcal__week[role=row] (subgrid) > .mcal__day[role=gridcell]
                                 + .mcal__empty   "No sessions" card centred over the weeks (static under the grid on phones)
@@ -4814,7 +4832,8 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
                    .mcal__cta--body   full-width role CTA; phones only
    Day cell: .mcal__date (24px circle top-left; the button that selects the day, its ::before covers the whole cell) + .mcal__events.
              No grey fills anywhere: every cell is white. Sun/Sat: grey date number (--mcal-weekend-fg); .mcal__day--out other month,
-             muted date. .is-today filled teal date. .is-selected 1px teal inset frame + tinted date. Hover = 1px light-teal inset frame.
+             muted date. .is-today filled teal date + 1px teal inset frame (--mcal-today-line) + .mcal__now marker (dot, 1px line,
+             "4:20p") between its chips in time order. .is-selected 1px teal inset frame + tinted date. Hover = 1px light-teal inset frame.
    Chip .cal-event.ss-cat--N[data-subject][data-cat][data-who][data-start][data-end]: subject icon (components.js adds .cal-event__icon
              from the category) + time (500) + who/what (400) on one line, ellipsis; subject pill tint (--cat-bg) with the subject colour
              on the icon (--cat-fg). --live = 1px green ring, --done = faded (--cal-event-done-opacity). .cal-more "+N more" line;
@@ -4843,12 +4862,6 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
 .mcal__nav>div:has(>.auth-tab){width:auto;flex:none;margin-right:var(--rhythm-related)}
 .mcal .mcal__cta--head.vbtn{margin-left:var(--rhythm-related)}
 .mcal .mcal__cta--body.vbtn{display:none}
-/* slim sync notice */
-.cal-notice{display:flex;align-items:center;gap:var(--rhythm-row);padding:var(--rhythm-related) var(--rhythm-related) var(--rhythm-related) var(--rhythm-row);border:var(--line-width) solid var(--mcal-line);border-radius:var(--mcal-radius);background:var(--color-surface)}
-.cal-notice__icon{flex:none;width:var(--cal-notice-icon);height:var(--cal-notice-icon)}
-.cal-notice__text{flex:1 1 auto;min-width:0;margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:1.4}
-.cal-notice__title{display:inline-flex;align-items:center;gap:var(--space-9);margin-right:var(--rhythm-tight);color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium)}
-.cal-notice__action.cal-notice__action{flex:none}
 /* grid */
 /* full block width at every breakpoint: no max-width, no fixed cells, 7 equal fluid columns edge to edge of the card content */
 .mcal{width:100%}
@@ -4862,6 +4875,7 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
 .mcal__day{position:relative;display:flex;flex-direction:column;gap:var(--space-3);min-width:0;min-height:var(--mcal-cell-h);padding:var(--mcal-cell-pad);background:var(--mcal-cell-bg);transition:background-color var(--duration-3)}
 .mcal__day:hover{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-hover-line)}
 .mcal__day.is-selected{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-selected-line)}
+.mcal__day.is-today{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-today-line)}
 .mcal__date{display:inline-flex;flex:none;align-self:flex-start;align-items:center;justify-content:center;width:var(--mcal-date-size);height:var(--mcal-date-size);margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--color-text-heading);font:inherit;font-size:var(--text-4xs);font-variant-numeric:tabular-nums;line-height:1;cursor:pointer;transition:background-color var(--duration-3),color var(--duration-3)}
 .mcal__date::before{content:"";position:absolute;inset:0}
 .mcal__date:focus{outline:none}
@@ -4871,6 +4885,11 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
 .mcal__day.is-selected .mcal__date{background:var(--mcal-selected-date-bg);color:var(--color-brand-strong)}
 .mcal__day.is-today .mcal__date{background:var(--mcal-today-bg);color:var(--mcal-today-fg)}
 .mcal__events{position:relative;z-index:var(--layer-1);display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+/* now marker in today's cell: dot on the left end, 1px line, small time label */
+.mcal__now{display:flex;align-items:center;gap:var(--space-3);height:var(--mcal-dot);pointer-events:none}
+.mcal__now::before{content:"";flex:none;width:var(--mcal-dot);height:var(--mcal-dot);border-radius:50%;background:var(--mcal-now-line)}
+.mcal__now::after{content:"";flex:1 1 auto;order:1;min-width:0;border-top:var(--line-width) solid var(--mcal-now-line)}
+.mcal__now-time{flex:none;order:2;color:var(--mcal-now-fg);font-size:var(--text-6xs);font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;line-height:1}
 /* session chip */
 .mcal .cal-event{display:flex;align-items:center;gap:var(--space-9);box-sizing:border-box;width:100%;height:var(--cal-event-h);margin:0;padding:0 var(--space-9);overflow:hidden;border:0;border-radius:var(--cal-event-radius);background:var(--cat-bg,var(--cal-event-bg));color:var(--cal-event-fg);font:inherit;font-size:var(--text-5xs);line-height:var(--cal-event-h);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer;transition:box-shadow var(--duration-3),opacity var(--duration-3)}
 .mcal .cal-event__icon{flex:none;width:var(--cal-event-icon);height:var(--cal-event-icon);color:var(--cat-fg,var(--cal-event-line))}
@@ -4953,6 +4972,7 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
   /* compact cells: one subject-coloured dot per session (a 6px dot reads better than a squeezed icon) */
   .mcal .mcal__events .cal-event{width:var(--mcal-dot);height:var(--mcal-dot);padding:0;border-radius:50%;background:var(--cat-fg,var(--cal-event-line));box-shadow:none;font-size:0;line-height:0}
   .mcal .mcal__events :is(.cal-event__icon,.cal-event__time,.cal-event__text),.mcal .mcal__events .cal-more{display:none}
+  .mcal__now{display:none}
   .mcal .mcal__today.vbtn{display:none}
   .mcal__nav>div:has(>.auth-tab){margin-right:var(--space-3)}
   .mcal__nav .auth-tab.auth-tab.auth-tab{padding-inline:var(--space-12)}
@@ -4963,9 +4983,5 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
   .mcal__empty-card{max-width:none}
   .mcal__agenda.mcal__agenda{display:block}
   .mcal__agenda.mcal__agenda[hidden]{display:none}
-  .cal-notice{flex-wrap:wrap;row-gap:var(--rhythm-related)}
-  .cal-notice__text{flex-basis:calc(100% - var(--cal-notice-icon) - var(--rhythm-row))}
-  .cal-notice__sub{display:block;margin-top:var(--space-3)}
-  .cal-notice__action.cal-notice__action{margin-left:calc(var(--cal-notice-icon) + var(--rhythm-row))}
 }
 

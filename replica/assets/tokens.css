@@ -1033,9 +1033,6 @@
   --ta-popover-w: 248px;
   --ta-popover-radius: var(--radius-5xl);
   --ta-popover-shadow: var(--shadow-popover);
-  --ta-notice-radius: var(--stat-radius);
-  --ta-notice-warning-bg: var(--color-warning-soft);
-  --ta-notice-warning-fg: var(--color-warning-text);
   --ta-stripe-chip: 40px;                       /* status chip in the Stripe payout card */
   --data-table-cols-requests: minmax(180px, 1.3fr) minmax(min-content, 1fr) minmax(156px, 1fr) minmax(max-content, auto) auto;
   --data-table-cols-requests-tablet: minmax(160px, 1.2fr) minmax(min-content, 1fr) minmax(132px, 1fr) minmax(max-content, auto) auto;
@@ -1047,10 +1044,37 @@
   --data-table-cols-tickets-tablet: minmax(100px, .8fr) minmax(140px, 2fr) minmax(max-content, auto) auto;
 }
 
-/* === Tutor: tokens (status banner, booking list) — danger tone reuses --pill-danger-*, destructive button .bx-danger === */
+/* === Banner (.status-banner) — components.css "Banner". Tone chips reuse --pill-*-bg / --pill-*-fg === */
 :root{
-  --banner-icon: var(--size-41);                   /* 40px tone chip in .status-banner */
-  --banner-icon-glyph: var(--size-27);
+  --banner-surface: var(--block-surface);          /* white card */
+  --banner-radius: var(--block-radius);            /* standalone banner between dashboard blocks (24px) */
+  --banner-radius-inset: var(--stat-radius);       /* --outline: concentric inside a 24px card (12px) */
+  --banner-line: var(--block-divider);             /* --outline: 1px line */
+  --banner-line-danger: var(--color-danger);       /* --outline.--danger: the line takes the tone */
+  --banner-pad-y: var(--rhythm-group);             /* 16px */
+  --banner-pad-x: var(--block-pad-x);              /* 24 / 20 / 16 by breakpoint, same inset as a block */
+  --banner-pad-x-tablet: var(--block-pad-x-tablet);
+  --banner-pad-x-phone: var(--block-pad-x-phone);
+  --banner-gap: var(--rhythm-group);               /* icon to text to actions */
+  --banner-flow-gap: var(--rhythm-group);          /* --flow: block margin when no gap parent spaces it */
+  --banner-icon: var(--size-41);                   /* 40px tinted tone chip */
+  --banner-icon-glyph: var(--size-27);             /* 20px glyph in the chip */
+  --banner-icon-radius: var(--radius-xl);
+  --banner-icon-plain: var(--size-27);             /* __icon--plain: untinted brand mark (Google), 20px */
+  --banner-title-size: var(--text-xs);
+  --banner-body-size: var(--text-4xs);
+  /* --compact: inline strip inside a card (calendar sync row, form notes) */
+  --banner-compact-pad-y: var(--rhythm-related);   /* 8px */
+  --banner-compact-pad-start: var(--rhythm-row);   /* 12px */
+  --banner-compact-pad-end: var(--rhythm-related); /* 8px: a small button sits close to the edge */
+  --banner-compact-gap: var(--rhythm-row);         /* 12px */
+  --banner-compact-icon: var(--size-35);           /* 32px chip */
+  --banner-compact-icon-glyph: var(--size-25);     /* 18px glyph */
+  --banner-compact-icon-radius: var(--radius-lg);
+  --banner-compact-title-size: var(--text-3xs);
+}
+/* === Tutor: tokens (booking list) — danger tone reuses --pill-danger-*, destructive button .bx-danger === */
+:root{
   --session-card-pad: var(--rhythm-row);           /* 12px row inset in the bookings list */
 }
 
@@ -1082,15 +1106,16 @@
   --mcal-selected-date-bg: var(--color-brand-tint);
   --mcal-today-bg: var(--color-brand-strong);        /* today: filled teal circle */
   --mcal-today-fg: var(--color-on-brand);
+  --mcal-today-line: var(--color-brand);            /* today: 1px inset frame around the cell (no fill) */
   --mcal-dot: 6px;                                   /* session dot (compact grid and chip mark) */
   --mcal-hour-h: 48px;                               /* week/day time grid: one hour row */
   --mcal-gutter: 56px;                               /* week/day time grid: hour label column */
   --mcal-time-head-h: 48px;                          /* week/day: day header row ("Thu 26") */
   --mcal-time-max-h: 640px;                          /* week/day: the hours scroll inside the card past this height */
   --mcal-half-line: var(--color-rule-soft);          /* half-hour rule, lighter than the hour rule */
-  --mcal-now-line: var(--color-brand);               /* "now" line on today's column */
+  --mcal-now-line: var(--color-brand);               /* "now" line: today's column (week/day) and the marker in today's month cell */
+  --mcal-now-fg: var(--color-brand-strong);          /* "4:20p" label on the month now marker */
   --mcal-empty-max: 320px;                           /* "No sessions" card over an empty month */
-  --cal-notice-icon: 20px;                           /* Google mark in the slim sync notice */
   /* session chip (.cal-event) and week/day block (.mcal-time__ev): the subject's pill colours (.ss-cat--N: --cat-bg tint, --cat-fg icon);
      the brand values below are the fallback for a chip without a subject. live = 1px green ring, done = faded */
   --cal-event-h: 20px;

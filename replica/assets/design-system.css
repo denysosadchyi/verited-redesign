@@ -495,3 +495,5 @@
 .ds-h4 { margin: var(--space-21) 0 var(--space-12); font-size: var(--text-3xs); font-weight: var(--weight-medium); color: var(--color-text-heading); }
 .ds-frame--brand { background: var(--color-brand-deep); border-color: transparent; }
 .ds-frame--wide { width: calc(var(--size-46) * 8); }
+.ds-state--full { flex-basis: 100%; }
+.ds-frame--canvas { background: var(--color-surface-muted); }
