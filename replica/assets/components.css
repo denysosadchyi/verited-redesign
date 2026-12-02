@@ -2507,7 +2507,7 @@ html.has-page-modal{overflow:hidden}
 .flex-1:has(>.side-section){background:var(--palette-neutral-50-d)}
 .side-section{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - var(--space-21) * 2)!important;margin:var(--space-21);border-radius:var(--radius-13xl);background:var(--color-stat-base)}
 .side-section::before{content:"";position:absolute;inset:-25%;z-index:calc(var(--layer-1) * -1);background:radial-gradient(36% 40% at 20% 20%,var(--color-stat-aqua),transparent 72%),radial-gradient(40% 46% at 85% 75%,var(--color-stat-mint),transparent 72%),radial-gradient(28% 32% at 55% 50%,var(--color-stat-teal),transparent 70%);opacity:.7}
-.side-section .mac-section{flex:1;min-height:0;height:auto;container-type:size;padding:var(--space-50) var(--space-47) var(--space-21);background:transparent!important}
+.side-section .mac-section{flex:1;min-height:0;height:auto;container-type:size;padding:var(--device-stage-pad-y) var(--device-stage-pad-x) var(--space-21);background:transparent!important}
 .side-section .verit-section{padding:var(--space-37) var(--space-47) var(--space-47);background:transparent}
 .side-section .verit-section img{max-width:var(--size-91)}
 .side-section .k-12{color:var(--color-on-dark-soft)!important;font-size:var(--text-6xl);font-weight:var(--weight-medium)}
@@ -5068,10 +5068,10 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    Image:  .device-laptop.device-laptop--image > img.device-laptop__frame + .device-laptop__screen (absolutely placed by %) > .device-laptop__view.
    The view lays out at --device-viewport-w x --device-viewport-h and is scaled to the slot by --device-scale
    (100cqw / viewport width in CSS; components.js writes a number on the slot where typed calc is unsupported).
-   Width: fills its container up to --device-laptop-max-w and never taller than a size container allows (--device-laptop-fit-w).
+   Width: --device-laptop-max-w (a definite width, so shrink-to-fit parents size to it), capped by the container and by a size container's height (--device-laptop-fit-w).
    Composition with a phone and a pop card, and the left bleed: .device-stage (below).
    ====================================================================== */
-.device-laptop{position:relative;flex:none;width:min(100%,var(--device-laptop-max-w),var(--device-laptop-fit-w));margin:0}
+.device-laptop{position:relative;flex:none;width:min(var(--device-laptop-max-w),var(--device-laptop-fit-w));max-width:100%;margin:0}
 .device-laptop__lid{position:relative;z-index:var(--layer-1);width:var(--device-laptop-lid-w);margin:0 auto;padding:var(--device-laptop-bezel-top) var(--device-laptop-bezel) var(--device-laptop-bezel);box-sizing:border-box;border-radius:var(--device-laptop-lid-radius);background:var(--device-laptop-lid-bg);box-shadow:0 0 0 var(--line-width) var(--device-laptop-rim),var(--device-laptop-shadow)}
 .device-laptop__lid::before{content:"";position:absolute;top:0;margin-top:calc(var(--device-laptop-bezel-top) * var(--device-laptop-camera-y));left:50%;width:var(--device-laptop-camera-size);aspect-ratio:1;border-radius:50%;background:var(--device-laptop-camera);transform:translate(-50%,-50%)}
 .device-laptop__screen{position:relative;overflow:hidden;aspect-ratio:16 / 10;container-type:inline-size;border-radius:var(--device-laptop-screen-radius);background:var(--color-surface)}
@@ -5087,13 +5087,13 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 
 /* ==========================================================================
    Phone mockup (.device-phone): a phone with a page in its screen (an iframe laid out at --device-phone-viewport-w x -h, scaled to the slot).
-   Drawn:  .device-phone (dark body, bezel) > .device-phone__screen (390:895 slot) > .device-phone__view (iframe).
+   Drawn:  .device-phone (dark body, bezel) > .device-phone__screen (390:883 slot; status-bar and home-indicator strips as padding, the page between them) > .device-phone__view (iframe).
    Image:  .device-phone.device-phone--image > .device-phone__screen (placed by %) + img.device-phone__frame ON TOP (the picture's screen is
            transparent and carries the camera hole), pointer-events:none.
    ========================================================================== */
-.device-phone{position:relative;flex:none;width:min(100%,var(--device-phone-max-w));container-type:inline-size;padding:var(--device-phone-bezel);box-sizing:border-box;border-radius:var(--device-phone-radius);background:var(--device-phone-body);box-shadow:0 0 0 var(--line-width) var(--device-phone-rim);filter:drop-shadow(var(--device-phone-shadow))}
-.device-phone__screen{position:relative;overflow:hidden;aspect-ratio:var(--device-phone-viewport-w) / var(--device-phone-viewport-h);container-type:inline-size;border-radius:var(--device-phone-screen-radius);background:var(--color-surface)}
-.device-phone__view{display:block;width:var(--device-phone-viewport-w);height:var(--device-phone-viewport-h);max-width:none;border:0;background:var(--color-surface);pointer-events:none;transform-origin:0 0;transform:scale(var(--device-phone-scale))}
+.device-phone{position:relative;flex:none;width:var(--device-phone-max-w);max-width:100%;container-type:inline-size;padding:var(--device-phone-bezel);box-sizing:border-box;border-radius:var(--device-phone-radius);background:var(--device-phone-body);box-shadow:0 0 0 var(--line-width) var(--device-phone-rim);filter:drop-shadow(var(--device-phone-shadow))}
+.device-phone__screen{position:relative;overflow:hidden;box-sizing:border-box;padding:var(--device-phone-safe-top-pad) 0 var(--device-phone-safe-bottom-pad);aspect-ratio:var(--device-phone-viewport-w) / var(--device-phone-viewport-h);container-type:inline-size;border-radius:var(--device-phone-screen-radius);background:var(--color-surface)}
+.device-phone__view{display:block;width:var(--device-phone-viewport-w);height:var(--device-phone-page-h);max-width:none;border:0;background:var(--color-surface);pointer-events:none;transform-origin:0 0;transform:scale(var(--device-phone-scale))}
 .device-phone--image{padding:0;border-radius:0;background:none;box-shadow:none}
 .device-phone--image .device-phone__screen{position:absolute;top:var(--device-phone-screen-top);left:var(--device-phone-screen-left);width:var(--device-phone-screen-width);height:var(--device-phone-screen-height);aspect-ratio:auto}
 .device-phone--image .device-phone__frame{position:relative;z-index:var(--layer-1);display:block;width:100%;height:auto;pointer-events:none;user-select:none}
@@ -5109,14 +5109,15 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 
 /* ==========================================================================
    Device stage (.device-stage): laptop + pop card + phone as one picture. The laptop sets the size; the pop card sits over the right of
-   its screen and rises above the lid; the phone stands in front of its front-right corner. The whole picture shrinks to fit a size
+   its screen and rises above the lid; the phone stands in front of its left part, a little below the base, kept whole inside the container. The whole picture shrinks to fit a size
    container's height (--device-stage-fit-w); margins make room for what rises above / drops below the laptop.
-   --bleed: larger, the laptop's left part runs past the container's left edge (--device-stage-bleed share; the container clips it).
+   --bleed: larger, the laptop's left part runs past the container's left edge (--device-stage-bleed share; the container clips it); the phone moves right by that share so it stays whole.
    ========================================================================== */
-.device-stage{position:relative;flex:none;width:var(--device-stage-w);margin:var(--device-stage-margin);container-type:inline-size}
+.device-stage{position:relative;flex:none;width:var(--device-stage-w);max-width:100%;margin:var(--device-stage-margin);container-type:inline-size}
 .device-stage>.device-pop{position:absolute;z-index:var(--layer-2);top:var(--device-stage-pop-top);right:var(--device-stage-pop-right);transform-origin:100% 0;transform:scale(var(--device-pop-scale))}
-.device-stage>.device-phone{position:absolute;z-index:var(--layer-3);right:var(--device-stage-phone-right);bottom:var(--device-stage-phone-bottom);width:var(--device-stage-phone-w)}
-.device-stage--bleed{width:var(--device-stage-bleed-w);margin:var(--device-stage-bleed-margin)}
+.device-stage>.device-phone{position:absolute;z-index:var(--layer-3);left:var(--device-stage-phone-left);bottom:var(--device-stage-phone-bottom);width:var(--device-stage-phone-w)}
+.device-stage--bleed{width:var(--device-stage-bleed-w);max-width:none;margin:var(--device-stage-bleed-margin)}
+.device-stage--bleed>.device-phone{left:var(--device-stage-bleed-phone-left)}
 
 /* Mockup mode (html.is-mockup, from ?mockup=1 in components.js): a page shown as a still picture inside .device-laptop.
    No help launcher, toasts or dialogs, no motion, no scrollbars, scroll-reveal blocks shown at rest. */

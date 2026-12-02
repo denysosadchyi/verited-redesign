@@ -1505,44 +1505,54 @@
 
   /* Phone mockup (.device-phone): the same idea as the laptop; the page lays out at a phone viewport and is scaled to the slot */
   --device-phone-viewport-w: 390px;
-  --device-phone-viewport-h: 895px;                    /* 390 / 895 = the 0.436 screen of the picture, so the page fills it edge to edge */
+  --device-phone-viewport-h: 883px;                    /* 390 / 883 = the 0.4415 screen of the picture, so the page fills it edge to edge */
+  --device-phone-safe-top: 54px;                       /* status bar under the Dynamic Island, in viewport px (iPhone 390-wide) */
+  --device-phone-safe-bottom: 34px;                    /* home indicator strip, in viewport px */
+  --device-phone-safe-top-pad: calc(54 / 390 * 100%);   /* the same strip as padding on the screen slot (padding % reads the slot width) */
+  --device-phone-safe-bottom-pad: calc(34 / 390 * 100%);
+  --device-phone-page-h: calc(var(--device-phone-viewport-h) - var(--device-phone-safe-top) - var(--device-phone-safe-bottom)); /* the page itself, between the strips */
   --device-phone-scale: calc(100cqw / var(--device-phone-viewport-w)); /* components.js sets a number where typed calc is unsupported */
   --device-phone-max-w: 260px;                         /* standalone width cap */
-  --device-phone-bezel: 4.831%;                        /* drawn fallback frame: bezel, of the phone width */
+  --device-phone-bezel: 4.854%;                        /* drawn fallback frame: bezel, of the phone width */
   --device-phone-radius: 14% / 6.5%;                   /* drawn fallback frame corners */
   --device-phone-body: var(--device-laptop-lid-bg);
   --device-phone-rim: var(--device-laptop-rim);
   --device-phone-shadow: 0 16px 28px color-mix(in srgb, var(--device-laptop-shadow-color) 45%, transparent);
-  /* .device-phone--image: device-phone.webp (828 x 1781); its screen is transparent and the frame (with the camera hole) sits on top */
-  --device-phone-screen-top: 1.797%;
-  --device-phone-screen-left: 4.831%;
-  --device-phone-screen-width: 90.459%;
-  --device-phone-screen-height: 96.463%;
-  --device-phone-screen-radius: 6.875cqw;              /* 7.6% of the screen width, read off the phone width (90.459%) */
+  /* .device-phone--image: device-phone.webp (824 x 1753, iPhone: titanium frame, Dynamic Island); its screen is transparent and the frame sits on top */
+  --device-phone-screen-top: 1.940%;
+  --device-phone-screen-left: 4.854%;
+  --device-phone-screen-width: 90.291%;
+  --device-phone-screen-height: 96.121%;
+  --device-phone-screen-radius: 8.578cqw;              /* 9.5% of the screen width, read off the phone width (90.291%) */
 
   /* Pop card (.device-pop): a real component lifted off a device screen; laid out at its own width, scaled to a share of the stage */
   --device-pop-w: var(--size-104);                     /* the card's dashboard width */
-  --device-pop-share: 0.4;                             /* shown width, of the stage (laptop) width */
+  --device-pop-share: 0.34;                            /* shown width, of the stage (laptop) width */
   --device-pop-lift: 1.04;                             /* slight scale-up over the screen */
   --device-pop-scale: calc(100cqw * var(--device-pop-share) * var(--device-pop-lift) / var(--device-pop-w));
   --device-pop-shadow: var(--shadow-modal);
 
-  /* Stage (.device-stage): laptop + pop card + phone as one picture; all offsets in % of the laptop */
-  --device-stage-pop-top: -6%;                         /* of the laptop height: the card rises above the lid */
-  --device-stage-pop-right: 5%;                        /* of the laptop width */
-  --device-stage-phone-w: 17%;                         /* of the laptop width */
-  --device-stage-phone-right: -3%;                     /* past the laptop's right edge */
-  --device-stage-phone-bottom: -4%;                    /* below the base: in front of the laptop's front-right corner */
-  --device-stage-rise: 0.06;                           /* = -pop-top, as a share of the laptop height */
-  --device-stage-drop: 0.04;                           /* = -phone-bottom, as a share of the laptop height */
-  --device-stage-overhang: 0.03;                       /* = -phone-right, as a share of the laptop width */
+  /* Stage (.device-stage): laptop + pop card + phone as one picture; all offsets in % of the laptop.
+     Phone front-left (over the laptop's left part), pop card on the right over the screen. */
+  --device-stage-pop-top: -12%;                        /* of the laptop height: the card rises above the lid */
+  --device-stage-pop-right: -8%;                       /* of the laptop width: the card pops out past the laptop's right edge */
+  --device-stage-phone-w: 27%;                         /* of the laptop width: phone height = 27% x 1753/824 x 1836/1091 = about 97% of the laptop height */
+  --device-stage-phone-inset: var(--space-37);         /* phone's distance from the container's left edge (never clipped) */
+  --device-stage-phone-left: var(--device-stage-phone-inset);
+  --device-stage-phone-bottom: -12%;                   /* of the laptop height: in front of the laptop, clearly below the base */
+  --device-stage-rise: 0.12;                           /* = -pop-top, as a share of the laptop height */
+  --device-stage-drop: 0.12;                           /* = -phone-bottom, as a share of the laptop height */
+  --device-stage-overhang: 0.08;                       /* = -pop-right, as a share of the laptop width */
+  --device-stage-pad-x: var(--space-37);              /* auth side panel: side padding around the stage (also the gutter the pop card keeps) */
+  --device-stage-pad-y: var(--space-37);              /* auth side panel: room above the stage */
   --device-stage-fit-w: calc(100cqh * var(--device-laptop-ratio) / (1 + var(--device-stage-rise) + var(--device-stage-drop))); /* widest whose whole picture fits a size container's height */
-  --device-stage-w: min(100%, var(--device-stage-fit-w));
+  --device-stage-w: min(var(--device-laptop-max-w), var(--device-stage-fit-w)); /* a definite width (capped to the container by max-width) */
   --device-stage-margin: calc(var(--device-stage-w) * var(--device-stage-rise) / (var(--device-laptop-ratio))) 0 calc(var(--device-stage-w) * var(--device-stage-drop) / (var(--device-laptop-ratio)));
 
   /* .device-stage--bleed: larger; the laptop's left part runs off the container's left edge (the auth side panel clips it) */
-  --device-stage-bleed: 0.18;                          /* share of the laptop width past the left edge: the bezel (12.8%) and ~7% of the screen */
-  --device-stage-bleed-inset: var(--space-47);         /* the container's own left/right padding, crossed to reach its edge */
+  --device-stage-bleed: 0.135;                         /* share of the laptop width past the left edge: the bezel (12.8%) and a sliver of the screen */
+  --device-stage-bleed-inset: var(--device-stage-pad-x); /* the container's own left/right padding, crossed to reach its edge */
+  --device-stage-bleed-phone-left: calc(var(--device-stage-bleed) * 100% + var(--device-stage-phone-inset)); /* the hidden share + inset: the phone stays whole */
   --device-stage-bleed-w: min(var(--device-stage-fit-w), calc((100cqw + var(--device-stage-bleed-inset)) / (1 - var(--device-stage-bleed) + var(--device-stage-overhang))));
   --device-stage-bleed-margin: calc(var(--device-stage-bleed-w) * var(--device-stage-rise) / (var(--device-laptop-ratio))) 0 calc(var(--device-stage-bleed-w) * var(--device-stage-drop) / (var(--device-laptop-ratio))) calc(var(--device-stage-bleed-inset) * -1 - var(--device-stage-bleed-w) * var(--device-stage-bleed));
 }
