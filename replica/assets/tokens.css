@@ -1049,14 +1049,48 @@
   --session-card-pad: var(--rhythm-row);           /* 12px row inset in the bookings list */
 }
 
-/* === States: tutor — skeleton, error card, busy button, calendar event chip === */
+/* === States: tutor — skeleton, error card, busy button === */
 :root{
   --state-skel-base: var(--color-surface-muted);   /* skeleton bar fill */
   --state-skel-shine: var(--color-surface-subtle); /* moving highlight across the bar */
   --state-skel-dot: var(--size-41);                /* 40px avatar placeholder */
   --state-skel-bar: var(--rhythm-row);             /* 12px bar height */
   --state-busy-spin: 14px;                         /* spinner inside a busy .vbtn */
+}
+
+/* === Month calendar (.mcal, calendar page of every role) — components.css "Month calendar" === */
+:root{
+  --mcal-line: var(--block-divider);                 /* 1px hairline grid, outer frame and weekday rule */
+  --mcal-radius: var(--radius-3xl);                  /* 12px frame corners */
+  --mcal-dow-h: 32px;                                /* weekday header row */
+  --mcal-cell-min: 112px;                            /* day cell height, ≥1024 (date + 3 chip rows) */
+  --mcal-cell-min-tablet: 96px;                      /* 768-1023 */
+  --mcal-cell-min-compact: 48px;                     /* compact grid (phones, narrow cards): date + dots */
+  --mcal-cell-pad: 6px;
+  --mcal-date-size: 24px;                            /* date circle in a full cell */
+  --mcal-date-size-compact: 32px;                    /* date circle in the compact grid (tap target) */
+  --mcal-cell-bg: var(--color-surface);
+  --mcal-weekend-bg: color-mix(in srgb, var(--color-surface-subtle) 55%, var(--color-surface)); /* Sun and Sat columns */
+  --mcal-out-fg: var(--color-text-muted);            /* days of the previous / next month */
+  --mcal-hover-bg: var(--color-surface-subtle);
+  --mcal-selected-line: var(--color-brand);          /* selected day: 1px inset frame */
+  --mcal-selected-date-bg: var(--color-brand-tint);
+  --mcal-today-bg: var(--color-brand-strong);        /* today: filled teal circle */
+  --mcal-today-fg: var(--color-on-brand);
+  --mcal-dot: 6px;                                   /* session dot (compact grid and chip mark) */
+  --mcal-empty-max: 320px;                           /* "No sessions" card over an empty month */
+  --cal-notice-icon: 20px;                           /* Google mark in the slim sync notice */
+  /* session chip (.cal-event): upcoming = teal wash, live = green, done = quiet grey */
+  --cal-event-h: 20px;
+  --cal-event-radius: var(--rhythm-tight);
   --cal-event-bg: var(--color-brand-wash);
+  --cal-event-bg-hover: var(--color-brand-soft);
   --cal-event-fg: var(--color-text-heading);
   --cal-event-line: var(--color-brand);
+  --cal-event-live-bg: var(--pill-success-bg);
+  --cal-event-live-line: var(--color-success);
+  --cal-event-done-bg: transparent;
+  --cal-event-done-bg-hover: var(--color-surface-subtle);
+  --cal-event-done-fg: var(--color-text-secondary);
+  --cal-event-done-line: var(--color-border-strong);
 }

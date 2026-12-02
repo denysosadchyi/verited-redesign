@@ -141,9 +141,6 @@
 .r-fieldset{border:0;margin:0;padding:0;min-width:0}
 
 /* ---------- elements ---------- */
-:root{--fc-small-font-size:.85em;--fc-page-bg-color:var(--color-surface);--fc-neutral-bg-color:var(--palette-neutral-200-a30);--fc-neutral-text-color:grey;--fc-border-color:var(--palette-neutral-150);--fc-button-text-color:var(--color-surface);--fc-button-bg-color:var(--palette-sky-750);--fc-button-border-color:var(--palette-sky-750);--fc-button-hover-bg-color:var(--palette-sky-850-b);--fc-button-hover-border-color:var(--palette-sky-850);--fc-button-active-bg-color:var(--palette-sky-850);--fc-button-active-border-color:var(--palette-sky-900);--fc-event-bg-color:var(--palette-sky-450);--fc-event-border-color:var(--palette-sky-450);--fc-event-text-color:var(--color-surface);--fc-event-selected-overlay-color:var(--palette-neutral-1000-a25);--fc-more-link-bg-color:var(--palette-neutral-200-b);--fc-more-link-text-color:inherit;--fc-event-resizer-thickness:var(--size-14);--fc-event-resizer-dot-total-width:var(--size-14);--fc-event-resizer-dot-border-width:var(--size-1);--fc-non-business-color:var(--palette-neutral-150-a30);--fc-bg-event-color:var(--palette-green-300);--fc-bg-event-opacity:0.3;--fc-highlight-color:var(--palette-teal-150-a30);--fc-today-bg-color:var(--palette-yellow-400-a15);--fc-now-indicator-color:red}
-:root{--fc-daygrid-event-dot-width:var(--size-14)}
-:root{--fc-list-event-dot-width:var(--size-15);--fc-list-event-hover-bg-color:var(--color-surface-subtle)}
 :root{--bs-blue:var(--color-link);--bs-indigo:var(--palette-indigo-500);--bs-purple:var(--palette-indigo-500-b);--bs-pink:var(--palette-pink-500);--bs-red:var(--color-danger);--bs-orange:var(--palette-orange-450);--bs-yellow:var(--palette-yellow-500);--bs-green:var(--color-success);--bs-teal:var(--palette-green-550);--bs-cyan:var(--palette-teal-500);--bs-black:var(--color-black);--bs-white:var(--color-surface);--bs-gray:var(--color-neutral);--bs-gray-dark:var(--palette-neutral-750-c);--bs-gray-100:var(--palette-sky-50);--bs-gray-200:var(--palette-sky-50-b);--bs-gray-300:var(--palette-sky-100-b);--bs-gray-400:var(--palette-sky-150);--bs-gray-500:var(--palette-neutral-300);--bs-gray-600:var(--color-neutral);--bs-gray-700:var(--palette-neutral-700);--bs-gray-800:var(--palette-neutral-750-c);--bs-gray-900:var(--color-ink);--bs-primary:var(--color-link);--bs-secondary:var(--color-neutral);--bs-success:var(--color-success);--bs-info:var(--palette-teal-500);--bs-warning:var(--palette-yellow-500);--bs-danger:var(--color-danger);--bs-light:var(--palette-sky-50);--bs-dark:var(--color-ink);--bs-primary-rgb:13,110,253;--bs-secondary-rgb:108,117,125;--bs-success-rgb:25,135,84;--bs-info-rgb:13,202,240;--bs-warning-rgb:255,193,7;--bs-danger-rgb:220,53,69;--bs-light-rgb:248,249,250;--bs-dark-rgb:33,37,41;--bs-primary-text-emphasis:var(--palette-blue-800-b);--bs-secondary-text-emphasis:var(--palette-neutral-800-b);--bs-success-text-emphasis:var(--palette-green-850);--bs-info-text-emphasis:var(--palette-teal-800);--bs-warning-text-emphasis:var(--palette-yellow-800);--bs-danger-text-emphasis:var(--palette-red-800);--bs-light-text-emphasis:var(--palette-neutral-700);--bs-dark-text-emphasis:var(--palette-neutral-700);--bs-primary-bg-subtle:var(--palette-blue-100-c);--bs-secondary-bg-subtle:var(--palette-neutral-100-d);--bs-success-bg-subtle:var(--palette-green-150);--bs-info-bg-subtle:var(--palette-teal-100-b);--bs-warning-bg-subtle:var(--palette-yellow-100);--bs-danger-bg-subtle:var(--palette-red-100);--bs-light-bg-subtle:var(--palette-neutral-0-b);--bs-dark-bg-subtle:var(--palette-sky-150);--bs-primary-border-subtle:var(--palette-blue-200);--bs-secondary-border-subtle:var(--palette-neutral-200-f);--bs-success-border-subtle:var(--palette-green-250-b);--bs-info-border-subtle:var(--palette-teal-200);--bs-warning-border-subtle:var(--palette-yellow-200);--bs-danger-border-subtle:var(--palette-red-200);--bs-light-border-subtle:var(--palette-sky-50-b);--bs-dark-border-subtle:var(--palette-neutral-300);--bs-white-rgb:255,255,255;--bs-black-rgb:0,0,0;--bs-font-sans-serif:var(--font-body);--bs-font-monospace:var(--font-mono);--bs-gradient:linear-gradient(180deg, var(--palette-neutral-0-a15), var(--palette-neutral-0-a0));--bs-body-font-family:var(--bs-font-sans-serif);--bs-body-font-size:var(--size-24);--bs-body-font-weight:400;--bs-body-line-height:1.5;--bs-body-color:var(--color-ink);--bs-body-color-rgb:33,37,41;--bs-body-bg:var(--color-surface);--bs-body-bg-rgb:255,255,255;--bs-emphasis-color:var(--color-black);--bs-emphasis-color-rgb:0,0,0;--bs-secondary-color:var(--palette-neutral-850-a75);--bs-secondary-color-rgb:33,37,41;--bs-secondary-bg:var(--palette-sky-50-b);--bs-secondary-bg-rgb:233,236,239;--bs-tertiary-color:var(--palette-neutral-850-a50);--bs-tertiary-color-rgb:33,37,41;--bs-tertiary-bg:var(--palette-sky-50);--bs-tertiary-bg-rgb:248,249,250;--bs-heading-color:inherit;--bs-link-color:var(--color-link);--bs-link-color-rgb:13,110,253;--bs-link-decoration:underline;--bs-link-hover-color:var(--palette-blue-600);--bs-link-hover-color-rgb:10,88,202;--bs-code-color:var(--palette-pink-500);--bs-highlight-color:var(--color-ink);--bs-highlight-bg:var(--palette-yellow-100);--bs-border-width:var(--size-1);--bs-border-style:solid;--bs-border-color:var(--palette-sky-100-b);--bs-border-color-translucent:var(--palette-neutral-1000-a18);--bs-border-radius:var(--radius-2xs);--bs-border-radius-sm:var(--radius-6xs);--bs-border-radius-lg:var(--radius-md);--bs-border-radius-xl:var(--radius-6xl);--bs-border-radius-xxl:var(--radius-12xl);--bs-border-radius-2xl:var(--bs-border-radius-xxl);--bs-border-radius-pill:var(--radius-20xl);--bs-box-shadow:var(--shadow-1);--bs-box-shadow-sm:var(--shadow-2);--bs-box-shadow-lg:var(--shadow-3);--bs-box-shadow-inset:var(--shadow-4);--bs-focus-ring-width:var(--size-6);--bs-focus-ring-opacity:0.25;--bs-focus-ring-color:var(--palette-blue-500-a25);--bs-form-valid-color:var(--color-success);--bs-form-valid-border-color:var(--color-success);--bs-form-invalid-color:var(--color-danger);--bs-form-invalid-border-color:var(--color-danger)}
 *,::after,::before{box-sizing:border-box}
 @media (prefers-reduced-motion:no-preference) {
@@ -280,77 +277,6 @@ svg[viewBox="0 0 256 256"]{fill:currentColor;stroke:none}
 }
 
 /* ==================== COMPONENTS ==================== */
-
-/* ---------- fullcalendar ---------- */
-.fc{display:flex;flex-direction:column;font-size:1em}
-.fc,.fc *,.fc ::after,.fc ::before{box-sizing:border-box}
-.fc table{border-collapse:collapse;border-spacing:0px;font-size:1em}
-.fc th{text-align:center}
-.fc td,.fc th{padding:0px;vertical-align:top}
-.fc-direction-ltr{direction:ltr;text-align:left}
-.fc-theme-standard td,.fc-theme-standard th{border:var(--border-width-1) solid var(--fc-border-color)}
-.fc .fc-scroller{position:relative}
-.fc .fc-scroller-harness{direction:ltr;overflow:hidden;position:relative}
-.fc-theme-standard .fc-scrollgrid{border:var(--border-width-1) solid var(--fc-border-color)}
-.fc .fc-scrollgrid,.fc .fc-scrollgrid table{table-layout:fixed;width:100%}
-.fc .fc-scrollgrid table{border-left-style:hidden;border-right-style:hidden;border-top-style:hidden}
-.fc .fc-scrollgrid{border-bottom-width:0px;border-collapse:separate;border-right-width:0px}
-.fc .fc-scrollgrid-section,.fc .fc-scrollgrid-section table,.fc .fc-scrollgrid-section > td{height:var(--size-1)}
-.fc .fc-scrollgrid-section > *{border-left-width:0px;border-top-width:0px}
-.fc .fc-scrollgrid-section-header > *{border-bottom-width:0px}
-.fc .fc-scrollgrid-section-body table{border-bottom-style:hidden}
-.fc .fc-view-harness{flex-grow:1;position:relative}
-.fc .fc-col-header-cell-cushion{display:inline-block;padding:var(--space-3) var(--space-6)}
-.fc-daygrid-day-events::after,.fc-daygrid-day-events::before,.fc-daygrid-day-frame::after,.fc-daygrid-day-frame::before{clear:both;content:"";display:table}
-.fc .fc-daygrid-body{position:relative;z-index:var(--layer-1)}
-.fc .fc-daygrid-day.fc-day-today{background-color:var(--fc-today-bg-color)}
-.fc .fc-daygrid-day-frame{min-height:100%;position:relative}
-.fc .fc-daygrid-day-top{display:flex;flex-direction:row-reverse}
-.fc .fc-day-other .fc-daygrid-day-top{opacity:0.3}
-.fc .fc-daygrid-day-number{padding:var(--space-6);position:relative;z-index:var(--layer-4)}
-.fc .fc-daygrid-day-events{margin-top:var(--space-1)}
-.fc .fc-daygrid-body-unbalanced .fc-daygrid-day-events{min-height:2em;position:relative}
-.fc .fc-daygrid-body-natural .fc-daygrid-day-events{margin-bottom:1em}
-.fc .fc-daygrid-day-bottom{font-size:0.85em;margin:0px var(--space-3)}
-.fc .fc-daygrid-day-bottom::after,.fc .fc-daygrid-day-bottom::before{clear:both;content:"";display:table}
-.fc .fc-scrollgrid{height:calc(100vh + -0px)!important;overflow-y:auto!important}
-.fc th,.fc td{border:none!important;font-size:var(--text-3xs);font-weight:var(--weight-medium);height:calc(100vh + -0px)!important;overflow-y:auto!important;vertical-align:middle}
-.fc-daygrid-day-frame.fc-scrollgrid-sync-inner{border-radius:var(--radius-9xl);border:var(--border-width-1) solid var(--Greyscale-300, var(--color-border-muted));background:var(--color-surface)}
-.fc table{border-collapse:inherit;border-spacing:var(--size-21)!important;background:var(--Greyscale-50, var(--color-surface-muted))!important;border-radius:var(--radius-7xl)}
-.fc-theme-standard td{height:var(--size-1)!important}
-.fc .fc-daygrid-body-unbalanced .fc-daygrid-day-events{height:var(--size-61)!important;width:100%!important;overflow:hidden!important;min-height:auto;position:relative}
-.fc-daygrid-day-events{display:flex;flex-wrap:wrap;justify-content:center}
-.fc .fc-daygrid-day-top{margin:0;padding:var(--space-14);justify-content:center}
-.fc .fc-daygrid-day.fc-day-today{background-color:var(--color-surface);border-radius:var(--radius-5xl)}
-.fc-col-header-cell .fc-scrollgrid-sync-inner{text-transform:uppercase;color:var(--palette-neutral-250-c)}
-.fc-theme-standard .fc-scrollgrid{border:none!important}
-.fc table{border-collapse:inherit;border-spacing:var(--size-14)}
-.fc .fc-scroller{overflow:hidden!important}
-.fc-daygrid-day-events:after,.fc-daygrid-day-events:before,.fc-daygrid-day-frame:after,.fc-daygrid-day-frame:before{clear:both;content:"";display:none}
-.fc .fc-daygrid-day-bottom{display:none}
-.fc td{height:var(--size-69)!important;overflow:hidden!important;border-radius:var(--radius-5xl)}
-.fc .fc-daygrid-body-unbalanced .fc-daygrid-day-events{height:var(--size-59)!important;overflow-y:auto!important}
-.fc-daygrid-day-number{font-size:var(--text-6xl)!important;font-weight:var(--weight-bold)!important}
-.fc .fc-daygrid-body-unbalanced .fc-daygrid-day-events::-webkit-scrollbar{width:var(--size-12)}
-.fc .fc-daygrid-body-unbalanced .fc-daygrid-day-events::-webkit-scrollbar-thumb{background:var(--palette-neutral-200);border-radius:var(--radius-3xs)}
-.fc .fc-daygrid-body-unbalanced .fc-daygrid-day-events::-webkit-scrollbar-track{background:transparent}
-.fc .fc-daygrid-body-unbalanced .fc-daygrid-day-events::-webkit-scrollbar-corner{background:transparent}
-@media (max-width: 768px) {
-  .fc-view-harness{width:100%!important;overflow:auto!important;border-radius:var(--radius-7xl)!important}
-  .fc .fc-scrollgrid{overflow:auto!important;width:var(--size-120)!important}
-  .fc-col-header{width:var(--size-119)!important}
-  .fc .fc-daygrid-day-top{padding:var(--space-9)!important}
-  .fc .fc-daygrid-body-unbalanced .fc-daygrid-day-events{height:var(--size-34)!important;overflow-y:auto!important}
-}
-@media (max-width: 991px) {
-  .fc .fc-scroller{overflow:hidden!important}
-  .fc-daygrid-body.fc-daygrid-body-unbalanced.fc-daygrid-body-natural{width:var(--size-119)!important}
-  .fc-scrollgrid-sync-table{width:100%!important}
-}
-.fc-day-today{background:var(--color-brand-wash)!important}
-.fc-day-today .fc-daygrid-day-number{background:var(--color-brand);color:var(--color-surface)!important;border-radius:50%;width:var(--size-33);height:var(--size-33);display:flex;align-items:center;justify-content:center;font-weight:var(--weight-bold);margin:var(--space-6) auto 0}
-.fc table,.fc th,.fc td{height:var(--size-15)!important;color:var(--Others-Black, var(--color-black))!important}
-.fc-col-header-cell .fc-scrollgrid-sync-inner{color:var(--Others-Black, var(--color-black))!important;font-weight:var(--weight-bold)}
 
 /* ---------- type ---------- */
 .title-2xl,.title-xl,.title-lg,.title-md,.title-sm,.title-xs{margin-top:0;margin-bottom:var(--space-11);font-weight:var(--weight-medium);line-height:1.2;color:var(--bs-heading-color)}
@@ -594,12 +520,6 @@ svg[viewBox="0 0 256 256"]{fill:currentColor;stroke:none}
 /* ---------- calendar ---------- */
 .calendar-nav-btn{display:flex;align-items:center;justify-content:center;width:var(--size-38);height:var(--size-38);border:var(--border-width-1) solid var(--palette-sky-100);border-radius:var(--radius-lg);background:var(--color-surface);color:var(--palette-blue-550);cursor:pointer;transition:all var(--duration-4) ease}
 .calendar-nav-btn:hover{border-color:var(--color-brand);color:var(--color-brand);background:var(--color-brand-wash)}
-.calendar-section{height:calc(100vh - var(--size-80))!important;overflow-y:auto!important;border-radius:var(--radius-7xl);background-color:var(--color-surface)!important}
-.calendar-section::-webkit-scrollbar{width:0px}
-.calendar-wraper{background:var(--Greyscale-50, var(--color-surface-muted))}
-@media (max-width: 768px) {
-  .calendar-section.calendar-section{margin-bottom:var(--space-49)!important}
-}
 .calendar-nav-wrapper{display:flex;align-items:center;justify-content:center}
 .calendar-nav-btn{background:var(--color-surface);border:var(--border-width-1) solid var(--palette-neutral-200-b);color:var(--color-text-body);cursor:pointer;width:var(--size-38);height:var(--size-38);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;transition:all var(--duration-4) ease;padding:0;flex-shrink:0}
 .calendar-nav-btn:hover{background:var(--color-brand-soft);border-color:var(--color-brand);color:var(--color-brand);box-shadow:var(--shadow-18)}
@@ -647,35 +567,10 @@ svg[viewBox="0 0 256 256"]{fill:currentColor;stroke:none}
   .pricing-feature-description{font-size:var(--text-2xs)!important;text-align:center}
 }
 
-/* ---------- cal ---------- */
-.cal-custom-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-21);position:relative;font-family:var(--font-body)}
-.cal-toolbar-left,.cal-toolbar-right{flex:1}
-.cal-toolbar-right{display:flex;justify-content:flex-end}
-.cal-toolbar-center{display:flex;align-items:center;gap:var(--space-9)}
-.cal-nav-btn{background:none;border:var(--border-width-1) solid var(--palette-sky-100);border-radius:var(--radius-16xl);padding:var(--space-9) var(--space-21);font-size:var(--text-4xs);font-weight:var(--weight-medium);font-family:var(--font-body);color:var(--palette-blue-850);cursor:pointer;transition:background var(--duration-3),border-color var(--duration-3)}
-.cal-nav-btn:hover{background:var(--color-brand-wash);border-color:var(--color-brand);color:var(--color-brand)}
-.cal-nav-arrow{background:none;border:var(--border-width-1) solid var(--palette-sky-100);border-radius:50%;width:var(--size-36);height:var(--size-36);display:flex;align-items:center;justify-content:center;font-size:var(--text-2xl);color:var(--palette-blue-650);cursor:pointer;transition:background var(--duration-3),border-color var(--duration-3),color var(--duration-3)}
-.cal-nav-arrow:hover{background:var(--color-brand-wash);border-color:var(--color-brand);color:var(--color-brand)}
-.cal-title-btn{background:none;border:none;display:flex;align-items:center;font-size:var(--text-xl);font-weight:var(--weight-bold);font-family:var(--font-body);color:var(--palette-blue-850);cursor:pointer;padding:var(--space-9) var(--space-14);border-radius:var(--radius-lg);transition:background var(--duration-3);white-space:nowrap}
-.cal-title-btn:hover{background:var(--color-brand-wash);color:var(--color-brand)}
+/* ---------- cal (booking month picker arrows) ---------- */
 .cal-nav-btn{background:none;border:var(--border-width-1) solid var(--color-border);border-radius:var(--radius-lg);width:var(--size-36);height:var(--size-36);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--palette-blue-750);font-size:var(--text-2xl);transition:background var(--duration-3)}
 .cal-nav-btn:hover:not(:disabled){background:var(--color-surface-sunken)}
 .cal-nav-btn:disabled.cal-nav-btn{opacity:.35;cursor:not-allowed}
-.cal-title-btn__caret{font-size:var(--text-3xs);margin-left:var(--space-6)}
-.cal-grid.cal-grid.cal-grid{width:var(--size-121)}
-@media (max-width:639.98px) {
-  .cal-grid{width:var(--size-118)}
-}
-
-/* ---------- gcal ---------- */
-.gcal-connect-banner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-21);background:var(--color-brand-wash);border:var(--border-width-1) solid var(--palette-teal-200-b);border-radius:var(--radius-3xl);padding:var(--space-19) var(--space-25);margin-bottom:var(--space-25);font-family:var(--font-body)}
-.gcal-banner-left{display:flex;align-items:center;gap:var(--space-17);flex:1;min-width:0}
-.gcal-banner-title{font-size:var(--text-3xs);font-weight:var(--weight-bold);color:var(--palette-blue-850)}
-.gcal-banner-sub{font-size:var(--text-4xs);color:var(--palette-blue-550);margin-top:var(--space-3)}
-@media (max-width: 600px) {
-  .gcal-connect-banner{flex-direction:column;align-items:flex-start}
-  .gcal-banner-btn{width:100%}
-}
 
 /* ---------- error ---------- */
 div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:var(--space-7)}
@@ -2878,7 +2773,6 @@ html.has-page-modal{overflow:hidden}
 /* Columns may shrink below their content (the chart no longer pushes the appointments panel off screen) */
 .dashboard-main{min-width:0}
 /* Month grid fills its card on desktop instead of a fixed 1064px table */
-@media (min-width:769px){.cal-grid.cal-grid.cal-grid{width:100%}}
 
 /* Tablet: two-column views share the width (the sidebar keeps full labels, see "App shell sidebar") */
 @media (min-width:768px) and (max-width:1023.98px){
@@ -3095,7 +2989,6 @@ a.link-legal.link-legal,.consent-label a,a.register-text-color,a.resend-text-col
 /* segmented control fits the compact height: 40px track */
 div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .auth-tab.auth-tab.auth-tab{height:100%;padding-block:0}
-.cal-nav-arrow.cal-nav-arrow{width:var(--control-h-sm);height:var(--control-h-sm)}
 
 /* ==== Dashboard (learner/parent): one card rhythm, compact controls, adaptive header ==== */
 .dashboard-main :is(.table-section,.scholar-rewards-panel):is(*){margin-top:var(--space-29)!important}
@@ -3412,25 +3305,25 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 }
 
 /* App shell, flat blocks: no borders on dashboard blocks (shadows are already off); controls, form fields, calendar grid lines and overlays keep theirs */
-.scholar-rewards-stat.scholar-rewards-stat,.gcal-connect-banner.gcal-connect-banner,.chat-history.chat-history,.header-container.header-container.header-container{border:0!important}
+.scholar-rewards-stat.scholar-rewards-stat,.chat-history.chat-history,.header-container.header-container.header-container{border:0!important}
 .card-box-small,.ss-left,.ss-right{border-radius:var(--radius-9xl)!important}
 
 /* ===== Block: the one dashboard card component =====
    .block > .block__header (.block__title, .block__subtitle, actions) + .block__body
    Modifiers: --plain (no header divider), --empty (centred empty state), --stat (small stat tile), --flush (body edge to edge).
    Legacy dashboard cards are mapped onto it here, so surface, radius, padding, header and divider live in one place:
-   blocks  .activity-section .table-section .scholar-rewards-panel .appointment-bar .calendar-section .chat-messages
+   blocks  .activity-section .table-section .scholar-rewards-panel .appointment-bar .chat-messages
            .chat-history .details-content .transaction-content .create-session
    headers .activity-section>.row:first-child  .table-section>.container>.acivity-text  .scholar-rewards-header
-           .appointment-bar>.d-flex:first-child  .calendar-section>.d-md-flex.mb-4  .history-heading
+           .appointment-bar>.d-flex:first-child  .history-heading
            .transaction-content>h1.r-h  .create-session>.container>.fs-md-24
    stat    .scholar-rewards-stat */
-:is(.block,.activity-section,.table-section,.scholar-rewards-panel,.appointment-bar,.calendar-section,.chat-messages,.chat-history,.details-content,.transaction-content,.create-session):is(*){padding:var(--block-pad-y) var(--block-pad-x)!important;border:0!important;border-radius:var(--block-radius)!important;background:var(--block-surface)!important;box-shadow:none!important}
+:is(.block,.activity-section,.table-section,.scholar-rewards-panel,.appointment-bar,.chat-messages,.chat-history,.details-content,.transaction-content,.create-session):is(*){padding:var(--block-pad-y) var(--block-pad-x)!important;border:0!important;border-radius:var(--block-radius)!important;background:var(--block-surface)!important;box-shadow:none!important}
 :is(.table-section,.create-session)>.container{padding:0!important;max-width:none}
-:is(.block,.activity-section,.table-section,.scholar-rewards-panel,.appointment-bar,.calendar-section,.chat-messages,.chat-history,.details-content,.transaction-content,.create-session):has(:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.calendar-section>.d-md-flex.mb-4,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)):is(*){padding-top:0!important}
-:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.calendar-section>.d-md-flex.mb-4,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):not(#block-header-wins){position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--space-17);box-sizing:border-box;height:var(--block-header-h)!important;min-height:var(--block-header-h);margin:0 calc(var(--block-pad-x) * -1) var(--block-pad-y)!important;padding:0 var(--block-header-pad-x)!important}
-:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.calendar-section>.d-md-flex.mb-4,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)>*{margin-top:0!important;margin-bottom:0!important}
-:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.calendar-section>.d-md-flex.mb-4,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)::after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:var(--border-width-1) solid var(--block-divider);pointer-events:none}
+:is(.block,.activity-section,.table-section,.scholar-rewards-panel,.appointment-bar,.chat-messages,.chat-history,.details-content,.transaction-content,.create-session):has(:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)):is(*){padding-top:0!important}
+:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):not(#block-header-wins){position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--space-17);box-sizing:border-box;height:var(--block-header-h)!important;min-height:var(--block-header-h);margin:0 calc(var(--block-pad-x) * -1) var(--block-pad-y)!important;padding:0 var(--block-header-pad-x)!important}
+:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)>*{margin-top:0!important;margin-bottom:0!important}
+:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)::after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:var(--border-width-1) solid var(--block-divider);pointer-events:none}
 /* one-row header: title left, secondary text or actions right */
 .scholar-rewards-header>div:first-child{display:contents}
 :is(.block__subtitle,.scholar-rewards-subtitle):is(*){order:2;margin:0 0 0 auto!important;color:var(--color-text-secondary)!important;font-size:var(--text-3xs)!important;line-height:1.3;text-align:right;min-width:0;white-space:normal}
@@ -3448,7 +3341,7 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .block--plain:has(>.block__header){padding-top:var(--block-pad-y)!important}
 .block--plain>.block__header::after{content:none}
 .block__body{min-width:0}
-:is(.block__title,.acivity-text,.scholar-rewards-title,.appointment-bar>.d-flex:first-child .appoint-text,.calendar-section .appoint-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):is(*){margin:0!important;color:var(--color-text-heading)!important;font-size:var(--text-2xl)!important;font-weight:var(--block-title-weight)!important;letter-spacing:normal!important;line-height:1.3!important}
+:is(.block__title,.acivity-text,.scholar-rewards-title,.appointment-bar>.d-flex:first-child .appoint-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):is(*){margin:0!important;color:var(--color-text-heading)!important;font-size:var(--text-2xl)!important;font-weight:var(--block-title-weight)!important;letter-spacing:normal!important;line-height:1.3!important}
 .block--empty>.block__body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-12);min-height:var(--size-80);text-align:center;color:var(--color-text-secondary)}
 .block--flush{padding-left:0!important;padding-right:0!important}
 .block--flush>.block__header{margin-left:0!important;margin-right:0!important}
@@ -3468,7 +3361,7 @@ div:has(>.auth-tab){height:var(--control-h-sm);box-sizing:border-box}
 .select-inline.select-inline.select-inline:focus-visible{outline:none;box-shadow:var(--control-focus)!important}
 
 /* Block icon: one slot left of every block title (icons come from the BLOCK_ICONS map in components.js) */
-:is(.block__title,.acivity-text,.scholar-rewards-title,.appointment-bar>.d-flex:first-child .appoint-text,.calendar-section .appoint-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):has(>.block__icon){display:flex!important;align-items:center;gap:var(--block-icon-gap)!important}
+:is(.block__title,.acivity-text,.scholar-rewards-title,.appointment-bar>.d-flex:first-child .appoint-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):has(>.block__icon){display:flex!important;align-items:center;gap:var(--block-icon-gap)!important}
 .block__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--block-icon-size);height:var(--block-icon-size);border-radius:var(--radius-xl);background:var(--block-icon-bg);color:var(--block-icon-fg)}
 .block__icon svg{display:block;width:var(--size-27);height:var(--size-27)}
 
@@ -3667,15 +3560,15 @@ img.avatar{display:block}
 .d-md-flex.d-md-flex:has(>.dashboard-sidebar) *{font-weight:var(--dash-weight-text)!important}
 .d-md-flex.d-md-flex:has(>.dashboard-sidebar) :where(
   .block__title,.acivity-text,.scholar-rewards-title,
-  .appointment-bar>.d-flex:first-child .appoint-text,.calendar-section .appoint-text,
+  .appointment-bar>.d-flex:first-child .appoint-text,
   .history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24,
   .side-link.active-link .link-text,
   .scholar-rewards-stat strong,.card-box.fs-30,
-  .calendar-text,.cal-title-btn,
+  .calendar-text,.cal-event__time,.mcal__agenda-num,.cal-notice__title,.mcal__empty-title,.mcal__agenda-title,
   button,.btn,[role=button],[class*="btn-"],
   button *,.btn *,[role=button] *,[class*="btn-"] *
 ){font-weight:var(--dash-weight-strong)!important}
-.d-md-flex.d-md-flex:has(>.dashboard-sidebar) :where(.deatals-text,.deatals-text *){font-weight:var(--dash-weight-text)!important}
+.d-md-flex.d-md-flex:has(>.dashboard-sidebar) :where(.deatals-text,.deatals-text *,.cal-event,.mcal__date){font-weight:var(--dash-weight-text)!important}
 /* headers that are the title themselves (no right slot): icon and text start together */
 :is(.table-section>.container>.acivity-text,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24):is(*){justify-content:flex-start!important}
 /* block title never wraps; a long subtitle wraps on the right instead */
@@ -3728,7 +3621,7 @@ img.avatar{display:block}
    - the appointments rail matches the left column on desktop; the Help button never covers the last block */
 
 /* divider → first content */
-:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.calendar-section>.d-md-flex.mb-4,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)+*,
+:is(.block__header,.activity-section>.row:first-child,.table-section>.container>.acivity-text,.scholar-rewards-header,.appointment-bar>.d-flex:first-child,.history-heading,.transaction-content>h1.r-h,.create-session>.container>.fs-md-24)+*,
 .block__body>:first-child{margin-top:0!important}
 .activity-section .chart-container.chart-container{margin-top:0!important;margin-bottom:0!important}
 
@@ -4585,8 +4478,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    .state-error           "Couldn't load …" card with a Retry button (role=alert).
    .vbtn.is-busy          submitting: inline spinner, label stays, no pointer.
    .bx-field__req         required-field mark after a .bx-field__label.
-   .cal-event             calendar session chip inside .fc-daygrid-day-events (opens the shared .bx-modal).
-   .cal-empty             "No Sessions in {Month}" line over an empty calendar month. */
+   (the calendar session chip .cal-event lives in "Month calendar") */
 .state-skel{display:flex;flex-direction:column;gap:var(--rhythm-group);padding:var(--rhythm-group) 0}
 .state-skel__row{display:flex;align-items:center;gap:var(--rhythm-row)}
 .state-skel__dot{flex:none;width:var(--state-skel-dot);height:var(--state-skel-dot);border-radius:50%}
@@ -4603,11 +4495,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .vbtn.is-busy::before{content:"";flex:none;width:var(--state-busy-spin);height:var(--state-busy-spin);border:var(--border-width-2) solid currentColor;border-right-color:transparent;border-radius:50%;animation:spinner-border .8s linear infinite}
 @media (prefers-reduced-motion:reduce){.vbtn.is-busy::before{animation-duration:2.4s}}
 .bx-field__req{margin-left:var(--space-3);color:var(--color-danger)}
-.cal-event{display:block;width:100%;margin:0 0 var(--space-3);padding:var(--space-3) var(--rhythm-tight);overflow:hidden;border:0;border-left:var(--border-width-2) solid var(--cal-event-line);border-radius:var(--rhythm-tight);background:var(--cal-event-bg);color:var(--cal-event-fg);font-size:var(--text-5xs);font-weight:var(--weight-medium);line-height:1.3;text-align:left;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
-.cal-event:hover{background:var(--color-surface-muted)}
-.cal-event:focus-visible{outline:0;box-shadow:var(--control-focus)}
-.cal-event__time{color:var(--color-text-secondary);margin-right:var(--space-3)}
-.cal-empty{margin:0 0 var(--rhythm-group);color:var(--color-text-secondary);font-size:var(--text-3xs)}
 /* interactive states the tutor lists were missing: hover, focus-visible, long names */
 .notif-item:hover{background:var(--color-surface-subtle)}
 .data-table__body .data-table__row:hover{background:var(--color-surface-subtle)}
@@ -4686,7 +4573,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    .notif-pop        bell dropdown: __head (title + Read All), .notif-list, __foot (View all).
    .skel--bar        chart column placeholder on the shared .skel (States: settings); table/list loading uses [data-state-region] (States: tutor).
    .bar-chart--month 5 week columns (This Month).  .data-table__title--clip  one-line ellipsis for long names.
-   .cal-event--live/--done  tones for the shared .cal-event chip (States: tutor); .cal-more "+N more" line.
    .chat-list/.chat-item(--unread, .is-active, __badge)  conversation list;  .chat-thread(__head, __body, __empty) + .chat-bubble(--in/--out,
                      --sending, --failed, __meta, __retry) + .chat-composer  open conversation.
    .rec-player       16:9 recording video inside a .bx-modal.
@@ -4714,11 +4600,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .data-table__name{min-width:0}
 .data-table__title--clip{display:block;max-width:var(--size-87);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.cal-event--live{background:var(--pill-success-bg);border-left-color:var(--color-success)}
-.cal-event--done{background:var(--color-surface-muted);border-left-color:var(--color-border-strong);color:var(--color-text-secondary)}
-.cal-more{display:block;margin:var(--size-4) var(--size-7) 0;color:var(--color-text-secondary);font-size:var(--text-7xs)}
-.gcal-connect-banner--connected{background:var(--color-surface);border-color:var(--block-divider)}
-.gcal-banner-actions{display:flex;align-items:center;gap:var(--rhythm-row)}
 
 .chat-list{margin:0;padding:0;list-style:none}
 .chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--rhythm-row);padding:var(--rhythm-row);border-radius:var(--radius-3xl);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
@@ -4772,10 +4653,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .deatals-text:focus{outline:none}
 .deatals-text:active{background:var(--color-brand-wash)}
 .deatals-text:disabled,.deatals-text[aria-disabled="true"]{background:none;color:var(--color-text-muted)!important;opacity:.5;cursor:not-allowed}
-.cal-nav-arrow:focus{outline:none}
-.cal-nav-arrow:focus-visible,.cal-title-btn:focus-visible{outline:none;box-shadow:var(--control-focus)}
-.cal-nav-arrow:active,.cal-title-btn:active{background:var(--color-brand-soft)}
-.cal-nav-arrow:disabled,.cal-title-btn:disabled{background:none;border-color:var(--color-border-muted);color:var(--color-text-muted);opacity:.5;cursor:not-allowed}
 .select-inline.select-inline.select-inline:active,.select-inline.select-inline.select-inline:active .select-inline__icon{color:var(--color-brand-strong)!important}
 .select-inline.select-inline.select-inline[aria-disabled="true"]{color:var(--color-text-muted)!important;pointer-events:none;opacity:.5}
 .noti.noti:focus{outline:none}
@@ -4849,7 +4726,7 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
    columns = --block-gap, --fab-clear under the last block, sticky side columns at
    --block-sticky-top. Legacy per-child margins (10/16/20/70/80/100) are zeroed here. */
 [hidden]{display:none!important}
-.has-sb-profile+.main-all-wraper.main-all-wraper :is(.calendar-section,.transaction-content,.create-session,.details-content,.bars-visible,.consid-margin,.card-box-small):is(*){margin-top:0!important;margin-bottom:0!important}
+.has-sb-profile+.main-all-wraper.main-all-wraper :is(.mcal,.transaction-content,.create-session,.details-content,.bars-visible,.consid-margin,.card-box-small):is(*){margin-top:0!important;margin-bottom:0!important}
 .has-sb-profile+.main-all-wraper.main-all-wraper .details-page.gap-4{gap:var(--block-gap)!important}
 .has-sb-profile+.main-all-wraper.main-all-wraper section.d-md-flex:has(>.bars-visible){gap:var(--block-gap)!important}
 .has-sb-profile+.main-all-wraper.main-all-wraper .ss-layout{gap:var(--block-gap)}
@@ -4921,3 +4798,110 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
    phone only (an open thread replaces the list there), 8px to the avatar; display:none at ≥768 so the head does not shift. */
 .vbtn.chat-thread__back{margin-right:calc(var(--rhythm-related) - var(--rhythm-row))}
 @media (min-width:768px){.vbtn.chat-thread__back{display:none!important}}
+
+/* ===== Month calendar (.mcal) =====
+   The Calendar page of every role (parent, learner, tutor): one .block card in the dashboard rhythm.
+   .block.mcal > .block__header      month title (block icon "calendar") + .mcal__nav: Today, prev/next (ghost icons), role CTA .mcal__cta--head
+               > .block__body.mcal__body   column, --rhythm-group between the parts:
+                   .cal-notice[--connected]  slim Google Calendar sync row: mark, title + one-line sub, one small action
+                   .mcal__month > .mcal__grid[role=grid] > .mcal__dow (weekday row) + .mcal__weeks[role=rowgroup] (1px hairline grid,
+                                  12px frame) > .mcal__week[role=row] (subgrid) > .mcal__day[role=gridcell]
+                                + .mcal__empty   "No sessions" card centred over the weeks (static under the grid on phones)
+                   .mcal__agenda      sessions grouped by day, built by components.js ("Calendar: month view"); phones only
+                   .mcal__cta--body   full-width role CTA; phones only
+   Day cell: .mcal__date (24px circle top-left; the button that selects the day, its ::before covers the whole cell) + .mcal__events.
+             .mcal__day--out  other month, muted date.  .is-today  filled teal date.  .is-selected  1px teal inset frame + tinted date.
+             Sun and Sat columns carry --mcal-weekend-bg; hover = --mcal-hover-bg; focus-visible ring on the date.
+   Chip .cal-event: dot + time (500) + who/what (400) on one line, ellipsis; default = upcoming (teal), --live (green), --done (quiet grey);
+             .cal-more "+N more" line; .cal-event--row = agenda row (40px, 14px).
+   Full width: the grid always spans the whole card content box (width:100%, repeat(7,minmax(0,1fr))).
+   Widths: ≥1024 cells --mcal-cell-min; 768-1023 --mcal-cell-min-tablet; ≤767 compact: 48px cells, centred 32px dates, chips become
+             6px dots (a tap selects the day), "+N more" hidden, agenda + full-width CTA under the grid. Columns are minmax(0,1fr): no
+             horizontal scroll at any width. */
+.mcal{--mcal-cell-h:var(--mcal-cell-min)}
+.mcal__body{display:flex;flex-direction:column;gap:var(--rhythm-group)}
+.mcal__nav.mcal__nav{gap:var(--rhythm-tight)}
+.mcal .mcal__cta--head.vbtn{margin-left:var(--rhythm-related)}
+.mcal .mcal__cta--body.vbtn{display:none}
+/* slim sync notice */
+.cal-notice{display:flex;align-items:center;gap:var(--rhythm-row);padding:var(--rhythm-related) var(--rhythm-related) var(--rhythm-related) var(--rhythm-row);border:var(--line-width) solid var(--mcal-line);border-radius:var(--mcal-radius);background:var(--color-surface)}
+.cal-notice__icon{flex:none;width:var(--cal-notice-icon);height:var(--cal-notice-icon)}
+.cal-notice__text{flex:1 1 auto;min-width:0;margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:1.4}
+.cal-notice__title{display:inline-flex;align-items:center;gap:var(--space-9);margin-right:var(--rhythm-tight);color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium)}
+.cal-notice__action.cal-notice__action{flex:none}
+/* grid */
+/* full block width at every breakpoint: no max-width, no fixed cells, 7 equal fluid columns edge to edge of the card content */
+.mcal{width:100%}
+.mcal__month,.mcal__grid,.mcal__dow,.mcal__weeks{box-sizing:border-box;width:100%;max-width:none;min-width:0;margin-left:0;margin-right:0}
+.mcal__month{position:relative}
+.mcal__dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:var(--mcal-dow-h);padding:0 var(--line-width)}
+.mcal__dow-cell{display:flex;align-items:center;min-width:0;padding:0 var(--mcal-cell-pad);color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:1}
+.mcal__dow-cell abbr{text-decoration:none;cursor:default}
+.mcal__weeks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--line-width);overflow:hidden;border:var(--line-width) solid var(--mcal-line);border-radius:var(--mcal-radius);background:var(--mcal-line)}
+.mcal__week{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
+.mcal__day{position:relative;display:flex;flex-direction:column;gap:var(--space-3);min-width:0;min-height:var(--mcal-cell-h);padding:var(--mcal-cell-pad);background:var(--mcal-cell-bg);transition:background-color var(--duration-3)}
+.mcal__day:is(:first-child,:last-child){background:var(--mcal-weekend-bg)}
+.mcal__day:hover{background:var(--mcal-hover-bg)}
+.mcal__day.is-selected{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-selected-line)}
+.mcal__date{display:inline-flex;flex:none;align-self:flex-start;align-items:center;justify-content:center;width:var(--mcal-date-size);height:var(--mcal-date-size);margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--color-text-heading);font:inherit;font-size:var(--text-4xs);font-variant-numeric:tabular-nums;line-height:1;cursor:pointer;transition:background-color var(--duration-3),color var(--duration-3)}
+.mcal__date::before{content:"";position:absolute;inset:0}
+.mcal__date:focus{outline:none}
+.mcal__date:focus-visible{box-shadow:var(--control-focus)}
+.mcal__day--out .mcal__date{color:var(--mcal-out-fg)}
+.mcal__day.is-selected .mcal__date{background:var(--mcal-selected-date-bg);color:var(--color-brand-strong)}
+.mcal__day.is-today .mcal__date{background:var(--mcal-today-bg);color:var(--mcal-today-fg)}
+.mcal__events{position:relative;z-index:var(--layer-1);display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+/* session chip */
+.mcal .cal-event{display:block;box-sizing:border-box;width:100%;height:var(--cal-event-h);margin:0;padding:0 var(--space-9);overflow:hidden;border:0;border-radius:var(--cal-event-radius);background:var(--cal-event-bg);color:var(--cal-event-fg);font:inherit;font-size:var(--text-5xs);line-height:var(--cal-event-h);text-align:left;text-decoration:none;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;transition:background-color var(--duration-3)}
+.mcal .cal-event::before{content:"";display:inline-block;width:var(--mcal-dot);height:var(--mcal-dot);margin-right:var(--space-9);border-radius:50%;background:var(--cal-event-line);vertical-align:middle}
+.mcal .cal-event__time{margin-right:var(--rhythm-tight);color:inherit}
+.mcal .cal-event:hover{background:var(--cal-event-bg-hover);color:var(--cal-event-fg)}
+.mcal .cal-event:focus{outline:none}
+.mcal .cal-event:focus-visible{box-shadow:var(--control-focus)}
+.mcal .cal-event--live{--cal-event-bg:var(--cal-event-live-bg);--cal-event-bg-hover:var(--cal-event-live-bg);--cal-event-line:var(--cal-event-live-line)}
+.mcal .cal-event--done{--cal-event-bg:var(--cal-event-done-bg);--cal-event-bg-hover:var(--cal-event-done-bg-hover);--cal-event-fg:var(--cal-event-done-fg);--cal-event-line:var(--cal-event-done-line)}
+.mcal .cal-more{display:block;padding:0 var(--space-9);color:var(--color-text-secondary);font-size:var(--text-6xs);line-height:var(--cal-event-h);white-space:nowrap}
+/* empty month */
+.mcal__empty{position:absolute;inset:var(--mcal-dow-h) 0 0;z-index:var(--layer-2);display:flex;align-items:center;justify-content:center;padding:var(--rhythm-group);pointer-events:none}
+.mcal__empty-card{display:flex;flex-direction:column;align-items:center;gap:var(--rhythm-related);max-width:var(--mcal-empty-max);padding:var(--rhythm-section);border:var(--line-width) solid var(--mcal-line);border-radius:var(--mcal-radius);background:var(--color-surface);text-align:center;pointer-events:auto}
+.mcal__empty-title{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium);line-height:1.3}
+.mcal__empty-text{margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:1.4}
+.mcal__empty-card>.vbtn{margin-top:var(--rhythm-tight)}
+/* agenda (phones) */
+.mcal__agenda.mcal__agenda{display:none}
+.mcal__agenda-head{display:flex;align-items:center;justify-content:space-between;gap:var(--rhythm-row);min-height:var(--size-35);margin-bottom:var(--rhythm-related)}
+.mcal__agenda-title{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium);line-height:1.3}
+.mcal__agenda-list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.mcal__agenda-day{display:flex;align-items:flex-start;gap:var(--rhythm-row);padding:var(--rhythm-row) 0;border-top:var(--line-width) solid var(--mcal-line)}
+.mcal__agenda-day:first-child{padding-top:0;border-top:0}
+.mcal__agenda-date{display:flex;flex:none;flex-direction:column;align-items:center;gap:var(--space-3);width:var(--mcal-date-size-compact);color:var(--color-text-secondary);font-size:var(--text-6xs);line-height:1.2}
+.mcal__agenda-num{display:inline-flex;align-items:center;justify-content:center;width:var(--mcal-date-size-compact);height:var(--mcal-date-size-compact);border-radius:50%;color:var(--color-text-heading);font-size:var(--text-base);font-variant-numeric:tabular-nums}
+.mcal__agenda-day.is-today .mcal__agenda-num{background:var(--mcal-today-bg);color:var(--mcal-today-fg)}
+.mcal__agenda-events{display:flex;flex:1 1 auto;flex-direction:column;gap:var(--rhythm-tight);min-width:0;padding-top:var(--space-9)}
+.mcal__agenda-none{margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--mcal-date-size-compact)}
+.mcal .cal-event--row{height:auto;padding:var(--rhythm-related) var(--rhythm-row);border-radius:var(--radius-xs);font-size:var(--text-3xs);line-height:var(--rhythm-section)}
+/* desktop: the page scrolls past the fixed Help button */
+.header-container+.main-all-wraper:has(>.mcal).main-all-wraper{padding-bottom:var(--fab-clear)!important}
+@media (max-width:1023.98px){
+  .mcal{--mcal-cell-h:var(--mcal-cell-min-tablet)}
+}
+@media (max-width:767px){
+  .mcal{--mcal-cell-h:var(--mcal-cell-min-compact)}
+  .mcal .mcal__cta--head.vbtn{display:none}
+  .mcal .mcal__cta--body.vbtn{display:flex}
+  .mcal__dow-cell{justify-content:center;padding:0;font-size:var(--text-6xs)}
+  .mcal__day{align-items:center;padding:var(--rhythm-tight) 0}
+  .mcal__date{align-self:center;width:var(--mcal-date-size-compact);height:var(--mcal-date-size-compact);font-size:var(--text-3xs)}
+  .mcal__events{flex-direction:row;flex-wrap:wrap;justify-content:center;pointer-events:none}
+  .mcal .mcal__events .cal-event{width:var(--mcal-dot);height:var(--mcal-dot);padding:0;border-radius:50%;background:var(--cal-event-line);font-size:0;line-height:0}
+  .mcal .mcal__events .cal-event::before,.mcal .mcal__events .cal-event__time,.mcal .mcal__events .cal-more{display:none}
+  .mcal__empty{position:static;padding:0;pointer-events:auto}
+  .mcal__empty-card{max-width:none}
+  .mcal__agenda.mcal__agenda{display:block}
+  .mcal__agenda.mcal__agenda[hidden]{display:none}
+  .cal-notice{flex-wrap:wrap;row-gap:var(--rhythm-related)}
+  .cal-notice__text{flex-basis:calc(100% - var(--cal-notice-icon) - var(--rhythm-row))}
+  .cal-notice__sub{display:block;margin-top:var(--space-3)}
+  .cal-notice__action.cal-notice__action{margin-left:calc(var(--cal-notice-icon) + var(--rhythm-row))}
+}
+

@@ -265,7 +265,7 @@ var BLOCK_ICONS={   /* Phosphor Duotone, viewBox 0 0 256 256 */
 var BLOCK_TITLES=[
   ['.activity-section .acivity-text','activity'],['.table-section .acivity-text','tutors'],['.scholar-rewards-title','rewards'],
   ['.appointment-bar.bars-visible>.d-flex:first-child .appoint-text','bookings'],['.appointment-bar>.d-flex:first-child .appoint-text','appointments'],
-  ['.calendar-section>.d-md-flex .appoint-text','calendar'],['.history-heading','messages'],['.transaction-content>h1.r-h','transactions'],
+  ['.history-heading','messages'],['.transaction-content>h1.r-h','transactions'],
   ['.create-session>.container>.fs-md-24','classroom'],['.block__title[data-block-icon]','']
 ];
 function blockIcons(){BLOCK_TITLES.forEach(function(r){document.querySelectorAll(r[0]).forEach(function(t){
@@ -1987,3 +1987,54 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
     var f=row||(list&&list.querySelector('.chat-item'));if(f)f.focus();
   });
 })();
+/* === Calendar: month view (.mcal on parent/learner/tutor calendar.html; components.css "Month calendar") ===
+   Runs once the ?state= switch has shown or hidden the session chips.
+   Day select   a .mcal__date click marks its cell .is-selected (aria-selected) and narrows the agenda to that day;
+                a second click (or "Show month") shows the whole month again. "Today" selects today's cell.
+   Agenda       .mcal__agenda (shown on phones): the visible .cal-event chips grouped by day, cloned as .cal-event--row;
+                links and [data-bx-open] keep working through the shared handlers.
+   Empty        no visible chip in the month → the .mcal__empty card is shown (also the default parent/learner month).
+   Compact      on phones the grid chips are dots: they leave the tab order (the agenda rows carry the links). */
+(function(){
+  var cal=document.querySelector('[data-mcal]');if(!cal)return;
+  var agenda=cal.querySelector('[data-mcal-agenda]'),empty=cal.querySelector('.mcal__empty'),todayBtn=cal.querySelector('.mcal__today');
+  var title=cal.querySelector('.block__title'),month=((title&&title.textContent)||'').trim().split(/\s+/)[0]||'this month';
+  var selDay=null,WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],phone=window.matchMedia('(max-width:767px)');
+  var days=function(){return [].slice.call(cal.querySelectorAll('.mcal__day'));};
+  var chips=function(d){return [].filter.call(d.querySelectorAll('.mcal__events .cal-event'),function(c){return !c.hidden;});};
+  var dateOf=function(d){var p=d.getAttribute('data-date').split('-');return new Date(+p[0],+p[1]-1,+p[2]);};
+  function render(){
+    if(!agenda)return;
+    var sel=selDay,any=days().some(function(d){return chips(d).length;});
+    if(empty&&!any)empty.hidden=false;
+    agenda.textContent='';
+    if(!any&&!sel){agenda.hidden=true;return;}
+    agenda.hidden=false;
+    var head=document.createElement('div');head.className='mcal__agenda-head';
+    var h=document.createElement('h2');h.className='mcal__agenda-title';
+    h.textContent=sel?dateOf(sel).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):'Sessions in '+month;head.appendChild(h);
+    if(sel){var all=document.createElement('button');all.type='button';all.className='vbtn vbtn--ghost vbtn--sm';all.textContent='Show month';
+      all.addEventListener('click',function(){pick(null);});head.appendChild(all);}
+    agenda.appendChild(head);
+    var ul=document.createElement('ul');ul.className='mcal__agenda-list';
+    (sel?[sel]:days().filter(function(d){return chips(d).length;})).forEach(function(d){
+      var dt=dateOf(d),li=document.createElement('li');li.className='mcal__agenda-day'+(d.classList.contains('is-today')?' is-today':'');
+      li.innerHTML='<span class="mcal__agenda-date"><span class="mcal__agenda-wd"></span><span class="mcal__agenda-num"></span></span><div class="mcal__agenda-events"></div>';
+      li.querySelector('.mcal__agenda-wd').textContent=WD[dt.getDay()];li.querySelector('.mcal__agenda-num').textContent=dt.getDate();
+      var box=li.querySelector('.mcal__agenda-events'),cs=chips(d);
+      if(!cs.length){var p=document.createElement('p');p.className='mcal__agenda-none';p.textContent='No sessions on this day.';box.appendChild(p);}
+      cs.forEach(function(c){var k=c.cloneNode(true);
+        ['hidden','id','tabindex','data-state-click','data-state-show','data-state-hide','data-state-class'].forEach(function(a){k.removeAttribute(a);});
+        k.classList.add('cal-event--row');box.appendChild(k);});
+      ul.appendChild(li);});
+    agenda.appendChild(ul);
+  }
+  function pick(day){selDay=day||null;days().forEach(function(d){var on=d===day;d.classList.toggle('is-selected',on);d.setAttribute('aria-selected',on?'true':'false');});render();}
+  function tabs(){[].forEach.call(cal.querySelectorAll('.mcal__events .cal-event'),function(c){if(phone.matches)c.setAttribute('tabindex','-1');else c.removeAttribute('tabindex');});}
+  cal.addEventListener('click',function(e){var b=e.target.closest('.mcal__date');if(!b)return;var d=b.closest('.mcal__day');pick(d===selDay?null:d);});
+  if(todayBtn)todayBtn.addEventListener('click',function(){var t=cal.querySelector('.mcal__day.is-today');if(t){pick(t);var b=t.querySelector('.mcal__date');if(b)b.focus();}});
+  if(phone.addEventListener)phone.addEventListener('change',tabs);else if(phone.addListener)phone.addListener(tabs);
+  function init(){days().forEach(function(d){d.setAttribute('aria-selected','false');if(d.classList.contains('is-today'))d.setAttribute('aria-current','date');else d.removeAttribute('aria-current');});tabs();render();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0);});else setTimeout(init,0);
+})();
+
