@@ -4720,7 +4720,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .gcal-connect-banner--connected{background:var(--color-surface);border-color:var(--block-divider)}
 .gcal-banner-actions{display:flex;align-items:center;gap:var(--rhythm-row)}
 
-.chat-list{margin:var(--rhythm-group) 0 0;padding:0;list-style:none}
+.chat-list{margin:0;padding:0;list-style:none}
 .chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--rhythm-row);padding:var(--rhythm-row);border-radius:var(--radius-3xl);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
 .chat-item+.chat-item{margin-top:var(--size-4)}
 .chat-item:hover{background:var(--color-surface-muted)}
@@ -4734,12 +4734,15 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .chat-item__badge{display:none;min-width:var(--size-27);height:var(--size-27);padding:0 var(--size-9);border-radius:var(--radius-21xl);background:var(--color-brand);color:var(--color-surface);font-size:var(--text-7xs);font-weight:var(--weight-medium);line-height:var(--size-27);text-align:center}
 .chat-item--unread .chat-item__badge{display:inline-block}
 .chat-item--unread .chat-item__last{color:var(--color-text-heading)}
-.chat-thread{display:flex;flex-direction:column;height:100%;min-height:0;padding:var(--rhythm-group) 0}
-.chat-thread__head{display:flex;align-items:center;gap:var(--rhythm-row);padding-bottom:var(--rhythm-group);border-bottom:var(--line-width) solid var(--block-divider)}
+/* open thread = the whole card: the card drops its padding, head / body / composer carry the block insets so both dividers run edge to edge */
+.chat-messages.chat-messages:has(>.chat-thread:not([hidden])){padding:0!important}
+.chat-thread{display:flex;flex-direction:column;height:100%;min-height:0}
+.chat-thread__head{box-sizing:border-box;display:flex;flex:none;align-items:center;gap:var(--rhythm-row);height:var(--block-header-h);padding:0 var(--block-header-pad-x);border-bottom:var(--line-width) solid var(--block-divider)}
 .chat-thread__who{display:flex;flex:1;flex-direction:column;min-width:0}
 .chat-thread__name{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium)}
 .chat-thread__sub{margin:0;color:var(--color-text-secondary);font-size:var(--text-5xs)}
-.chat-thread__body{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-related);min-height:0;padding:var(--rhythm-group) 0;overflow-y:auto}
+.chat-thread__body{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-related);min-height:0;padding:var(--block-pad-y) var(--block-pad-x);overflow-y:auto}
+.chat-thread__body>div:not([class]){display:contents}
 .chat-thread__day{align-self:center;color:var(--color-text-muted);font-size:var(--text-7xs)}
 .chat-thread__empty{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--rhythm-related);color:var(--color-text-secondary);font-size:var(--text-3xs);text-align:center}
 .chat-thread__empty strong{color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium)}
@@ -4753,7 +4756,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .chat-bubble__retry{padding:0;border:0;background:none;color:var(--color-danger);font:inherit;font-weight:var(--weight-medium);text-decoration:underline;cursor:pointer}
 .chat-bubble__retry:hover{color:var(--color-text-heading)}
 .chat-bubble__retry:focus-visible{outline:none;box-shadow:var(--control-focus);border-radius:var(--radius-5xs)}
-.chat-composer{display:flex;align-items:center;gap:var(--rhythm-related);padding-top:var(--rhythm-row);border-top:var(--line-width) solid var(--block-divider)}
+.chat-composer{display:flex;flex:none;align-items:center;gap:var(--rhythm-related);padding:var(--rhythm-group) var(--block-pad-x);border-top:var(--line-width) solid var(--block-divider)}
 .chat-composer__input{flex:1;min-width:0;height:var(--control-h-sm);padding:0 var(--rhythm-group);border:var(--line-width) solid var(--color-border-strong);border-radius:var(--control-radius);background:var(--color-surface);color:var(--color-text-heading);font:inherit;font-size:var(--text-3xs)}
 .chat-composer__input:hover{border-color:var(--color-text-muted)}
 .chat-composer__input:focus{outline:none;border-color:var(--color-brand);box-shadow:var(--control-focus)}
@@ -4851,6 +4854,25 @@ button.month-cal-cell:active:not(:disabled){background:var(--color-brand-tint)}
 .has-sb-profile+.main-all-wraper.main-all-wraper section.d-md-flex:has(>.bars-visible){gap:var(--block-gap)!important}
 .has-sb-profile+.main-all-wraper.main-all-wraper .ss-layout{gap:var(--block-gap)}
 .has-sb-profile+.main-all-wraper.main-all-wraper .ss-right{top:var(--block-sticky-top)}
+/* messages: chat and history cards fill the scroll area (--block-gap inset on every side, no --fab-clear: the Help button floats over the
+   history column), so the wrapper never scrolls; only the thread body and the history card scroll inside */
+.header-container.has-sb-profile+.main-all-wraper.main-all-wraper:has(.chat-messages){padding-bottom:var(--block-gap)!important}
+.has-sb-profile+.main-all-wraper.main-all-wraper :is(section:has(>.d-flex>.flex-1>.chat-messages),section>.d-flex:has(>.flex-1>.chat-messages)){height:100%}
+.has-sb-profile+.main-all-wraper.main-all-wraper :is(.chat-messages,.chat-history):is(*){height:100%!important}
+.has-sb-profile+.main-all-wraper.main-all-wraper .chat-history.chat-history{display:flex;flex-direction:column}
+.has-sb-profile+.main-all-wraper.main-all-wraper .chat-history>div:has(>.history-heading){display:flex;flex:1 0 auto;flex-direction:column}
+.has-sb-profile+.main-all-wraper.main-all-wraper .chat-history .margin-top-chat{flex:1 0 auto;height:auto}
+@media (min-width:768px){
+  /* no open thread: the empty name band (no contact picked) is dropped and the placeholder is centred in the card */
+  .has-sb-profile+.main-all-wraper.main-all-wraper .chat-messages:not(:has(>.chat-thread:not([hidden]))){display:flex;flex-direction:column}
+  .has-sb-profile+.main-all-wraper.main-all-wraper .chat-messages>.name-container:has(.user-name:empty){display:none}
+  .has-sb-profile+.main-all-wraper.main-all-wraper .chat-messages>.d-flex.flex-column{flex:1 0 auto;height:auto!important}
+}
+@media (max-width:767px){
+  /* phone: one column; an open thread replaces the history list */
+  .has-sb-profile+.main-all-wraper.main-all-wraper .chat-messages:has(>.chat-thread:not([hidden])){display:block}
+  .has-sb-profile+.main-all-wraper.main-all-wraper .d-flex:has(>.flex-1>.chat-messages>.chat-thread:not([hidden]))>.chat-history{display:none!important}
+}
 @media (min-width:1024px){
   /* a lone dashboard-main (no appointments column) keeps the same 8px inset on both sides */
   .has-sb-profile+.main-all-wraper.main-all-wraper .dashboard-main.dashboard-main:not(:has(+.appointment-bar)){padding-right:0!important}
