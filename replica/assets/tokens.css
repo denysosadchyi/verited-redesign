@@ -101,8 +101,9 @@
   --stat-value-color: var(--color-text-heading);
   --stat-value-spendable: var(--color-brand-strong); /* credit only: money the user can spend now */
   /* Data table: header row + divided rows on one shared column template */
-  --data-table-head-h: 32px;            /* header row band, 1px divider under it */
+  --data-table-head-gap: 8px;           /* head label to the 1px divider under it; nothing above the label, so the card inset alone sits over it */
   --data-table-row-h: 64px;             /* 40px avatar + 2 x 12px row inset */
+  --data-table-row-inset: 12px;         /* (row-h - 40px avatar) / 2; the last row drops the one below, so the card inset alone sits under it */
   --data-table-gap: 24px;               /* column gap (cell inline padding, so dividers run unbroken) */
   --data-table-num-w: 80px;             /* numeric columns (rating, sessions) */
   --data-table-cols: minmax(180px, 1.4fr) minmax(min-content, 2fr) var(--data-table-num-w) var(--data-table-num-w) auto; /* subjects never narrower than its longest item */
