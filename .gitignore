@@ -1,8 +1,6 @@
 # secrets / session state / client-confidential
-audit/creds.txt
-audit/state_*.json
-audit/server.log
-audit/cmd
+audit/
 .orca/
 .impeccable/hook.cache.json
 node_modules/
+__pycache__/
