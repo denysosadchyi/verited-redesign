@@ -1092,6 +1092,12 @@
   --bx-loader-dur-2: 2.4s;
   --bx-danger-bg: var(--color-danger);
   --bx-danger-fg: var(--color-surface);
+  --bx-person-gap: var(--space-12);               /* avatar to text */
+  --bx-person-line-gap: var(--space-3);           /* between name / meta / price lines */
+  --bx-person-pick-pad: var(--space-12);          /* pick-list row inset */
+  --bx-person-pick-radius: var(--radius-7xl);
+  --bx-person-pick-bg: var(--color-brand-soft);   /* hover + selected tint */
+  --bx-person-pick-bg-active: var(--color-brand-tint);
 }
 
 /* === Booking detail (components.css "Booking detail"): My Bookings detail modal + list === */
@@ -1212,11 +1218,6 @@
   --banner-compact-radius: var(--stat-radius);     /* 12px: slim strip inside a card */
   --banner-compact-title-size: var(--text-3xs);
 }
-/* === Tutor: tokens (booking list) — danger tone reuses --pill-danger-*, destructive button .bx-danger === */
-:root{
-  --session-card-pad: var(--rhythm-row);           /* 12px row inset in the bookings list */
-}
-
 /* === Skeleton (components.css "Skeleton"): one loading placeholder for every skeleton, a gentle opacity pulse; static under reduced motion === */
 :root{
   --skel-bg: var(--color-surface-muted);           /* placeholder fill */
@@ -1554,4 +1555,26 @@
   --device-stage-bleed-phone-left: calc(var(--device-stage-bleed) * 100% + var(--device-stage-phone-inset)); /* the hidden share + inset: the phone stays whole */
   --device-stage-bleed-w: min(var(--device-stage-fit-w), calc((100cqw + var(--device-stage-bleed-inset)) / (1 - var(--device-stage-bleed) + var(--device-stage-overhang))));
   --device-stage-bleed-margin: calc(var(--device-stage-bleed-w) * var(--device-stage-rise) / (var(--device-laptop-ratio))) 0 calc(var(--device-stage-bleed-w) * var(--device-stage-drop) / (var(--device-laptop-ratio))) calc(var(--device-stage-bleed-inset) * -1 - var(--device-stage-bleed-w) * var(--device-stage-bleed));
+}
+
+/* === Institutional (ops) === components.css "Institutional (ops)": health cards, meter stack, alert rows, programs/alerts tables */
+:root{
+  --health-card-pad: var(--stat-pad);               /* 16px even inset, same as a stat cell */
+  --health-card-radius: var(--stat-radius);         /* 12px, concentric inside the 24px block */
+  --health-card-line: var(--line-width) solid var(--block-divider);
+  --health-card-min: 280px;                         /* auto-fill column floor: 1 col on phones, 2 on tablets, 3 at ≥1280 */
+  --health-card-chip: var(--stat-chip);             /* 24px icon tile before the group title */
+  --health-card-glyph: var(--stat-icon);
+  --meter-h: 8px;                                   /* stacked bar height */
+  --meter-gap: 2px;                                 /* hairline gap between segments */
+  --meter-track: var(--color-border-muted);
+  --meter-on: var(--color-success);                 /* on target */
+  --meter-risk: var(--palette-yellow-500);          /* at risk */
+  --meter-below: var(--color-danger);               /* below target */
+  --meter-key: 8px;                                 /* legend swatch */
+  --alert-row-pad-y: var(--rhythm-group);           /* 16px row inset */
+  --alert-row-line: var(--line-width) solid var(--block-divider);
+  --alert-sev-w: 4px;                               /* severity rail at the row's leading edge */
+  --data-table-cols-programs: minmax(200px, 2fr) minmax(140px, 1.2fr) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto);
+  --data-table-cols-programs-tablet: minmax(180px, 2fr) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto);
 }

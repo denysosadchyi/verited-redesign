@@ -223,6 +223,9 @@ a.sb-sheet__profile.ds-focus{outline:0;border-radius:var(--radius-xl);box-shadow
 .file-row.ds-hover{background:var(--file-row-hover)}
 .file-row.ds-focus{outline:0;box-shadow:var(--control-focus)}
 .file-row.ds-hover .file-row__action{color:var(--color-text-heading)}
+.bx-person--pick:is(.ds-hover,.is-active){background:var(--bx-person-pick-bg)}
+.bx-person--pick.ds-active{background:var(--bx-person-pick-bg-active)}
+.bx-person--pick.ds-focus{outline:0;box-shadow:var(--control-focus)}
 .nav-item.ds-hover{background:var(--nav-item-hover-bg);color:var(--nav-item-hover-color)}
 .nav-item.ds-focus{outline:0;box-shadow:var(--control-focus)}
 label.vbtn:has(>.set-file.ds-focus){box-shadow:var(--btn-focus)!important}
@@ -230,8 +233,6 @@ label.vbtn:has(>.set-file.ds-focus){box-shadow:var(--btn-focus)!important}
 .switch__input.ds-focus{outline:0;box-shadow:var(--control-focus)}
 .vbtn.vbtn--ghost.set-del.ds-hover:not(:disabled){color:var(--color-danger)!important}
 .act-menu__item.ds-hover,.act-menu__item.ds-focus{background:var(--color-surface-muted);outline:0}
-.session-card.ds-hover{background:var(--color-surface-block)}
-.session-card.ds-focus{outline:0;box-shadow:var(--control-focus)}
 .attendance__done.ds-focus{outline:0}
 .chip__remove.ds-hover{background:var(--color-surface);color:var(--color-text-heading)}
 .chip__remove.ds-focus{outline:0;box-shadow:var(--control-focus)}
