@@ -4807,6 +4807,30 @@ a.data-table__title{text-decoration:none}
 a.data-table__title:hover{color:var(--color-brand)}
 a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--pill-focus-ring);outline-offset:var(--pill-focus-offset)}
 
+/* -- ops: audit & access --
+   Pages: ops/audit-log (FERPA access log: who, what, which record, program, IP / device), ops/users (users & roles, RBAC matrix, invite).
+   Tokens: tokens.css "-- ops: audit & access --".
+   Reuses: .data-table--records, .list-filter (static, no data-list-filter), .chip-list/.chip, .status-mark, .status-banner, .kv-list,
+           .permission-list, .auth-tabs + [data-tab-panel], .block--empty, .bx-modal, .bx-field, .pill.
+   .change-list   before / after values of one edit (audit event, history): __item = __field · __before · __arrow · __after.
+                  Put "Before:" / "After:" in .visually-hidden spans; an empty side is an em dash. Narrow: field on its own line.
+   .data-table__row--disabled  a row that exists but is not available yet (planned role, locked item): muted text, faded marks.
+                  Say why in the row (e.g. a "Planned" pill), never by colour alone. */
+.change-list{container:change-list/inline-size;display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.change-list__item{display:grid;grid-template-columns:minmax(0,var(--change-list-field-w)) minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;gap:var(--rhythm-tight) var(--rhythm-related);padding:var(--rhythm-related) 0;border-bottom:var(--change-list-line);font-size:var(--text-3xs);line-height:var(--line-ratio-130)}
+.change-list__item:first-child{padding-top:0}
+.change-list__item:last-child{padding-bottom:0;border-bottom:0}
+.change-list__field{color:var(--color-text-secondary)}
+.change-list__before{min-width:0;color:var(--change-list-before-fg);text-decoration:line-through}
+.change-list__arrow{color:var(--change-list-arrow-fg)}
+.change-list__after{min-width:0;color:var(--change-list-after-fg)}
+@container change-list (max-width:399.98px){
+  .change-list__item{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .change-list__field{grid-column:1/-1}
+}
+.data-table__row--disabled,.data-table__row--disabled .data-table__title{color:var(--data-row-disabled-fg)}
+.data-table__row--disabled .status-mark{opacity:var(--data-row-disabled-opacity)}
+
 /* === Skeleton ===
    The one loading placeholder: every skeleton piece carries .skel (fill --skel-bg, --skel-h line, --skel-radius) and pulses its opacity
    1 → --skel-pulse-min → 1 over --skel-pulse-dur (--skel-pulse-ease, infinite); no shimmer gradient. Static under prefers-reduced-motion.

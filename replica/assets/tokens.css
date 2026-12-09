@@ -1671,3 +1671,13 @@
   --tree-node-line: var(--line-width) solid var(--block-divider);
   --tree-node-radius: var(--radius-xl);
 }
+/* -- ops: audit & access -- components.css "Institutional (ops)": change list, disabled table row */
+:root{
+  --change-list-field-w: 160px;                     /* field-name column in a before / after list */
+  --change-list-line: var(--line-width) solid var(--block-divider);
+  --change-list-before-fg: var(--color-text-secondary); /* old value, struck through */
+  --change-list-after-fg: var(--color-text-heading);
+  --change-list-arrow-fg: var(--color-text-muted);
+  --data-row-disabled-fg: var(--color-text-muted);  /* planned / unavailable table row */
+  --data-row-disabled-opacity: 0.45;                /* its status marks fade back */
+}

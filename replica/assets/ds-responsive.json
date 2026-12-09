@@ -701,6 +701,20 @@
    ]
   },
   {
+   "label": "@container change-list ≤399",
+   "kind": "container",
+   "container": "change-list",
+   "min": null,
+   "max": 399,
+   "queries": {
+    "@container change-list (max-width:399.98px)": 2
+   },
+   "rules": 2,
+   "roots": [
+    "change-list"
+   ]
+  },
+  {
    "label": "@container data-table ≤479",
    "kind": "container",
    "container": "data-table",
@@ -842,53 +856,62 @@
   {
    "query": "@media (max-width:1279.98px)",
    "label": "≤1279",
-   "line": 593,
+   "line": 596,
    "context": "toggle sits at the bottom, just above the profile row; the rail swaps the wordmark for th…"
   },
   {
    "query": "@media (min-width:768px) and (max-width:1023.98px)",
    "label": "768–1023",
-   "line": 635,
+   "line": 638,
    "context": "Tablet (768-1023) account menu: no More tab there, so the app-bar avatar opens a popover …"
   },
   {
    "query": "@media (min-width:768px)",
    "label": "≥768",
-   "line": 656,
+   "line": 659,
    "context": "Tablet (768-1023) account menu: no More tab there, so the app-bar avatar opens a popover …"
   },
   {
    "query": "@media (max-width:639.98px)",
    "label": "≤639",
-   "line": 855,
+   "line": 858,
    "context": "JS-computed inline styles that the live site sets differently on phones (e.g. swiper slid…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 1093,
+   "line": 1096,
    "context": "Phones: the picker runs as 3 steps (category -> subjects of that category -> review & mat…"
   },
   {
    "query": "@media (min-width:992px)",
    "label": "≥992",
-   "line": 1160,
+   "line": 1163,
    "context": "Phones and tablets (<992): burger, then the logo on the left; sign-in as an icon on the r…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 2979,
+   "line": 2982,
    "context": "select.value = … / selectedIndex = … from page scripts repaint the upgraded trigger"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3201,
+   "line": 3204,
    "context": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; compone…"
   }
  ],
  "inconsistencies": [
+  {
+   "boundary": 400,
+   "spellings": {
+    "max-width:399.98px": 2
+   },
+   "issues": [
+    "not in the --bp-* tokens: 399.98px"
+   ]
+  },
   {
    "boundary": 560,
    "spellings": {
@@ -2138,6 +2161,29 @@
    "roots": [],
    "specimens": 1,
    "rows": []
+  },
+  "change-list": {
+   "name": "Change list",
+   "roots": [
+    "change-list"
+   ],
+   "specimens": 1,
+   "rows": [
+    "@container change-list ≤399"
+   ]
+  },
+  "disabled-table-row": {
+   "name": "Disabled table row",
+   "roots": [
+    "data-table"
+   ],
+   "specimens": 1,
+   "rows": [
+    "@container data-table ≤479",
+    "@container data-table ≤719",
+    "@container data-table 480–719",
+    "@container data-table ≥480"
+   ]
   }
  },
  "roots": {
@@ -2880,7 +2926,7 @@
       "prop": "margin-top",
       "to": "0",
       "cat": "size",
-      "line": 4748
+      "line": 4764
      }
     ]
    },
@@ -3102,7 +3148,7 @@
       "prop": "padding-inline",
       "to": "8px",
       "cat": "size",
-      "line": 4909
+      "line": 4925
      }
     ]
    }
@@ -3216,7 +3262,7 @@
       "prop": "margin-top",
       "to": "0",
       "cat": "size",
-      "line": 4748
+      "line": 4764
      }
     ]
    }
@@ -3399,7 +3445,7 @@
       "prop": "padding-bottom",
       "to": "0",
       "cat": "size",
-      "line": 4889
+      "line": 4905
      }
     ]
    }
@@ -3746,7 +3792,7 @@
       "prop": "width",
       "to": "min(720px,calc(100vw - 32px))",
       "cat": "size",
-      "line": 4652
+      "line": 4668
      }
     ]
    }
@@ -3763,7 +3809,7 @@
       "prop": "grid-template-columns",
       "to": "repeat(2,minmax(0,1fr))",
       "cat": "layout",
-      "line": 4675,
+      "line": 4691,
       "from": "repeat(auto-fill,minmax(260px,1fr))",
       "summary": "grid 2 col"
      }
@@ -3800,63 +3846,63 @@
       "prop": "width",
       "to": "6px",
       "cat": "size",
-      "line": 4903
+      "line": 4919
      },
      {
       "sel": ".cal-event",
       "prop": "height",
       "to": "6px",
       "cat": "size",
-      "line": 4903
+      "line": 4919
      },
      {
       "sel": ".cal-event",
       "prop": "padding",
       "to": "0",
       "cat": "size",
-      "line": 4903
+      "line": 4919
      },
      {
       "sel": ".cal-event",
       "prop": "border-radius",
       "to": "50%",
       "cat": "size",
-      "line": 4903
+      "line": 4919
      },
      {
       "sel": ".cal-event",
       "prop": "background",
       "to": "#00abbc",
       "cat": "other",
-      "line": 4903
+      "line": 4919
      },
      {
       "sel": ".cal-event",
       "prop": "box-shadow",
       "to": "none",
       "cat": "other",
-      "line": 4903
+      "line": 4919
      },
      {
       "sel": ".cal-event",
       "prop": "font-size",
       "to": "0",
       "cat": "size",
-      "line": 4903
+      "line": 4919
      },
      {
       "sel": ".cal-event",
       "prop": "line-height",
       "to": "0",
       "cat": "size",
-      "line": 4903
+      "line": 4919
      },
      {
       "sel": ":is(.cal-event__icon,.cal-event__time,.cal-even… +1",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4905
+      "line": 4921
      }
     ]
    }
@@ -3873,7 +3919,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4905
+      "line": 4921
      }
     ]
    }
@@ -3971,6 +4017,32 @@
     ]
    }
   ],
+  "change-list": [
+   {
+    "bp": "@container change-list ≤399",
+    "queries": [
+     "@container change-list (max-width:399.98px)"
+    ],
+    "changes": [
+     {
+      "sel": ".change-list__item",
+      "prop": "grid-template-columns",
+      "to": "minmax(0,1fr) auto minmax(0,1fr)",
+      "cat": "layout",
+      "line": 4507,
+      "from": "minmax(0,160px) minmax(0,1fr) auto minmax(0,1fr)",
+      "summary": "grid 4 → 3 col"
+     },
+     {
+      "sel": ".change-list__field",
+      "prop": "grid-column",
+      "to": "1/-1",
+      "cat": "layout",
+      "line": 4508
+     }
+    ]
+   }
+  ],
   "chat-history": [
    {
     "bp": "≤767",
@@ -4028,7 +4100,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4733
+      "line": 4749
      }
     ]
    },
@@ -4106,14 +4178,14 @@
       "prop": "margin-top",
       "to": "0",
       "cat": "size",
-      "line": 4754
+      "line": 4770
      },
      {
       "sel": ".chat-history-recommended",
       "prop": "margin-bottom",
       "to": "8px",
       "cat": "size",
-      "line": 4754
+      "line": 4770
      }
     ]
    },
@@ -4202,7 +4274,7 @@
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 4731
+      "line": 4747
      }
     ]
    },
@@ -4217,14 +4289,14 @@
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4725
+      "line": 4741
      },
      {
       "sel": ".chat-messages:not(:has(>.chat-thread:not([hidd…",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 4725
+      "line": 4741
      }
     ]
    }
@@ -4266,7 +4338,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4779
+      "line": 4795
      }
     ]
    }
@@ -4640,7 +4712,7 @@
       "to": "List filter (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 855,
+      "line": 858,
       "js": true
      }
     ]
@@ -4657,7 +4729,7 @@
       "to": "List filter (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1093,
+      "line": 1096,
       "js": true
      }
     ]
@@ -4674,7 +4746,7 @@
       "to": "List filter (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1160,
+      "line": 1163,
       "js": true
      }
     ]
@@ -4986,7 +5058,7 @@
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4736
+      "line": 4752
      }
     ]
    }
@@ -6588,14 +6660,14 @@
       "prop": "justify-content",
       "to": "flex-end",
       "cat": "layout",
-      "line": 4766
+      "line": 4782
      },
      {
       "sel": ".data-table__cell--num",
       "prop": "text-align",
       "to": "right",
       "cat": "layout",
-      "line": 4766
+      "line": 4782
      }
     ]
    }
@@ -6667,7 +6739,7 @@
       "prop": "margin-top",
       "to": "8px",
       "cat": "size",
-      "line": 4752
+      "line": 4768
      }
     ]
    }
@@ -8222,7 +8294,7 @@
       "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 593,
+      "line": 596,
       "js": true
      }
     ]
@@ -8239,7 +8311,7 @@
       "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 635,
+      "line": 638,
       "js": true
      }
     ]
@@ -8256,7 +8328,7 @@
       "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 656,
+      "line": 659,
       "js": true
      }
     ]
@@ -9363,14 +9435,14 @@
       "prop": "padding-left",
       "to": "0",
       "cat": "size",
-      "line": 4753
+      "line": 4769
      },
      {
       "sel": "section.bg-grey:has(.chat-messages-recommended)",
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4753
+      "line": 4769
      }
     ]
    },
@@ -9429,49 +9501,49 @@
       "prop": "flex",
       "to": "1 0 auto",
       "cat": "layout",
-      "line": 4728
+      "line": 4744
      },
      {
       "sel": ".d-flex.flex-column",
       "prop": "height",
       "to": "auto",
       "cat": "size",
-      "line": 4728
+      "line": 4744
      },
      {
       "sel": "section.pe-md-4:has(.chat-messages)",
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4740
+      "line": 4756
      },
      {
       "sel": "div.pe-md-4:has(>.chat-messages)",
       "prop": "padding-right",
       "to": "8px",
       "cat": "size",
-      "line": 4742
+      "line": 4758
      },
      {
       "sel": "section.bg-grey:has(.chat-messages-recommended)",
       "prop": "padding-left",
       "to": "0",
       "cat": "size",
-      "line": 4743
+      "line": 4759
      },
      {
       "sel": "section.bg-grey:has(.chat-messages-recommended)",
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4743
+      "line": 4759
      },
      {
       "sel": "div.ps-md-4:has(>.chat-messages-recommended)",
       "prop": "padding-left",
       "to": "8px",
       "cat": "size",
-      "line": 4745
+      "line": 4761
      }
     ]
    },
@@ -9589,7 +9661,7 @@
       "prop": "--mcal-cell-h",
       "to": "48px",
       "cat": "size",
-      "line": 4896,
+      "line": 4912,
       "from": "112px"
      },
      {
@@ -9597,14 +9669,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4897
+      "line": 4913
      },
      {
       "sel": ".mcal__cta--body.vbtn",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4898,
+      "line": 4914,
       "from": "none"
      },
      {
@@ -9612,14 +9684,14 @@
       "prop": "justify-content",
       "to": "center",
       "cat": "layout",
-      "line": 4899
+      "line": 4915
      },
      {
       "sel": ".mcal__dow-cell",
       "prop": "padding",
       "to": "0",
       "cat": "size",
-      "line": 4899,
+      "line": 4915,
       "from": "0 6px"
      },
      {
@@ -9627,7 +9699,7 @@
       "prop": "font-size",
       "to": "11px",
       "cat": "size",
-      "line": 4899,
+      "line": 4915,
       "from": "12px"
      },
      {
@@ -9635,14 +9707,14 @@
       "prop": "align-items",
       "to": "center",
       "cat": "layout",
-      "line": 4900
+      "line": 4916
      },
      {
       "sel": ".mcal__day",
       "prop": "padding",
       "to": "4px 0",
       "cat": "size",
-      "line": 4900,
+      "line": 4916,
       "from": "6px"
      },
      {
@@ -9650,7 +9722,7 @@
       "prop": "align-self",
       "to": "center",
       "cat": "layout",
-      "line": 4901,
+      "line": 4917,
       "from": "flex-start"
      },
      {
@@ -9658,7 +9730,7 @@
       "prop": "width",
       "to": "32px",
       "cat": "size",
-      "line": 4901,
+      "line": 4917,
       "from": "24px"
      },
      {
@@ -9666,7 +9738,7 @@
       "prop": "height",
       "to": "32px",
       "cat": "size",
-      "line": 4901,
+      "line": 4917,
       "from": "24px"
      },
      {
@@ -9674,7 +9746,7 @@
       "prop": "font-size",
       "to": "14px",
       "cat": "size",
-      "line": 4901,
+      "line": 4917,
       "from": "13px"
      },
      {
@@ -9682,7 +9754,7 @@
       "prop": "flex-direction",
       "to": "row",
       "cat": "layout",
-      "line": 4902,
+      "line": 4918,
       "from": "column"
      },
      {
@@ -9690,28 +9762,28 @@
       "prop": "flex-wrap",
       "to": "wrap",
       "cat": "layout",
-      "line": 4902
+      "line": 4918
      },
      {
       "sel": ".mcal__events",
       "prop": "justify-content",
       "to": "center",
       "cat": "layout",
-      "line": 4902
+      "line": 4918
      },
      {
       "sel": ".mcal__events",
       "prop": "pointer-events",
       "to": "none",
       "cat": "other",
-      "line": 4902
+      "line": 4918
      },
      {
       "sel": ".mcal__now",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4906,
+      "line": 4922,
       "from": "flex"
      },
      {
@@ -9719,14 +9791,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4907
+      "line": 4923
      },
      {
       "sel": ".mcal__nav … div:has(>.auth-tab)",
       "prop": "margin-right",
       "to": "2px",
       "cat": "size",
-      "line": 4908,
+      "line": 4924,
       "from": "8px"
      },
      {
@@ -9734,14 +9806,14 @@
       "prop": "border-bottom",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 4912
+      "line": 4928
      },
      {
       "sel": ".mcal__weeks",
       "prop": "border-radius",
       "to": "0",
       "cat": "size",
-      "line": 4912,
+      "line": 4928,
       "from": "0 0 24px 24px"
      },
      {
@@ -9749,7 +9821,7 @@
       "prop": "position",
       "to": "static",
       "cat": "layout",
-      "line": 4913,
+      "line": 4929,
       "from": "absolute"
      },
      {
@@ -9757,7 +9829,7 @@
       "prop": "padding",
       "to": "16px 24px 0",
       "cat": "size",
-      "line": 4913,
+      "line": 4929,
       "from": "16px"
      },
      {
@@ -9765,7 +9837,7 @@
       "prop": "pointer-events",
       "to": "auto",
       "cat": "other",
-      "line": 4913,
+      "line": 4929,
       "from": "none"
      },
      {
@@ -9773,7 +9845,7 @@
       "prop": "max-width",
       "to": "none",
       "cat": "size",
-      "line": 4914,
+      "line": 4930,
       "from": "320px"
      },
      {
@@ -9781,7 +9853,7 @@
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 4915,
+      "line": 4931,
       "from": "none"
      },
      {
@@ -9789,7 +9861,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4916
+      "line": 4932
      },
      {
       "sel": "components.js",
@@ -9797,7 +9869,7 @@
       "to": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.htm…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3201,
+      "line": 3204,
       "js": true
      }
     ]
@@ -9813,7 +9885,7 @@
       "prop": "--mcal-cell-h",
       "to": "96px",
       "cat": "size",
-      "line": 4893,
+      "line": 4909,
       "from": "112px"
      }
     ]
@@ -9829,7 +9901,7 @@
       "prop": "padding-bottom",
       "to": "0",
       "cat": "size",
-      "line": 4889
+      "line": 4905
      }
     ]
    }
@@ -9846,14 +9918,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4910
+      "line": 4926
      },
      {
       "sel": ".mcal-time__scroll",
       "prop": "max-height",
       "to": "none",
       "cat": "size",
-      "line": 4911,
+      "line": 4927,
       "from": "640px"
      },
      {
@@ -9861,7 +9933,7 @@
       "prop": "border-radius",
       "to": "0",
       "cat": "size",
-      "line": 4911,
+      "line": 4927,
       "from": "0 0 24px 24px"
      },
      {
@@ -9869,7 +9941,7 @@
       "prop": "border-bottom",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 4911
+      "line": 4927
      }
     ]
    }
@@ -10622,7 +10694,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4727
+      "line": 4743
      }
     ]
    }
@@ -11043,7 +11115,7 @@
       "prop": "top",
       "to": "calc(56px + 8px)",
       "cat": "layout",
-      "line": 4592,
+      "line": 4608,
       "from": "80px"
      },
      {
@@ -11051,7 +11123,7 @@
       "prop": "right",
       "to": "16px",
       "cat": "layout",
-      "line": 4592,
+      "line": 4608,
       "from": "24px"
      }
     ]
@@ -11203,21 +11275,21 @@
       "prop": "flex",
       "to": "1 1 0",
       "cat": "layout",
-      "line": 4531
+      "line": 4547
      },
      {
       "sel": ".otp-input.otp-input",
       "prop": "width",
       "to": "auto",
       "cat": "size",
-      "line": 4531
+      "line": 4547
      },
      {
       "sel": ".otp-input.otp-input",
       "prop": "min-width",
       "to": "0",
       "cat": "size",
-      "line": 4531
+      "line": 4547
      }
     ]
    }
@@ -13850,14 +13922,14 @@
       "prop": "flex-basis",
       "to": "100%",
       "cat": "layout",
-      "line": 4542
+      "line": 4558
      },
      {
       "sel": ".set-form__status",
       "prop": "margin",
       "to": "0",
       "cat": "size",
-      "line": 4542
+      "line": 4558
      }
     ]
    },
@@ -14079,7 +14151,7 @@
       "prop": "gap",
       "to": "8px",
       "cat": "size",
-      "line": 4531
+      "line": 4547
      }
     ]
    }
@@ -14169,14 +14241,14 @@
       "prop": "grid-column",
       "to": "1/-1",
       "cat": "layout",
-      "line": 4546
+      "line": 4562
      },
      {
       "sel": ".set-profile__error",
       "prop": "justify-content",
       "to": "flex-start",
       "cat": "layout",
-      "line": 4546,
+      "line": 4562,
       "from": "center"
      },
      {
@@ -14184,7 +14256,7 @@
       "prop": "text-align",
       "to": "left",
       "cat": "layout",
-      "line": 4546,
+      "line": 4562,
       "from": "center"
      }
     ]
@@ -18353,14 +18425,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4897
+      "line": 4913
      },
      {
       "sel": ".mcal__cta--body.vbtn",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4898,
+      "line": 4914,
       "from": "none"
      },
      {
@@ -18368,7 +18440,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4907
+      "line": 4923
      }
     ]
    },
@@ -18383,7 +18455,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4779
+      "line": 4795
      }
     ]
    },
@@ -18593,7 +18665,7 @@
       "to": "Select: one listbox component for every form <select> (.vsel; components.css \"S…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 2979,
+      "line": 2982,
       "js": true
      }
     ]
