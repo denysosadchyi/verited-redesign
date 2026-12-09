@@ -4507,6 +4507,139 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
   .data-table--programs .data-table__cell--num{color:var(--color-text-secondary);font-size:var(--text-4xs)}
 }
 
+/* -- ops: program & groups --
+   .data-table--records     generic record table (roster, assignments, sessions, assessments): the first column takes the rest, every other
+                            column hugs its content; components.js "Records table" counts the header cells into --data-table-cols-n
+                            (and --data-table-cols-n-compact without __cell--wide). 480–719 hides __cell--wide; <480 stacked: primary + status
+                            on top, the other figures two per line with their __unit. Rows filtered by .list-filter get [hidden].
+   .auth-tabs--scroll       segmented control with many segments: segments keep their width and the track scrolls sideways when it runs out
+                            of room. With [role=tablist][data-tabs] it drives [data-tab-panel] siblings (components.js "Tab panels";
+                            ?state=<tab> opens a tab).
+   .group-grid > .group-card  a tutoring group before and after staffing: __head (__title[data-block-icon] + status .pill) · __sub
+                            (grade/subject · focus) · .kv-list (size, schedule, dates) · __members (__member: .avatar + name) · __foot (action + __note)
+   .pick-list > .pick-row   a person in a builder list: optional plain checkbox · .avatar · __main (__name, __meta items joined by a dot) ·
+                            __side (.pill and/or one .vbtn); [hidden] rows drop out (list filter)
+   .split-layout--half      split layout with two equal columns (≥1024), neither sticky */
+.data-table.data-table--records{grid-template-columns:var(--data-table-col-first) repeat(var(--data-table-cols-n,4),var(--data-table-col-hug))}
+.data-table__row[hidden]{display:none}
+@container data-table (min-width:480px) and (max-width:719.98px){
+  .data-table.data-table--records{grid-template-columns:var(--data-table-col-first) repeat(var(--data-table-cols-n-compact,3),var(--data-table-col-hug))}
+  .data-table--records .data-table__cell--wide{display:none}
+}
+@container data-table (max-width:479.98px){
+  .data-table--records .data-table__row{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;row-gap:var(--rhythm-tight)}
+  .data-table--records .data-table__row[hidden]{display:none}
+  .data-table--records .data-table__cell{grid-column:auto;grid-row:auto;margin:0}
+  .data-table--records .data-table__cell--primary{display:flex;grid-column:1;grid-row:1;gap:var(--rhythm-related)}
+  .data-table--records .data-table__name{flex-direction:column;align-items:flex-start;min-height:0;padding:0;white-space:normal}
+  .data-table--records .data-table__title{max-width:none}
+  .data-table--records .data-table__cell--status{grid-column:2;grid-row:1;justify-self:end}
+  .data-table--records .data-table__cell:not(.data-table__cell--primary):not(.data-table__cell--status):not(.data-table__cell--action){color:var(--color-text-secondary);font-size:var(--text-4xs)}
+  .data-table--records .data-table__cell--action{grid-column:1/-1;justify-content:flex-start}
+}
+
+.auth-tabs--scroll{overflow-x:auto;scrollbar-width:none}
+.auth-tabs--scroll::-webkit-scrollbar{display:none}
+.auth-tabs--scroll>.auth-tab.auth-tab.auth-tab{flex:1 0 auto;white-space:nowrap}
+[data-tab-panel][hidden]{display:none!important}
+
+.group-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--group-card-min)),1fr));gap:var(--rhythm-row);margin:0;padding:0;list-style:none}
+.group-card{display:flex;flex-direction:column;gap:var(--rhythm-row);min-width:0;margin:0;padding:var(--group-card-pad);border:var(--group-card-line);border-radius:var(--group-card-radius);background:var(--color-surface)}
+.group-card__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--rhythm-related);min-width:0}
+.group-card__title{display:flex;align-items:center;gap:var(--rhythm-related);min-width:0;margin:0;color:var(--color-text-heading);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.group-card__title>.block__icon{width:var(--health-card-chip);height:var(--health-card-chip);border-radius:var(--radius-lg)}
+.group-card__title>.block__icon svg{width:var(--health-card-glyph);height:var(--health-card-glyph)}
+.group-card__sub{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+.group-card__members{display:flex;flex-wrap:wrap;gap:var(--rhythm-related) var(--rhythm-row);margin:0;padding:0;list-style:none}
+.group-card__member{display:inline-flex;align-items:center;gap:var(--rhythm-tight);min-width:0;color:var(--color-text-heading);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+.group-card__foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related);margin-top:auto}
+.group-card__note{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+
+.pick-list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.pick-row{display:flex;align-items:center;gap:var(--rhythm-row);min-width:0;padding:var(--pick-row-pad-y) 0;border-bottom:var(--pick-row-line)}
+.pick-row:first-child{padding-top:0}
+.pick-row:last-child{padding-bottom:0;border-bottom:0}
+.pick-row[hidden]{display:none}
+.pick-row>.consent-check{margin:0}
+.pick-row__main{display:flex;flex:1;flex-direction:column;gap:var(--space-3);min-width:0;margin:0;cursor:default}
+label.pick-row__main{cursor:pointer}
+.pick-row__name{overflow:hidden;color:var(--color-text-heading);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130);text-overflow:ellipsis;white-space:nowrap}
+.pick-row__meta{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) var(--rhythm-related);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+.pick-row__meta>*+*::before{content:"·";margin-right:var(--rhythm-related)}
+.pick-row__side{display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--rhythm-related)}
+@media (max-width:575.98px){
+  .pick-row{flex-wrap:wrap}
+  .pick-row__side{flex:1 1 100%;justify-content:flex-start}
+}
+
+@media (min-width:1024px){
+  .split-layout.split-layout--half{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .split-layout--half>.split-layout__aside{position:static}
+}
+
+/* -- ops: setup & import --
+   Role-neutral pieces for step-by-step setup flows (ops/program-new, ops/roster-import); specimens in design-system.html "Institutional".
+   .wizard                  one setup flow: a .booking-stepper--fluid + one panel per step ([data-wizard-step], a .bx-step); components.js
+                            "Wizard" shows one panel at a time, marks the stepper and handles Next / Back / Edit ([data-wizard-next|back|goto])
+   .booking-stepper--fluid  stepper that fills its row: flexible lines, only the active label shows (all labels hidden below 768;
+                            the panel's .bx-step__eyebrow says "Step n of N")
+   .check-grid              checkbox options (.check-row) in auto-fill columns inside a .bx-choice fieldset; --compact for short labels (grades, days)
+   .check-row--locked       always-on option (checked + disabled) that still reads as a normal label (required data fields)
+   .bx-choice__text         option label with a second line: __text > strong label + .bx-choice__hint
+   .choice-detail           follow-up fields under a choice, indented to the option text; [data-reveal="name=value"] shows it only
+                            while that radio / checkbox is checked (components.js "Wizard")
+   .drop-zone               file drop target: __icon, __title, __hint, __actions; .is-over while a file is dragged over; --error rejected file
+   .data-table--stack       generic phone layout (<480 of table width): primary cell + status cell on the first line, every other cell
+                            below on its own line, muted; 480–719 hides __cell--wide. Column templates: --subprocessors (Service · Purpose ·
+                            Student data · Stored), --mapping (CSV column + sample · VeritEd field select · Status; 40px controls) */
+.wizard{display:flex;flex-direction:column;gap:var(--rhythm-section);width:100%;max-width:var(--wizard-max-w);margin:0 auto}
+.wizard>.bx-step{max-width:none;gap:var(--block-gap)}
+.wizard .bx-step__title:focus{outline:0}
+
+.booking-stepper--fluid{justify-content:flex-start;gap:var(--rhythm-related);padding:0}
+.booking-stepper--fluid>.booking-step{flex:none;gap:var(--rhythm-related)}
+.booking-stepper--fluid>.booking-step-line{flex:1 1 var(--size-12);width:auto;min-width:var(--size-12)}
+.booking-stepper--fluid>.booking-step:not(.active) .booking-step-label{position:absolute;width:var(--size-1);height:var(--size-1);margin:calc(var(--space-1) * -1);padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--check-grid-min)),1fr));gap:var(--rhythm-row) var(--rhythm-group);margin:0;padding:0}
+.check-grid--compact{--check-grid-min:var(--check-grid-min-compact)}
+.check-row--locked .consent-check:disabled{cursor:not-allowed;opacity:var(--check-locked-opacity)}
+.check-row--locked .consent-check:disabled+label{color:var(--color-text-heading);cursor:default}
+
+.bx-choice__item:has(>.bx-choice__text){align-items:flex-start;padding-block:var(--space-6)}
+.bx-choice__item:has(>.bx-choice__text)>.bx-radio{margin-top:calc((var(--text-base) * var(--line-ratio-130) - var(--bx-radio-size)) / 2)}
+.bx-choice__text{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
+.bx-choice__text>strong{font-weight:var(--weight-regular)}
+.bx-choice__hint{color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-150)}
+.choice-detail{display:flex;flex-direction:column;gap:var(--rhythm-group);margin:0 0 var(--rhythm-related);padding-left:calc(var(--bx-radio-size) + var(--space-12))}
+
+.drop-zone{display:flex;flex-direction:column;align-items:center;gap:var(--rhythm-row);padding:var(--drop-zone-pad);border:var(--drop-zone-line);border-radius:var(--drop-zone-radius);background:var(--drop-zone-bg);text-align:center;transition:border-color var(--duration-3),background-color var(--duration-3)}
+.drop-zone__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--drop-zone-icon);height:var(--drop-zone-icon);border-radius:50%;background:var(--color-surface);color:var(--color-brand)}
+.drop-zone__icon svg{width:var(--drop-zone-glyph);height:var(--drop-zone-glyph)}
+.drop-zone__title{margin:0;color:var(--color-text-heading);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.drop-zone__hint{max-width:var(--drop-zone-text-max-w);margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-150)}
+.drop-zone__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rhythm-related);margin-top:var(--rhythm-tight)}
+.drop-zone.is-over{border-color:var(--color-brand);background:var(--drop-zone-over-bg)}
+.drop-zone--error{border-color:var(--color-danger)}
+.drop-zone--error .drop-zone__icon{color:var(--color-danger)}
+@media (prefers-reduced-motion:reduce){.drop-zone{transition:none}}
+
+.data-table.data-table--subprocessors{grid-template-columns:var(--data-table-cols-subprocessors)}
+.data-table.data-table--mapping{--control-h:var(--set-field-h);--field-height:var(--set-field-h);grid-template-columns:var(--data-table-cols-mapping)}
+.data-table--mapping .vsel{min-width:0}
+@container data-table (min-width:480px) and (max-width:719.98px){
+  .data-table--stack .data-table__cell--wide{display:none}
+}
+@container data-table (max-width:479.98px){
+  .data-table--stack .data-table__row{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;row-gap:var(--rhythm-tight)}
+  .data-table--stack .data-table__cell{grid-column:1/-1;grid-row:auto;margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs)}
+  .data-table--stack .data-table__cell--primary{display:block;grid-column:1;grid-row:1;color:var(--color-text-heading)}
+  .data-table--stack .data-table__name{flex-direction:column;align-items:flex-start;min-height:0;padding:0;white-space:normal}
+  .data-table--stack .data-table__title{max-width:none}
+  .data-table--stack .data-table__cell--status{grid-column:2;grid-row:1;justify-self:end}
+  .data-table--stack .data-table__cell--field{margin-top:var(--rhythm-related)}
+}
+
 /* === Skeleton ===
    The one loading placeholder: every skeleton piece carries .skel (fill --skel-bg, --skel-h line, --skel-radius) and pulses its opacity
    1 → --skel-pulse-min → 1 over --skel-pulse-dur (--skel-pulse-ease, infinite); no shimmer gradient. Static under prefers-reduced-motion.

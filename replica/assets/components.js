@@ -235,6 +235,16 @@ BLOCK_ICONS['sessions']='<g fill="currentColor"><path d="M216 48v40H40V48a8 8 0 
 BLOCK_ICONS['dosage']='<g fill="currentColor"><path d="M176 128a48 48 0 1 1-48-48a48 48 0 0 1 48 48" opacity=".2"/><path d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></g>';
 BLOCK_ICONS['documentation']='<g fill="currentColor"><path d="M208 48v168a8 8 0 0 1-8 8H56a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8h40a39.83 39.83 0 0 0-8 24v8h80v-8a39.83 39.83 0 0 0-8-24h40a8 8 0 0 1 8 8" opacity=".2"/><path d="M168 152a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64a8 8 0 0 1 8 8m-8-40H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16m56-64v168a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V48a16 16 0 0 1 16-16h36.26a47.92 47.92 0 0 1 71.48 0H200a16 16 0 0 1 16 16M96 64h64a32 32 0 0 0-64 0m104-16h-26.75A47.9 47.9 0 0 1 176 64v8a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8v-8a47.9 47.9 0 0 1 2.75-16H56v168h144Z"/></g>';
 BLOCK_ICONS['assessment']='<g fill="currentColor"><path d="M224 56v160l-32-16l-32 16l-32-16l-32 16l-32-16l-32 16V56a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8" opacity=".2"/><path d="M216 40H40a16 16 0 0 0-16 16v160a8 8 0 0 0 11.58 7.16L64 208.94l28.42 14.22a8 8 0 0 0 7.16 0L128 208.94l28.42 14.22a8 8 0 0 0 7.16 0L192 208.94l28.42 14.22A8 8 0 0 0 232 216V56a16 16 0 0 0-16-16m0 163.06l-20.42-10.22a8 8 0 0 0-7.16 0L160 207.06l-28.42-14.22a8 8 0 0 0-7.16 0L96 207.06l-28.42-14.22a8 8 0 0 0-7.16 0L40 203.06V56h176Zm-155.58-35.9a8 8 0 0 0 10.74-3.58L76.94 152h38.12l5.78 11.58a8 8 0 1 0 14.32-7.16l-32-64a8 8 0 0 0-14.32 0l-32 64a8 8 0 0 0 3.58 10.74M96 113.89L107.06 136H84.94ZM136 128a8 8 0 0 1 8-8h16v-16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1-8-8"/></g>';
+/* -- ops: setup & import -- keys: program setup wizard and roster import cards */
+BLOCK_ICONS['organization']='<g fill="currentColor"><path d="M136 32v184H40V85.35a8 8 0 0 1 3.56-6.66l80-53.33A8 8 0 0 1 136 32" opacity=".2"/><path d="M240 208h-16V96a16 16 0 0 0-16-16h-64V32a16 16 0 0 0-24.88-13.32L39.12 72A16 16 0 0 0 32 85.34V208H16a8 8 0 0 0 0 16h224a8 8 0 0 0 0-16M208 96v112h-64V96ZM48 85.34L128 32v176H48ZM112 112v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0m-32 0v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0m0 56v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0m32 0v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0"/></g>';
+BLOCK_ICONS['recording']='<g fill="currentColor"><path d="M200 72v112a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V72a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M251.77 73a8 8 0 0 0-8.21.39L208 97.05V72a16 16 0 0 0-16-16H32a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16v-25l35.56 23.71A8 8 0 0 0 248 184a8 8 0 0 0 8-8V80a8 8 0 0 0-4.23-7M192 184H32V72h160zm48-22.95l-32-21.33v-23.44L240 95Z"/></g>';
+BLOCK_ICONS['approval']='<g fill="currentColor"><path d="M232 128c0 12.51-17.82 21.95-22.68 33.69c-4.68 11.32 1.42 30.65-7.78 39.85s-28.53 3.1-39.85 7.78C150 214.18 140.5 232 128 232s-22-17.82-33.69-22.68c-11.32-4.68-30.65 1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82 150 24 140.5 24 128s17.82-22 22.68-33.69c4.68-11.31-1.42-30.65 7.78-39.85s28.54-3.1 39.85-7.78C106.05 41.82 115.5 24 128 24s22 17.82 33.69 22.68c11.32 4.68 30.65-1.42 39.85 7.78s3.1 28.53 7.78 39.85C214.18 106.05 232 115.5 232 128" opacity=".2"/><path d="M225.86 102.82c-3.77-3.94-7.67-8-9.14-11.57c-1.36-3.27-1.44-8.69-1.52-13.94c-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52c-3.56-1.47-7.63-5.37-11.57-9.14C146.28 23.51 138.44 16 128 16s-18.27 7.51-25.18 14.14c-3.94 3.77-8 7.67-11.57 9.14c-3.25 1.36-8.69 1.44-13.94 1.52c-9.76.15-20.82.31-28.51 8s-7.8 18.75-8 28.51c-.08 5.25-.16 10.67-1.52 13.94c-1.47 3.56-5.37 7.63-9.14 11.57C23.51 109.72 16 117.56 16 128s7.51 18.27 14.14 25.18c3.77 3.94 7.67 8 9.14 11.57c1.36 3.27 1.44 8.69 1.52 13.94c.15 9.76.31 20.82 8 28.51s18.75 7.85 28.51 8c5.25.08 10.67.16 13.94 1.52c3.56 1.47 7.63 5.37 11.57 9.14c6.9 6.63 14.74 14.14 25.18 14.14s18.27-7.51 25.18-14.14c3.94-3.77 8-7.67 11.57-9.14c3.27-1.36 8.69-1.44 13.94-1.52c9.76-.15 20.82-.31 28.51-8s7.85-18.75 8-28.51c.08-5.25.16-10.67 1.52-13.94c1.47-3.56 5.37-7.63 9.14-11.57c6.63-6.9 14.14-14.74 14.14-25.18s-7.51-18.27-14.14-25.18m-11.55 39.29c-4.79 5-9.75 10.17-12.38 16.52c-2.52 6.1-2.63 13.07-2.73 19.82c-.1 7-.21 14.33-3.32 17.43s-10.39 3.22-17.43 3.32c-6.75.1-13.72.21-19.82 2.73c-6.35 2.63-11.52 7.59-16.52 12.38S132 224 128 224s-9.15-4.92-14.11-9.69s-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73c-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82c-2.63-6.35-7.59-11.52-12.38-16.52S32 132 32 128s4.92-9.15 9.69-14.11s9.75-10.17 12.38-16.52c2.52-6.1 2.63-13.07 2.73-19.82c.1-7 .21-14.33 3.32-17.43s10.39-3.22 17.43-3.32c6.75-.1 13.72-.21 19.82-2.73c6.35-2.63 11.52-7.59 16.52-12.38S124 32 128 32s9.15 4.92 14.11 9.69s10.17 9.75 16.52 12.38c6.1 2.52 13.07 2.63 19.82 2.73c7 .1 14.33.21 17.43 3.32s3.22 10.39 3.32 17.43c.1 6.75.21 13.72 2.73 19.82c2.63 6.35 7.59 11.52 12.38 16.52S224 124 224 128s-4.92 9.15-9.69 14.11m-40.65-43.77a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0"/></g>';
+BLOCK_ICONS['upload']='<g fill="currentColor"><path d="M216 48v160H40V48a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16" opacity=".2"/><path d="M224 144v64a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-64a8 8 0 0 1 16 0v56h160v-56a8 8 0 0 1 16 0M93.66 77.66L120 51.31V144a8 8 0 0 0 16 0V51.31l26.34 26.35a8 8 0 0 0 11.32-11.32l-40-40a8 8 0 0 0-11.32 0l-40 40a8 8 0 0 0 11.32 11.32"/></g>';
+BLOCK_ICONS['mapping']='<g fill="currentColor"><path d="M208 80v96H48V80Z" opacity=".2"/><path d="m213.66 181.66l-32 32a8 8 0 0 1-11.32-11.32L188.69 184H48a8 8 0 0 1 0-16h140.69l-18.35-18.34a8 8 0 0 1 11.32-11.32l32 32a8 8 0 0 1 0 11.32m-139.32-64a8 8 0 0 0 11.32-11.32L67.31 88H208a8 8 0 0 0 0-16H67.31l18.35-18.34a8 8 0 0 0-11.32-11.32l-32 32a8 8 0 0 0 0 11.32Z"/></g>';
+BLOCK_ICONS['validation']='<g fill="currentColor"><path d="M216 64v128h-88V64Z" opacity=".2"/><path d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.69L45.66 58.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></g>';
+BLOCK_ICONS['subprocessors']='<g fill="currentColor"><path d="M216 80c0 26.51-39.4 48-88 48s-88-21.49-88-48s39.4-48 88-48s88 21.49 88 48" opacity=".2"/><path d="M128 24c-53.83 0-96 24.6-96 56v96c0 31.4 42.17 56 96 56s96-24.6 96-56V80c0-31.4-42.17-56-96-56m80 104c0 9.62-7.88 19.43-21.61 26.92C170.93 163.35 150.19 168 128 168s-42.93-4.65-58.39-13.08C55.88 147.43 48 137.62 48 128v-16.64c17.06 15 46.23 24.64 80 24.64s62.94-9.68 80-24.64ZM69.61 53.08C85.07 44.65 105.81 40 128 40s42.93 4.65 58.39 13.08C200.12 60.57 208 70.38 208 80s-7.88 19.43-21.61 26.92C170.93 115.35 150.19 120 128 120s-42.93-4.65-58.39-13.08C55.88 99.43 48 89.62 48 80s7.88-19.43 21.61-26.92m116.78 149.84C170.93 211.35 150.19 216 128 216s-42.93-4.65-58.39-13.08C55.88 195.43 48 185.62 48 176v-16.64c17.06 15 46.23 24.64 80 24.64s62.94-9.68 80-24.64V176c0 9.62-7.88 19.43-21.61 26.92"/></g>';
+BLOCK_ICONS['privacy']='<g fill="currentColor"><path d="M216 56v56c0 96-88 120-88 120s-88-24-88-120V56a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 40H48a16 16 0 0 0-16 16v56c0 52.72 25.52 84.67 46.93 102.19c23.06 18.86 46 25.26 47 25.53a8 8 0 0 0 4.2 0c1-.27 23.91-6.67 47-25.53C198.48 196.67 224 164.72 224 112V56a16 16 0 0 0-16-16m0 72c0 37.07-13.66 67.16-40.6 89.42a129.3 129.3 0 0 1-39.4 22.2a128.3 128.3 0 0 1-38.92-21.81C61.82 179.51 48 149.3 48 112V56h160ZM82.34 141.66a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32l-56 56a8 8 0 0 1-11.32 0Z"/></g>';
+BLOCK_ICONS['requirements']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60a60 60 0 0 1 60 60" opacity=".2"/><path d="M144 157.68a68 68 0 1 0-71.9 0c-20.65 6.76-39.23 19.39-54.17 37.17a8 8 0 0 0 12.25 10.3C50.25 181.19 77.91 168 108 168s57.75 13.19 77.87 37.15a8 8 0 0 0 12.25-10.3c-14.94-17.78-33.52-30.41-54.12-37.17M56 100a52 52 0 1 1 52 52a52.06 52.06 0 0 1-52-52m197.66 33.66l-32 32a8 8 0 0 1-11.32 0l-16-16a8 8 0 0 1 11.32-11.32L216 148.69l26.34-26.35a8 8 0 0 1 11.32 11.32"/></g>';
 /* === Settings side: <template data-part="settings-side" data-role="parent|learner|tutor" data-active="Profile|Security|Notifications|Referrals|Support">
    Profile card (photo, name, role, Change photo, stat) + the settings menu. data-photo-check adds the photo validation (initials fallback,
    5 MB limit, error line) used on the Profile page. Tutor has no Referrals page, so its menu leaves that item out. */
@@ -651,7 +661,7 @@ var BLOCK_TITLES=[
   ['.activity-section .acivity-text','activity'],['.table-section .acivity-text','tutors'],['.scholar-rewards-title','rewards'],
   ['.appointment-bar.bars-visible>.d-flex:first-child .appoint-text','bookings'],['.appointment-bar>.d-flex:first-child .appoint-text','appointments'],
   ['.history-heading','messages'],['.transaction-content>h2.r-h','transactions'],
-  ['.create-session>.container>.fs-md-24','classroom'],['.health-card__title','']
+  ['.create-session>.container>.fs-md-24','classroom'],['.health-card__title',''],['.group-card__title','']
 ];
 /* Card header icon is REQUIRED (user rule): every .block__header leads with exactly one .block__icon tile.
    Markup names it on the title: <h2 class="block__title" data-block-icon="key">. BLOCK_TITLE_ICONS is the one
@@ -698,14 +708,15 @@ if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new Muta
 /* === List filter (components.css "Institutional (ops)") ===
    <div class="list-filter" data-list-filter="#list-id"> holds segmented buttons (.auth-tab[data-filter-key][data-filter-value]) and/or
    <select data-filter-key>. Items of the list carry data-<key>="value"; an empty value means "all". Items that miss any active filter get [hidden];
-   [data-filter-empty] inside the list's parent shows when nothing matches. A .list-filter__count[aria-live] gets the visible count. */
+   [data-filter-empty] inside the list's parent shows when nothing matches. A .list-filter__count[aria-live] gets the visible count, worded by data-count-noun="one|many" (default "alert|alerts"). */
 (function(){
   [].forEach.call(document.querySelectorAll('[data-list-filter]'),function(bar){
     var list=document.querySelector(bar.getAttribute('data-list-filter'));if(!list)return;
-    var host=list.parentNode,empty=host&&host.querySelector('[data-filter-empty]'),count=bar.querySelector('.list-filter__count'),on={};
+    var host=list.parentNode,empty=host&&host.querySelector('[data-filter-empty]'),count=bar.querySelector('.list-filter__count'),on={},
+        noun=(bar.getAttribute('data-count-noun')||'alert|alerts').split('|');
     function apply(){var n=0;[].forEach.call(list.children,function(it){var ok=true;
         Object.keys(on).forEach(function(k){if(on[k]&&it.getAttribute('data-'+k)!==on[k])ok=false;});it.hidden=!ok;if(ok)n++;});
-      if(empty)empty.hidden=n>0;if(count)count.textContent=n+(n===1?' alert':' alerts');}
+      if(empty)empty.hidden=n>0;if(count)count.textContent=n+' '+noun[n===1?0:1];}
     [].forEach.call(bar.querySelectorAll('.auth-tab[data-filter-key]'),function(b){
       if(b.getAttribute('aria-pressed')==='true')on[b.getAttribute('data-filter-key')]=b.getAttribute('data-filter-value');
       b.addEventListener('click',function(){var k=b.getAttribute('data-filter-key');on[k]=b.getAttribute('data-filter-value');
@@ -715,6 +726,98 @@ if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new Muta
       sel.addEventListener('change',function(){on[sel.getAttribute('data-filter-key')]=sel.value;apply();});});
     if(count&&!count.hasAttribute('aria-live'))count.setAttribute('aria-live','polite');
     apply();
+  });
+})();
+/* -- ops: program & groups -- (components.css "Institutional (ops)")
+   Tab panels: [data-tabs] holds one .auth-tabs--sm[role=tablist] of .auth-tab[role=tab][data-tab="name"][aria-controls="panel-id"] and the
+   panels [role=tabpanel][data-tab-panel="name"]. A click (or ←/→) shows its panel and hides the rest; ?state=<name> opens that tab on load.
+   Records table: .data-table--records counts its header cells into --data-table-cols-n (and --data-table-cols-n-compact, without
+   __cell--wide), so the grid always has one hugging column per field after the first.
+   Toast button: [data-toast="Added to {value}"] shows the shared toast on click; {value} is the chosen option of the select beside it. */
+(function(){
+  UI.each(UI.qa('[data-tabs]'),function(box){
+    var tabs=UI.qa('[role=tab][data-tab]',box),panels=UI.qa('[data-tab-panel]',box);if(!tabs.length)return;
+    function show(name,focus){var hit=tabs.filter(function(t){return t.getAttribute('data-tab')===name;})[0];if(!hit)return false;
+      tabs.forEach(function(t){var o=t===hit;t.classList.toggle('auth-tab--active',o);t.setAttribute('aria-selected',o?'true':'false');t.setAttribute('tabindex',o?'0':'-1');});
+      panels.forEach(function(p){p.hidden=p.getAttribute('data-tab-panel')!==name;});if(focus)hit.focus();return true;}
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t.getAttribute('data-tab'));});
+      t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
+        show(tabs[(i+d+tabs.length)%tabs.length].getAttribute('data-tab'),true);});});
+    var S=window.ssState,want=S&&S.list.filter(function(n){return tabs.some(function(t){return t.getAttribute('data-tab')===n;});})[0],
+        cur=tabs.filter(function(t){return t.getAttribute('aria-selected')==='true';})[0]||tabs[0];
+    show(want||cur.getAttribute('data-tab'));
+  });
+  UI.each(UI.qa('.data-table--records'),function(t){var h=UI.qa('.data-table__head .data-table__cell',t);if(!h.length)return;
+    var wide=h.filter(function(c){return c.classList.contains('data-table__cell--wide');}).length;
+    t.style.setProperty('--data-table-cols-n',String(h.length-1));t.style.setProperty('--data-table-cols-n-compact',String(h.length-1-wide));});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-toast]');if(!b)return;
+    var sel=b.parentNode&&b.parentNode.querySelector('select'),v=sel&&sel.selectedIndex>-1?sel.options[sel.selectedIndex].text:'';
+    UI.toast(b.getAttribute('data-toast').replace('{value}',v));});
+})();
+/* -- ops: setup & import -- (components.css "Institutional (ops)")
+   Wizard: [data-wizard] holds one .booking-stepper of .booking-step[data-step="name"] (+ .booking-step-line between them) and one panel per
+   step [data-wizard-step="name"] (data-wizard-states="error …" = more ?state= names that open that panel). ?state=<name> opens that panel,
+   else the first. Steps before the current one are .done (circle ✓), the current one .active[aria-current=step]; a panel that has no step
+   in the stepper (the success screen) marks every step done. [data-wizard-next] / [data-wizard-back] / [data-wizard-goto="name"] switch
+   panels in place, move focus to the panel title and keep ?state= in the URL. In the panel's "error" state its [data-wizard-invalid]
+   fields get aria-invalid (and data-error-value, when set, as their value). A form panel submits to the next step.
+   Reveal: [data-reveal="name=value"] shows only while the input named "name" with that value is checked (follow-up fields under a choice).
+   Dosage: [data-dosage] reads its [data-dosage-field="minutes|per-week|weeks"] inputs/selects and writes the totals into
+   [data-dosage-out="per-week|sessions|hours"].
+   Drop zone: .drop-zone[data-drop-zone] with an <input type=file accept> inside; .is-over while a file is dragged over it. A file whose
+   extension is not in accept turns it --error and shows its [data-drop-error]; an accepted file moves its wizard to the next step.
+   ?state=error opens it as --error (its [data-drop-error] carries data-state-show="error"). */
+(function(){
+  var S=window.ssState;
+  UI.each(UI.qa('[data-wizard]'),function(w){
+    var panels=UI.qa('[data-wizard-step]',w),steps=UI.qa('.booking-step[data-step]',w),lines=UI.qa('.booking-step-line',w),cur;if(!panels.length)return;
+    var names=function(p){return [p.getAttribute('data-wizard-step')].concat((p.getAttribute('data-wizard-states')||'').split(/\s+/).filter(Boolean));};
+    function show(name,user){
+      var p=panels.filter(function(x){return names(x).indexOf(name)>-1;})[0]||panels[0],key=p.getAttribute('data-wizard-step'),at=-1;cur=p;
+      panels.forEach(function(x){x.hidden=x!==p;});
+      steps.forEach(function(s,i){if(s.getAttribute('data-step')===key)at=i;});
+      steps.forEach(function(s,i){var done=at<0||i<at,c=UI.q('.booking-step-circle',s);s.classList.toggle('active',i===at);s.classList.toggle('done',done);
+        if(i===at)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current');if(c)c.textContent=done?'✓':String(i+1);});
+      lines.forEach(function(l,i){l.classList.toggle('done',at<0||i<at);});
+      if(!user)return;
+      var u=new URL(location.href);u.searchParams.set('state',key);history.replaceState(null,'',u.pathname+u.search+u.hash);
+      var h=UI.q('.bx-step__title',p);if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+      w.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    }
+    function step(d){var i=panels.indexOf(cur)+d;if(i>=0&&i<panels.length)show(panels[i].getAttribute('data-wizard-step'),true);}
+    w.wizardNext=function(){step(1);};
+    w.addEventListener('click',function(e){var b=e.target.closest('[data-wizard-next],[data-wizard-back],[data-wizard-goto]');if(!b||!w.contains(b))return;
+      if(b.hasAttribute('data-wizard-next')&&b.type==='submit')return;e.preventDefault();
+      if(b.hasAttribute('data-wizard-goto'))show(b.getAttribute('data-wizard-goto'),true);else step(b.hasAttribute('data-wizard-back')?-1:1);});
+    w.addEventListener('submit',function(e){if(!w.contains(e.target))return;e.preventDefault();step(1);});
+    var want=S&&S.list.filter(function(n){return panels.some(function(p){return names(p).indexOf(n)>-1;});})[0];
+    show(want||panels[0].getAttribute('data-wizard-step'));
+    if(S&&S.is('error'))UI.each(UI.qa('[data-wizard-invalid]',cur),function(f){f.setAttribute('aria-invalid','true');
+      if(f.hasAttribute('data-error-value'))f.value=f.getAttribute('data-error-value');});
+  });
+  UI.each(UI.qa('[data-reveal]'),function(el){
+    var r=el.getAttribute('data-reveal').split('='),scope=el.closest('form,[data-wizard-step],main')||document;
+    function sync(){var on=UI.q('input[name="'+r[0]+'"][value="'+r[1]+'"]',scope);el.hidden=!(on&&on.checked);}
+    UI.each(UI.qa('input[name="'+r[0]+'"]',scope),function(i){i.addEventListener('change',sync);});sync();
+  });
+  UI.each(UI.qa('[data-dosage]'),function(box){
+    var f=function(k){var el=UI.q('[data-dosage-field="'+k+'"]',box);return el?parseFloat(el.value)||0:0;};
+    function calc(){var min=f('minutes'),per=f('per-week'),wk=f('weeks'),out={'per-week':Math.round(min*per)+' min','sessions':String(Math.round(per*wk)),
+        'hours':(Math.round(min*per*wk/6)/10)+' h'};
+      UI.each(UI.qa('[data-dosage-out]',box),function(o){o.textContent=out[o.getAttribute('data-dosage-out')]||'';});}
+    box.addEventListener('input',calc);box.addEventListener('change',calc);calc();
+  });
+  UI.each(UI.qa('.drop-zone[data-drop-zone]'),function(z){
+    var inp=UI.q('input[type=file]',z),err=UI.q('[data-drop-error]',z.parentNode)||UI.q('[data-drop-error]',z),
+        ok=((inp&&inp.getAttribute('accept'))||'').toLowerCase().split(',').map(function(x){return x.trim();}).filter(Boolean);
+    function take(file){if(!file)return;var ext='.'+file.name.split('.').pop().toLowerCase(),good=!ok.length||ok.indexOf(ext)>-1;
+      z.classList.toggle('drop-zone--error',!good);if(err)err.hidden=good;
+      if(good){var w=z.closest('[data-wizard]');if(w&&w.wizardNext)w.wizardNext();}}
+    ['dragenter','dragover'].forEach(function(t){z.addEventListener(t,function(e){e.preventDefault();z.classList.add('is-over');});});
+    ['dragleave','drop'].forEach(function(t){z.addEventListener(t,function(e){e.preventDefault();z.classList.remove('is-over');
+      if(t==='drop'&&e.dataTransfer)take(e.dataTransfer.files[0]);});});
+    if(inp)inp.addEventListener('change',function(){take(inp.files[0]);});
+    if(S)S.on('error',function(){if(!err||!err.hidden)z.classList.add('drop-zone--error');});
   });
 })();
 /* Stat icons: a neutral Phosphor Duotone chip before each stat label, picked by label text (or data-stat-icon="points|sessions|credit") */

@@ -1578,3 +1578,33 @@
   --data-table-cols-programs: minmax(200px, 2fr) minmax(140px, 1.2fr) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto);
   --data-table-cols-programs-tablet: minmax(180px, 2fr) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto);
 }
+
+/* -- ops: program & groups -- components.css "Institutional (ops)": records table, group card, pick row, tab panels */
+:root{
+  --data-table-col-first: minmax(160px, 1.6fr);     /* records table: the first column takes the rest of the row */
+  --data-table-col-hug: minmax(max-content, auto);  /* records table: every other column hugs its content */
+  --group-card-min: 280px;                          /* group grid column floor: 1 col in a half column, 2–3 full width */
+  --group-card-pad: var(--health-card-pad);
+  --group-card-radius: var(--health-card-radius);
+  --group-card-line: var(--health-card-line);
+  --pick-row-pad-y: var(--rhythm-row);              /* 12px row inset in a pick list */
+  --pick-row-line: var(--line-width) solid var(--block-divider);
+}
+
+/* -- ops: setup & import -- components.css "Institutional (ops)": wizard, fluid stepper, check grid, drop zone, setup/import tables */
+:root{
+  --wizard-max-w: 880px;                            /* one setup flow column: stepper + step panels */
+  --check-grid-min: 220px;                          /* checkbox option column floor */
+  --check-grid-min-compact: 96px;                   /* short options: grades, weekdays */
+  --check-locked-opacity: .6;                       /* always-on (required) checkbox */
+  --drop-zone-pad: var(--space-34);
+  --drop-zone-line: var(--line-width) dashed var(--color-border-strong);
+  --drop-zone-radius: var(--stat-radius);
+  --drop-zone-bg: var(--color-surface-muted);
+  --drop-zone-over-bg: var(--pill-brand-bg);
+  --drop-zone-icon: var(--size-46);
+  --drop-zone-glyph: var(--size-27);
+  --drop-zone-text-max-w: 420px;
+  --data-table-cols-subprocessors: minmax(150px, 1.2fr) minmax(140px, 1.4fr) minmax(max-content, auto) minmax(max-content, auto);
+  --data-table-cols-mapping: minmax(160px, 1fr) minmax(200px, 1.3fr) minmax(max-content, auto);
+}

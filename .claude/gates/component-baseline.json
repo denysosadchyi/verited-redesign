@@ -53,7 +53,6 @@
    "missing-specimen|session-detail",
    "missing-specimen|set-attach",
    "missing-specimen|set-danger",
-   "missing-specimen|set-form",
    "missing-specimen|set-menu",
    "missing-specimen|set-profile",
    "missing-specimen|sr",
@@ -73,7 +72,6 @@
   "orphan-css": [
    "orphan-css|black-btn",
    "orphan-css|btn-check",
-   "orphan-css|bx-step__eyebrow",
    "orphan-css|details-content",
    "orphan-css|form-group",
    "orphan-css|help-tab-dock",
