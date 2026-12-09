@@ -704,41 +704,23 @@ blockIcons();
 /* headers rendered later (date popover, state switches) get their icon too */
 if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new MutationObserver(function(){if(blockIconsQ)return;blockIconsQ=1;
   setTimeout(function(){blockIconsQ=0;blockIcons();},0);}).observe(document.documentElement,{childList:true,subtree:true});}
-/* === Meter stack (components.css "Institutional (ops)") ===
-   .meter-stack > .meter-stack__seg[data-value] : each segment's share comes from data-value (any unit; segments are flex-grow weights),
-   written to --meter-value so pages carry no style attributes. */
-(function(){function run(){[].forEach.call(document.querySelectorAll('.meter-stack__seg[data-value]'),function(g){g.style.setProperty('--meter-value',String(parseFloat(g.getAttribute('data-value'))||0));});}
+/* === Institutional (ops): design mockups only (components.css "Institutional (ops)") ===
+   Every variant is its own ?state= screen drawn in the page; nothing here filters, computes or validates.
+   Value attributes: pages may not carry style=, so a number written in the markup is copied as-is into a CSS custom property
+   (presentational, no arithmetic; components.css does the rest):
+     .meter-stack__seg[data-value] → --meter-value (the segment's flex weight)
+     .funnel[data-max] → --funnel-max · .funnel__step[data-value] → --funnel-value (bar width = value / max, in components.css) */
+(function(){function run(){UI.each(UI.qa('.meter-stack__seg[data-value],.funnel__step[data-value],.funnel[data-max]'),function(el){
+    var f=el.classList.contains('funnel');
+    el.style.setProperty(f?'--funnel-max':el.classList.contains('funnel__step')?'--funnel-value':'--meter-value',el.getAttribute(f?'data-max':'data-value'));});}
   run();document.addEventListener('DOMContentLoaded',run);})();
-/* === List filter (components.css "Institutional (ops)") ===
-   <div class="list-filter" data-list-filter="#list-id"> holds segmented buttons (.auth-tab[data-filter-key][data-filter-value]) and/or
-   <select data-filter-key>. Items of the list carry data-<key>="value"; an empty value means "all". Items that miss any active filter get [hidden];
-   [data-filter-empty] inside the list's parent shows when nothing matches. A .list-filter__count[aria-live] gets the visible count, worded by data-count-noun="one|many" (default "alert|alerts"). */
-(function(){
-  [].forEach.call(document.querySelectorAll('[data-list-filter]'),function(bar){
-    var list=document.querySelector(bar.getAttribute('data-list-filter'));if(!list)return;
-    var host=list.parentNode,empty=host&&host.querySelector('[data-filter-empty]'),count=bar.querySelector('.list-filter__count'),on={},
-        noun=(bar.getAttribute('data-count-noun')||'alert|alerts').split('|');
-    function apply(){var n=0;[].forEach.call(list.children,function(it){var ok=true;
-        Object.keys(on).forEach(function(k){if(on[k]&&it.getAttribute('data-'+k)!==on[k])ok=false;});it.hidden=!ok;if(ok)n++;});
-      if(empty)empty.hidden=n>0;if(count)count.textContent=n+' '+noun[n===1?0:1];}
-    [].forEach.call(bar.querySelectorAll('.auth-tab[data-filter-key]'),function(b){
-      if(b.getAttribute('aria-pressed')==='true')on[b.getAttribute('data-filter-key')]=b.getAttribute('data-filter-value');
-      b.addEventListener('click',function(){var k=b.getAttribute('data-filter-key');on[k]=b.getAttribute('data-filter-value');
-        [].forEach.call(bar.querySelectorAll('.auth-tab[data-filter-key="'+k+'"]'),function(x){var o=x===b;x.classList.toggle('auth-tab--active',o);x.setAttribute('aria-pressed',o?'true':'false');});
-        apply();});});
-    [].forEach.call(bar.querySelectorAll('select[data-filter-key]'),function(sel){on[sel.getAttribute('data-filter-key')]=sel.value;
-      sel.addEventListener('change',function(){on[sel.getAttribute('data-filter-key')]=sel.value;apply();});});
-    if(count&&!count.hasAttribute('aria-live'))count.setAttribute('aria-live','polite');
-    apply();
-  });
-})();
 /* -- ops: program & groups -- (components.css "Institutional (ops)")
    Tab panels: [data-tabs] holds one .auth-tabs--sm[role=tablist] of .auth-tab[role=tab][data-tab="name"][aria-controls="panel-id"] and the
    panels [role=tabpanel][data-tab-panel="name"]. A click (or ←/→) shows its panel and hides the rest; ?state=<name> opens that tab on load.
    data-tab-states="a b" on a tab = more ?state= names that open it (a state shown inside that tab).
    Records table: .data-table--records counts its header cells into --data-table-cols-n (and --data-table-cols-n-compact, without
-   __cell--wide), so the grid always has one hugging column per field after the first.
-   Toast button: [data-toast="Added to {value}"] shows the shared toast on click; {value} is the chosen option of the select beside it. */
+   __cell--wide), so the grid always has one hugging column per field after the first (layout only).
+   Toast button: [data-toast="…"] shows the shared toast with that fixed text on click. */
 (function(){
   UI.each(UI.qa('[data-tabs]'),function(box){
     var tabs=UI.qa('[role=tab][data-tab]',box),panels=UI.qa('[data-tab-panel]',box);if(!tabs.length)return;
@@ -756,23 +738,15 @@ if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new Muta
   UI.each(UI.qa('.data-table--records'),function(t){var h=UI.qa('.data-table__head .data-table__cell',t);if(!h.length)return;
     var wide=h.filter(function(c){return c.classList.contains('data-table__cell--wide');}).length;
     t.style.setProperty('--data-table-cols-n',String(h.length-1));t.style.setProperty('--data-table-cols-n-compact',String(h.length-1-wide));});
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-toast]');if(!b)return;
-    var sel=b.parentNode&&b.parentNode.querySelector('select'),v=sel&&sel.selectedIndex>-1?sel.options[sel.selectedIndex].text:'';
-    UI.toast(b.getAttribute('data-toast').replace('{value}',v));});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-toast]');if(b)UI.toast(b.getAttribute('data-toast'));});
 })();
 /* -- ops: setup & import -- (components.css "Institutional (ops)")
-   Wizard: [data-wizard] holds one .booking-stepper of .booking-step[data-step="name"] (+ .booking-step-line between them) and one panel per
-   step [data-wizard-step="name"] (data-wizard-states="error …" = more ?state= names that open that panel). ?state=<name> opens that panel,
-   else the first. Steps before the current one are .done (circle ✓), the current one .active[aria-current=step]; a panel that has no step
-   in the stepper (the success screen) marks every step done. [data-wizard-next] / [data-wizard-back] / [data-wizard-goto="name"] switch
-   panels in place, move focus to the panel title and keep ?state= in the URL. In the panel's "error" state its [data-wizard-invalid]
-   fields get aria-invalid (and data-error-value, when set, as their value). A form panel submits to the next step.
-   Reveal: [data-reveal="name=value"] shows only while the input named "name" with that value is checked (follow-up fields under a choice).
-   Dosage: [data-dosage] reads its [data-dosage-field="minutes|per-week|weeks"] inputs/selects and writes the totals into
-   [data-dosage-out="per-week|sessions|hours"].
-   Drop zone: .drop-zone[data-drop-zone] with an <input type=file accept> inside; .is-over while a file is dragged over it. A file whose
-   extension is not in accept turns it --error and shows its [data-drop-error]; an accepted file moves its wizard to the next step.
-   ?state=error opens it as --error (its [data-drop-error] carries data-state-show="error"). */
+   Wizard (navigation between drawn steps, nothing else): [data-wizard] holds one .booking-stepper of .booking-step[data-step="name"]
+   (+ .booking-step-line between them) and one panel per step [data-wizard-step="name"] (data-wizard-states="error …" = more ?state= names
+   that open that panel). ?state=<name> opens that panel, else the first. Steps before the current one are .done (circle ✓), the current one
+   .active[aria-current=step]; a panel that has no step in the stepper (the success screen) marks every step done. [data-wizard-next] /
+   [data-wizard-back] / [data-wizard-goto="name"] switch panels in place, move focus to the panel title and keep ?state= in the URL.
+   A form panel submits to the next step. Error screens are drawn: data-invalid-on="error" (below) + data-state-value-error (States: tutor). */
 (function(){
   var S=window.ssState;
   UI.each(UI.qa('[data-wizard]'),function(w){
@@ -791,53 +765,19 @@ if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new Muta
       w.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     }
     function step(d){var i=panels.indexOf(cur)+d;if(i>=0&&i<panels.length)show(panels[i].getAttribute('data-wizard-step'),true);}
-    w.wizardNext=function(){step(1);};
     w.addEventListener('click',function(e){var b=e.target.closest('[data-wizard-next],[data-wizard-back],[data-wizard-goto]');if(!b||!w.contains(b))return;
       if(b.hasAttribute('data-wizard-next')&&b.type==='submit')return;e.preventDefault();
       if(b.hasAttribute('data-wizard-goto'))show(b.getAttribute('data-wizard-goto'),true);else step(b.hasAttribute('data-wizard-back')?-1:1);});
     w.addEventListener('submit',function(e){if(!w.contains(e.target))return;e.preventDefault();step(1);});
     var want=S&&S.list.filter(function(n){return panels.some(function(p){return names(p).indexOf(n)>-1;});})[0];
     show(want||panels[0].getAttribute('data-wizard-step'));
-    if(S&&S.is('error'))UI.each(UI.qa('[data-wizard-invalid]',cur),function(f){f.setAttribute('aria-invalid','true');
-      if(f.hasAttribute('data-error-value'))f.value=f.getAttribute('data-error-value');});
-  });
-  UI.each(UI.qa('[data-reveal]'),function(el){
-    var r=el.getAttribute('data-reveal').split('='),scope=el.closest('form,[data-wizard-step],main')||document;
-    function sync(){var on=UI.q('input[name="'+r[0]+'"][value="'+r[1]+'"]',scope);el.hidden=!(on&&on.checked);}
-    UI.each(UI.qa('input[name="'+r[0]+'"]',scope),function(i){i.addEventListener('change',sync);});sync();
-  });
-  UI.each(UI.qa('[data-dosage]'),function(box){
-    var f=function(k){var el=UI.q('[data-dosage-field="'+k+'"]',box);return el?parseFloat(el.value)||0:0;};
-    function calc(){var min=f('minutes'),per=f('per-week'),wk=f('weeks'),out={'per-week':Math.round(min*per)+' min','sessions':String(Math.round(per*wk)),
-        'hours':(Math.round(min*per*wk/6)/10)+' h'};
-      UI.each(UI.qa('[data-dosage-out]',box),function(o){o.textContent=out[o.getAttribute('data-dosage-out')]||'';});}
-    box.addEventListener('input',calc);box.addEventListener('change',calc);calc();
-  });
-  UI.each(UI.qa('.drop-zone[data-drop-zone]'),function(z){
-    var inp=UI.q('input[type=file]',z),err=UI.q('[data-drop-error]',z.parentNode)||UI.q('[data-drop-error]',z),
-        ok=((inp&&inp.getAttribute('accept'))||'').toLowerCase().split(',').map(function(x){return x.trim();}).filter(Boolean);
-    function take(file){if(!file)return;var ext='.'+file.name.split('.').pop().toLowerCase(),good=!ok.length||ok.indexOf(ext)>-1;
-      z.classList.toggle('drop-zone--error',!good);if(err)err.hidden=good;
-      if(good){var w=z.closest('[data-wizard]');if(w&&w.wizardNext)w.wizardNext();}}
-    ['dragenter','dragover'].forEach(function(t){z.addEventListener(t,function(e){e.preventDefault();z.classList.add('is-over');});});
-    ['dragleave','drop'].forEach(function(t){z.addEventListener(t,function(e){e.preventDefault();z.classList.remove('is-over');
-      if(t==='drop'&&e.dataTransfer)take(e.dataTransfer.files[0]);});});
-    if(inp)inp.addEventListener('change',function(){take(inp.files[0]);});
-    if(S)S.on('error',function(){if(!err||!err.hidden)z.classList.add('drop-zone--error');});
   });
 })();
-/* -- institutional: tutor side -- (components.css "Institutional (ops)")
-   Invalid in a state: [data-invalid-on="error …"] gets aria-invalid="true" while ?state= is one of those names (the field's message is a
-   div.error[data-state-show="error"] tied by aria-describedby), so an error state needs no page script. */
+/* -- institutional: invalid in a state -- (components.css "Institutional (ops)")
+   [data-invalid-on="error …"] gets aria-invalid="true" while ?state= is one of those names (the field's message is a
+   div.error[data-state-show="error"] tied by aria-describedby). State → attribute only: an error screen needs no page script. */
 (function(){var S=window.ssState;if(!S)return;
   UI.each(UI.qa('[data-invalid-on]'),function(f){if(f.getAttribute('data-invalid-on').split(/\s+/).some(function(n){return S.is(n);}))f.setAttribute('aria-invalid','true');});
-})();
-/* -- ops: staffing & assignment -- funnel bars: each .funnel__step[data-value] gets --funnel-share = value / first step's value */
-(function(){
-  UI.each(UI.qa('.funnel'),function(f){
-    var steps=UI.qa('.funnel__step[data-value]',f),top=steps.length?parseFloat(steps[0].getAttribute('data-value'))||0:0;
-    UI.each(steps,function(st){var v=parseFloat(st.getAttribute('data-value'))||0;st.style.setProperty('--funnel-share',top?Math.max(0,Math.min(1,v/top)).toFixed(4):'0');});
-  });
 })();
 /* Stat icons: a neutral Phosphor Duotone chip before each stat label, picked by label text (or data-stat-icon="points|sessions|credit") */
 var STAT_ICONS={
@@ -2189,7 +2129,7 @@ function dsResponsive(pages,cur){
     toast('Availability saved');
   });});
 })();
-/* === States: tutor — named UI states on tutor pages (built on window.ssState; open e.g. tutor/earnings.html?state=zero) ===
+/* === States: tutor — named UI states on tutor pages, also used by the ops/ pages (built on window.ssState; open e.g. tutor/earnings.html?state=zero) ===
    Pages opt in with attributes only:
    [data-state-region="noun"]      loading → skeleton rows (aria-busy), error → "Couldn't load noun" + Retry (shows loading, then the content),
                                    data-state-modes="error …" limits it to those modes (where another block already owns loading/empty),
@@ -2206,7 +2146,7 @@ function dsResponsive(pages,cur){
    blank (editable fields cleared), verify-<not-started|review|verified|failed|expired>, verify-modal, and "<group>-<value>" for
    a segmented preview switch [data-demo-for="group"] (e.g. stripe-connect, req-empty, avail-missing). */
 (function(){
-  var S=window.ssState;if(!S||!S.list.length||!/\/tutor\/|\/(parent|learner)\/(dashboard|dashboard-filled|menu|calendar|messages|my-bookings|transactions|classroom)\.html$/.test(location.pathname))return;
+  var S=window.ssState;if(!S||!S.list.length||!/\/(tutor|ops)\/|\/(parent|learner)\/(dashboard|dashboard-filled|menu|calendar|messages|my-bookings|transactions|classroom)\.html$/.test(location.pathname))return;
   var each=UI.each,all=function(sel){return document.querySelectorAll(sel);};
   var has=function(el,a,n){return (el.getAttribute(a)||'').split(/\s+/).indexOf(n)>-1;};
   function kids(el){return [].filter.call(el.children,function(c){return !c.hasAttribute('data-state-gen');});}

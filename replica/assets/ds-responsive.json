@@ -874,31 +874,31 @@
   {
    "query": "@media (max-width:639.98px)",
    "label": "≤639",
-   "line": 858,
+   "line": 798,
    "context": "JS-computed inline styles that the live site sets differently on phones (e.g. swiper slid…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 1096,
+   "line": 1036,
    "context": "Phones: the picker runs as 3 steps (category -> subjects of that category -> review & mat…"
   },
   {
    "query": "@media (min-width:992px)",
    "label": "≥992",
-   "line": 1163,
+   "line": 1103,
    "context": "Phones and tablets (<992): burger, then the logo on the left; sign-in as an icon on the r…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 2982,
+   "line": 2922,
    "context": "select.value = … / selectedIndex = … from page scripts repaint the upgraded trigger"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3204,
+   "line": 3144,
    "context": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; compone…"
   }
  ],
@@ -4709,10 +4709,10 @@
      {
       "sel": "components.js",
       "prop": "matchMedia",
-      "to": "List filter (components.css \"Institutional (ops)\")",
+      "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 858,
+      "line": 798,
       "js": true
      }
     ]
@@ -4726,10 +4726,10 @@
      {
       "sel": "components.js",
       "prop": "matchMedia",
-      "to": "List filter (components.css \"Institutional (ops)\")",
+      "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1096,
+      "line": 1036,
       "js": true
      }
     ]
@@ -4743,10 +4743,10 @@
      {
       "sel": "components.js",
       "prop": "matchMedia",
-      "to": "List filter (components.css \"Institutional (ops)\")",
+      "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1163,
+      "line": 1103,
       "js": true
      }
     ]
@@ -9869,7 +9869,7 @@
       "to": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.htm…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3204,
+      "line": 3144,
       "js": true
      }
     ]
@@ -18665,7 +18665,7 @@
       "to": "Select: one listbox component for every form <select> (.vsel; components.css \"S…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 2982,
+      "line": 2922,
       "js": true
      }
     ]

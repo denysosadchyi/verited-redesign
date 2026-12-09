@@ -1601,7 +1601,6 @@
   --drop-zone-line: var(--line-width) dashed var(--color-border-strong);
   --drop-zone-radius: var(--stat-radius);
   --drop-zone-bg: var(--color-surface-muted);
-  --drop-zone-over-bg: var(--pill-brand-bg);
   --drop-zone-icon: var(--size-46);
   --drop-zone-glyph: var(--size-27);
   --drop-zone-text-max-w: 420px;
@@ -1610,7 +1609,8 @@
 }
 /* -- ops: staffing & assignment -- components.css "Institutional (ops)": eligibility funnel, timeline, status mark */
 :root{
-  --funnel-share: 1;                                /* stage value / first stage value; components.js sets it per .funnel__step */
+  --funnel-value: 1;                                /* stage value: data-value of .funnel__step, copied by components.js */
+  --funnel-max: 1;                                  /* first stage value: data-max of .funnel, copied by components.js */
   --funnel-bar-h: var(--size-14);                   /* one funnel stage bar */
   --funnel-bar-radius: var(--radius-21xl);
   --funnel-track: var(--meter-track);
