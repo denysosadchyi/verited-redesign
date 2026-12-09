@@ -540,3 +540,6 @@
 .ds-only .ds-states { flex-direction: column; gap: var(--space-12); }
 .ds-only .ds-state, .ds-only .ds-frame { width: auto; max-width: none; }
 .ds-only .ds-frame { padding: 0; border: 0; border-radius: 0; background: none; }
+
+/* sticky CTA is phone-only and fixed; show it inline in its specimen */
+.ds-frame .sticky-cta{display:flex;position:static;transform:none}

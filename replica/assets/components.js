@@ -225,6 +225,51 @@ var BLOCK_ICONS={   /* Phosphor Duotone, viewBox 0 0 256 256 */
       return '<a class="nav-item set-menu__link" href="'+(own?'':r.other)+m[1]+'"'+(cur?' aria-current="page"':'')+'>'+ICON(m[2])+'<span>'+m[0]+'</span></a>';}).join('');
   };
 })();
+/* === Calendar card: <template data-part="mcal"> (parent / learner / tutor calendar.html; components.css "Month calendar (.mcal)") ===
+   One card for every role: header (title, Month / Week / Day, Today, ‹ ›, CTA), the Google Calendar banners (connect, connected;
+   ?state=gcal-connecting / gcal-connected), the month grid (Sunday-first weeks, days of the next / previous month = .mcal__day--out),
+   the empty card (?state=empty), the phone agenda and the phone CTA. The views, today / now and status live in the
+   "Calendar: month, week and day views" script further down; a click on any session opens the shared #booking-detail modal (Booking extras).
+   Template attributes (everything that differs per role):
+     data-role      parent | learner | tutor → [data-mcal-role] on the card (the detail modal's wording and actions follow it)
+     data-cta       CTA label (header, phone footer and empty card), e.g. "Book session" / "Set availability"
+     data-cta-href  CTA link
+     data-today     "YYYY-MM-DD" today, data-now "HH:MM" now (passed to the card), data-month "YYYY-MM" shown month (default: today's)
+   Template children = the sessions, one element per chip, placed into its day by data-date:
+     <a class="cal-event" href="(no-JS / new-tab target)" data-date data-subject data-cat data-who data-start data-end
+        [data-for] [data-price] [data-id] [data-state-show|hide|click …] hidden?></a>   (empty: time label + "Subject · Who" are written here)
+     <span class="cal-more" data-date …>+1 more</span>  */
+PARTS['mcal']='<section class="block mcal" aria-labelledby="mcal-title" data-mcal><div class="block__header"><h2 class="block__title" id="mcal-title" data-block-icon="calendar"></h2><div class="block__actions mcal__nav"><div class="auth-tabs--sm" role="group" aria-label="Calendar view"><button class="auth-tab auth-tab--active" type="button" data-mcal-view="month" aria-pressed="true">Month</button><button class="auth-tab" type="button" data-mcal-view="week" aria-pressed="false">Week</button><button class="auth-tab" type="button" data-mcal-view="day" aria-pressed="false">Day</button></div><button class="mcal__today vbtn vbtn--secondary vbtn--sm" type="button">Today</button><button class="vbtn vbtn--ghost vbtn--icon vbtn--sm" type="button" aria-label="Previous month"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></svg></button><button class="vbtn vbtn--ghost vbtn--icon vbtn--sm" type="button" aria-label="Next month"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></svg></button><a class="mcal__cta mcal__cta--head vbtn vbtn--primary vbtn--sm" href="../booking/create.html"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></svg>Book session</a></div></div><div class="block__body mcal__body"><div class="status-banner status-banner--outline status-banner--compact" data-state-hide="gcal-connected"><span class="status-banner__icon status-banner__icon--plain" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" class="logo-google--blue" d="M24 9.5c3.1 0 5.8 1.1 7.9 2.9l5.9-5.9C34.2 3.3 29.4 1 24 1 14.8 1 7 6.7 3.7 14.7l6.9 5.4C12.2 14 17.6 9.5 24 9.5z"/><path fill="currentColor" class="logo-google--green" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.8-2.1 5.2-4.5 6.8l7 5.4c4-3.7 6.2-9.2 6.2-16.2z"/><path fill="currentColor" class="logo-google--yellow" d="M10.6 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-6.9-5.4A23.9 23.9 0 0 0 .1 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="currentColor" class="logo-google--red" d="M24 47c5.4 0 9.9-1.8 13.2-4.8l-7-5.4c-1.8 1.2-4.1 1.9-6.2 1.9-6.4 0-11.8-4.5-13.5-10.5l-7.9 6.1C6 41.3 14.4 47 24 47z"/></svg></span><div class="status-banner__text"><p class="status-banner__title">Connect Google Calendar</p><p class="status-banner__body">Sync your VeritEd bookings so they appear here automatically.</p></div><div class="status-banner__actions"><button class="vbtn vbtn--secondary vbtn--sm" type="button" data-state-disable="gcal-connecting" data-state-class="gcal-connecting:is-busy" data-state-text-gcal-connecting="Connecting…">Connect</button></div></div><div class="status-banner status-banner--outline status-banner--compact status-banner--success" data-state-show="gcal-connected" hidden><span class="status-banner__icon status-banner__icon--plain" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" class="logo-google--blue" d="M24 9.5c3.1 0 5.8 1.1 7.9 2.9l5.9-5.9C34.2 3.3 29.4 1 24 1 14.8 1 7 6.7 3.7 14.7l6.9 5.4C12.2 14 17.6 9.5 24 9.5z"/><path fill="currentColor" class="logo-google--green" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.8-2.1 5.2-4.5 6.8l7 5.4c4-3.7 6.2-9.2 6.2-16.2z"/><path fill="currentColor" class="logo-google--yellow" d="M10.6 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-6.9-5.4A23.9 23.9 0 0 0 .1 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="currentColor" class="logo-google--red" d="M24 47c5.4 0 9.9-1.8 13.2-4.8l-7-5.4c-1.8 1.2-4.1 1.9-6.2 1.9-6.4 0-11.8-4.5-13.5-10.5l-7.9 6.1C6 41.3 14.4 47 24 47z"/></svg></span><div class="status-banner__text"><p class="status-banner__title">Google Calendar connected <span class="pill pill--sm pill--success">Synced</span></p><p class="status-banner__body">Bookings sync to charles@example.com. Last synced 2 minutes ago.</p></div><div class="status-banner__actions"><button class="vbtn vbtn--ghost vbtn--sm" type="button">Disconnect</button></div></div><div class="mcal__month"><div class="mcal__grid" role="grid" aria-labelledby="mcal-title"><div class="mcal__dow" role="row"><span class="mcal__dow-cell" role="columnheader"><abbr title="Sunday">Sun</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Monday">Mon</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Tuesday">Tue</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Wednesday">Wed</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Thursday">Thu</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Friday">Fri</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Saturday">Sat</abbr></span></div><div class="mcal__weeks" role="rowgroup"></div></div></div><div class="mcal__empty" data-state-show="empty" hidden><div class="mcal__empty-card"><p class="mcal__empty-title">No sessions</p><p class="mcal__empty-text">Booked sessions will show up here on their dates.</p><a class="vbtn vbtn--secondary vbtn--sm" href="../booking/create.html">Book session</a></div></div><div class="mcal__agenda" data-mcal-agenda hidden></div><a class="mcal__cta mcal__cta--body vbtn vbtn--primary vbtn--lg vbtn--block" href="../booking/create.html"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></svg>Book session</a></div></section>';
+ACTIVE['mcal']=function(el,_,t){
+  var A=function(n){return t.getAttribute('data-'+n)||'';};
+  var WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var p2=function(n){return (n<10?'0':'')+n;},key=function(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());};
+  var today=A('today'),mon=A('month')||(today||key(new Date())).slice(0,7),y=+mon.slice(0,4),m=+mon.slice(5,7)-1;
+  if(A('role'))el.setAttribute('data-mcal-role',A('role'));
+  if(today)el.setAttribute('data-today',today);if(A('now'))el.setAttribute('data-now',A('now'));
+  el.querySelector('.block__title').textContent=MONL[m]+' '+y;
+  el.querySelector('.mcal__empty-title').textContent='No sessions in '+MONL[m];
+  [].forEach.call(el.querySelectorAll('.mcal__cta,.mcal__empty-card .vbtn'),function(a){
+    if(A('cta-href'))a.setAttribute('href',A('cta-href'));if(A('cta')&&a.lastChild)a.lastChild.nodeValue=A('cta');});
+  /* weeks: Sunday on / before the 1st to Saturday on / after the last day */
+  var d=new Date(y,m,1),h='';d.setDate(1-d.getDay());
+  var end=new Date(y,m+1,0);end.setDate(end.getDate()+6-end.getDay());
+  while(d<=end){var wd=d.getDay();if(!wd)h+='<div class="mcal__week" role="row">';
+    h+='<div class="mcal__day'+(d.getMonth()!==m?' mcal__day--out':'')+'" role="gridcell" data-date="'+key(d)+'"><button class="mcal__date" type="button" aria-label="'+WDL[wd]+', '+MONL[d.getMonth()]+' '+d.getDate()+'">'+d.getDate()+'</button></div>';
+    if(wd===6)h+='</div>';d.setDate(d.getDate()+1);}
+  el.querySelector('.mcal__weeks').innerHTML=h;
+  /* sessions into their days */
+  [].forEach.call(t.content.children,function(c){
+    var k=c.getAttribute('data-date'),cell=k&&el.querySelector('.mcal__day[data-date="'+k+'"]');if(!cell)return;
+    var box=cell.querySelector('.mcal__events');if(!box){box=document.createElement('div');box.className='mcal__events';cell.appendChild(box);}
+    var n=document.importNode(c,true);
+    if(n.classList.contains('cal-event')&&!n.textContent.trim()){
+      var st=(n.getAttribute('data-start')||'0:0').split(':'),hh=+st[0]||0,mm=+st[1]||0,tm=document.createElement('span');
+      tm.className='cal-event__time';tm.textContent=(hh%12||12)+(mm?':'+p2(mm):'')+(hh>=12?'p':'a');n.textContent='';n.appendChild(tm);
+      n.appendChild(document.createTextNode([n.getAttribute('data-subject'),n.getAttribute('data-who')].filter(Boolean).join(' · ')));}
+    box.appendChild(n);});
+};
 document.querySelectorAll('template[data-part]').forEach(function(t){
   var name=t.getAttribute('data-part');var html=PARTS[name];if(html==null)return;
   var box=document.createElement('div');box.innerHTML=html;var el=box.firstElementChild;
@@ -603,16 +648,16 @@ if(ssRoot){
   var date=ssRoot.querySelector('.ss-date-input');
   var hint=ssRoot.querySelector('.ss-match-hint');
   var btn=ssRoot.querySelector('.ss-match-btn');
-  var clear=ssRoot.querySelector('.ss-clear');
+  var clear=ssRoot.querySelector('.js-clear-all');
   var noRes=ssRoot.querySelector('.ss-no-results');
-  var counts=[].slice.call(document.querySelectorAll('.ss-count'));
-  var mbar=document.querySelector('.ss-mobile-bar');
+  var counts=[].slice.call(document.querySelectorAll('.js-pick-count'));
+  var mbar=document.querySelector('.js-pick-bar');
   var picked=[];
   var nameOf=function(c){return c.getAttribute('title')||c.textContent.trim();};
   sections.forEach(function(sec){var l=sec.querySelector('.ss-cat-label');if(l)sec.setAttribute('data-cat',l.textContent.trim());if(l&&!l.querySelector('.ss-cat-count')){var n=document.createElement('span');n.className='ss-cat-count';n.textContent=sec.querySelectorAll('.ss-subject-chip').length;l.appendChild(n);}});
   var PLUS='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M216 56v144a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16" opacity=".2"/><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></g></svg>';
   var setCollapsed=function(sec,col){sec.classList.toggle('is-collapsed',col);var t=sec.querySelector('.ss-cat-toggle'),cat=sec.getAttribute('data-cat');if(t){t.setAttribute('aria-expanded',col?'false':'true');t.setAttribute('aria-label',(col?'Expand ':'Collapse ')+cat);}};
-  var expAll=ssRoot.querySelector('.ss-expand-all');
+  var expAll=ssRoot.querySelector('.js-expand-all');
   var syncAll=function(){if(!expAll)return;var any=sections.some(function(s){return s.classList.contains('is-collapsed');});expAll.textContent=any?'Expand all':'Collapse all';expAll.setAttribute('aria-expanded',any?'false':'true');};
   if(expAll)expAll.addEventListener('click',function(){var any=sections.some(function(s){return s.classList.contains('is-collapsed');});sections.forEach(function(s){setCollapsed(s,!any);});syncAll();});
   /* Open on a category or subject: ?cat=Math or ?subject=SAT (also called from the landing modal via window.ssFocus) */
@@ -710,7 +755,7 @@ if(ssRoot){
     sn.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}});
   }
   var sum=document.getElementById('ss-summary');
-  var mbtn=mbar&&mbar.querySelector('.ss-mobile-bar__btn');
+  var mbtn=mbar&&mbar.querySelector('.sticky-cta__btn');
   if(mbtn&&sum)mbtn.addEventListener('click',function(e){e.preventDefault();sum.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
   if(mbar&&sum&&'IntersectionObserver' in window){
     new IntersectionObserver(function(en){mbar.classList.toggle('is-hidden',en[0].isIntersecting);}).observe(sum);
@@ -742,11 +787,11 @@ if(ssRoot){
   /* step 3: "Clear all" (or removing the last subject) leaves nothing to review, so go back to the categories */
   if(sum)sum.addEventListener('click',function(e){
     if(!ssPhone()||ssRoot.getAttribute('data-step')!=='details')return;
-    var clear=e.target.closest('.ss-clear');
+    var clear=e.target.closest('.js-clear-all');
     setTimeout(function(){if(clear||!ssRoot.querySelector('.ss-subject-chip--selected'))ssStepTo('cat');},0);
   });
   if(mbar)mbar.addEventListener('click',function(e){
-    if(!ssPhone()||!e.target.closest('.ss-mobile-bar__btn'))return;
+    if(!ssPhone()||!e.target.closest('.sticky-cta__btn'))return;
     e.stopPropagation();e.preventDefault();ssStepTo('details');
   },true);
   render();
@@ -1171,8 +1216,10 @@ function dsResponsive(pages,cur){
   /* status -> [label, pill tone]: one map for list rows (normalised on load) and the modal head. Completed = success (green),
      Live = brand, so the two never look alike; Confirmed brand, Cancelled danger, Absent/pending warning, Ended neutral. */
   var BK_PILL={live:['Live','brand'],upcoming:['Confirmed','brand'],pending:['Awaiting confirmation','warning'],ended:['Ended','neutral'],completed:['Completed','success'],cancelled:['Cancelled','danger'],absent:['Absent','warning']};
-  var bkList=document.querySelector('[data-bk-list]'),bkRole=bkList?bkList.getAttribute('data-bk-list'):'',bkTutor=bkRole==='tutor',bkModal=null,bkCur=null;
-  if(bkList){
+  /* the Calendar card ([data-mcal], part "mcal") opens the same detail modal for its sessions; its role comes from [data-mcal-role] */
+  var bkList=document.querySelector('[data-bk-list]'),bkCal=document.querySelector('[data-mcal][data-mcal-role]');
+  var bkRole=bkList?bkList.getAttribute('data-bk-list'):bkCal?bkCal.getAttribute('data-mcal-role'):'',bkTutor=bkRole==='tutor',bkModal=null,bkCur=null;
+  if(bkList||bkCal){
     /* shared markup: the detail dialog, plus Cancel / Rate for families (one copy for every My Bookings page) */
     var bkHost=document.querySelector('dialog.bx-modal');
     var bkPut=function(h){if(bkHost)bkHost.insertAdjacentHTML('beforebegin',h);else document.body.insertAdjacentHTML('beforeend',h);};
@@ -1233,8 +1280,9 @@ function dsResponsive(pages,cur){
     h+=kvRow(bkTutor?'student':'chalkboard-teacher',bkTutor?'Student':'Tutor',d.bkPerson);
     if(d.bkFor)h+=kvRow('user','Booked for',d.bkFor);
     h+=kvRow('book-open','Subject',d.bkSubject+(bkTutor&&d.bkGrade?' · '+d.bkGrade:''));
-    h+=kvRow(bkTutor?'wallet':'receipt',bkTutor?'Your earnings':'Price',d.bkPrice,bkTutor?d.bkPriceNote:'');
-    h+=kvRow('hash','Session ID',d.bk,'','session ID')+'</dl>';
+    if(d.bkPrice)h+=kvRow(bkTutor?'wallet':'receipt',bkTutor?'Your earnings':'Price',d.bkPrice,bkTutor?d.bkPriceNote:'');
+    if(d.bk)h+=kvRow('hash','Session ID',d.bk,'','session ID');
+    h+='</dl>';
     var files=(d.bkMaterials||'').split('|').filter(Boolean);
     h+='<section class="bx-modal__section" aria-labelledby="bk-mat"><h3 class="section-label" id="bk-mat">Study materials</h3>'+(files.length?'<ul class="file-list">'+files.map(bkFile).join('')+'</ul>':'<p class="bx-modal__empty">'+bkSvg('file')+'<span>'+esc(d.bkMaterialsEmpty||'No study materials shared yet')+'</span></p>')+'</section>';
     if(s==='completed'){
@@ -1263,6 +1311,32 @@ function dsResponsive(pages,cur){
     bkFocusTitle();
   }
   window.bxBooking={open:bkOpen,render:bkRender};
+  /* Calendar: a session (month chip .cal-event, phone agenda row .cal-event--row, week / day block .mcal-time__ev) opens #booking-detail
+     in place; its href stays as the no-JS / new-tab target. The chip's data-* become one detached My Bookings row (data-bk-*),
+     kept per session (date + start + who) so Cancel / Rate change it like a list row:
+       status   .cal-event--done / .mcal-time__ev--done → completed, --live → live, else upcoming (today's opens-in from data-now)
+       When     data-date ("Thu, Nov 26") · data-start ("4:00 PM") · data-end − data-start ("60 min")
+       Tutor / Student = data-who (initials avatar), Subject = data-subject, Booked for = data-for, Price = data-price, Session ID = data-id */
+  if(bkCal){
+    var bkCalRows={},BK_WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],BK_MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var bkMins=function(t){var p=String(t||'').split(':');return (+p[0]||0)*60+(+p[1]||0);};
+    var bkCalRow=function(c){
+      var d=c.dataset,k=d.date+'|'+d.start+'|'+d.who;if(bkCalRows[k])return bkCalRows[k];
+      var cl=c.classList,s=cl.contains('cal-event--live')||cl.contains('mcal-time__ev--live')?'live':cl.contains('cal-event--done')||cl.contains('mcal-time__ev--done')?'completed':'upcoming';
+      var p=(d.date||'').split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]),a=bkMins(d.start),b=d.end?bkMins(d.end):a+60,hh=Math.floor(a/60),mm=a%60;
+      var r=document.createElement('li'),x=r.dataset,ini=(d.who||'').split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join('').toUpperCase();
+      x.bkStatus=s;x.bkDate=BK_WD[dt.getDay()]+', '+BK_MO[dt.getMonth()]+' '+dt.getDate();x.bkTime=(hh%12||12)+':'+(mm<10?'0':'')+mm+' '+(hh>=12?'PM':'AM');
+      x.bkLength=Math.max(b-a,15)+' min';x.bkPerson=d.who||'';x.bkSubject=d.subject||'';
+      if(d.for)x.bkFor=d.for;if(d.price)x.bkPrice=d.price;if(d.id)x.bk=d.id;
+      if(s==='upcoming'&&d.date===bkCal.getAttribute('data-today'))x.bkOpensIn=String(a-30-bkMins(bkCal.getAttribute('data-now')||'16:20'));
+      r.innerHTML='<span class="avatar avatar--sm" aria-hidden="true"><span class="avatar__initials"></span></span><span class="pill pill--sm pill--brand"></span>';
+      r.querySelector('.avatar__initials').textContent=ini;bkPill(r,s);
+      return bkCalRows[k]=r;};
+    document.addEventListener('click',function(e){
+      var c=e.target.closest('[data-mcal] .cal-event[data-date],[data-mcal] .mcal-time__ev[data-date]');if(!c||e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();bkOpen(bkCalRow(c),c);
+    });
+  }
   if(bkList){
     [].forEach.call(document.querySelectorAll('[data-bk-list] [data-bk]'),function(r){bkPill(r,r.dataset.bkStatus);bkRenderRow(r);});
     /* the whole row opens the detail; its own links / buttons (Join, Reschedule, Cancel, Rate) keep their job */
@@ -1365,7 +1439,7 @@ function dsResponsive(pages,cur){
     if(d)d._bxPrep=function(o){var r=bkRowOf(o),out=form.querySelector('[data-bx-session]');if(r){if(out)out.textContent=r.dataset.bkSubject+' · '+r.dataset.bkDate+' · '+r.dataset.bkTime;return;}var c=o.closest('.appt'),s=c&&c.querySelector('.appt__subject'),t=c&&c.querySelector('.appt__time'),out=form.querySelector('[data-bx-session]');if(out&&s)out.textContent=s.textContent.trim()+(t?' · '+t.textContent.trim():'');};
     form.addEventListener('submit',function(e){
       e.preventDefault();var o=d&&d._bxOpener,r=bkRowOf(o),card=!r&&o&&o.closest('.appt');
-      if(r){r.setAttribute('data-bk-status','cancelled');r.setAttribute('data-bk-note','Cancelled by you · refund of '+r.dataset.bkPrice+' on its way');bkPill(r,'cancelled');bkRender(r);
+      if(r){r.setAttribute('data-bk-status','cancelled');r.setAttribute('data-bk-note','Cancelled by you'+(r.dataset.bkPrice?' · refund of '+r.dataset.bkPrice+' on its way':''));bkPill(r,'cancelled');bkRender(r);
         d._bxOpener=bkModal.open&&bkCur===r?bkModal.querySelector('#bk-title'):r.querySelector('[data-bk-open]');}
       if(card){var p=card.querySelector('.appt__head .pill');if(p){p.textContent='Cancelled';p.className='pill pill--sm pill--neutral';}var a=card.querySelector('.appt__footer');if(a)a.hidden=true;card.tabIndex=-1;d._bxOpener=card;}
       closeModal(d);toast('Session cancelled successfully');
@@ -1645,11 +1719,11 @@ function dsResponsive(pages,cur){
 })();
 
 /* === Tutor availability/earnings: demo state switch, weekly hours, copy-times popover, exceptions, summary ===
-   [data-demo-for="g"] .ta-seg__btn[data-demo-set="v"]  picks state v of group g: [data-demo-group="g"][data-demo-show="v w"] are shown
+   [data-demo-for="g"] .auth-tab[data-demo-set="v"]  picks state v of group g: [data-demo-group="g"][data-demo-show="v w"] are shown
                                                         only for listed states; [data-demo-disable="g:v"] is disabled in state v.
-   .ta-week[data-ta-week]  .ta-day rows: the .switch__input toggles __body / __off; [data-ta-add] adds a range, [data-ta-remove] removes one
+   .weekly-hours[data-ta-week]  .weekly-hours__day rows: the .switch__input toggles __body / __off; [data-ta-add] adds a range, [data-ta-remove] removes one
                            (the last one switches the day off); end must be after start and ranges of a day must not overlap (inline error).
-   [data-ta-copy]          opens one shared .ta-pop (role=dialog) under the button: "Copy times to…" weekday checkboxes + Apply.
+   [data-ta-copy]          opens one shared .pop-panel (role=dialog) under the button: "Copy times to…" weekday checkboxes + Apply.
                            Esc / outside click / Cancel close it; focus returns to the button.
    [data-ta-exc]           exceptions: date field + [data-ta-exc-add], chips with remove buttons, [data-ta-exc-clear] (Clear All).
    [data-ta-sum="slots|days|potential"]  live summary from duration, buffer, price and the weekly ranges.
@@ -1663,7 +1737,7 @@ function dsResponsive(pages,cur){
   each(document.querySelectorAll('[data-demo-for]'),function(seg){
     var g=seg.getAttribute('data-demo-for'),btns=seg.querySelectorAll('[data-demo-set]');
     var set=function(v){
-      each(btns,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-demo-set')===v?'true':'false');});
+      each(btns,function(b){var on=b.getAttribute('data-demo-set')===v;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('auth-tab--active',on);});
       each(document.querySelectorAll('[data-demo-group="'+g+'"]'),function(el){el.hidden=(' '+el.getAttribute('data-demo-show')+' ').indexOf(' '+v+' ')<0;});
       each(document.querySelectorAll('[data-demo-disable]'),function(el){var ps=el.getAttribute('data-demo-disable').split(/\s+/).map(function(x){return x.split(':');}).filter(function(p){return p[0]===g;});if(ps.length)el.disabled=ps.some(function(p){return p[1]===v;});});
     };
@@ -1679,55 +1753,55 @@ function dsResponsive(pages,cur){
   var dayName=function(day){var l=day.querySelector('.switch__label');return l?l.textContent.trim():'';};
   var rangeHtml=function(day,a,b){
     var n=dayName(day);
-    return '<div class="ta-range"><label class="visually-hidden">'+n+' start time</label><input class="profile-input" type="time" step="900" value="'+a+'" data-ta-start>'+
-      '<span class="ta-range__sep" aria-hidden="true">–</span><label class="visually-hidden">'+n+' end time</label><input class="profile-input" type="time" step="900" value="'+b+'" data-ta-end>'+
+    return '<div class="time-range"><label class="visually-hidden">'+n+' start time</label><input class="profile-input" type="time" step="900" value="'+a+'" data-ta-start>'+
+      '<span class="time-range__sep" aria-hidden="true">–</span><label class="visually-hidden">'+n+' end time</label><input class="profile-input" type="time" step="900" value="'+b+'" data-ta-end>'+
       '<button class="vbtn vbtn--ghost vbtn--sm vbtn--icon" type="button" data-ta-remove aria-label="Remove this time slot">'+X+'</button>'+
-      '<p class="ta-range__error" role="alert" hidden>End time must be after start time.</p></div>';
+      '<p class="time-range__error" role="alert" hidden>End time must be after start time.</p></div>';
   };
   var labelRange=function(r){var s=r.querySelector('[data-ta-start]'),e=r.querySelector('[data-ta-end]'),ls=r.querySelectorAll('label.visually-hidden');
     var id='ta-t-'+Math.random().toString(36).slice(2,8);if(ls[0]&&s){s.id=id+'s';ls[0].htmlFor=s.id;}if(ls[1]&&e){e.id=id+'e';ls[1].htmlFor=e.id;}};
   var check=function(r){
-    var s=r.querySelector('[data-ta-start]'),e=r.querySelector('[data-ta-end]'),err=r.querySelector('.ta-range__error');
+    var s=r.querySelector('[data-ta-start]'),e=r.querySelector('[data-ta-end]'),err=r.querySelector('.time-range__error');
     var bad=s&&e&&s.value&&e.value&&mins(e.value)<=mins(s.value),ov=false;
-    if(!bad&&s&&e&&r.parentNode){var a=mins(s.value),b=mins(e.value);each(r.parentNode.querySelectorAll('.ta-range'),function(o){if(o===r)return;
+    if(!bad&&s&&e&&r.parentNode){var a=mins(s.value),b=mins(e.value);each(r.parentNode.querySelectorAll('.time-range'),function(o){if(o===r)return;
       var oa=mins(o.querySelector('[data-ta-start]').value),ob=mins(o.querySelector('[data-ta-end]').value);if(ob>oa&&a<ob&&oa<b)ov=true;});}
     if(e)e.setAttribute('aria-invalid',bad||ov?'true':'false');if(s)s.setAttribute('aria-invalid',ov?'true':'false');
     if(err){err.hidden=!(bad||ov);err.textContent=ov?'Time ranges overlap. Adjust one of them.':'End time must be after start time.';}return !(bad||ov);
   };
   var sync=function(day){
-    var on=day.querySelector('.switch__input').checked,body=day.querySelector('.ta-day__body'),off=day.querySelector('.ta-day__off'),copy=day.querySelector('[data-ta-copy]');
+    var on=day.querySelector('.switch__input').checked,body=day.querySelector('.weekly-hours__body'),off=day.querySelector('.weekly-hours__off'),copy=day.querySelector('[data-ta-copy]');
     if(body)body.hidden=!on;if(off)off.hidden=on;if(copy)copy.disabled=!on;
   };
   var summary=function(){
     if(!week)return;
     var dur=num('input[name="ta-duration"]:checked',60),buf=num('[data-ta-buffer]',0),price=num('[data-ta-price]',0),slots=0,days=0;
-    each(week.querySelectorAll('.ta-day'),function(day){
+    each(week.querySelectorAll('.weekly-hours__day'),function(day){
       if(!day.querySelector('.switch__input').checked)return;var n=0;
-      each(day.querySelectorAll('.ta-range'),function(r){var a=mins(r.querySelector('[data-ta-start]').value),b=mins(r.querySelector('[data-ta-end]').value);if(b>a)n+=Math.floor((b-a+buf)/(dur+buf));});
+      each(day.querySelectorAll('.time-range'),function(r){var a=mins(r.querySelector('[data-ta-start]').value),b=mins(r.querySelector('[data-ta-end]').value);if(b>a)n+=Math.floor((b-a+buf)/(dur+buf));});
       slots+=n;if(n)days++;
     });
     var put=function(k,v){each(document.querySelectorAll('[data-ta-sum="'+k+'"]'),function(el){el.textContent=v;});};
     put('slots',slots);put('days',days);put('potential','$'+(slots*price).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
   };
   if(week){
-    each(week.querySelectorAll('.ta-range'),labelRange);
-    each(week.querySelectorAll('.ta-day'),sync);
+    each(week.querySelectorAll('.time-range'),labelRange);
+    each(week.querySelectorAll('.weekly-hours__day'),sync);
     week.addEventListener('change',function(e){
-      var day=e.target.closest('.ta-day');if(!day)return;
+      var day=e.target.closest('.weekly-hours__day');if(!day)return;
       if(e.target.classList.contains('switch__input')){
-        if(e.target.checked&&!day.querySelector('.ta-range')){day.querySelector('[data-ta-add]').insertAdjacentHTML('beforebegin',rangeHtml(day,'09:00','17:00'));labelRange(day.querySelector('.ta-range'));}
+        if(e.target.checked&&!day.querySelector('.time-range')){day.querySelector('[data-ta-add]').insertAdjacentHTML('beforebegin',rangeHtml(day,'09:00','17:00'));labelRange(day.querySelector('.time-range'));}
         sync(day);
       }
-      if(e.target.closest('.ta-range'))each(day.querySelectorAll('.ta-range'),check);
+      if(e.target.closest('.time-range'))each(day.querySelectorAll('.time-range'),check);
       summary();
     });
     week.addEventListener('click',function(e){
       var add=e.target.closest('[data-ta-add]'),rm=e.target.closest('[data-ta-remove]');
-      if(add){var day=add.closest('.ta-day'),last=day.querySelectorAll('.ta-range'),prev=last.length?last[last.length-1].querySelector('[data-ta-end]').value:'09:00';
+      if(add){var day=add.closest('.weekly-hours__day'),last=day.querySelectorAll('.time-range'),prev=last.length?last[last.length-1].querySelector('[data-ta-end]').value:'09:00';
         var a=mins(prev),b=Math.min(a+60,23*60+45),hh=function(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);};
         add.insertAdjacentHTML('beforebegin',rangeHtml(day,hh(a),hh(b)));var nr=add.previousElementSibling;labelRange(nr);nr.querySelector('[data-ta-start]').focus();summary();}
-      if(rm){var d=rm.closest('.ta-day');rm.closest('.ta-range').remove();
-        if(!d.querySelector('.ta-range')){var sw=d.querySelector('.switch__input');sw.checked=false;sync(d);sw.focus();}else{var f=d.querySelector('[data-ta-add]');if(f)f.focus();}
+      if(rm){var d=rm.closest('.weekly-hours__day');rm.closest('.time-range').remove();
+        if(!d.querySelector('.time-range')){var sw=d.querySelector('.switch__input');sw.checked=false;sync(d);sw.focus();}else{var f=d.querySelector('[data-ta-add]');if(f)f.focus();}
         summary();}
     });
     each(document.querySelectorAll('input[name="ta-duration"],[data-ta-buffer],[data-ta-price]'),function(i){i.addEventListener('input',summary);i.addEventListener('change',summary);});
@@ -1737,22 +1811,22 @@ function dsResponsive(pages,cur){
     var pop=null,opener=null;
     var close=function(back){if(!pop||pop.hidden)return;pop.hidden=true;if(opener){opener.setAttribute('aria-expanded','false');if(back)opener.focus();}opener=null;};
     var open=function(btn){
-      var src=btn.closest('.ta-day');
-      if(!pop){pop=document.createElement('div');pop.className='ta-pop';pop.id='ta-copy-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','ta-copy-title');pop.hidden=true;
+      var src=btn.closest('.weekly-hours__day');
+      if(!pop){pop=document.createElement('div');pop.className='pop-panel';pop.id='ta-copy-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','ta-copy-title');pop.hidden=true;
         pop.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();close(true);}});}
       var rows='';
-      each(week.querySelectorAll('.ta-day'),function(d,i){var n=dayName(d),self=d===src;
-        rows+='<div class="ta-check"><input class="consent-check consent-check--brand" type="checkbox" id="ta-copy-'+i+'" value="'+i+'"'+(self?' checked disabled':'')+'><label for="ta-copy-'+i+'">'+n+'</label></div>';});
-      pop.innerHTML='<p class="ta-pop__title" id="ta-copy-title">Copy times to…</p><fieldset class="ta-pop__list"><legend class="visually-hidden">Days</legend>'+rows+'</fieldset>'+
-        '<div class="ta-pop__foot"><button class="vbtn vbtn--ghost vbtn--sm" type="button" data-ta-pop-cancel>Cancel</button><button class="vbtn vbtn--primary vbtn--sm" type="button" data-ta-pop-apply>Apply</button></div>';
+      each(week.querySelectorAll('.weekly-hours__day'),function(d,i){var n=dayName(d),self=d===src;
+        rows+='<div class="check-row"><input class="consent-check consent-check--brand" type="checkbox" id="ta-copy-'+i+'" value="'+i+'"'+(self?' checked disabled':'')+'><label for="ta-copy-'+i+'">'+n+'</label></div>';});
+      pop.innerHTML='<p class="pop-panel__title" id="ta-copy-title">Copy times to…</p><fieldset class="pop-panel__list"><legend class="visually-hidden">Days</legend>'+rows+'</fieldset>'+
+        '<div class="pop-panel__foot"><button class="vbtn vbtn--ghost vbtn--sm" type="button" data-ta-pop-cancel>Cancel</button><button class="vbtn vbtn--primary vbtn--sm" type="button" data-ta-pop-apply>Apply</button></div>';
       btn.parentNode.appendChild(pop);opener=btn;btn.setAttribute('aria-controls',pop.id);btn.setAttribute('aria-expanded','true');pop.hidden=false;
       var first=pop.querySelector('input:not(:disabled)');if(first)first.focus();
       pop.querySelector('[data-ta-pop-cancel]').onclick=function(){close(true);};
       pop.querySelector('[data-ta-pop-apply]').onclick=function(){
-        var ranges=[].map.call(src.querySelectorAll('.ta-range'),function(r){return [r.querySelector('[data-ta-start]').value,r.querySelector('[data-ta-end]').value];});
-        var days=week.querySelectorAll('.ta-day'),n=0;
+        var ranges=[].map.call(src.querySelectorAll('.time-range'),function(r){return [r.querySelector('[data-ta-start]').value,r.querySelector('[data-ta-end]').value];});
+        var days=week.querySelectorAll('.weekly-hours__day'),n=0;
         each(pop.querySelectorAll('input:checked:not(:disabled)'),function(c){var d=days[+c.value];if(!d)return;
-          each(d.querySelectorAll('.ta-range'),function(r){r.remove();});
+          each(d.querySelectorAll('.time-range'),function(r){r.remove();});
           var add=d.querySelector('[data-ta-add]');ranges.forEach(function(p){add.insertAdjacentHTML('beforebegin',rangeHtml(d,p[0],p[1]));labelRange(add.previousElementSibling);});
           d.querySelector('.switch__input').checked=true;sync(d);n++;});
         close(true);summary();if(n)toast('Times copied to '+n+(n===1?' day':' days'));
@@ -1764,21 +1838,21 @@ function dsResponsive(pages,cur){
 
   /* exceptions */
   each(document.querySelectorAll('[data-ta-exc]'),function(root){
-    var list=root.querySelector('.ta-chips'),none=root.querySelector('.ta-exc__none'),label=root.querySelector('.ta-exc__label'),clear=(root.closest('.block')||root).querySelector('[data-ta-exc-clear]');
+    var list=root.querySelector('.chip-list'),none=root.querySelector('.date-set__none'),label=root.querySelector('.section-label'),clear=(root.closest('.block')||root).querySelector('[data-ta-exc-clear]');
     var inp=root.querySelector('input[type=date]'),add=root.querySelector('[data-ta-exc-add]');
     var fmt=function(v){var d=new Date(v+'T00:00:00');return isNaN(d)?v:d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});};
-    var state=function(){var has=!!list.querySelector('.ta-chip');list.hidden=!has;if(label)label.hidden=!has;if(none)none.hidden=has;if(clear)clear.disabled=!has;};
-    var chip=function(v){var t=fmt(v),li=document.createElement('li');li.className='ta-chip';li.setAttribute('data-date',v);
-      li.innerHTML='<span></span><button class="ta-chip__remove" type="button">'+X+'</button>';li.firstChild.textContent=t;li.lastChild.setAttribute('aria-label','Remove '+t);return li;};
-    each(list.querySelectorAll('.ta-chip[data-date]'),function(li){var b=li.querySelector('.ta-chip__remove');if(!b){li.appendChild(chip(li.getAttribute('data-date')).lastChild);}});
+    var state=function(){var has=!!list.querySelector('.chip');list.hidden=!has;if(label)label.hidden=!has;if(none)none.hidden=has;if(clear)clear.disabled=!has;};
+    var chip=function(v){var t=fmt(v),li=document.createElement('li');li.className='chip';li.setAttribute('data-date',v);
+      li.innerHTML='<span></span><button class="chip__remove" type="button">'+X+'</button>';li.firstChild.textContent=t;li.lastChild.setAttribute('aria-label','Remove '+t);return li;};
+    each(list.querySelectorAll('.chip[data-date]'),function(li){var b=li.querySelector('.chip__remove');if(!b){li.appendChild(chip(li.getAttribute('data-date')).lastChild);}});
     if(add)add.addEventListener('click',function(){
       var v=inp&&inp.value;if(!v){if(inp)inp.focus();return;}
       if(!list.querySelector('[data-date="'+v+'"]')){
-        var li=chip(v),after=null;each(list.querySelectorAll('.ta-chip'),function(c){if(!after&&c.getAttribute('data-date')>v)after=c;});list.insertBefore(li,after);toast('Exception added');}
+        var li=chip(v),after=null;each(list.querySelectorAll('.chip'),function(c){if(!after&&c.getAttribute('data-date')>v)after=c;});list.insertBefore(li,after);toast('Exception added');}
       inp.value='';state();
     });
-    list.addEventListener('click',function(e){var b=e.target.closest('.ta-chip__remove');if(!b)return;var li=b.closest('.ta-chip'),nx=li.nextElementSibling||li.previousElementSibling;li.remove();state();
-      var f=nx&&nx.querySelector('.ta-chip__remove');(f||inp).focus();});
+    list.addEventListener('click',function(e){var b=e.target.closest('.chip__remove');if(!b)return;var li=b.closest('.chip'),nx=li.nextElementSibling||li.previousElementSibling;li.remove();state();
+      var f=nx&&nx.querySelector('.chip__remove');(f||inp).focus();});
     if(clear)clear.addEventListener('click',function(){list.innerHTML='';state();if(inp)inp.focus();});
     state();
   });
@@ -1786,7 +1860,7 @@ function dsResponsive(pages,cur){
   /* save */
   each(document.querySelectorAll('[data-ta-save]'),function(btn){btn.addEventListener('click',function(){
     var ok=true,first=null;
-    if(week)each(week.querySelectorAll('.ta-range'),function(r){if(r.closest('[hidden]'))return;if(!check(r)){ok=false;first=first||r.querySelector('[data-ta-end]');}});
+    if(week)each(week.querySelectorAll('.time-range'),function(r){if(r.closest('[hidden]'))return;if(!check(r)){ok=false;first=first||r.querySelector('[data-ta-end]');}});
     if(!ok){first.focus();return;}
     toast('Availability saved');
   });});
@@ -2523,7 +2597,7 @@ function dsResponsive(pages,cur){
     function place(){
       var GAP=UI.tokPx(pop,'--mcal-popover-clear',8),EDGE=UI.tokPx(pop,'--mcal-popover-edge',12),r=inp.getBoundingClientRect(),vh=window.innerHeight,vw=document.documentElement.clientWidth;
       /* keep clear of sticky/fixed page headers */
-      var topEdge=EDGE;[].forEach.call(document.querySelectorAll('.find-tutor-page__bar,.web-header,.fixed-top'),function(hd){var cs=getComputedStyle(hd),b=hd.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='sticky')&&b.top<=0&&b.bottom>0)topEdge=Math.max(topEdge,b.bottom+GAP);});
+      var topEdge=EDGE;[].forEach.call(document.querySelectorAll('.focus-page__bar,.web-header,.fixed-top'),function(hd){var cs=getComputedStyle(hd),b=hd.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='sticky')&&b.top<=0&&b.bottom>0)topEdge=Math.max(topEdge,b.bottom+GAP);});
       pop.classList.remove('mcal--popover-up','mcal--popover-fixed');
       var h=pop.offsetHeight,below=vh-r.bottom-GAP-EDGE,above=r.top-GAP-topEdge;
       if(h<=below)return;
@@ -2778,7 +2852,7 @@ function dsResponsive(pages,cur){
    Views        segmented control (.auth-tab, .auth-tab--active follows aria-pressed) [data-mcal-view] Month / Week / Day (also ?state=week, ?state=day). Week/Day add .mcal--week/.mcal--day,
                 hide .mcal__month and build .mcal-time; prev/next move by a week or a day and the title follows
                 (Month "Thursday, November 26, 2026" when today is in the shown month, else "November 2026"; Week "November 22 – 28, 2026";
-                Day "Thursday, November 26, 2026"; phones abbreviate weekday and month). Blocks copy the chip's link / [data-bx-open] + data-fill-*.
+                Day "Thursday, November 26, 2026"; phones abbreviate weekday and month). Blocks copy the chip's link and data-* (not data-state-*).
    Day select   a .mcal__date click marks its cell .is-selected (aria-selected) and narrows the agenda to that day;
                 a second click (or "Show month") shows the whole month again. "Today" selects today's cell / jumps to today.
    Agenda       .mcal__agenda (shown on phones): the visible chips grouped by day, cloned as .cal-event--row (month, and the 7 days of Week).
@@ -2788,7 +2862,9 @@ function dsResponsive(pages,cur){
                 chip's status: before now = .cal-event--done, today and spanning now = .cal-event--live, later = upcoming (markup classes are
                 overwritten). Month: a .mcal__now marker (dot + 1px line + "4:20p") sits among today's chips in time order. Week/Day containing
                 today scroll the now line into view.
-   Compact      on phones the grid chips are dots: they leave the tab order (the agenda rows carry the links). */
+   Compact      on phones the grid chips are dots: they leave the tab order (the agenda rows carry the links).
+   Detail       a click on a chip, agenda row or block opens the shared #booking-detail modal (Booking extras, "Calendar: a session …").
+   Markup       built by the "mcal" part (top of this file) from <template data-part="mcal">; chips carry data-date. */
 (function(){
   var cal=document.querySelector('[data-mcal]');if(!cal)return;
   var S=window.ssState||{is:function(){return false;}};
@@ -2891,7 +2967,7 @@ function dsResponsive(pages,cur){
   function block(x){
     var c=x.el,isA=c.tagName==='A',b=document.createElement(isA?'a':'button');
     if(isA)b.setAttribute('href',c.getAttribute('href'));else b.type='button';
-    [].forEach.call(c.attributes,function(a){if(/^data-(bx-open|fill-)/.test(a.name))b.setAttribute(a.name,a.value);});
+    [].forEach.call(c.attributes,function(a){if(/^data-(?!state-)/.test(a.name))b.setAttribute(a.name,a.value);});
     var live=c.classList.contains('cal-event--live'),done=c.classList.contains('cal-event--done');
     b.className='mcal-time__ev'+(live?' mcal-time__ev--live':'')+(done?' mcal-time__ev--done':'')+(x.e-x.s<=30?' mcal-time__ev--short':'');
     [].forEach.call(c.classList,function(n){if(/^ss-cat--/.test(n))b.classList.add(n);});

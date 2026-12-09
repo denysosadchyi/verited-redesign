@@ -1169,13 +1169,12 @@
   --ta-danger-text: var(--palette-red-800);
   --pill-danger-bg: var(--ta-danger-soft);      /* "Payment returned" */
   --pill-danger-fg: var(--ta-danger-text);
-  --ta-aside-w: 320px;                          /* right column of a split dashboard page (≥1024) */
-  --ta-day-w: 148px;                            /* weekday column: switch + day name */
-  --ta-time-w: 132px;                           /* one time field in a start – end range */
-  --ta-popover-w: 248px;
-  --ta-popover-radius: var(--radius-5xl);
-  --ta-popover-shadow: var(--shadow-popover);
-  --ta-stripe-chip: 40px;                       /* status chip in the Stripe payout card */
+  --split-aside-w: 320px;                          /* right column of a split dashboard page (≥1024) */
+  --weekly-hours-day-w: 148px;                            /* weekday column: switch + day name */
+  --time-range-field-w: 132px;                           /* one time field in a start – end range */
+  --pop-panel-w: 248px;
+  --pop-panel-radius: var(--radius-5xl);
+  --pop-panel-shadow: var(--shadow-popover);
   --data-table-cols-requests: minmax(180px, 1.3fr) minmax(min-content, 1fr) minmax(156px, 1fr) minmax(max-content, auto) auto;
   --data-table-cols-requests-tablet: minmax(160px, 1.2fr) minmax(min-content, 1fr) minmax(132px, 1fr) minmax(max-content, auto) auto;
   --data-table-cols-payouts: minmax(180px, 1.4fr) minmax(156px, 1fr) 96px minmax(max-content, auto);
@@ -1432,9 +1431,9 @@
   --mnav-link-h: 1.1em;
   --mnav-btn-w: 1.1em;
   --mnav-btn-h: 1.1em;
-  /* .value-card */
-  --value-card-text-max-w: 72ch;
-  --value-card-text-max-w-2: 60ch;
+  /* .feature-card */
+  --feature-card-text-max-w: 72ch;
+  --feature-card-text-max-w-2: 60ch;
   /* .register-text-color */
   --register-text-color-underline-offset: .18em;
   /* .login-card */
@@ -1462,7 +1461,7 @@
   --bx-state-title-max-w: 32ch;
   --bx-state-text-max-w: 46ch;
   /* .ta-pop */
-  --ta-pop-title-ls: .06em;
+  --pop-panel-title-ls: .06em;
   /* .ref-balance */
   --ref-balance-text-max-w: 32ch;
 }
