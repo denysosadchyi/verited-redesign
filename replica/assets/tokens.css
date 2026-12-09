@@ -1637,3 +1637,37 @@
   --note-list-rail-color: var(--color-brand);       /* own notes */
   --note-list-rail-muted: var(--color-border);      /* notes by someone else (previous tutor) */
 }
+/* -- ops: student & reports -- components.css "Institutional (ops)": mark strip, score track, doc sheet, note facts */
+:root{
+  --mark-strip-cell: var(--size-46);                /* 48px column floor per item (tile + date) */
+  --mark-strip-tile-h: var(--size-23);              /* 16px status tile */
+  --mark-strip-radius: var(--radius-xs);
+  --mark-strip-off-line: var(--line-width) dashed var(--color-border-strong); /* cancelled / not counted */
+  --score-track-min: 180px;                         /* step column floor: 3 across in a full column, stacked on phones */
+  --score-track-pad: var(--health-card-pad);
+  --score-track-radius: var(--health-card-radius);
+  --score-track-line: var(--health-card-line);
+  --score-track-rail: var(--border-width-2);        /* status rail on top of each step */
+  --score-track-done: var(--color-brand);
+  --score-track-pending: var(--meter-track);
+  --score-track-missing: var(--color-danger);
+  --doc-sheet-max-w: 880px;                         /* one printed page column */
+  --doc-sheet-pad: var(--space-34);
+  --doc-sheet-pad-sm: var(--rhythm-group);
+  --doc-sheet-radius: var(--stat-radius);
+  --doc-sheet-line: var(--line-width) solid var(--block-divider);
+  --doc-sheet-bg: var(--color-surface);
+  --doc-sheet-shadow: var(--shadow-2);
+}
+/* -- ops: tutors & organizations -- components.css "Institutional (ops)": badge list, tree */
+:root{
+  --tree-indent: var(--rhythm-section);             /* 24px step per level */
+  --tree-rail-x: var(--rhythm-row);                 /* rail sits 12px into the indent, under the parent's leading edge */
+  --tree-rail: var(--line-width);
+  --tree-rail-color: var(--color-border);
+  --tree-node-h: 40px;                              /* one-line node; the elbow meets its middle */
+  --tree-node-pad-y: var(--rhythm-related);
+  --tree-node-pad-x: var(--rhythm-row);
+  --tree-node-line: var(--line-width) solid var(--block-divider);
+  --tree-node-radius: var(--radius-xl);
+}

@@ -83,10 +83,10 @@
    "min": null,
    "max": 767,
    "queries": {
-    "@media (max-width:767.98px)": 307,
+    "@media (max-width:767.98px)": 308,
     "components.js (max-width:767.98px)": 3
    },
-   "rules": 307,
+   "rules": 308,
    "roots": [
     "about-hero-section",
     "accordion-body",
@@ -133,6 +133,7 @@
     "day-wid",
     "details-content",
     "details-page",
+    "doc-sheet",
     "feature-card",
     "feature-grid",
     "feature-section",
@@ -1367,8 +1368,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024 + (prefers-reduced-motion:reduce)",
-    "≥1024"
+    "≥1024",
+    "≥1024 + (prefers-reduced-motion:reduce)"
    ]
   },
   "dashboard-topbar": {
@@ -2094,6 +2095,46 @@
   },
   "status-mark": {
    "name": "Status mark",
+   "roots": [],
+   "specimens": 1,
+   "rows": []
+  },
+  "badge-list": {
+   "name": "Badge list",
+   "roots": [],
+   "specimens": 1,
+   "rows": []
+  },
+  "tree": {
+   "name": "Tree",
+   "roots": [],
+   "specimens": 1,
+   "rows": []
+  },
+  "mark-strip": {
+   "name": "Mark strip",
+   "roots": [],
+   "specimens": 1,
+   "rows": []
+  },
+  "score-track": {
+   "name": "Score track",
+   "roots": [],
+   "specimens": 1,
+   "rows": []
+  },
+  "doc-sheet": {
+   "name": "Doc sheet",
+   "roots": [
+    "doc-sheet"
+   ],
+   "specimens": 1,
+   "rows": [
+    "≤767"
+   ]
+  },
+  "note-list-facts": {
+   "name": "Note list facts",
    "roots": [],
    "specimens": 1,
    "rows": []
@@ -2839,7 +2880,7 @@
       "prop": "margin-top",
       "to": "0",
       "cat": "size",
-      "line": 4676
+      "line": 4748
      }
     ]
    },
@@ -3061,7 +3102,7 @@
       "prop": "padding-inline",
       "to": "8px",
       "cat": "size",
-      "line": 4837
+      "line": 4909
      }
     ]
    }
@@ -3175,7 +3216,7 @@
       "prop": "margin-top",
       "to": "0",
       "cat": "size",
-      "line": 4676
+      "line": 4748
      }
     ]
    }
@@ -3358,7 +3399,7 @@
       "prop": "padding-bottom",
       "to": "0",
       "cat": "size",
-      "line": 4817
+      "line": 4889
      }
     ]
    }
@@ -3705,7 +3746,7 @@
       "prop": "width",
       "to": "min(720px,calc(100vw - 32px))",
       "cat": "size",
-      "line": 4580
+      "line": 4652
      }
     ]
    }
@@ -3722,7 +3763,7 @@
       "prop": "grid-template-columns",
       "to": "repeat(2,minmax(0,1fr))",
       "cat": "layout",
-      "line": 4603,
+      "line": 4675,
       "from": "repeat(auto-fill,minmax(260px,1fr))",
       "summary": "grid 2 col"
      }
@@ -3759,63 +3800,63 @@
       "prop": "width",
       "to": "6px",
       "cat": "size",
-      "line": 4831
+      "line": 4903
      },
      {
       "sel": ".cal-event",
       "prop": "height",
       "to": "6px",
       "cat": "size",
-      "line": 4831
+      "line": 4903
      },
      {
       "sel": ".cal-event",
       "prop": "padding",
       "to": "0",
       "cat": "size",
-      "line": 4831
+      "line": 4903
      },
      {
       "sel": ".cal-event",
       "prop": "border-radius",
       "to": "50%",
       "cat": "size",
-      "line": 4831
+      "line": 4903
      },
      {
       "sel": ".cal-event",
       "prop": "background",
       "to": "#00abbc",
       "cat": "other",
-      "line": 4831
+      "line": 4903
      },
      {
       "sel": ".cal-event",
       "prop": "box-shadow",
       "to": "none",
       "cat": "other",
-      "line": 4831
+      "line": 4903
      },
      {
       "sel": ".cal-event",
       "prop": "font-size",
       "to": "0",
       "cat": "size",
-      "line": 4831
+      "line": 4903
      },
      {
       "sel": ".cal-event",
       "prop": "line-height",
       "to": "0",
       "cat": "size",
-      "line": 4831
+      "line": 4903
      },
      {
       "sel": ":is(.cal-event__icon,.cal-event__time,.cal-even… +1",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4833
+      "line": 4905
      }
     ]
    }
@@ -3832,7 +3873,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4833
+      "line": 4905
      }
     ]
    }
@@ -3987,7 +4028,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4661
+      "line": 4733
      }
     ]
    },
@@ -4065,14 +4106,14 @@
       "prop": "margin-top",
       "to": "0",
       "cat": "size",
-      "line": 4682
+      "line": 4754
      },
      {
       "sel": ".chat-history-recommended",
       "prop": "margin-bottom",
       "to": "8px",
       "cat": "size",
-      "line": 4682
+      "line": 4754
      }
     ]
    },
@@ -4161,7 +4202,7 @@
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 4659
+      "line": 4731
      }
     ]
    },
@@ -4176,14 +4217,14 @@
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4653
+      "line": 4725
      },
      {
       "sel": ".chat-messages:not(:has(>.chat-thread:not([hidd…",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 4653
+      "line": 4725
      }
     ]
    }
@@ -4225,7 +4266,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4707
+      "line": 4779
      }
     ]
    }
@@ -4945,7 +4986,7 @@
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4664
+      "line": 4736
      }
     ]
    }
@@ -6547,14 +6588,14 @@
       "prop": "justify-content",
       "to": "flex-end",
       "cat": "layout",
-      "line": 4694
+      "line": 4766
      },
      {
       "sel": ".data-table__cell--num",
       "prop": "text-align",
       "to": "right",
       "cat": "layout",
-      "line": 4694
+      "line": 4766
      }
     ]
    }
@@ -6626,7 +6667,7 @@
       "prop": "margin-top",
       "to": "8px",
       "cat": "size",
-      "line": 4680
+      "line": 4752
      }
     ]
    }
@@ -6659,6 +6700,32 @@
       "to": "100%",
       "cat": "size",
       "line": 2527
+     }
+    ]
+   }
+  ],
+  "doc-sheet": [
+   {
+    "bp": "≤767",
+    "queries": [
+     "@media (max-width:767.98px)"
+    ],
+    "changes": [
+     {
+      "sel": ".doc-sheet",
+      "prop": "padding",
+      "to": "16px",
+      "cat": "size",
+      "line": 4484,
+      "from": "32px"
+     },
+     {
+      "sel": ".doc-sheet",
+      "prop": "box-shadow",
+      "to": "none",
+      "cat": "other",
+      "line": 4484,
+      "from": "0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)"
      }
     ]
    }
@@ -9296,14 +9363,14 @@
       "prop": "padding-left",
       "to": "0",
       "cat": "size",
-      "line": 4681
+      "line": 4753
      },
      {
       "sel": "section.bg-grey:has(.chat-messages-recommended)",
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4681
+      "line": 4753
      }
     ]
    },
@@ -9362,49 +9429,49 @@
       "prop": "flex",
       "to": "1 0 auto",
       "cat": "layout",
-      "line": 4656
+      "line": 4728
      },
      {
       "sel": ".d-flex.flex-column",
       "prop": "height",
       "to": "auto",
       "cat": "size",
-      "line": 4656
+      "line": 4728
      },
      {
       "sel": "section.pe-md-4:has(.chat-messages)",
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4668
+      "line": 4740
      },
      {
       "sel": "div.pe-md-4:has(>.chat-messages)",
       "prop": "padding-right",
       "to": "8px",
       "cat": "size",
-      "line": 4670
+      "line": 4742
      },
      {
       "sel": "section.bg-grey:has(.chat-messages-recommended)",
       "prop": "padding-left",
       "to": "0",
       "cat": "size",
-      "line": 4671
+      "line": 4743
      },
      {
       "sel": "section.bg-grey:has(.chat-messages-recommended)",
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4671
+      "line": 4743
      },
      {
       "sel": "div.ps-md-4:has(>.chat-messages-recommended)",
       "prop": "padding-left",
       "to": "8px",
       "cat": "size",
-      "line": 4673
+      "line": 4745
      }
     ]
    },
@@ -9522,7 +9589,7 @@
       "prop": "--mcal-cell-h",
       "to": "48px",
       "cat": "size",
-      "line": 4824,
+      "line": 4896,
       "from": "112px"
      },
      {
@@ -9530,14 +9597,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4825
+      "line": 4897
      },
      {
       "sel": ".mcal__cta--body.vbtn",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4826,
+      "line": 4898,
       "from": "none"
      },
      {
@@ -9545,14 +9612,14 @@
       "prop": "justify-content",
       "to": "center",
       "cat": "layout",
-      "line": 4827
+      "line": 4899
      },
      {
       "sel": ".mcal__dow-cell",
       "prop": "padding",
       "to": "0",
       "cat": "size",
-      "line": 4827,
+      "line": 4899,
       "from": "0 6px"
      },
      {
@@ -9560,7 +9627,7 @@
       "prop": "font-size",
       "to": "11px",
       "cat": "size",
-      "line": 4827,
+      "line": 4899,
       "from": "12px"
      },
      {
@@ -9568,14 +9635,14 @@
       "prop": "align-items",
       "to": "center",
       "cat": "layout",
-      "line": 4828
+      "line": 4900
      },
      {
       "sel": ".mcal__day",
       "prop": "padding",
       "to": "4px 0",
       "cat": "size",
-      "line": 4828,
+      "line": 4900,
       "from": "6px"
      },
      {
@@ -9583,7 +9650,7 @@
       "prop": "align-self",
       "to": "center",
       "cat": "layout",
-      "line": 4829,
+      "line": 4901,
       "from": "flex-start"
      },
      {
@@ -9591,7 +9658,7 @@
       "prop": "width",
       "to": "32px",
       "cat": "size",
-      "line": 4829,
+      "line": 4901,
       "from": "24px"
      },
      {
@@ -9599,7 +9666,7 @@
       "prop": "height",
       "to": "32px",
       "cat": "size",
-      "line": 4829,
+      "line": 4901,
       "from": "24px"
      },
      {
@@ -9607,7 +9674,7 @@
       "prop": "font-size",
       "to": "14px",
       "cat": "size",
-      "line": 4829,
+      "line": 4901,
       "from": "13px"
      },
      {
@@ -9615,7 +9682,7 @@
       "prop": "flex-direction",
       "to": "row",
       "cat": "layout",
-      "line": 4830,
+      "line": 4902,
       "from": "column"
      },
      {
@@ -9623,28 +9690,28 @@
       "prop": "flex-wrap",
       "to": "wrap",
       "cat": "layout",
-      "line": 4830
+      "line": 4902
      },
      {
       "sel": ".mcal__events",
       "prop": "justify-content",
       "to": "center",
       "cat": "layout",
-      "line": 4830
+      "line": 4902
      },
      {
       "sel": ".mcal__events",
       "prop": "pointer-events",
       "to": "none",
       "cat": "other",
-      "line": 4830
+      "line": 4902
      },
      {
       "sel": ".mcal__now",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4834,
+      "line": 4906,
       "from": "flex"
      },
      {
@@ -9652,14 +9719,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4835
+      "line": 4907
      },
      {
       "sel": ".mcal__nav … div:has(>.auth-tab)",
       "prop": "margin-right",
       "to": "2px",
       "cat": "size",
-      "line": 4836,
+      "line": 4908,
       "from": "8px"
      },
      {
@@ -9667,14 +9734,14 @@
       "prop": "border-bottom",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 4840
+      "line": 4912
      },
      {
       "sel": ".mcal__weeks",
       "prop": "border-radius",
       "to": "0",
       "cat": "size",
-      "line": 4840,
+      "line": 4912,
       "from": "0 0 24px 24px"
      },
      {
@@ -9682,7 +9749,7 @@
       "prop": "position",
       "to": "static",
       "cat": "layout",
-      "line": 4841,
+      "line": 4913,
       "from": "absolute"
      },
      {
@@ -9690,7 +9757,7 @@
       "prop": "padding",
       "to": "16px 24px 0",
       "cat": "size",
-      "line": 4841,
+      "line": 4913,
       "from": "16px"
      },
      {
@@ -9698,7 +9765,7 @@
       "prop": "pointer-events",
       "to": "auto",
       "cat": "other",
-      "line": 4841,
+      "line": 4913,
       "from": "none"
      },
      {
@@ -9706,7 +9773,7 @@
       "prop": "max-width",
       "to": "none",
       "cat": "size",
-      "line": 4842,
+      "line": 4914,
       "from": "320px"
      },
      {
@@ -9714,7 +9781,7 @@
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 4843,
+      "line": 4915,
       "from": "none"
      },
      {
@@ -9722,7 +9789,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4844
+      "line": 4916
      },
      {
       "sel": "components.js",
@@ -9746,7 +9813,7 @@
       "prop": "--mcal-cell-h",
       "to": "96px",
       "cat": "size",
-      "line": 4821,
+      "line": 4893,
       "from": "112px"
      }
     ]
@@ -9762,7 +9829,7 @@
       "prop": "padding-bottom",
       "to": "0",
       "cat": "size",
-      "line": 4817
+      "line": 4889
      }
     ]
    }
@@ -9779,14 +9846,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4838
+      "line": 4910
      },
      {
       "sel": ".mcal-time__scroll",
       "prop": "max-height",
       "to": "none",
       "cat": "size",
-      "line": 4839,
+      "line": 4911,
       "from": "640px"
      },
      {
@@ -9794,7 +9861,7 @@
       "prop": "border-radius",
       "to": "0",
       "cat": "size",
-      "line": 4839,
+      "line": 4911,
       "from": "0 0 24px 24px"
      },
      {
@@ -9802,7 +9869,7 @@
       "prop": "border-bottom",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 4839
+      "line": 4911
      }
     ]
    }
@@ -10555,7 +10622,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4655
+      "line": 4727
      }
     ]
    }
@@ -10976,7 +11043,7 @@
       "prop": "top",
       "to": "calc(56px + 8px)",
       "cat": "layout",
-      "line": 4520,
+      "line": 4592,
       "from": "80px"
      },
      {
@@ -10984,7 +11051,7 @@
       "prop": "right",
       "to": "16px",
       "cat": "layout",
-      "line": 4520,
+      "line": 4592,
       "from": "24px"
      }
     ]
@@ -11136,21 +11203,21 @@
       "prop": "flex",
       "to": "1 1 0",
       "cat": "layout",
-      "line": 4459
+      "line": 4531
      },
      {
       "sel": ".otp-input.otp-input",
       "prop": "width",
       "to": "auto",
       "cat": "size",
-      "line": 4459
+      "line": 4531
      },
      {
       "sel": ".otp-input.otp-input",
       "prop": "min-width",
       "to": "0",
       "cat": "size",
-      "line": 4459
+      "line": 4531
      }
     ]
    }
@@ -13783,14 +13850,14 @@
       "prop": "flex-basis",
       "to": "100%",
       "cat": "layout",
-      "line": 4470
+      "line": 4542
      },
      {
       "sel": ".set-form__status",
       "prop": "margin",
       "to": "0",
       "cat": "size",
-      "line": 4470
+      "line": 4542
      }
     ]
    },
@@ -14012,7 +14079,7 @@
       "prop": "gap",
       "to": "8px",
       "cat": "size",
-      "line": 4459
+      "line": 4531
      }
     ]
    }
@@ -14102,14 +14169,14 @@
       "prop": "grid-column",
       "to": "1/-1",
       "cat": "layout",
-      "line": 4474
+      "line": 4546
      },
      {
       "sel": ".set-profile__error",
       "prop": "justify-content",
       "to": "flex-start",
       "cat": "layout",
-      "line": 4474,
+      "line": 4546,
       "from": "center"
      },
      {
@@ -14117,7 +14184,7 @@
       "prop": "text-align",
       "to": "left",
       "cat": "layout",
-      "line": 4474,
+      "line": 4546,
       "from": "center"
      }
     ]
@@ -18286,14 +18353,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4825
+      "line": 4897
      },
      {
       "sel": ".mcal__cta--body.vbtn",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4826,
+      "line": 4898,
       "from": "none"
      },
      {
@@ -18301,7 +18368,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4835
+      "line": 4907
      }
     ]
    },
@@ -18316,7 +18383,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4707
+      "line": 4779
      }
     ]
    },
@@ -19029,6 +19096,11 @@
   "note-list",
   "group-grid-stacked",
   "timeline",
-  "status-mark"
+  "status-mark",
+  "badge-list",
+  "tree",
+  "mark-strip",
+  "score-track",
+  "note-list-facts"
  ]
 }

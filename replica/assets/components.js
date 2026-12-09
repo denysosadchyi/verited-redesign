@@ -662,7 +662,7 @@ var BLOCK_TITLES=[
   ['.activity-section .acivity-text','activity'],['.table-section .acivity-text','tutors'],['.scholar-rewards-title','rewards'],
   ['.appointment-bar.bars-visible>.d-flex:first-child .appoint-text','bookings'],['.appointment-bar>.d-flex:first-child .appoint-text','appointments'],
   ['.history-heading','messages'],['.transaction-content>h2.r-h','transactions'],
-  ['.create-session>.container>.fs-md-24','classroom'],['.health-card__title',''],['.group-card__title','']
+  ['.create-session>.container>.fs-md-24','classroom'],['.health-card__title',''],['.group-card__title',''],['.doc-sheet__heading','']
 ];
 /* Card header icon is REQUIRED (user rule): every .block__header leads with exactly one .block__icon tile.
    Markup names it on the title: <h2 class="block__title" data-block-icon="key">. BLOCK_TITLE_ICONS is the one

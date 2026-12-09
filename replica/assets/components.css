@@ -4713,6 +4713,100 @@ label.pick-row__main{cursor:pointer}
 .note-list__meta{color:var(--color-text-secondary);font-size:var(--text-4xs);font-variant-numeric:tabular-nums}
 .note-list__text{margin:0;color:var(--color-text-body);font-size:var(--text-3xs);line-height:var(--line-ratio-150)}
 
+/* -- ops: tutors & organizations --
+   Pages: ops/tutors (institutional tutor pool + qualification profile), ops/organizations (customers + Organization → Site → Program).
+   Tokens: tokens.css "-- ops: tutors & organizations --".
+   Reuses: .list-filter, .data-table--records, .data-table--programs, .status-mark, .status-banner, .kv-list, .health-grid/.health-card,
+           .meter-stack, .pick-list/.pick-row, .split-layout--half, .block--empty, .bx-modal, .bx-choice/.bx-radio, .choice-detail, .pill.
+   .badge-list    a wrapping row of qualification / eligibility badges: li.pill items (any tone), e.g. "Marketplace Active ✓". Use it
+                  wherever a person or record carries several earned labels at once.
+   .tree          nested hierarchy on a rail (Organization → Site → Program, or any parent → child list): __item = __node (__label,
+                  link or text, + __meta + optional .pill pushed right) and an optional nested __group of further __items. Levels are
+                  optional: a program can sit directly under the organization. */
+.badge-list{display:flex;flex-wrap:wrap;gap:var(--rhythm-related);margin:0;padding:0;list-style:none}
+.badge-list>.pill{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+.tree,.tree__group{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.tree__group{padding-left:var(--tree-indent)}
+.tree__item{position:relative;display:flex;flex-direction:column;min-width:0}
+.tree__item+.tree__item,.tree__group>.tree__item{padding-top:var(--rhythm-related)}
+.tree__node{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-tight) var(--rhythm-related);box-sizing:border-box;min-width:0;min-height:var(--tree-node-h);padding:var(--tree-node-pad-y) var(--tree-node-pad-x);border:var(--tree-node-line);border-radius:var(--tree-node-radius);background:var(--color-surface)}
+.tree__label{min-width:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130);text-decoration:none}
+a.tree__label:hover{color:var(--color-brand)}
+a.tree__label:focus-visible{border-radius:var(--radius-sm);outline:var(--pill-focus-ring);outline-offset:var(--pill-focus-offset)}
+.tree__meta{color:var(--color-text-secondary);font-size:var(--text-4xs);font-variant-numeric:tabular-nums;line-height:var(--line-ratio-130)}
+.tree__node>.pill{margin-left:auto}
+.tree__group>.tree__item::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--tree-rail-x) - var(--tree-indent));border-left:var(--tree-rail) solid var(--tree-rail-color)}
+.tree__group>.tree__item:last-child::before{bottom:auto;height:calc(var(--rhythm-related) + var(--tree-node-h) / 2)}
+.tree__group>.tree__item::after{content:"";position:absolute;top:calc(var(--rhythm-related) + var(--tree-node-h) / 2);left:calc(var(--tree-rail-x) - var(--tree-indent));width:calc(var(--tree-indent) - var(--tree-rail-x));border-top:var(--tree-rail) solid var(--tree-rail-color)}
+
+/* -- ops: student & reports --
+   Pages: ops/student (institutional student record), ops/reports (Monthly / Final Outcomes report preview + export).
+   Tokens: tokens.css "-- ops: student & reports --".
+   Reuses: .health-grid/.health-card, .meter-stack, .alert-list/.alert-row, .status-banner, .kv-list, .timeline, .note-list,
+           .data-table--records, .list-filter, .permission-list, .split-layout--half, .block--empty, .bx-modal, .bx-choice/.bx-radio, .pill.
+   .mark-strip    one status tile per item in order (sessions, days, weeks): __items > __item--on/--risk/--below/--off/--rest
+                  (__tile + __date; put the status in a .visually-hidden span) · __legend > __key (__swatch--* + label + __count).
+                  Tones follow .meter-stack: on = done, risk = partly done, below = missed, off = cancelled / not counted (dashed),
+                  rest = still to come.
+   .score-track   ordered measurement points (baseline → interim → post, or any before / during / after): __step--done/--pending/
+                  --missing = __head (__label + optional change .pill) · __value (+ __unit) · __meta. A top rail marks the status.
+   .doc-sheet     a document preview inside a block (reports, letters, exports): __head (__eyebrow, __title, __meta items joined by a
+                  dot) · __section (__heading[data-block-icon] gets the shared icon tile + any component) · __text · __foot (muted).
+   .note-list__facts  label / value pairs in a note (dl > __fact > dt + dd), e.g. skill, engagement, next focus in a session record. */
+.mark-strip{display:flex;flex-direction:column;gap:var(--rhythm-group);min-width:0}
+.mark-strip__items{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--mark-strip-cell),1fr));gap:var(--rhythm-row) var(--rhythm-related);margin:0;padding:0;list-style:none}
+.mark-strip__item{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
+.mark-strip__tile{display:block;box-sizing:border-box;height:var(--mark-strip-tile-h);border-radius:var(--mark-strip-radius);background:var(--meter-track)}
+.mark-strip__date{color:var(--color-text-secondary);font-size:var(--text-5xs);font-variant-numeric:tabular-nums;line-height:var(--line-ratio-130);white-space:nowrap}
+.mark-strip__legend{display:flex;flex-wrap:wrap;gap:var(--rhythm-related) var(--rhythm-group);margin:0;padding:0;list-style:none}
+.mark-strip__key{display:inline-flex;align-items:center;gap:var(--rhythm-related);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+.mark-strip__swatch{flex:none;box-sizing:border-box;width:var(--meter-key);height:var(--meter-key);border-radius:calc(var(--meter-key) / 4);background:var(--meter-track)}
+.mark-strip__count{color:var(--color-text-heading);font-weight:var(--weight-medium);font-variant-numeric:tabular-nums}
+.mark-strip__item--on .mark-strip__tile,.mark-strip__swatch--on{background:var(--meter-on)}
+.mark-strip__item--risk .mark-strip__tile,.mark-strip__swatch--risk{background:var(--meter-risk)}
+.mark-strip__item--below .mark-strip__tile,.mark-strip__swatch--below{background:var(--meter-below)}
+.mark-strip__item--off .mark-strip__tile,.mark-strip__swatch--off{border:var(--mark-strip-off-line);background:transparent}
+.mark-strip__item--rest .mark-strip__tile,.mark-strip__swatch--rest{background:var(--meter-track)}
+.mark-strip__item--rest .mark-strip__date{color:var(--color-text-muted)}
+
+.score-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--score-track-min)),1fr));gap:var(--rhythm-row);margin:0;padding:0;list-style:none}
+.score-track__step{display:flex;flex-direction:column;gap:var(--rhythm-related);min-width:0;padding:var(--score-track-pad);border:var(--score-track-line);border-radius:var(--score-track-radius);background:var(--color-surface);box-shadow:inset 0 var(--score-track-rail) 0 var(--score-track-pending)}
+.score-track__step--done{box-shadow:inset 0 var(--score-track-rail) 0 var(--score-track-done)}
+.score-track__step--missing{box-shadow:inset 0 var(--score-track-rail) 0 var(--score-track-missing)}
+.score-track__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--rhythm-tight) var(--rhythm-related);min-width:0}
+.score-track__label{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.score-track__value{display:flex;align-items:baseline;gap:var(--rhythm-tight);margin:0;color:var(--stat-value-color);font-size:var(--stat-value-size);font-weight:var(--weight-semibold);line-height:var(--stat-value-lh);font-variant-numeric:tabular-nums}
+.score-track__step--pending .score-track__value,.score-track__step--missing .score-track__value{color:var(--color-text-secondary)}
+.score-track__unit{color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-130)}
+.score-track__meta{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-150)}
+
+.doc-sheet{display:flex;flex-direction:column;gap:var(--rhythm-section);box-sizing:border-box;width:100%;max-width:var(--doc-sheet-max-w);margin:0 auto;padding:var(--doc-sheet-pad);border:var(--doc-sheet-line);border-radius:var(--doc-sheet-radius);background:var(--doc-sheet-bg);box-shadow:var(--doc-sheet-shadow)}
+.doc-sheet__head{display:flex;flex-direction:column;gap:var(--rhythm-related);padding-bottom:var(--rhythm-group);border-bottom:var(--doc-sheet-line)}
+.doc-sheet__eyebrow{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.doc-sheet__title{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-semibold);line-height:var(--line-ratio-130)}
+.doc-sheet__meta{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) var(--rhythm-related);margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+.doc-sheet__meta>*+*::before{content:"·";margin-right:var(--rhythm-related)}
+.doc-sheet__section{display:flex;flex-direction:column;gap:var(--rhythm-row);min-width:0}
+.doc-sheet__heading{display:flex;align-items:center;gap:var(--rhythm-related);min-width:0;margin:0;color:var(--color-text-heading);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.doc-sheet__heading>.block__icon{width:var(--health-card-chip);height:var(--health-card-chip);border-radius:var(--radius-lg)}
+.doc-sheet__heading>.block__icon svg{width:var(--health-card-glyph);height:var(--health-card-glyph)}
+.doc-sheet__text{margin:0;color:var(--color-text-body);font-size:var(--text-3xs);line-height:var(--line-ratio-150)}
+.doc-sheet__foot{margin:0;padding-top:var(--rhythm-group);border-top:var(--doc-sheet-line);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-150)}
+@media (max-width:767.98px){
+  .doc-sheet{padding:var(--doc-sheet-pad-sm);box-shadow:none}
+}
+
+.note-list__facts{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) var(--rhythm-group);margin:0}
+.note-list__fact{display:flex;gap:var(--rhythm-tight);min-width:0;font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+.note-list__fact>dt{color:var(--color-text-secondary);font-weight:var(--weight-regular)}
+.note-list__fact>dd{margin:0;color:var(--color-text-heading)}
+
+/* a row title that opens the record (roster → student): same look as .data-table__title, brand on hover, focus ring */
+a.data-table__title{text-decoration:none}
+a.data-table__title:hover{color:var(--color-brand)}
+a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--pill-focus-ring);outline-offset:var(--pill-focus-offset)}
+
 /* === Skeleton ===
    The one loading placeholder: every skeleton piece carries .skel (fill --skel-bg, --skel-h line, --skel-radius) and pulses its opacity
    1 → --skel-pulse-min → 1 over --skel-pulse-dur (--skel-pulse-ease, infinite); no shimmer gradient. Static under prefers-reduced-motion.

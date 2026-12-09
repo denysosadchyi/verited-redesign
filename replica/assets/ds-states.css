@@ -239,6 +239,10 @@ label.vbtn:has(>.set-file.ds-focus){box-shadow:var(--btn-focus)!important}
 .link-btn.ds-hover{color:var(--color-text-heading)}
 .link-btn.ds-focus{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--border-width-3);border-radius:var(--radius-sm)}
 .wizard .bx-step__title.ds-focus{outline:0}
+a.tree__label.ds-hover{color:var(--color-brand)}
+a.tree__label.ds-focus{border-radius:var(--radius-sm);outline:var(--pill-focus-ring);outline-offset:var(--pill-focus-offset)}
+a.data-table__title.ds-hover{color:var(--color-brand)}
+a.data-table__title.ds-focus{border-radius:var(--radius-sm);outline:var(--pill-focus-ring);outline-offset:var(--pill-focus-offset)}
 .notif-item.ds-hover{background:var(--color-surface-subtle)}
 .data-table__body .data-table__row.ds-hover{background:var(--color-surface-subtle)}
 .profile-input.profile-input[aria-invalid=true].ds-focus,.otp-input.otp-input[aria-invalid=true].ds-focus{border-color:var(--field-border-error)!important;box-shadow:var(--field-ring-error)!important}
