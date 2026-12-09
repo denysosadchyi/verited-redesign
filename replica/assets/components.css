@@ -4640,6 +4640,79 @@ label.pick-row__main{cursor:pointer}
   .data-table--stack .data-table__cell--field{margin-top:var(--rhythm-related)}
 }
 
+/* -- ops: staffing & assignment --
+   Pages: ops/opportunity (tutor staffing for one group), ops/assignment (the permanent assignment record).
+   Tokens: tokens.css "-- ops: staffing & assignment --".
+   Reuses: .kv-list, .status-banner, .health-grid/.health-card, .meter-stack, .data-table--records, .pick-list/.pick-row,
+           .booking-stepper (static progress), .split-layout--half, .bx-modal, .pill.
+   .funnel        ordered narrowing stages: __step[data-value] = __label (+ __hint) + __bar>__fill + __count. components.js sets
+                  --funnel-share on each step (value / first step's value); __step--result tints the last stage green.
+   .timeline      vertical history on a rail: __item = __marker + __body (__head = __title + optional .pill, __meta, __text).
+                  __item--active (green dot), --ended (muted), --pending (warning). Used for tutor history and audit entries.
+   .status-mark   round yes / no / waiting glyph chip for table cells and value lists: --yes (check), --no (cross), --wait (dash).
+                  Always give it role="img" + aria-label (or .visually-hidden text next to it). */
+.funnel{display:flex;flex-direction:column;gap:var(--rhythm-row);margin:0;padding:0;list-style:none}
+.funnel__step{display:grid;grid-template-columns:minmax(0,1fr) var(--funnel-count-w);grid-template-areas:"label count" "bar bar";gap:var(--rhythm-tight) var(--rhythm-row);align-items:center;min-width:0}
+.funnel__label{grid-area:label;display:flex;flex-direction:column;gap:var(--space-3);min-width:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.funnel__hint{color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular)}
+.funnel__bar{grid-area:bar;display:block;height:var(--funnel-bar-h);overflow:hidden;border-radius:var(--funnel-bar-radius);background:var(--funnel-track)}
+.funnel__fill{display:block;width:calc(var(--funnel-share) * 100%);height:100%;border-radius:inherit;background:var(--funnel-fill)}
+.funnel__step--result .funnel__fill{background:var(--funnel-fill-result)}
+.funnel__count{grid-area:count;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-semibold);font-variant-numeric:tabular-nums;line-height:var(--line-ratio-130);text-align:right}
+@media (min-width:768px){
+  .funnel__step{grid-template-columns:var(--funnel-label-w) minmax(0,1fr) var(--funnel-count-w);grid-template-areas:"label bar count"}
+}
+.timeline{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.timeline__item{position:relative;display:grid;grid-template-columns:var(--timeline-marker) minmax(0,1fr);column-gap:var(--rhythm-row);padding-bottom:var(--rhythm-group)}
+.timeline__item:last-child{padding-bottom:0}
+.timeline__item::before{content:"";position:absolute;top:var(--timeline-marker);bottom:0;left:calc((var(--timeline-marker) - var(--timeline-rail)) / 2);width:var(--timeline-rail);background:var(--timeline-rail-color)}
+.timeline__item:last-child::before{display:none}
+.timeline__marker{box-sizing:border-box;width:var(--timeline-marker);height:var(--timeline-marker);border:calc(var(--timeline-marker) / 4) solid var(--timeline-marker-ring);border-radius:50%;background:var(--timeline-marker-ended);box-shadow:0 0 0 var(--timeline-rail) var(--timeline-rail-color)}
+.timeline__item--active .timeline__marker{background:var(--timeline-marker-active)}
+.timeline__item--pending .timeline__marker{background:var(--timeline-marker-pending)}
+.timeline__body{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
+.timeline__head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-tight) var(--rhythm-related);min-width:0}
+.timeline__title{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.timeline__item--ended .timeline__title{color:var(--color-text-secondary)}
+.timeline__meta{color:var(--color-text-secondary);font-size:var(--text-4xs);font-variant-numeric:tabular-nums;line-height:var(--line-ratio-130)}
+.timeline__text{margin:0;color:var(--color-text-body);font-size:var(--text-4xs);line-height:var(--line-ratio-150)}
+.status-mark{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--status-mark);height:var(--status-mark);border-radius:50%;background:var(--pill-neutral-bg);color:var(--pill-neutral-fg);font-size:var(--status-mark-glyph);font-weight:var(--weight-semibold);line-height:1}
+.status-mark::before{content:"\2014"}
+.status-mark--yes{background:var(--pill-success-bg);color:var(--pill-success-fg)}
+.status-mark--yes::before{content:"\2713"}
+.status-mark--no{background:var(--pill-danger-bg);color:var(--pill-danger-fg)}
+.status-mark--no::before{content:"\2715"}
+.status-mark--wait{background:var(--pill-warning-bg);color:var(--pill-warning-fg)}
+
+/* -- institutional: tutor side --
+   Pages: tutor/opportunities, tutor/assignment, tutor/session-record, tutor/dashboard (?state=institutional "Today's Institutional Sessions").
+   Tokens: tokens.css "-- institutional: tutor side --".
+   Reuses: .group-grid/.group-card (opportunity cards; one card per student in the session record), .kv-list, .status-banner, [data-tabs]
+           tab panels, .data-table--records, .pick-list/.pick-row, .meter-stack, .bx-choice/.bx-radio, .set-form, .bx-field, .field-affix, .pill.
+   .group-grid--stack  one card per row at every width (forms, long cards).
+   .meter-stack__seg--rest / __swatch--rest  the part still to come (track colour), e.g. sessions not yet held in a dosage bar.
+   .permission-list    what a role may see or do: __item--allowed (check chip) or __item--denied (cross chip, muted text). __mark is the
+                       aria-hidden chip; each item starts with a .visually-hidden "Allowed:" / "Not allowed:" for screen readers.
+   .note-list          dated notes, newest first: __item = __head (.avatar + __author + __meta + optional .pill) + __text. __item--previous
+                       (written by someone else, e.g. the previous tutor after a reassignment) gets the muted rail. */
+.group-grid--stack{grid-template-columns:minmax(0,1fr)}
+.meter-stack__seg--rest,.meter-stack__swatch--rest{background:var(--meter-track)}
+.permission-list{display:flex;flex-direction:column;gap:var(--rhythm-related);margin:0;padding:0;list-style:none}
+.permission-list__item{display:flex;align-items:center;gap:var(--rhythm-related);min-width:0;color:var(--color-text-heading);font-size:var(--text-3xs);line-height:var(--line-ratio-130)}
+.permission-list__mark{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--permission-mark);height:var(--permission-mark);border-radius:50%;font-size:var(--permission-mark-glyph);font-weight:var(--weight-medium);line-height:1}
+.permission-list__item--allowed .permission-list__mark{background:var(--pill-success-bg);color:var(--pill-success-fg)}
+.permission-list__item--allowed .permission-list__mark::before{content:"\2713"}
+.permission-list__item--denied{color:var(--color-text-secondary)}
+.permission-list__item--denied .permission-list__mark{background:var(--pill-danger-bg);color:var(--pill-danger-fg)}
+.permission-list__item--denied .permission-list__mark::before{content:"\2715"}
+.note-list{display:flex;flex-direction:column;gap:var(--rhythm-row);margin:0;padding:0;list-style:none}
+.note-list__item{display:flex;flex-direction:column;gap:var(--rhythm-related);min-width:0;padding-left:var(--note-list-inset);border-left:var(--note-list-rail) solid var(--note-list-rail-color)}
+.note-list__item--previous{border-left-color:var(--note-list-rail-muted)}
+.note-list__head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-tight) var(--rhythm-related);min-width:0}
+.note-list__author{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.note-list__meta{color:var(--color-text-secondary);font-size:var(--text-4xs);font-variant-numeric:tabular-nums}
+.note-list__text{margin:0;color:var(--color-text-body);font-size:var(--text-3xs);line-height:var(--line-ratio-150)}
+
 /* === Skeleton ===
    The one loading placeholder: every skeleton piece carries .skel (fill --skel-bg, --skel-h line, --skel-radius) and pulses its opacity
    1 → --skel-pulse-min → 1 over --skel-pulse-dur (--skel-pulse-ease, infinite); no shimmer gradient. Static under prefers-reduced-motion.

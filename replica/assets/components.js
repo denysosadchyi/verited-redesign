@@ -69,13 +69,14 @@ var ACTIVE={}
 ;
 /* === Tutor: shell parts ===
    dash-sidebar-tutor / dash-topbar-tutor are derived from the parent parts, so the tutor shell inherits every sidebar, tab bar and rail rule.
-   Sidebar: Dashboard · Calendar · Messages · Availability · My Bookings · Session Requests · Transactions · Classroom (+ Account Settings in More);
+   Sidebar: Dashboard · Calendar · Messages · Availability · My Bookings · Session Requests · Opportunities (institutional) · Transactions · Classroom (+ Account Settings in More);
    no Book Session: the CTA is "Set Availability". Top bar: Akeem R. / Tutor with his photo, no menu link (phones: More sheet, tablets: account popover).
    <template data-part="dash-sidebar-tutor" data-active="My Bookings"> marks the current item by its label (default Dashboard). */
 (function(){
   var sbH=PARTS['dash-sidebar'],tbH=PARTS['dash-topbar~2'];if(!sbH||!tbH)return;
   var CLOCK='<svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m64-88a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V72a8 8 0 0 1 16 0v48h48a8 8 0 0 1 8 8"/></g></svg>';
   var TRAY='<svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M216 48v112h-36.69a8 8 0 0 0-5.65 2.34l-19.32 19.32a8 8 0 0 1-5.65 2.34h-41.38a8 8 0 0 1-5.65-2.34l-19.32-19.32A8 8 0 0 0 76.69 160H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 16v104h-28.69A15.86 15.86 0 0 0 168 156.69L148.69 176h-41.38L88 156.69A15.86 15.86 0 0 0 76.69 152H48V48Zm0 160H48v-40h28.69L96 187.31a15.86 15.86 0 0 0 11.31 4.69h41.38a15.86 15.86 0 0 0 11.31-4.69L179.31 168H208z"/></g></svg>';
+  var BRIEF='<svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M128 152a184 184 0 0 1-96-26.92V208a8 8 0 0 0 8 8h176a8 8 0 0 0 8-8v-82.93A183.9 183.9 0 0 1 128 152" opacity=".2"/><path d="M104 112a8 8 0 0 1 8-8h32a8 8 0 0 1 0 16h-32a8 8 0 0 1-8-8m128-40v128a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V72a16 16 0 0 1 16-16h40v-8a24 24 0 0 1 24-24h48a24 24 0 0 1 24 24v8h40a16 16 0 0 1 16 16M96 56h64v-8a8 8 0 0 0-8-8h-48a8 8 0 0 0-8 8Zm120 57.61V72H40v41.61A184 184 0 0 0 128 136a184 184 0 0 0 88-22.39M216 200v-68.5A200.2 200.2 0 0 1 128 152a200.25 200.25 0 0 1-88-20.49V200Z"/></g></svg>';   /* ph:briefcase-duotone: Opportunities (institutional) */
   var box=document.createElement('div');box.innerHTML=sbH;var sb=box.firstElementChild,ul=sb.querySelector('.small-screen-links'),by={};
   [].slice.call(ul.children).forEach(function(li){var t=li.querySelector('.link-text');if(t)by[t.textContent.trim()]=li;});
   function item(from,label,href,icon,cls){var li=by[from].cloneNode(true),a=li.querySelector('.side-link');
@@ -85,7 +86,7 @@ var ACTIVE={}
   ul.innerHTML='';
   [item('Dashboard','Dashboard','dashboard.html',null,W),item('Calendar','Calendar','calendar.html',null,W),item('Messages','Messages','messages.html',null,''),
    item('Calendar','Availability','availability.html',CLOCK,W),item('My Bookings','My Bookings','my-bookings.html',null,''),
-   item('Calendar','Session Requests','session-requests.html',TRAY,W),item('Transactions','Transactions','earnings.html',null,W),
+   item('Calendar','Session Requests','session-requests.html',TRAY,W),item('Calendar','Opportunities','opportunities.html',BRIEF,W),item('Transactions','Transactions','earnings.html',null,W),
    item('Classroom','Classroom','classroom.html',null,W),item('Account Settings','Account Settings',null,null,'d-md-none d-block')
   ].forEach(function(li){ul.appendChild(li);});
   var cta=sb.querySelector('.btn-request');
@@ -731,6 +732,7 @@ if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new Muta
 /* -- ops: program & groups -- (components.css "Institutional (ops)")
    Tab panels: [data-tabs] holds one .auth-tabs--sm[role=tablist] of .auth-tab[role=tab][data-tab="name"][aria-controls="panel-id"] and the
    panels [role=tabpanel][data-tab-panel="name"]. A click (or ←/→) shows its panel and hides the rest; ?state=<name> opens that tab on load.
+   data-tab-states="a b" on a tab = more ?state= names that open it (a state shown inside that tab).
    Records table: .data-table--records counts its header cells into --data-table-cols-n (and --data-table-cols-n-compact, without
    __cell--wide), so the grid always has one hugging column per field after the first.
    Toast button: [data-toast="Added to {value}"] shows the shared toast on click; {value} is the chosen option of the select beside it. */
@@ -743,7 +745,8 @@ if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new Muta
     tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t.getAttribute('data-tab'));});
       t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
         show(tabs[(i+d+tabs.length)%tabs.length].getAttribute('data-tab'),true);});});
-    var S=window.ssState,want=S&&S.list.filter(function(n){return tabs.some(function(t){return t.getAttribute('data-tab')===n;});})[0],
+    var tabFor=function(n){return tabs.filter(function(t){return t.getAttribute('data-tab')===n||(t.getAttribute('data-tab-states')||'').split(/\s+/).indexOf(n)>-1;})[0];},
+        S=window.ssState,hit=S&&S.list.map(tabFor).filter(Boolean)[0],want=hit&&hit.getAttribute('data-tab'),
         cur=tabs.filter(function(t){return t.getAttribute('aria-selected')==='true';})[0]||tabs[0];
     show(want||cur.getAttribute('data-tab'));
   });
@@ -818,6 +821,19 @@ if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new Muta
       if(t==='drop'&&e.dataTransfer)take(e.dataTransfer.files[0]);});});
     if(inp)inp.addEventListener('change',function(){take(inp.files[0]);});
     if(S)S.on('error',function(){if(!err||!err.hidden)z.classList.add('drop-zone--error');});
+  });
+})();
+/* -- institutional: tutor side -- (components.css "Institutional (ops)")
+   Invalid in a state: [data-invalid-on="error …"] gets aria-invalid="true" while ?state= is one of those names (the field's message is a
+   div.error[data-state-show="error"] tied by aria-describedby), so an error state needs no page script. */
+(function(){var S=window.ssState;if(!S)return;
+  UI.each(UI.qa('[data-invalid-on]'),function(f){if(f.getAttribute('data-invalid-on').split(/\s+/).some(function(n){return S.is(n);}))f.setAttribute('aria-invalid','true');});
+})();
+/* -- ops: staffing & assignment -- funnel bars: each .funnel__step[data-value] gets --funnel-share = value / first step's value */
+(function(){
+  UI.each(UI.qa('.funnel'),function(f){
+    var steps=UI.qa('.funnel__step[data-value]',f),top=steps.length?parseFloat(steps[0].getAttribute('data-value'))||0:0;
+    UI.each(steps,function(st){var v=parseFloat(st.getAttribute('data-value'))||0;st.style.setProperty('--funnel-share',top?Math.max(0,Math.min(1,v/top)).toFixed(4):'0');});
   });
 })();
 /* Stat icons: a neutral Phosphor Duotone chip before each stat label, picked by label text (or data-stat-icon="points|sessions|credit") */

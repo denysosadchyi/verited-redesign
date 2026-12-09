@@ -1608,3 +1608,32 @@
   --data-table-cols-subprocessors: minmax(150px, 1.2fr) minmax(140px, 1.4fr) minmax(max-content, auto) minmax(max-content, auto);
   --data-table-cols-mapping: minmax(160px, 1fr) minmax(200px, 1.3fr) minmax(max-content, auto);
 }
+/* -- ops: staffing & assignment -- components.css "Institutional (ops)": eligibility funnel, timeline, status mark */
+:root{
+  --funnel-share: 1;                                /* stage value / first stage value; components.js sets it per .funnel__step */
+  --funnel-bar-h: var(--size-14);                   /* one funnel stage bar */
+  --funnel-bar-radius: var(--radius-21xl);
+  --funnel-track: var(--meter-track);
+  --funnel-fill: var(--color-brand);
+  --funnel-fill-result: var(--meter-on);            /* last stage: who is left */
+  --funnel-label-w: minmax(0, 15rem);               /* label column; bar takes the rest */
+  --funnel-count-w: 3.5ch;
+  --timeline-marker: var(--size-20);                /* dot on the rail */
+  --timeline-rail: var(--line-width);
+  --timeline-rail-color: var(--color-border-muted);
+  --timeline-marker-active: var(--color-success);
+  --timeline-marker-ended: var(--color-text-muted);
+  --timeline-marker-pending: var(--color-warning-text);
+  --timeline-marker-ring: var(--color-surface);
+  --status-mark: var(--size-23);                    /* yes / no / waiting glyph chip (same size as --permission-mark) */
+  --status-mark-glyph: var(--text-5xs);
+}
+/* -- institutional: tutor side -- components.css "Institutional (ops)": permission list, note list, stacked card grid */
+:root{
+  --permission-mark: var(--size-23);                /* round check / cross chip */
+  --permission-mark-glyph: var(--text-5xs);
+  --note-list-inset: var(--space-12);               /* text inset from the rail */
+  --note-list-rail: var(--border-width-2);
+  --note-list-rail-color: var(--color-brand);       /* own notes */
+  --note-list-rail-muted: var(--color-border);      /* notes by someone else (previous tutor) */
+}
