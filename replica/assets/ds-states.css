@@ -263,8 +263,8 @@ a.data-table__title.ds-focus{border-radius:var(--radius-sm);outline:var(--pill-f
 .act-menu__item--danger:is(.ds-hover,.ds-focus,.ds-active){background:var(--color-danger-soft)}
 .chat-item.ds-hover{background:var(--color-surface-muted)}
 .chat-item.ds-focus{outline:none;box-shadow:var(--control-focus)}
-.chat-bubble__retry.ds-hover{color:var(--color-text-heading)}
-.chat-bubble__retry.ds-focus{outline:none;box-shadow:var(--control-focus);border-radius:var(--radius-5xs)}
+.chat-msg__retry.ds-hover{color:var(--color-text-heading)}
+.chat-msg__retry.ds-focus{outline:none;box-shadow:var(--control-focus);border-radius:var(--radius-5xs)}
 .chat-composer.ds-hover{border-color:var(--field-border-hover)}
 .chat-composer.ds-focus{border-color:var(--field-border-focus);box-shadow:var(--field-ring)}
 .chat-composer__input.ds-focus{outline:none}

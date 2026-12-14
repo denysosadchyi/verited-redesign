@@ -1282,6 +1282,7 @@
   --chat-empty-bg: radial-gradient(circle at 50% 42%, transparent 0 109px, var(--chat-empty-ring) 110px 111px, transparent 112px 169px, var(--chat-empty-ring) 170px 171px, transparent 172px 239px, var(--chat-empty-ring) 240px 241px, transparent 242px); /* thin neutral rings on white */
   --chat-thread-bg: var(--color-surface);            /* open conversation: plain white, no tint */
   --chat-bubble-in: var(--color-surface-block);      /* incoming messages: neutral grey */
+  --chat-meta-h: var(--size-27);                     /* line under a bubble: time + status icon */
   --chat-bubble-out: var(--btn-accent-bg);      /* own messages: white text stays readable */
   --mcal-picker-cell: 40px;                          /* one week row */
   --mcal-picker-date: 36px;                          /* round day button */

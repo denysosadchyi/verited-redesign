@@ -333,8 +333,8 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
   };
 })();
 /* === Chat: <template data-part="chat" data-role="parent|learner|tutor|tutor-inst|ops"> (messages.html of every role; components.css "Chat") ===
-   One chat UI for every role: the message pane (empty / "Select a conversation" / open thread with bubbles + composer) and the
-   Chat History list. Only the people and the wording differ per role (CHAT below); parent and learner talk to their tutor,
+   One chat UI for every role: the Chat History list on the left and the
+   message pane (empty / "Select a conversation" / open thread with bubbles + composer) on the right. Only the people and the wording differ per role (CHAT below); parent and learner talk to their tutor,
    the tutor talks to families. ?state= variants (all roles): list, unread, thread, empty-thread, sending, failed, restricted,
    loading, error ([data-state-region], States: tutor). The phone back button is added by "Chat: phone back button".
    Institutional programs: tutor-inst (a tutor and program staff) and ops (program staff and their tutors). Their thread is tied to an
@@ -348,7 +348,7 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
       ['Chi C.','You: Thanks, we will practise the alphabet.','Nov 27',0],['Amara G.','The recording is ready in Classroom.','Nov 24',0]]};
   var CHAT={parent:TUTOR,learner:TUTOR,
     tutor:{who:'Charlesi Nolan',sub:'Parent of Jay · Basic Math',photo:'../assets/site/images/avatar-parent.webp',pick:'Pick a family from Chat History to read and send messages.',blank:'A chat opens here when a family books a session with you.',
-      msgs:[['in','Hi Akeem! Could Jay have an extra session this week?','4:48 PM'],['in','Thursday at 5:30 PM would be ideal.','4:52 PM'],['out','Thursday works. I will share a fractions worksheet before then.','4:55 PM · Read']],
+      msgs:[['in','Hi Akeem! Could Jay have an extra session this week?','4:48 PM'],['in','Thursday at 5:30 PM would be ideal.','4:52 PM'],['out','Thursday works. I will share a fractions worksheet before then.','4:55 PM · Sent']],
       pending:'I have shared the worksheet for Thursday.',
       list:[['Charlesi Nolan','Thursday at 5:30 PM would be ideal.','4:52 PM',2],['Maya Nolan','Thanks, see you on Thursday!','Yesterday',1],
         ['Daniel O.','You: Great progress on reading today.','Nov 27',0],['Priya S.','Can we move Monday to 4:00 PM?','Nov 24',0]]},
@@ -362,7 +362,7 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
       link:['assignment.html','View assignment'],href:'messages.html?state=thread',pending:'Is the Dec 8 record ready to review?',
       none:['No conversations yet','A conversation opens for each assignment when its tutor confirms.'],emptyNote:'Messages about assignment #1047 appear here.',
       notice:['Kept with the student record','Messages about Grade 8 Math Intervention are stored until Dec 20, 2027, then deleted. Only program staff and the assigned tutor are in this conversation.'],
-      msgs:[['out','Hi Michael, the record for Dec 8 (Session 17) is still missing. Can you add it before Thursday?','9:20 AM · Read'],['in','Yes, I will submit it today. Ava T. was absent, so Thursday starts with a short recap.','9:34 AM'],['out','Thanks. Please put the absence in the record too, so her minutes stay correct.','9:41 AM · Read']],
+      msgs:[['out','Hi Michael, the record for Dec 8 (Session 17) is still missing. Can you add it before Thursday?','9:20 AM · Read'],['in','Yes, I will submit it today. Ava T. was absent, so Thursday starts with a short recap.','9:34 AM'],['out','Thanks. Please put the absence in the record too, so her minutes stay correct.','9:41 AM · Delivered']],
       list:[['Michael R.','You: Thanks. Please put the absence in the record too, so her minutes stay correct.','9:41 AM',0],['Daniel R.','#1048 · M8-05: Both students joined on time today.','Yesterday',1],
         ['Priya N.','#1052 · M8-07: Can I see the interim scores for my group?','Dec 7',0],['Sarah K.','#1047 · ended Nov 12: The handover notes are in.','Nov 12',0]]}};
   var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
@@ -376,11 +376,17 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
   var CAL='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160z"/></svg>';
   var FILE='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg>';
   var CLIP='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M209.66,122.34a8,8,0,0,1,0,11.32l-82.05,82a56,56,0,0,1-79.2-79.21L147.67,35.73a40,40,0,1,1,56.61,56.55L105,193A24,24,0,1,1,71,159L154.3,74.38A8,8,0,1,1,165.7,85.6L82.39,170.31a8,8,0,1,0,11.27,11.36L192.93,81A24,24,0,1,0,159,47L59.76,147.68a40,40,0,1,0,56.53,56.62l82.06-82A8,8,0,0,1,209.66,122.34Z"/></svg>';
+  /* under every bubble: the time, and for own messages the delivery status as an icon (its name is read out and shown on hover) */
+  var STATUS={Sending:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>',Sent:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>',Delivered:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M149.61,85.71l-89.6,88a8,8,0,0,1-11.22,0L10.39,136a8,8,0,1,1,11.22-11.41L54.4,156.79l84-82.5a8,8,0,1,1,11.22,11.42Zm96.1-11.32a8,8,0,0,0-11.32-.1l-84,82.5-18.83-18.5a8,8,0,0,0-11.21,11.42l24.43,24a8,8,0,0,0,11.22,0l89.6-88A8,8,0,0,0,245.71,74.39Z"/></svg>',Read:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M149.61,85.71l-89.6,88a8,8,0,0,1-11.22,0L10.39,136a8,8,0,1,1,11.22-11.41L54.4,156.79l84-82.5a8,8,0,1,1,11.22,11.42Zm96.1-11.32a8,8,0,0,0-11.32-.1l-84,82.5-18.83-18.5a8,8,0,0,0-11.21,11.42l24.43,24a8,8,0,0,0,11.22,0l89.6-88A8,8,0,0,0,245.71,74.39Z"/></svg>',Failed:ALERT};
+  function icon(n){return '<span class="chat-status chat-status--'+n.toLowerCase()+'" role="img" aria-label="'+n+'" title="'+n+'">'+STATUS[n]+'</span>';}
+  function meta(t){var p=t.split(' · ');return '<p class="chat-msg__meta">'+esc(p[0])+(p[1]?icon(p[1]):'')+'</p>';}
+  function msg(d,bubble,foot){return '<div class="chat-msg chat-msg--'+d+'">'+bubble+foot+'</div>';}
+  function pending(r,state,foot){return '<div class="chat-group chat-group--out" data-state-show="'+state+'" hidden><div class="chat-group__stack">'+msg('out','<p class="chat-bubble chat-bubble--out chat-bubble--'+state+'">'+esc(r.pending)+'</p>',foot)+'</div></div>';}
   /* messages in a row from one person = one .chat-group (their avatar once, at the last bubble); m[3] = [file name, type and size] */
   function groups(r){var g=[];r.msgs.forEach(function(m){if(g.length&&g[g.length-1][0][0]===m[0])g[g.length-1].push(m);else g.push([m]);});
     var face=r.photo?'<span class="avatar avatar--xs"><img src="'+r.photo+'" alt=""></span>':'<span class="avatar avatar--xs" aria-hidden="true">'+ini(r.who)+'</span>';
     return g.map(function(ms){var d=ms[0][0];return '<div class="chat-group chat-group--'+d+'">'+(d==='in'?face:'')+'<div class="chat-group__stack">'+ms.map(function(m){
-      return '<p class="chat-bubble chat-bubble--'+d+'"><span class="chat-bubble__text">'+esc(m[1])+'</span>'+(m[3]?'<span class="chat-file"><span class="chat-file__icon">'+FILE+'</span><span class="chat-file__name">'+esc(m[3][0])+'</span><span class="chat-file__meta">'+esc(m[3][1])+'</span></span>':'')+'<span class="chat-bubble__meta">'+esc(m[2])+'</span></p>';}).join('')+'</div></div>';}).join('');}
+      return msg(d,'<p class="chat-bubble chat-bubble--'+d+'">'+esc(m[1])+(m[3]?'<span class="chat-file"><span class="chat-file__icon">'+FILE+'</span><span class="chat-file__name">'+esc(m[3][0])+'</span><span class="chat-file__meta">'+esc(m[3][1])+'</span></span>':'')+'</p>',meta(m[2]));}).join('')+'</div></div>';}).join('');}
   function blank(title,text,attrs,cta){return '<div class="chat-empty" '+attrs+'>'+ART+'<h2 class="chat-empty__title">'+esc(title)+'</h2><p class="chat-empty__text">'+esc(text)+'</p>'+(cta||'')+'</div>';}
   function html(r){
     var TH=r.thread||THREAD,LIST=r.thread?'':'list unread',EMPTY=r.empty||'empty-thread',SHOWN=(LIST+' '+TH).trim();
@@ -389,18 +395,8 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
     var none1=r.none?r.none[0]:'No messages yet',none2=r.none?r.none[0]:'No conversations yet',link=r.link||['my-bookings.html?state=detail','View booking'];
     var photo=r.photo?'<span class="avatar avatar--md avatar--status"><img src="'+r.photo+'" alt=""></span>':'<span class="avatar avatar--md" aria-hidden="true">'+ini(r.who)+'</span>';
     var notice=r.notice?'<div class="status-banner status-banner--brand"><span class="status-banner__icon">'+RECORD+'</span><div class="status-banner__text"><p class="status-banner__title">'+esc(r.notice[0])+'</p><p class="status-banner__body">'+esc(r.notice[1])+'</p></div></div>':'';
-    var h='<section class="flex-1 pe-md-4 pe-0"><div></div><div class="d-flex "><div class="flex-1 pe-md-4 pe-0"><div class="chat-messages px-md-4 px-2 ">'+
-      '<div class="status-banner status-banner--danger" role="alert" data-state-show="restricted" hidden><span class="status-banner__icon">'+ALERT+'</span><div class="status-banner__text"><p class="status-banner__title">Chat restricted</p><p class="status-banner__body">Chat is temporarily restricted for 1 hour due to repeated off-platform contact attempts.</p></div></div>'+
-      blank(none1,r.none?r.none[1]:r.blank,none+' data-state-region="messages" data-state-rows="4"',r.cta?'<a class="vbtn vbtn--primary vbtn--md" href="'+r.cta[0]+'">'+CAL+esc(r.cta[1])+'</a>':'')+
-      blank('Select a conversation',r.pick,pick)+
-      '<div class="chat-thread" data-state-show="'+TH+'" hidden><div class="chat-thread__head">'+photo+'<div class="chat-thread__who"><h2 class="chat-thread__name">'+esc(r.who)+'</h2><p class="chat-thread__sub">'+esc(r.sub)+'</p></div><a class="vbtn vbtn--secondary vbtn--sm" href="'+link[0]+'">'+CAL+link[1]+'</a></div>'+
-      '<div class="chat-thread__body" aria-live="polite">'+notice+'<div data-state-hide="'+EMPTY+'"><p class="chat-thread__day">Today</p>'+
-      groups(r)+'</div>'+
-      '<p class="chat-bubble chat-bubble--out chat-bubble--sending" data-state-show="sending" hidden>'+esc(r.pending)+'<span class="chat-bubble__meta" role="status">Sending…</span></p>'+
-      '<p class="chat-bubble chat-bubble--out chat-bubble--failed" data-state-show="failed" hidden>'+esc(r.pending)+'<span class="chat-bubble__meta" role="alert">Not delivered · <button type="button" class="chat-bubble__retry">Retry</button></span></p>'+
-      '<div class="chat-thread__empty" data-state-show="'+EMPTY+'" hidden><strong>No messages yet</strong>'+esc(r.emptyNote||'Say hello to '+r.who.replace(/\.$/,'')+'. Messages about your sessions appear here.')+'</div></div>'+
-      '<form class="chat-composer" action="#" onsubmit="return false"><button type="button" class="vbtn vbtn--ghost vbtn--icon vbtn--sm" aria-label="Attach a file" data-state-disable="restricted">'+CLIP+'</button><label class="visually-hidden" for="chat-msg">Message</label><input class="chat-composer__input" id="chat-msg" type="text" placeholder="Type a message" autocomplete="off" data-state-disable="restricted"><button type="submit" class="vbtn vbtn--primary vbtn--icon vbtn--sm" aria-label="Send" data-state-disable="sending restricted">'+SEND+'</button></form></div>'+
-      '</div></div><div class="chat-history open"><div class=""><h2 class="history-heading r-h title-xl">Chat History</h2><div class="margin-top-chat" data-state-region="chat history" data-state-rows="5">'+
+    var h='<section class="flex-1 pe-md-4 pe-0"><div></div><div class="d-flex ">'+
+      '<div class="chat-history open"><div class=""><h2 class="history-heading r-h title-xl">Chat History</h2><div class="margin-top-chat" data-state-region="chat history" data-state-rows="5">'+
       '<div class="d-flex align-items-center justify-content-center h-100 w-100" '+none+'><div class="no-invite-credentials"><h3 class="appoint-text fw-600 fs-20 text-center mt-2 r-h title-lg">'+esc(none2)+'</h3></div></div>'+
       '<div class="chat-search search-input position-relative" '+some+'><input type="text" class="input-search" placeholder="Search by name" aria-label="Search conversations"><div class="search-image">'+GLASS+'</div></div>'+
       '<ul class="chat-list" aria-label="Conversations" '+some+'>'+
@@ -409,7 +405,19 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
         var cls=i===0?' data-state-class="'+TH.split(' ').map(function(s){return s+':is-active';}).join(' ')+' unread:chat-item--unread"':c[3]?' data-state-class="unread:chat-item--unread"':'';
         return '<li><a class="chat-item" href="'+(r.href||'messages.html?state=thread')+'"'+cls+'>'+av+'<span class="chat-item__body"><span class="chat-item__name">'+esc(c[0])+'</span><span class="chat-item__last"'+(i===0?' data-state-text-'+EMPTY+'="No messages yet"':'')+'>'+esc(c[1])+'</span></span>'+
           '<span class="chat-item__side"><span class="chat-item__time">'+esc(c[2])+'</span>'+(c[3]?'<span class="chat-item__badge" aria-label="'+c[3]+' unread">'+c[3]+'</span>':'')+'</span></a></li>';}).join('')+
-      '</ul></div></div></div></div></section>';
+      '</ul></div></div></div>'+
+      '<div class="flex-1 pe-md-4 pe-0"><div class="chat-messages px-md-4 px-2 ">'+
+      '<div class="status-banner status-banner--danger" role="alert" data-state-show="restricted" hidden><span class="status-banner__icon">'+ALERT+'</span><div class="status-banner__text"><p class="status-banner__title">Chat restricted</p><p class="status-banner__body">Chat is temporarily restricted for 1 hour due to repeated off-platform contact attempts.</p></div></div>'+
+      blank(none1,r.none?r.none[1]:r.blank,none+' data-state-region="messages" data-state-rows="4"',r.cta?'<a class="vbtn vbtn--primary vbtn--md" href="'+r.cta[0]+'">'+CAL+esc(r.cta[1])+'</a>':'')+
+      blank('Select a conversation',r.pick,pick)+
+      '<div class="chat-thread" data-state-show="'+TH+'" hidden><div class="chat-thread__head">'+photo+'<div class="chat-thread__who"><h2 class="chat-thread__name">'+esc(r.who)+'</h2><p class="chat-thread__sub">'+esc(r.sub)+'</p></div><a class="vbtn vbtn--secondary vbtn--sm" href="'+link[0]+'">'+CAL+link[1]+'</a></div>'+
+      '<div class="chat-thread__body" aria-live="polite">'+notice+'<div data-state-hide="'+EMPTY+'"><p class="chat-thread__day">Today</p>'+
+      groups(r)+'</div>'+
+      pending(r,'sending','<p class="chat-msg__meta" role="status">Now'+icon('Sending')+'</p>')+
+      pending(r,'failed','<p class="chat-msg__meta chat-msg__meta--failed" role="alert">Not delivered<button type="button" class="chat-msg__retry">Retry</button>'+icon('Failed')+'</p>')+
+      '<div class="chat-thread__empty" data-state-show="'+EMPTY+'" hidden><strong>No messages yet</strong>'+esc(r.emptyNote||'Say hello to '+r.who.replace(/\.$/,'')+'. Messages about your sessions appear here.')+'</div></div>'+
+      '<form class="chat-composer" action="#" onsubmit="return false"><button type="button" class="vbtn vbtn--ghost vbtn--icon vbtn--sm" aria-label="Attach a file" data-state-disable="restricted">'+CLIP+'</button><label class="visually-hidden" for="chat-msg">Message</label><input class="chat-composer__input" id="chat-msg" type="text" placeholder="Type a message" autocomplete="off" data-state-disable="restricted"><button type="submit" class="vbtn vbtn--primary vbtn--icon vbtn--sm" aria-label="Send" data-state-disable="sending restricted">'+SEND+'</button></form></div>'+
+      '</div></div></div></section>';
     return h;
   }
   PARTS['chat']=html(CHAT.parent);

@@ -855,49 +855,49 @@
   {
    "query": "@media (max-width:1279.98px)",
    "label": "≤1279",
-   "line": 679,
+   "line": 687,
    "context": "toggle sits at the bottom, just above the profile row; the rail swaps the wordmark for th…"
   },
   {
    "query": "@media (min-width:768px) and (max-width:1023.98px)",
    "label": "768–1023",
-   "line": 721,
+   "line": 729,
    "context": "Tablet (768-1023) account menu: no More tab there, so the app-bar avatar opens a popover …"
   },
   {
    "query": "@media (min-width:768px)",
    "label": "≥768",
-   "line": 742,
+   "line": 750,
    "context": "Tablet (768-1023) account menu: no More tab there, so the app-bar avatar opens a popover …"
   },
   {
    "query": "@media (max-width:639.98px)",
    "label": "≤639",
-   "line": 881,
+   "line": 889,
    "context": "JS-computed inline styles that the live site sets differently on phones (e.g. swiper slid…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 1119,
+   "line": 1127,
    "context": "Phones: the picker runs as 3 steps (category -> subjects of that category -> review & mat…"
   },
   {
    "query": "@media (min-width:992px)",
    "label": "≥992",
-   "line": 1186,
+   "line": 1194,
    "context": "Phones and tablets (<992): burger, then the logo on the left; sign-in as an icon on the r…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3011,
+   "line": 3019,
    "context": "select.value = … / selectedIndex = … from page scripts repaint the upgraded trigger"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3233,
+   "line": 3241,
    "context": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; compone…"
   }
  ],
@@ -1390,8 +1390,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024 + (prefers-reduced-motion:reduce)",
-    "≥1024"
+    "≥1024",
+    "≥1024 + (prefers-reduced-motion:reduce)"
    ]
   },
   "dashboard-topbar": {
@@ -1855,8 +1855,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "@container appt-list ≤339",
     "≤339",
+    "@container appt-list ≤339",
     "@container appt-list ≤479",
     "≤767",
     "@container bk-list ≥880"
@@ -2911,7 +2911,7 @@
       "to": "44%",
       "cat": "size",
       "line": 2511,
-      "from": "320px"
+      "from": "300px"
      },
      {
       "sel": ".appointment-bar.bars-visible +1",
@@ -2960,7 +2960,7 @@
       "prop": "margin-top",
       "to": "0",
       "cat": "size",
-      "line": 4802
+      "line": 4810
      }
     ]
    },
@@ -3182,7 +3182,7 @@
       "prop": "padding-inline",
       "to": "8px",
       "cat": "size",
-      "line": 5021
+      "line": 5029
      }
     ]
    }
@@ -3282,7 +3282,7 @@
       "to": "44%",
       "cat": "size",
       "line": 2511,
-      "from": "320px"
+      "from": "300px"
      },
      {
       "sel": ".appointment-bar.bars-visible +1",
@@ -3296,7 +3296,7 @@
       "prop": "margin-top",
       "to": "0",
       "cat": "size",
-      "line": 4802
+      "line": 4810
      }
     ]
    }
@@ -3479,7 +3479,7 @@
       "prop": "padding-bottom",
       "to": "0",
       "cat": "size",
-      "line": 4997
+      "line": 5005
      }
     ]
    }
@@ -3842,7 +3842,7 @@
       "prop": "width",
       "to": "min(720px,calc(100vw - 32px))",
       "cat": "size",
-      "line": 4708
+      "line": 4715
      }
     ]
    }
@@ -3859,7 +3859,7 @@
       "prop": "grid-template-columns",
       "to": "repeat(2,minmax(0,1fr))",
       "cat": "layout",
-      "line": 4731,
+      "line": 4738,
       "from": "repeat(auto-fill,minmax(260px,1fr))",
       "summary": "grid 2 col"
      }
@@ -3896,63 +3896,63 @@
       "prop": "width",
       "to": "6px",
       "cat": "size",
-      "line": 5013
+      "line": 5021
      },
      {
       "sel": ".cal-event",
       "prop": "height",
       "to": "6px",
       "cat": "size",
-      "line": 5013
+      "line": 5021
      },
      {
       "sel": ".cal-event",
       "prop": "padding",
       "to": "0",
       "cat": "size",
-      "line": 5013
+      "line": 5021
      },
      {
       "sel": ".cal-event",
       "prop": "border-radius",
       "to": "50%",
       "cat": "size",
-      "line": 5013
+      "line": 5021
      },
      {
       "sel": ".cal-event",
       "prop": "background",
       "to": "#00abbc",
       "cat": "other",
-      "line": 5013
+      "line": 5021
      },
      {
       "sel": ".cal-event",
       "prop": "box-shadow",
       "to": "none",
       "cat": "other",
-      "line": 5013
+      "line": 5021
      },
      {
       "sel": ".cal-event",
       "prop": "font-size",
       "to": "0",
       "cat": "size",
-      "line": 5013
+      "line": 5021
      },
      {
       "sel": ".cal-event",
       "prop": "line-height",
       "to": "0",
       "cat": "size",
-      "line": 5013
+      "line": 5021
      },
      {
       "sel": ":is(.cal-event__icon,.cal-event__time,.cal-even… +1",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5015
+      "line": 5023
      }
     ]
    }
@@ -3969,7 +3969,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5015
+      "line": 5023
      }
     ]
    }
@@ -4120,7 +4120,7 @@
       "to": "100%",
       "cat": "size",
       "line": 852,
-      "from": "320px"
+      "from": "300px"
      },
      {
       "sel": ".chat-history",
@@ -4150,7 +4150,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4787
+      "line": 4795
      }
     ]
    },
@@ -4166,7 +4166,7 @@
       "to": "44%",
       "cat": "size",
       "line": 2511,
-      "from": "320px"
+      "from": "300px"
      },
      {
       "sel": ".appointment-bar.bars-visible +1",
@@ -4228,14 +4228,14 @@
       "prop": "margin-top",
       "to": "0",
       "cat": "size",
-      "line": 4808
+      "line": 4816
      },
      {
       "sel": ".chat-history-recommended",
       "prop": "margin-bottom",
       "to": "8px",
       "cat": "size",
-      "line": 4808
+      "line": 4816
      }
     ]
    },
@@ -4324,7 +4324,7 @@
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 4785
+      "line": 4793
      }
     ]
    },
@@ -4339,14 +4339,14 @@
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4781
+      "line": 4789
      },
      {
       "sel": ".chat-messages:not(:has(>.chat-thread:not([hidd…",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 4781
+      "line": 4789
      }
     ]
    }
@@ -4388,7 +4388,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4833
+      "line": 4841
      }
     ]
    }
@@ -4762,7 +4762,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 881,
+      "line": 889,
       "js": true
      }
     ]
@@ -4779,7 +4779,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1119,
+      "line": 1127,
       "js": true
      }
     ]
@@ -4796,7 +4796,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1186,
+      "line": 1194,
       "js": true
      }
     ]
@@ -5108,7 +5108,7 @@
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4790
+      "line": 4798
      }
     ]
    }
@@ -6710,14 +6710,14 @@
       "prop": "justify-content",
       "to": "flex-end",
       "cat": "layout",
-      "line": 4820
+      "line": 4828
      },
      {
       "sel": ".data-table__cell--num",
       "prop": "text-align",
       "to": "right",
       "cat": "layout",
-      "line": 4820
+      "line": 4828
      }
     ]
    }
@@ -6789,7 +6789,7 @@
       "prop": "margin-top",
       "to": "8px",
       "cat": "size",
-      "line": 4806
+      "line": 4814
      }
     ]
    }
@@ -8344,7 +8344,7 @@
       "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 679,
+      "line": 687,
       "js": true
      }
     ]
@@ -8361,7 +8361,7 @@
       "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 721,
+      "line": 729,
       "js": true
      }
     ]
@@ -8378,7 +8378,7 @@
       "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 742,
+      "line": 750,
       "js": true
      }
     ]
@@ -9485,21 +9485,21 @@
       "prop": "padding-left",
       "to": "0",
       "cat": "size",
-      "line": 4807
+      "line": 4815
      },
      {
       "sel": "section.bg-grey:has(.chat-messages-recommended)",
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4807
+      "line": 4815
      },
      {
       "sel": ".main-all-wraper.main-all-wraper:has(>.mcal:not…",
       "prop": "padding-bottom",
       "to": "calc(calc(16px + 48px + 16px) + 48px)",
       "cat": "size",
-      "line": 5033
+      "line": 5041
      }
     ]
    },
@@ -9558,56 +9558,63 @@
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4794
+      "line": 4802
+     },
+     {
+      "sel": "div.pe-md-4:has(>.chat-messages)",
+      "prop": "padding-left",
+      "to": "8px",
+      "cat": "size",
+      "line": 4804
      },
      {
       "sel": "div.pe-md-4:has(>.chat-messages)",
       "prop": "padding-right",
-      "to": "8px",
+      "to": "0",
       "cat": "size",
-      "line": 4796
+      "line": 4804
      },
      {
       "sel": "section.bg-grey:has(.chat-messages-recommended)",
       "prop": "padding-left",
       "to": "0",
       "cat": "size",
-      "line": 4797
+      "line": 4805
      },
      {
       "sel": "section.bg-grey:has(.chat-messages-recommended)",
       "prop": "padding-right",
       "to": "0",
       "cat": "size",
-      "line": 4797
+      "line": 4805
      },
      {
       "sel": "div.ps-md-4:has(>.chat-messages-recommended)",
       "prop": "padding-left",
       "to": "8px",
       "cat": "size",
-      "line": 4799
+      "line": 4807
      },
      {
       "sel": ".main-all-wraper:has(>.mcal).main-all-wraper.ma…",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4988
+      "line": 4996
      },
      {
       "sel": ".main-all-wraper:has(>.mcal).main-all-wraper.ma…",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 4988
+      "line": 4996
      },
      {
       "sel": ".main-all-wraper:has(>.mcal).main-all-wraper.ma…",
       "prop": "padding-bottom",
       "to": "8px",
       "cat": "size",
-      "line": 4988
+      "line": 4996
      }
     ]
    },
@@ -9725,7 +9732,7 @@
       "prop": "--mcal-cell-h",
       "to": "48px",
       "cat": "size",
-      "line": 5006,
+      "line": 5014,
       "from": "112px"
      },
      {
@@ -9733,14 +9740,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5007
+      "line": 5015
      },
      {
       "sel": ".mcal__cta--body.vbtn",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 5008,
+      "line": 5016,
       "from": "none"
      },
      {
@@ -9748,14 +9755,14 @@
       "prop": "justify-content",
       "to": "center",
       "cat": "layout",
-      "line": 5009
+      "line": 5017
      },
      {
       "sel": ".mcal__dow-cell",
       "prop": "padding",
       "to": "0",
       "cat": "size",
-      "line": 5009,
+      "line": 5017,
       "from": "0 6px"
      },
      {
@@ -9763,7 +9770,7 @@
       "prop": "font-size",
       "to": "11px",
       "cat": "size",
-      "line": 5009,
+      "line": 5017,
       "from": "12px"
      },
      {
@@ -9771,14 +9778,14 @@
       "prop": "align-items",
       "to": "center",
       "cat": "layout",
-      "line": 5010
+      "line": 5018
      },
      {
       "sel": ".mcal__day",
       "prop": "padding",
       "to": "4px 0",
       "cat": "size",
-      "line": 5010,
+      "line": 5018,
       "from": "6px"
      },
      {
@@ -9786,7 +9793,7 @@
       "prop": "align-self",
       "to": "center",
       "cat": "layout",
-      "line": 5011,
+      "line": 5019,
       "from": "flex-start"
      },
      {
@@ -9794,7 +9801,7 @@
       "prop": "width",
       "to": "32px",
       "cat": "size",
-      "line": 5011,
+      "line": 5019,
       "from": "24px"
      },
      {
@@ -9802,7 +9809,7 @@
       "prop": "height",
       "to": "32px",
       "cat": "size",
-      "line": 5011,
+      "line": 5019,
       "from": "24px"
      },
      {
@@ -9810,7 +9817,7 @@
       "prop": "font-size",
       "to": "14px",
       "cat": "size",
-      "line": 5011,
+      "line": 5019,
       "from": "13px"
      },
      {
@@ -9818,7 +9825,7 @@
       "prop": "flex-direction",
       "to": "row",
       "cat": "layout",
-      "line": 5012,
+      "line": 5020,
       "from": "column"
      },
      {
@@ -9826,35 +9833,35 @@
       "prop": "flex-wrap",
       "to": "wrap",
       "cat": "layout",
-      "line": 5012
+      "line": 5020
      },
      {
       "sel": ".mcal__events",
       "prop": "justify-content",
       "to": "center",
       "cat": "layout",
-      "line": 5012
+      "line": 5020
      },
      {
       "sel": ".mcal__events",
       "prop": "pointer-events",
       "to": "none",
       "cat": "other",
-      "line": 5012
+      "line": 5020
      },
      {
       "sel": ".mcal__weeks",
       "prop": "border-bottom",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 5016
+      "line": 5024
      },
      {
       "sel": ".mcal__weeks",
       "prop": "border-radius",
       "to": "0",
       "cat": "size",
-      "line": 5016,
+      "line": 5024,
       "from": "0 0 24px 24px"
      },
      {
@@ -9862,21 +9869,21 @@
       "prop": "border-bottom-left-radius",
       "to": "0",
       "cat": "size",
-      "line": 5017
+      "line": 5025
      },
      {
       "sel": ".mcal__day:is(:first-child,:last-child)",
       "prop": "border-bottom-right-radius",
       "to": "0",
       "cat": "size",
-      "line": 5017
+      "line": 5025
      },
      {
       "sel": ".mcal__now",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5018,
+      "line": 5026,
       "from": "flex"
      },
      {
@@ -9884,14 +9891,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5019
+      "line": 5027
      },
      {
       "sel": ".mcal__nav … div:has(>.auth-tab)",
       "prop": "margin-right",
       "to": "2px",
       "cat": "size",
-      "line": 5020,
+      "line": 5028,
       "from": "8px"
      },
      {
@@ -9899,21 +9906,21 @@
       "prop": "--mcal-empty-art",
       "to": "72px",
       "cat": "size",
-      "line": 5025
+      "line": 5033
      },
      {
       "sel": ".mcal__empty-card",
       "prop": "--mcal-empty-title",
       "to": "14px",
       "cat": "size",
-      "line": 5025
+      "line": 5033
      },
      {
       "sel": ".mcal__empty-card",
       "prop": "grid-template-columns",
       "to": "auto minmax(0,1fr) auto",
       "cat": "layout",
-      "line": 5025,
+      "line": 5033,
       "from": "auto minmax(0,1fr) auto auto",
       "summary": "grid 4 → 3 col"
      },
@@ -9922,14 +9929,14 @@
       "prop": "column-gap",
       "to": "12px",
       "cat": "size",
-      "line": 5025
+      "line": 5033
      },
      {
       "sel": ".mcal__empty-card",
       "prop": "padding",
       "to": "12px",
       "cat": "size",
-      "line": 5025,
+      "line": 5033,
       "from": "8px 12px calc(8px + env(safe-area-inset-bottom, 0px)) 16px"
      },
      {
@@ -9937,21 +9944,21 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5029
+      "line": 5037
      },
      {
       "sel": ".mcal__empty-x.vbtn",
       "prop": "grid-area",
       "to": "1/3",
       "cat": "layout",
-      "line": 5031
+      "line": 5039
      },
      {
       "sel": ".mcal__empty-x.vbtn",
       "prop": "align-self",
       "to": "start",
       "cat": "layout",
-      "line": 5031,
+      "line": 5039,
       "from": "center"
      },
      {
@@ -9959,21 +9966,21 @@
       "prop": "left",
       "to": "12px",
       "cat": "layout",
-      "line": 5032
+      "line": 5040
      },
      {
       "sel": ".mcal__empty-card:not(.ds-static)",
       "prop": "max-width",
       "to": "calc(100vw - calc(16px + 48px + 16px) - 12px)",
       "cat": "size",
-      "line": 5032
+      "line": 5040
      },
      {
       "sel": ".mcal__agenda.mcal__agenda",
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 5034,
+      "line": 5042,
       "from": "none"
      },
      {
@@ -9981,7 +9988,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5035
+      "line": 5043
      },
      {
       "sel": "components.js",
@@ -9989,7 +9996,7 @@
       "to": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.htm…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3233,
+      "line": 3241,
       "js": true
      }
     ]
@@ -10005,7 +10012,7 @@
       "prop": "--mcal-cell-h",
       "to": "96px",
       "cat": "size",
-      "line": 5001,
+      "line": 5009,
       "from": "112px"
      },
      {
@@ -10013,21 +10020,21 @@
       "prop": "bottom",
       "to": "calc(48px + max(24px, env(safe-area-inset-bottom, 0px)))",
       "cat": "layout",
-      "line": 5002
+      "line": 5010
      },
      {
       "sel": ".mcal__empty-card:not(.ds-static)",
       "prop": "max-width",
       "to": "calc(100vw - 2 * calc(16px + 48px + 16px))",
       "cat": "size",
-      "line": 5002
+      "line": 5010
      },
      {
       "sel": ".mcal__empty-card:not(.ds-static)",
       "prop": "padding-bottom",
       "to": "8px",
       "cat": "size",
-      "line": 5002
+      "line": 5010
      }
     ]
    },
@@ -10042,112 +10049,112 @@
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4990
+      "line": 4998
      },
      {
       "sel": ".mcal",
       "prop": "flex",
       "to": "1 0 auto",
       "cat": "layout",
-      "line": 4990
+      "line": 4998
      },
      {
       "sel": ".mcal",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 4990
+      "line": 4998
      },
      {
       "sel": ".mcal",
       "prop": "margin-bottom",
       "to": "0",
       "cat": "size",
-      "line": 4990
+      "line": 4998
      },
      {
       "sel": ".mcal__body",
       "prop": "flex",
       "to": "1 1 auto",
       "cat": "layout",
-      "line": 4991
+      "line": 4999
      },
      {
       "sel": ".mcal__body",
       "prop": "min-height",
       "to": "0",
       "cat": "size",
-      "line": 4991
+      "line": 4999
      },
      {
       "sel": ":is(.mcal__month,.mcal-time):not([hidden])",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4992
+      "line": 5000
      },
      {
       "sel": ":is(.mcal__month,.mcal-time):not([hidden])",
       "prop": "flex",
       "to": "1 1 auto",
       "cat": "layout",
-      "line": 4992
+      "line": 5000
      },
      {
       "sel": ":is(.mcal__month,.mcal-time):not([hidden])",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 4992
+      "line": 5000
      },
      {
       "sel": ":is(.mcal__month,.mcal-time):not([hidden])",
       "prop": "min-height",
       "to": "0",
       "cat": "size",
-      "line": 4992
+      "line": 5000
      },
      {
       "sel": ".mcal__grid",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4993
+      "line": 5001
      },
      {
       "sel": ".mcal__grid",
       "prop": "flex",
       "to": "1 1 auto",
       "cat": "layout",
-      "line": 4993
+      "line": 5001
      },
      {
       "sel": ".mcal__grid",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 4993
+      "line": 5001
      },
      {
       "sel": ".mcal__weeks",
       "prop": "flex",
       "to": "1 1 auto",
       "cat": "layout",
-      "line": 4994
+      "line": 5002
      },
      {
       "sel": ".mcal__weeks",
       "prop": "grid-auto-rows",
       "to": "minmax(var(--mcal-cell-h),1fr)",
       "cat": "layout",
-      "line": 4994
+      "line": 5002
      },
      {
       "sel": ".block.mcal.mcal:not(.mcal--picker)",
       "prop": "padding-bottom",
       "to": "0",
       "cat": "size",
-      "line": 4997
+      "line": 5005
      }
     ]
    }
@@ -10164,7 +10171,7 @@
       "prop": "grid-row",
       "to": "1/3",
       "cat": "layout",
-      "line": 5028
+      "line": 5036
      }
     ]
    }
@@ -10181,21 +10188,21 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5022
+      "line": 5030
      },
      {
       "sel": ".mcal-time__head +1",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5023
+      "line": 5031
      },
      {
       "sel": ".mcal-time__scroll",
       "prop": "border-radius",
       "to": "0",
       "cat": "size",
-      "line": 5024,
+      "line": 5032,
       "from": "0 0 24px 24px"
      },
      {
@@ -10203,7 +10210,7 @@
       "prop": "border-bottom",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 5024
+      "line": 5032
      }
     ]
    },
@@ -10218,42 +10225,42 @@
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 4992
+      "line": 5000
      },
      {
       "sel": ":is(.mcal__month,.mcal-time):not([hidden])",
       "prop": "flex",
       "to": "1 1 auto",
       "cat": "layout",
-      "line": 4992
+      "line": 5000
      },
      {
       "sel": ":is(.mcal__month,.mcal-time):not([hidden])",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 4992
+      "line": 5000
      },
      {
       "sel": ":is(.mcal__month,.mcal-time):not([hidden])",
       "prop": "min-height",
       "to": "0",
       "cat": "size",
-      "line": 4992
+      "line": 5000
      },
      {
       "sel": ".mcal-time__head",
       "prop": "flex",
       "to": "none",
       "cat": "layout",
-      "line": 4995
+      "line": 5003
      },
      {
       "sel": ".mcal-time__scroll",
       "prop": "flex",
       "to": "none",
       "cat": "layout",
-      "line": 4996
+      "line": 5004
      }
     ]
    }
@@ -18721,14 +18728,14 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5007
+      "line": 5015
      },
      {
       "sel": ".mcal__cta--body.vbtn",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 5008,
+      "line": 5016,
       "from": "none"
      },
      {
@@ -18736,42 +18743,42 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5019
+      "line": 5027
      },
      {
       "sel": ".mcal-time__act.vbtn--secondary",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 5022
+      "line": 5030
      },
      {
       "sel": "a.vbtn",
       "prop": "grid-area",
       "to": "2/2",
       "cat": "layout",
-      "line": 5030
+      "line": 5038
      },
      {
       "sel": "a.vbtn",
       "prop": "justify-self",
       "to": "start",
       "cat": "layout",
-      "line": 5030
+      "line": 5038
      },
      {
       "sel": ".mcal__empty-x.vbtn",
       "prop": "grid-area",
       "to": "1/3",
       "cat": "layout",
-      "line": 5031
+      "line": 5039
      },
      {
       "sel": ".mcal__empty-x.vbtn",
       "prop": "align-self",
       "to": "start",
       "cat": "layout",
-      "line": 5031,
+      "line": 5039,
       "from": "center"
      }
     ]
@@ -18787,7 +18794,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4833
+      "line": 4841
      }
     ]
    },
@@ -18997,7 +19004,7 @@
       "to": "Select: one listbox component for every form <select> (.vsel; components.css \"S…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3011,
+      "line": 3019,
       "js": true
      }
     ]

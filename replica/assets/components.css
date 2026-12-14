@@ -845,7 +845,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 }
 
 /* ---------- chat ---------- */
-.chat-history{width:var(--size-98)!important;height:calc(100vh - var(--size-73))!important;padding:var(--space-27) var(--space-40) var(--space-7) var(--space-41);gap:var(--space-21);overflow-y:auto;border-left:var(--border-width-1) solid var(--palette-neutral-1000-a8-b);background:var(--color-surface);border-radius:var(--radius-11xl)}
+.chat-history{width:var(--size-96)!important;height:calc(100vh - var(--size-73))!important;padding:var(--space-27) var(--space-40) var(--space-7) var(--space-41);gap:var(--space-21);overflow-y:auto;border-left:var(--border-width-1) solid var(--palette-neutral-1000-a8-b);background:var(--color-surface);border-radius:var(--radius-11xl)}
 .chat-history-recommended{width:var(--size-104)!important;height:calc(100vh - var(--size-77))!important;padding:var(--space-27) var(--space-40) var(--space-7) var(--space-41);gap:var(--space-21);border-left:var(--border-width-1) solid var(--palette-neutral-1000-a8-b);background:var(--color-surface);border-radius:var(--radius-11xl)}
 .chat-messages{height:calc(100vh - var(--size-73))!important;background-color:var(--color-surface);border-radius:var(--radius-11xl)}
 @media (max-width: 767.98px) {
@@ -4983,26 +4983,28 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .data-table__title--clip{display:block;max-width:var(--size-87);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 
-.chat-list{margin:calc(var(--rhythm-related) * -1);padding:0;list-style:none}  /* the item's 8px padding (hover / active fill) bleeds into the card inset, so names and the first/last row sit on the card inset */
-.chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"photo name time" "photo last badge";align-items:center;gap:0 var(--rhythm-row);padding:var(--rhythm-related);border-radius:var(--radius-3xl);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
-.chat-list>li+li{margin-top:var(--space-3)}
+/* compact list card: the body inset equals the header inset, so title icon, search and photos share one left edge */
+.chat-history.chat-history{--block-pad-x:var(--block-header-pad-x);--block-pad-y:var(--rhythm-row)}
+.chat-list{margin:0 calc(var(--rhythm-related) * -1);padding:0;list-style:none}  /* the item's 8px padding (hover / active fill) bleeds into the card inset, so photos sit on the card inset */
+.chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"photo name time" "photo last badge";align-items:center;gap:0 var(--rhythm-related);padding:var(--size-11) var(--rhythm-related);border-radius:var(--radius-3xl);line-height:var(--line-ratio-130);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
+.chat-list>li+li{margin-top:var(--size-4)}
 .chat-item:hover{background:var(--color-surface-muted)}
 .chat-item:focus-visible{outline:none;box-shadow:var(--control-focus)}
 .chat-item.is-active{background:var(--color-surface-block)}
-.chat-item>.avatar{--avatar-size:var(--avatar-size-lg);grid-area:photo}
+.chat-item>.avatar{--avatar-size:var(--avatar-size-md);grid-area:photo}
 .chat-item>.avatar:not(:has(img)){background:var(--color-brand-tint);color:var(--color-brand-deep)}
 .chat-list>li:nth-child(3n)>.chat-item>.avatar:not(:has(img)){background:var(--color-warning-soft);color:var(--color-warning-text)}
 .chat-list>li:nth-child(3n+1)>.chat-item>.avatar:not(:has(img)){background:var(--color-success-soft);color:var(--color-success-text)}
 .chat-item :is(.chat-item__body,.chat-item__side){display:contents}
 .chat-item__name{grid-area:name;overflow:hidden;font-size:var(--text-3xs);font-weight:var(--weight-medium);text-overflow:ellipsis;white-space:nowrap}
 .chat-item__last{grid-area:last;grid-column-end:-1;overflow:hidden;color:var(--color-text-secondary);font-size:var(--text-5xs);text-overflow:ellipsis;white-space:nowrap}
-.chat-item__time{grid-area:time;color:var(--color-text-muted);font-size:var(--text-5xs)}
+.chat-item__time{grid-area:time;color:var(--color-text-muted);font-size:var(--text-7xs)}
 .chat-item__badge{display:none;grid-area:badge;justify-self:end;min-width:var(--size-27);height:var(--size-27);padding:0 var(--size-9);border-radius:var(--radius-21xl);background:var(--color-brand);color:var(--color-surface);font-size:var(--text-7xs);font-weight:var(--weight-medium);line-height:var(--size-27);text-align:center}
 .chat-item--unread .chat-item__badge{display:inline-block}
 .chat-item--unread .chat-item__last{grid-column-end:last;color:var(--color-text-heading);font-weight:var(--weight-medium)}
 .chat-item--unread .chat-item__name{font-weight:var(--weight-semibold)}
 .chat-item--unread .chat-item__time{color:var(--color-brand-strong)}
-.chat-search{margin-bottom:var(--rhythm-group)}
+.chat-search{margin-bottom:var(--rhythm-related)}
 /* no open conversation: illustration, title, line, CTA on white with thin rings; fills the message pane */
 .chat-messages.chat-messages:has(>.chat-empty:not([hidden])){padding:0!important}
 .chat-messages:has(>.chat-empty:not([hidden]))>.status-banner{margin:var(--rhythm-group)}
@@ -5030,25 +5032,30 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .chat-group{display:flex;align-items:flex-end;gap:var(--rhythm-related);max-width:min(80%,var(--size-109))}
 .chat-group--out{align-self:flex-end}
 .chat-group__stack{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
-.chat-group__stack>.chat-bubble{max-width:100%}
-.chat-group__stack>.chat-bubble--in:not(:last-child){border-bottom-left-radius:var(--radius-5xl)}
-.chat-group__stack>.chat-bubble--out:not(:last-child){border-bottom-right-radius:var(--radius-5xl)}
-.chat-bubble{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--rhythm-tight) var(--rhythm-row);box-sizing:border-box;max-width:72%;margin:0;padding:var(--space-9) var(--rhythm-row);border-radius:var(--radius-5xl);font-size:var(--text-3xs);line-height:var(--line-ratio-145)}
-.chat-bubble__text{min-width:0}
-.chat-file{display:grid;flex:1 0 100%;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--rhythm-related);box-sizing:border-box;padding:var(--rhythm-related);border-radius:var(--radius-xl);background:var(--color-surface);color:var(--color-text-heading);line-height:var(--line-ratio-130)}
+.chat-group__stack>.chat-msg:not(:last-child)>.chat-bubble--in{border-bottom-left-radius:var(--radius-5xl)}
+.chat-group__stack>.chat-msg:not(:last-child)>.chat-bubble--out{border-bottom-right-radius:var(--radius-5xl)}
+.chat-group>.avatar{margin-bottom:calc(var(--chat-meta-h) + var(--size-4))}  /* the photo lines up with the last bubble, not with the time under it */
+.chat-msg{display:flex;flex-direction:column;align-items:flex-start;gap:var(--size-4);min-width:0}
+.chat-msg--out{align-items:flex-end}
+.chat-msg__meta{display:flex;align-items:center;gap:var(--size-7);height:var(--chat-meta-h);margin:0;padding:0 var(--size-7);color:var(--color-text-secondary);font-size:var(--text-7xs);line-height:var(--chat-meta-h);white-space:nowrap}
+.chat-msg__meta--failed{color:var(--color-danger)}
+.chat-status{display:inline-flex;color:var(--color-text-secondary)}
+.chat-status svg{width:var(--size-21);height:var(--size-21)}
+.chat-status--read{color:var(--color-brand)}
+.chat-status--failed{color:var(--color-danger)}
+.chat-bubble{display:flex;flex-direction:column;gap:var(--rhythm-related);box-sizing:border-box;max-width:100%;margin:0;padding:var(--space-9) var(--rhythm-row);border-radius:var(--radius-5xl);font-size:var(--text-3xs);line-height:var(--line-ratio-145);overflow-wrap:anywhere}
+.chat-file{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--rhythm-related);box-sizing:border-box;padding:var(--rhythm-related);border-radius:var(--radius-xl);background:var(--color-surface);color:var(--color-text-heading);line-height:var(--line-ratio-130)}
 .chat-file__icon{display:grid;grid-row:1/3;place-items:center;width:var(--size-35);height:var(--size-35);border-radius:var(--radius-lg);background:var(--color-surface-block);color:var(--color-brand-strong)}
 .chat-file__icon svg{width:var(--size-21);height:var(--size-21)}
 .chat-file__name{overflow:hidden;font-size:var(--text-5xs);font-weight:var(--weight-medium);text-overflow:ellipsis;white-space:nowrap}
 .chat-file__meta{color:var(--color-text-secondary);font-size:var(--text-7xs)}
-.chat-bubble--in{align-self:flex-start;border-bottom-left-radius:var(--radius-5xs);background:var(--chat-bubble-in);color:var(--color-text-heading)}
-.chat-bubble--out{align-self:flex-end;border-bottom-right-radius:var(--radius-5xs);background:var(--chat-bubble-out);color:var(--color-surface)}
-.chat-bubble__meta{display:flex;align-items:center;justify-content:flex-end;gap:var(--size-7);margin-left:auto;font-size:var(--text-7xs);opacity:.8}
+.chat-bubble--in{border-bottom-left-radius:var(--radius-5xs);background:var(--chat-bubble-in);color:var(--color-text-heading)}
+.chat-bubble--out{border-bottom-right-radius:var(--radius-5xs);background:var(--chat-bubble-out);color:var(--color-surface)}
 .chat-bubble--sending{opacity:.6}
 .chat-bubble--failed{background:var(--color-danger-soft);color:var(--color-text-heading);border:var(--line-width) solid var(--color-danger)}
-.chat-bubble--failed .chat-bubble__meta{color:var(--color-danger);opacity:1}
-.chat-bubble__retry{padding:0;border:0;background:none;color:var(--color-danger);font:inherit;font-weight:var(--weight-medium);text-decoration:underline;cursor:pointer}
-.chat-bubble__retry:hover{color:var(--color-text-heading)}
-.chat-bubble__retry:focus-visible{outline:none;box-shadow:var(--control-focus);border-radius:var(--radius-5xs)}
+.chat-msg__retry{padding:0;border:0;background:none;color:var(--color-danger);font:inherit;font-weight:var(--weight-medium);text-decoration:underline;cursor:pointer}
+.chat-msg__retry:hover{color:var(--color-text-heading)}
+.chat-msg__retry:focus-visible{outline:none;box-shadow:var(--control-focus);border-radius:var(--radius-5xs)}
 .chat-composer{display:flex;flex:none;align-items:center;gap:var(--rhythm-tight);margin:0 var(--rhythm-group) var(--rhythm-group);padding:var(--rhythm-tight);border:var(--line-width) solid var(--field-border);border-radius:var(--control-radius);background:var(--color-surface)}
 .chat-composer:hover{border-color:var(--field-border-hover)}
 .chat-composer:focus-within{border-color:var(--field-border-focus);box-shadow:var(--field-ring)}
@@ -5133,11 +5140,12 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .has-sb-profile+.main-all-wraper.main-all-wraper section.d-md-flex:has(>.bars-visible){gap:var(--block-gap)!important}
 .has-sb-profile+.main-all-wraper.main-all-wraper .ss-layout{gap:var(--block-gap)}
 .has-sb-profile+.main-all-wraper.main-all-wraper .ss-right{top:var(--block-sticky-top)}
-/* messages: chat and history cards fill the scroll area (--block-gap inset on every side, no --fab-clear: the Help button floats over the
-   history column), so the wrapper never scrolls; only the thread body and the history card scroll inside */
+/* messages: chat and history cards fill the scroll area (--block-gap inset on every side, no --fab-clear: the Help button floats beside the
+   composer, which ends before it), so the wrapper never scrolls; only the thread body and the history card scroll inside */
 .header-container.has-sb-profile+.main-all-wraper.main-all-wraper:has(.chat-messages){padding-bottom:var(--block-gap)!important}
 .has-sb-profile+.main-all-wraper.main-all-wraper :is(section:has(>.d-flex>.flex-1>.chat-messages),section>.d-flex:has(>.flex-1>.chat-messages)){height:100%}
 .has-sb-profile+.main-all-wraper.main-all-wraper :is(.chat-messages,.chat-history):is(*){height:100%!important}
+.has-sb-profile+.main-all-wraper.main-all-wraper .chat-composer{margin-right:calc(var(--fab-clear) - var(--block-gap));margin-bottom:var(--rhythm-row)}
 .has-sb-profile+.main-all-wraper.main-all-wraper .chat-history.chat-history{display:flex;flex-direction:column}
 .has-sb-profile+.main-all-wraper.main-all-wraper .chat-history>div:has(>.history-heading){display:flex;flex:1 0 auto;flex-direction:column}
 .has-sb-profile+.main-all-wraper.main-all-wraper .chat-history .margin-top-chat{flex:1 0 auto;height:auto}
@@ -5157,7 +5165,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 @media (min-width:768px){
   /* messages: chat + history columns sit --block-gap apart, no extra 24px on the right */
   .has-sb-profile+.main-all-wraper.main-all-wraper section.pe-md-4:has(.chat-messages){padding-right:0!important}
-  .has-sb-profile+.main-all-wraper.main-all-wraper div.pe-md-4:has(>.chat-messages){padding-right:var(--block-gap)!important}
+  .has-sb-profile+.main-all-wraper.main-all-wraper div.pe-md-4:has(>.chat-messages){padding-left:var(--block-gap)!important;padding-right:0!important}
   /* booking match / tutor: no side inset on the grey section, --block-gap between the columns */
   .has-sb-profile+.main-all-wraper.main-all-wraper section.bg-grey:has(.chat-messages-recommended){padding-left:0!important;padding-right:0!important}
   .has-sb-profile+.main-all-wraper.main-all-wraper div.ps-md-4:has(>.chat-messages-recommended){padding-left:var(--block-gap)!important}
