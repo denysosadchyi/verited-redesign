@@ -1269,8 +1269,8 @@
   --mcal-now-line: var(--color-brand);               /* "now" line: today's column (week/day) and the marker in today's month cell */
   --mcal-now-fg: var(--color-brand-strong);          /* "4:20p" label on the month now marker */
   --mcal-empty-max: 320px;                           /* floating "No sessions" banner: art | title over CTA | X */
-  --mcal-empty-bg: var(--ink-950);                   /* black card, white text */
-  --mcal-empty-lift: 56px;                           /* banner to the bottom of the screen (or the tab bar) */
+  /* green gradient with translucent circles */
+  --mcal-empty-bg: radial-gradient(circle at 100% 110%, var(--color-on-brand-rule) 0 56px, transparent 57px), radial-gradient(circle at 84% 120%, var(--color-on-brand-rule) 0 88px, transparent 89px), radial-gradient(circle at 2% -10%, var(--color-on-brand-rule) 0 48px, transparent 49px), linear-gradient(135deg, var(--color-brand-strong) 0%, var(--color-brand-deeper) 100%);
   --mcal-empty-art: 60px;                            /* its illustration */
   --mcal-empty-reserve: 48px;                        /* phones: extra room under the page while the banner is shown */
   --mcal-time-min-h: 480px;                          /* week/day on a full-height page: the card never gets shorter than this */
