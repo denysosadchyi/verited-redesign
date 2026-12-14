@@ -3265,14 +3265,14 @@ img.avatar{display:block}
 .appt--next .appt__time svg{width:var(--size-21);height:var(--size-21)}
 .appt--next>.appt__footer{grid-area:foot;height:calc(var(--size-35) + var(--space-17));margin-inline:calc(var(--card-next-pad) * -1);padding:var(--space-17) var(--card-next-pad) 0;border-top:var(--border-width-1) solid var(--color-on-brand-rule);box-sizing:border-box}
 .appt--next .appt__footer .list-action{height:var(--size-35);padding:0 var(--space-17)}
-/* next card: the home "VeritEd at a glance" mesh (--mesh-glance-* tokens, shared with .stat-band) with its thin arcs, 7s drift + a diagonal sheen every 4.5s */
+/* next card + the calendar "No sessions" banner (.mcal__empty-card): the home "VeritEd at a glance" mesh (--mesh-glance-* tokens, shared with .stat-band) with its thin arcs, 7s drift + a diagonal sheen every 4.5s */
 .appt--next{position:relative;overflow:hidden;isolation:isolate;background:var(--appt-next-mesh-base);text-shadow:var(--appt-next-text-shadow)}
 .appt--next :is(.date-chip,.list-action--primary){text-shadow:none}
-.appt--next::before{content:"";position:absolute;inset:-20%;z-index:calc(var(--layer-2) * -1);pointer-events:none;background:var(--appt-next-mesh);filter:blur(var(--appt-next-mesh-blur));animation:appt-mesh var(--appt-next-mesh-dur) ease-in-out infinite alternate}
-.appt--next::after{content:"";position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);pointer-events:none;background:linear-gradient(105deg,transparent 46%,var(--appt-next-sheen) 50%,transparent 54%) 105% 0/300% 100% no-repeat,var(--mesh-glance-arcs) 100% 100%/var(--appt-next-arcs-size) no-repeat;animation:appt-next-sheen var(--appt-next-shimmer-dur) ease-in-out infinite}
+:is(.appt--next,.mcal__empty-card)::before{content:"";position:absolute;inset:-20%;z-index:calc(var(--layer-2) * -1);pointer-events:none;background:var(--appt-next-mesh);filter:blur(var(--appt-next-mesh-blur));animation:appt-mesh var(--appt-next-mesh-dur) ease-in-out infinite alternate}
+:is(.appt--next,.mcal__empty-card)::after{content:"";position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);pointer-events:none;background:linear-gradient(105deg,transparent 46%,var(--appt-next-sheen) 50%,transparent 54%) 105% 0/300% 100% no-repeat,var(--mesh-glance-arcs) 100% 100%/var(--appt-next-arcs-size) no-repeat;animation:appt-next-sheen var(--appt-next-shimmer-dur) ease-in-out infinite}
 @keyframes appt-mesh{0%{transform:translate3d(-12%,8%,0) rotate(-12deg) scale(1.15)}50%{transform:translate3d(6%,-10%,0) rotate(6deg) scale(1.25)}100%{transform:translate3d(12%,6%,0) rotate(14deg) scale(1.18)}}
 @keyframes appt-next-sheen{0%{background-position:105% 0,100% 100%}50%,100%{background-position:-5% 0,100% 100%}}
-@media (prefers-reduced-motion:reduce){.appt--next::before{animation:none;transform:none}.appt--next::after{animation:none}}
+@media (prefers-reduced-motion:reduce){:is(.appt--next,.mcal__empty-card)::before{animation:none;transform:none}:is(.appt--next,.mcal__empty-card)::after{animation:none}}
 .appt--next .pill--on-dark{border:0;background:var(--appt-next-badge-bg);color:var(--color-on-brand);box-shadow:none;-webkit-backdrop-filter:var(--appt-next-badge-backdrop);backdrop-filter:var(--appt-next-badge-backdrop)}
 .appt--next .list-action--primary{border-color:transparent;outline:0;box-shadow:none;background:var(--color-surface);color:var(--color-brand-deep)}
 .appt--next .list-action--primary:hover{border-color:transparent;background:var(--color-brand-soft);color:var(--color-brand-deeper)}
@@ -5279,11 +5279,11 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 /* nothing booked: narrow green banner attached to the bottom of the screen. .mcal__empty is a zero-height row across the card that only
    centres the fixed .mcal__empty-card on the content column (left/right stay auto), so nothing but the card takes clicks. */
 .mcal__empty{position:absolute;top:0;right:0;left:0;display:flex;justify-content:center;height:0}
-.mcal__empty-card{--btn-ghost-fg:var(--color-on-brand-soft);--btn-ghost-fg-hover:var(--color-on-dark);position:fixed;bottom:0;z-index:var(--layer-3);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--rhythm-related) var(--rhythm-row);box-sizing:border-box;width:var(--mcal-empty-max);max-width:100%;padding:var(--rhythm-group) var(--rhythm-row) calc(var(--rhythm-group) + var(--safe-bottom)) var(--rhythm-group);border-radius:var(--mcal-radius) var(--mcal-radius) 0 0;background:var(--mcal-empty-bg);box-shadow:var(--shadow-modal-up)}
+.mcal__empty-card{--btn-ghost-fg:var(--color-on-brand-soft);--btn-ghost-fg-hover:var(--color-on-dark);position:fixed;bottom:0;z-index:var(--layer-3);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--rhythm-related) var(--rhythm-row);box-sizing:border-box;width:var(--mcal-empty-max);max-width:100%;padding:var(--rhythm-group) var(--rhythm-row) calc(var(--rhythm-group) + var(--safe-bottom)) var(--rhythm-group);border-radius:var(--mcal-radius) var(--mcal-radius) 0 0;background:var(--appt-next-mesh-base);text-shadow:var(--appt-next-text-shadow);overflow:hidden;isolation:isolate;box-shadow:var(--shadow-modal-up)}
 .mcal__empty-card>.mcal-art{grid-row:1/3}
 .mcal__empty-main{min-width:0}
 .mcal__empty-title{margin:0;color:var(--color-on-dark);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
-.mcal__empty-card>a.vbtn{grid-area:2/2;justify-self:start}
+.mcal__empty-card>a.vbtn{text-shadow:none;grid-area:2/2;justify-self:start}
 .mcal__empty-card>.mcal__empty-x.vbtn{grid-area:1/3/3/4;align-self:start}
 /* its illustration: an empty calendar page with a plus */
 .mcal-art{display:block;flex:none;width:var(--mcal-empty-art);height:auto}
