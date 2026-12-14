@@ -5279,10 +5279,10 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 /* nothing booked: wide green banner attached to the bottom of the screen. .mcal__empty is a zero-height row across the card that only
    centres the fixed .mcal__empty-card on the content column (left/right stay auto), so nothing but the card takes clicks. */
 .mcal__empty{position:absolute;top:0;right:0;left:0;display:flex;justify-content:center;height:0}
-.mcal__empty-card{--btn-ghost-fg:var(--color-on-brand-soft);--btn-ghost-fg-hover:var(--color-on-dark);position:fixed;bottom:0;z-index:var(--layer-3);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:var(--rhythm-related) var(--rhythm-group);box-sizing:border-box;width:var(--mcal-empty-max);max-width:100%;padding:var(--rhythm-row) var(--rhythm-group) calc(var(--rhythm-row) + var(--safe-bottom)) var(--rhythm-section);border-radius:var(--mcal-empty-radius) var(--mcal-empty-radius) 0 0;background:var(--appt-next-mesh-base);text-shadow:var(--appt-next-text-shadow);overflow:hidden;isolation:isolate;box-shadow:var(--shadow-modal-up)}
+.mcal__empty-card{--btn-ghost-fg:var(--color-on-brand-soft);--btn-ghost-fg-hover:var(--color-on-dark);position:fixed;bottom:0;z-index:var(--layer-3);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:var(--rhythm-related) var(--rhythm-row);box-sizing:border-box;width:var(--mcal-empty-max);max-width:100%;padding:var(--rhythm-related) var(--rhythm-row) calc(var(--rhythm-related) + var(--safe-bottom)) var(--rhythm-group);border-radius:var(--mcal-empty-radius) var(--mcal-empty-radius) 0 0;background:var(--appt-next-mesh-base);text-shadow:var(--appt-next-text-shadow);overflow:hidden;isolation:isolate;box-shadow:var(--shadow-modal-up)}
 .mcal__empty-main{min-width:0}
 .mcal__empty-title{margin:0;color:var(--color-on-dark);font-size:var(--mcal-empty-title);font-weight:var(--weight-semibold);line-height:var(--line-ratio-130)}
-.mcal__empty-sub{margin:var(--rhythm-tight) 0 0;color:var(--color-on-brand-soft);font-size:var(--text-3xs);line-height:var(--line-ratio-130)}
+.mcal__empty-sub{margin:0;color:var(--color-on-brand-soft);font-size:var(--text-3xs);line-height:var(--line-ratio-130)}
 .mcal__empty-card>a.vbtn{text-shadow:none;white-space:nowrap}
 .mcal__empty-card>.mcal__empty-x.vbtn{align-self:center}
 /* its illustration: an empty calendar page with a plus */
@@ -5301,7 +5301,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .mcal:is(.mcal--week,.mcal--day) .mcal__body>.mcal__empty{display:none}
 .mcal--empty-closed .mcal__empty{display:none}
 /* design-system specimen: the card in the flow */
-.mcal__empty-card.ds-static{position:relative;bottom:auto;max-width:100%;padding-bottom:var(--rhythm-row)}
+.mcal__empty-card.ds-static{position:relative;bottom:auto;max-width:100%;padding-bottom:var(--rhythm-related)}
 /* agenda (phones) */
 .mcal__agenda.mcal__agenda{display:none}
 .mcal__agenda-head{display:flex;align-items:center;justify-content:space-between;gap:var(--rhythm-row);min-height:var(--size-35);margin-bottom:var(--rhythm-related)}
@@ -5368,7 +5368,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 @media (max-width:1023.98px){
   .mcal{--mcal-cell-h:var(--mcal-cell-min-tablet)}
   /* above the tab bar */
-  .mcal__empty-card:not(.ds-static){bottom:var(--bottom-nav-total);max-width:calc(100vw - 2 * var(--fab-clear));padding-bottom:var(--rhythm-row)}
+  .mcal__empty-card:not(.ds-static){bottom:var(--bottom-nav-total);max-width:calc(100vw - 2 * var(--fab-clear));padding-bottom:var(--rhythm-related)}
 }
 @media (max-width:767.98px){
   .mcal{--mcal-cell-h:var(--mcal-cell-min-compact)}
