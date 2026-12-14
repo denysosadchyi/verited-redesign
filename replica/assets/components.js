@@ -158,7 +158,8 @@ ACTIVE['dash-sidebar']=function(el,label,t){
    breadcrumbs (crumbsNav(), the .crumbs component). Crumbs: Home (dashboard.html) / each "Label=href" of data-crumbs ("|"-separated, href optional) / data-current
    (default data-title, the current page, not a link). hrefs are written for a page in the role folder, like the sidebar; data-home
    (pages outside it, e.g. data-home="../parent/" on booking/) resolves them via relHref().
-   Element children of the template move to the right-hand actions slot (.page-head__actions). */
+   Element children of the template move to the right-hand actions slot (.page-head__actions); a child <template data-part="…">
+   puts that part's markup there (calendar.html: gcal-sync). */
 PARTS['page-head']='<header class="page-head"><div class="page-head__main"><h1 class="page-head__title"></h1></div></header>';
 /* === Breadcrumbs: crumbsNav(trail[, home]) -> <nav class="crumbs"> (own component, see components.css "Breadcrumbs").
    trail = [[label, href], …]; the last entry is the current page (span, aria-current, never a link). hrefs are resolved via
@@ -195,7 +196,10 @@ ACTIVE['page-head']=function(el,_,t){
   var nav=crumbsNav(trail,home);nav.classList.add('page-head__crumbs');h.parentNode.appendChild(nav);
   h.textContent=title;
   var acts=[].slice.call(t.content.children);
-  if(acts.length){var a=document.createElement('div');a.className='page-head__actions';acts.forEach(function(k){a.appendChild(document.importNode(k,true));});el.appendChild(a);}
+  if(acts.length){var a=document.createElement('div');a.className='page-head__actions';acts.forEach(function(k){
+    var p=k.tagName==='TEMPLATE'&&PARTS[k.getAttribute('data-part')];
+    if(p){var b=document.createElement('div');b.innerHTML=p;while(b.firstChild)a.appendChild(b.firstChild);}
+    else a.appendChild(document.importNode(k,true));});el.appendChild(a);}
 };
 /* === Help launcher: <template data-part="help-fab"> (app pages); data-variant="home" = public-site launcher (aside.sm-chat-home) === */
 ACTIVE['help-fab']=function(el,_,t){if(t.getAttribute('data-variant')==='home')el.className='sm-chat-home';};
@@ -407,12 +411,33 @@ PARTS['qr-code']='<div class="qr-code" role="img" aria-label="QR code for your a
 PARTS['date-range']='<div class="range-input mt-10 mb-2 mt-3 position-relative"><div class="react-datepicker-wrapper"><div class="react-datepicker__input-container"><input type="text" placeholder="Select date range" class="input-range me-4" value="" aria-label="Select date range"></div></div><div class="date-image "><iconify-icon icon="ph:calendar-dots-duotone" data-shadow="1"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M216 48v40H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-68-76a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 40a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg></iconify-icon></div></div>';
 ACTIVE['date-range']=function(el,_,t){var i=el.querySelector('.input-range'),id=t.getAttribute('data-id');if(i&&id)i.id=id;};
 
-/* === Notifications page: <template data-part="notif-page" data-role="parent|learner|tutor"> (notifications.html; components.css
-   "Notifications" .notif-list / .notif-item / .act-menu). The page body (section.d-md-flex > .dashboard-main > block) for all roles: header with count, Mark all Read / Delete All,
-   the list ([data-notif] behaviour, Settings JS) and the empty state. Tutor also takes ?state= loading/error (States: tutor). === */
+BLOCK_ICONS['rating']='<g fill="currentColor"><path d="m229.06 108.79l-48.7 42l14.88 62.79a8.4 8.4 0 0 1-12.52 9.17L128 189.09l-54.72 33.65a8.4 8.4 0 0 1-12.52-9.17l14.88-62.79l-48.7-42A8.46 8.46 0 0 1 31.73 94l63.91-5.2l24.62-59.6a8.36 8.36 0 0 1 15.48 0l24.62 59.6l63.91 5.2a8.46 8.46 0 0 1 4.79 14.79" opacity=".2"/><path d="M239.18 97.26A16.38 16.38 0 0 0 224.92 86l-59-4.76l-22.78-55.09a16.36 16.36 0 0 0-30.27 0L90.11 81.23L31.08 86a16.46 16.46 0 0 0-9.37 28.86l45 38.83L53 211.75a16.38 16.38 0 0 0 24.5 17.82l50.5-31.08l50.53 31.08A16.4 16.4 0 0 0 203 211.75l-13.76-58.07l45-38.83a16.43 16.43 0 0 0 4.94-17.59m-15.34 5.47l-48.7 42a8 8 0 0 0-2.56 7.91l14.88 62.8a.37.37 0 0 1-.17.48c-.18.14-.23.11-.38 0l-54.72-33.65a8 8 0 0 0-8.38 0l-54.72 33.67c-.15.09-.19.12-.38 0a.37.37 0 0 1-.17-.48l14.88-62.8a8 8 0 0 0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16a8 8 0 0 0 6.72-4.94l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153 91.86a8 8 0 0 0 6.75 4.92l63.92 5.16c.15 0 .24 0 .33.29s0 .4-.16.5"/></g>';
+/* === Notifications drawer (components.css ".bx-modal--drawer", .notif-*): one dialog#notif-drawer per page, added by the bell
+   wiring below and opened by every bell ([data-bx-open]). Content = part "notif-panel" (data-role="parent|learner|tutor|ops"):
+   head with count and close, Mark all Read / Delete All, the list ([data-notif] behaviour, Settings JS), the empty state.
+   <main data-notif-open> (notifications.html) and ?state=notifications open it on load; the ?state= names of the list
+   apply only on notifications.html. Row icon and tone come from TYPES by the kind of event. === */
+var notifDrawer;
 (function(){
   var DOTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>';
+  var CLOSE='<button type="button" class="bx-modal__close" data-bx-close aria-label="Close"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg></button>';
+  /* title → [BLOCK_ICONS key, tone of .block__icon--<tone>; '' = neutral] */
+  var TYPES={
+    'Session Created':['bookings','success'],'Session Rescheduled':['hours','warning'],'Session Cancelled':['unavailable','danger'],
+    'Session reminder':['notifications','brand'],'New session request':['requests','brand'],'Absent for Session':['profile','danger'],
+    'Support update':['support','brand'],'New message':['messages','brand'],'How was your session?':['rating','warning'],
+    'Payment received':['transactions','success'],'Connect your Stripe account':['payouts','warning'],'Verification under review':['security',''],
+    'No Tutor Assigned':['alerts','danger'],'Tutor Missed Session':['unavailable','danger'],'Missing Session Record':['documentation','warning']
+  };
+  function tile(k){var t=TYPES[k]||['info',''];
+    return '<span class="block__icon'+(t[1]?' block__icon--'+t[1]:'')+'"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+BLOCK_ICONS[t[0]]+'</svg></span>';}
   var DATA={
+  ops:[
+    [1,'No Tutor Assigned','Amelia Thomas and James Moore have been enrolled in Grade 8 Math Intervention for 9 days without a tutor.','2 hours ago'],
+    [1,'New message','Michael R.: Yes, I will submit it today.','3 hours ago'],
+    [0,'Tutor Missed Session','Marcus T. did not join the Dec 8, 4:00 PM session with Liam Wilson.','Yesterday'],
+    [0,'Missing Session Record','Michael R. has not completed the record for the Dec 8 session with M8-04.','Yesterday']
+  ],
   learner:[
     [1,'Session Created','Hello Maya Nolan, your online session with Alex Morgan is scheduled for Dec 4, 4:00 PM. Please confirm your attendance at least 2 hours before the start time.','2 hours ago'],
     [1,'Session Rescheduled','Your Algebra II session with Priya Shah has moved to Dec 6, 5:30 PM.','Yesterday'],
@@ -439,27 +464,31 @@ ACTIVE['date-range']=function(el,_,t){var i=el.querySelector('.input-range'),id=
   /* [unread, title, text (HTML), time, long title for ?state=long] */
   function item(it,n){
     var id='nm-'+n,toggle=it[0]?'Mark as Read':'Mark as unread';
-    return '<li class="'+(it[0]?'notif-item notif-item--unread':'notif-item')+'"><span class="notif-item__dot" role="img" aria-label="'+(it[0]?'Unread':'Read')+'"></span>'+
-      '<div class="notif-item__body"><span class="notif-item__title"'+(it[4]?' data-state-text-long="'+it[4]+'"':'')+'>'+it[1]+'</span><p class="notif-item__text">'+it[2]+'</p><span class="notif-item__time">'+it[3]+'</span></div>'+
+    return '<li class="'+(it[0]?'notif-item notif-item--unread':'notif-item')+'">'+tile(it[1])+
+      '<div class="notif-item__body"><div class="notif-item__head"><span class="notif-item__title"'+(it[4]?' data-state-text-long="'+it[4]+'"':'')+'>'+it[1]+'</span><span class="notif-item__dot" role="img" aria-label="'+(it[0]?'Unread':'Read')+'"></span></div><p class="notif-item__text">'+it[2]+'</p><span class="notif-item__time">'+it[3]+'</span></div>'+
       '<div class="act-menu-wrap"><button type="button" class="vbtn vbtn--ghost vbtn--icon vbtn--sm" data-notif-menu aria-haspopup="menu" aria-expanded="false" aria-controls="'+id+'" aria-label="Actions for '+it[1]+'">'+DOTS+'</button>'+
       '<div class="act-menu" id="'+id+'" role="menu" hidden><button type="button" class="act-menu__item" role="menuitem" data-notif-act="toggle">'+toggle+'</button><button type="button" class="act-menu__item act-menu__item--danger" role="menuitem" data-notif-act="delete">Delete</button></div></div></li>';
   }
-  function html(role){
-    var L=DATA[role]||DATA.parent,st=role==='tutor';
-    return '<section class="block" data-notif aria-labelledby="notif-title"><div class="block__header"><h2 class="block__title" id="notif-title" data-block-icon="notifications">Notifications <span data-notif-count>('+L.length+')</span></h2></div>'+
-      '<div class="block__body"'+(st?' data-state-region="notifications" data-state-modes="error"':'')+'><div class="notif-toolbar"><button type="button" class="vbtn vbtn--secondary vbtn--sm" data-notif-all="read">Mark all Read</button><button type="button" class="vbtn vbtn--secondary vbtn--sm" data-notif-all="delete">Delete All</button></div>'+
-      '<ul class="notif-list" aria-labelledby="notif-title"'+(st?' data-state-list':'')+'>'+L.map(function(it,i){return item(it,i+1);}).join('')+'</ul>'+
-      '<div class="minimal-no-data" data-notif-empty hidden><h2 class="title-2xl">No Notifications Yet !!!</h2></div></div></section>';
+  var uid=0;
+  /* st: the list takes ?state= names (notifications.html only) */
+  function inner(role,id,st){
+    return '<div class="bx-modal__head"><h2 class="bx-modal__title" id="'+id+'"><span class="block__icon"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+BLOCK_ICONS.notifications+'</svg></span><span>Notifications <span data-notif-count></span></span></h2>'+CLOSE+'</div>'+
+      '<div class="notif-toolbar"'+(st?' data-state-hide="error"':'')+'><button type="button" class="vbtn vbtn--secondary vbtn--sm" data-notif-all="read">Mark all Read</button><button type="button" class="vbtn vbtn--secondary vbtn--sm" data-notif-all="delete">Delete All</button></div>'+
+      '<div class="bx-modal__body"'+(st?' data-state-region="notifications" data-state-modes="error"':'')+'>'+
+      '<ul class="notif-list" aria-labelledby="'+id+'"'+(st?' data-state-list':'')+'>'+(DATA[role]||DATA.parent).map(function(it){return item(it,++uid);}).join('')+'</ul>'+
+      '<div class="minimal-no-data" data-notif-empty hidden><h2 class="title-2xl">No Notifications Yet !!!</h2></div></div>';
   }
-  function page(role){return '<section class="d-md-flex"><div class="dashboard-main pe-md-4">'+html(role)+'</div></section>';}
-  PARTS['notif-page']=page('parent');
-  ACTIVE['notif-page']=function(el,_,t){var r=t.getAttribute('data-role');if(r&&r!=='parent'&&DATA[r])el.firstElementChild.innerHTML=html(r);};
+  PARTS['notif-panel']='<div class="bx-modal__form" data-notif></div>';
+  ACTIVE['notif-panel']=function(el,_,t){el.innerHTML=inner(t.getAttribute('data-role'),'notif-title-'+(++uid),false);};
+  notifDrawer=function(role,st){
+    var d=document.createElement('dialog');d.className='bx-modal bx-modal--drawer';d.id='notif-drawer';d.setAttribute('aria-labelledby','notif-title');
+    d.innerHTML='<div class="bx-modal__form" data-notif>'+inner(role,'notif-title',st)+'</div>';document.body.appendChild(d);
+  };
 })();
 
 /* === Calendar card: <template data-part="mcal"> (parent / learner / tutor calendar.html; components.css "Month calendar (.mcal)") ===
-   One card for every role: header (title, Month / Week / Day, Today, ‹ ›, CTA), the Google Calendar banners (connect, connected;
-   ?state=gcal-connecting / gcal-connected), the month grid (Sunday-first weeks, days of the next / previous month = .mcal__day--out),
-   the empty card (?state=empty), the phone agenda and the phone CTA. The views, today / now and status live in the
+   One card for every role: header (title, Month / Week / Day, Today, ‹ ›, CTA), the month grid (Sunday-first weeks, days of the next / previous month = .mcal__day--out),
+   the floating "No sessions" banner (?state=empty; its X hides it until reload), the phone agenda and the phone CTA. The views, today / now and status live in the
    "Calendar: month, week and day views" script further down; a click on any session opens the shared #booking-detail modal (Booking extras).
    Template attributes (everything that differs per role):
      data-role      parent | learner | tutor → [data-mcal-role] on the card (the detail modal's wording and actions follow it)
@@ -470,7 +499,11 @@ ACTIVE['date-range']=function(el,_,t){var i=el.querySelector('.input-range'),id=
      <a class="cal-event" href="(no-JS / new-tab target)" data-date data-subject data-cat data-who data-start data-end
         [data-for] [data-price] [data-id] [data-state-show|hide|click …] hidden?></a>   (empty: time label + "Subject · Who" are written here)
      <span class="cal-more" data-date …>+1 more</span>  */
-PARTS['mcal']='<section class="block mcal" aria-labelledby="mcal-title" data-mcal><div class="block__header"><h2 class="block__title" id="mcal-title" data-block-icon="calendar"></h2><div class="block__actions mcal__nav"><div class="auth-tabs--sm" role="group" aria-label="Calendar view"><button class="auth-tab auth-tab--active" type="button" data-mcal-view="month" aria-pressed="true">Month</button><button class="auth-tab" type="button" data-mcal-view="week" aria-pressed="false">Week</button><button class="auth-tab" type="button" data-mcal-view="day" aria-pressed="false">Day</button></div><button class="mcal__today vbtn vbtn--secondary vbtn--sm" type="button">Today</button><button class="vbtn vbtn--ghost vbtn--icon vbtn--sm" type="button" aria-label="Previous month"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></svg></button><button class="vbtn vbtn--ghost vbtn--icon vbtn--sm" type="button" aria-label="Next month"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></svg></button><a class="mcal__cta mcal__cta--head vbtn vbtn--primary vbtn--sm" href="../booking/create.html"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></svg>Book session</a></div></div><div class="block__body mcal__body"><div class="status-banner status-banner--outline status-banner--compact" data-state-hide="gcal-connected"><span class="status-banner__icon status-banner__icon--plain" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" class="logo-google--blue" d="M24 9.5c3.1 0 5.8 1.1 7.9 2.9l5.9-5.9C34.2 3.3 29.4 1 24 1 14.8 1 7 6.7 3.7 14.7l6.9 5.4C12.2 14 17.6 9.5 24 9.5z"/><path fill="currentColor" class="logo-google--green" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.8-2.1 5.2-4.5 6.8l7 5.4c4-3.7 6.2-9.2 6.2-16.2z"/><path fill="currentColor" class="logo-google--yellow" d="M10.6 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-6.9-5.4A23.9 23.9 0 0 0 .1 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="currentColor" class="logo-google--red" d="M24 47c5.4 0 9.9-1.8 13.2-4.8l-7-5.4c-1.8 1.2-4.1 1.9-6.2 1.9-6.4 0-11.8-4.5-13.5-10.5l-7.9 6.1C6 41.3 14.4 47 24 47z"/></svg></span><div class="status-banner__text"><p class="status-banner__title">Connect Google Calendar</p><p class="status-banner__body">Sync your VeritEd bookings so they appear here automatically.</p></div><div class="status-banner__actions"><button class="vbtn vbtn--secondary vbtn--sm" type="button" data-state-disable="gcal-connecting" data-state-class="gcal-connecting:is-busy" data-state-text-gcal-connecting="Connecting…">Connect</button></div></div><div class="status-banner status-banner--outline status-banner--compact status-banner--success" data-state-show="gcal-connected" hidden><span class="status-banner__icon status-banner__icon--plain" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" class="logo-google--blue" d="M24 9.5c3.1 0 5.8 1.1 7.9 2.9l5.9-5.9C34.2 3.3 29.4 1 24 1 14.8 1 7 6.7 3.7 14.7l6.9 5.4C12.2 14 17.6 9.5 24 9.5z"/><path fill="currentColor" class="logo-google--green" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.8-2.1 5.2-4.5 6.8l7 5.4c4-3.7 6.2-9.2 6.2-16.2z"/><path fill="currentColor" class="logo-google--yellow" d="M10.6 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-6.9-5.4A23.9 23.9 0 0 0 .1 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="currentColor" class="logo-google--red" d="M24 47c5.4 0 9.9-1.8 13.2-4.8l-7-5.4c-1.8 1.2-4.1 1.9-6.2 1.9-6.4 0-11.8-4.5-13.5-10.5l-7.9 6.1C6 41.3 14.4 47 24 47z"/></svg></span><div class="status-banner__text"><p class="status-banner__title">Google Calendar connected <span class="pill pill--sm pill--success">Synced</span></p><p class="status-banner__body">Bookings sync to charles@example.com. Last synced 2 minutes ago.</p></div><div class="status-banner__actions"><button class="vbtn vbtn--ghost vbtn--sm" type="button">Disconnect</button></div></div><div class="mcal__month"><div class="mcal__grid" role="grid" aria-labelledby="mcal-title"><div class="mcal__dow" role="row"><span class="mcal__dow-cell" role="columnheader"><abbr title="Sunday">Sun</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Monday">Mon</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Tuesday">Tue</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Wednesday">Wed</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Thursday">Thu</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Friday">Fri</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Saturday">Sat</abbr></span></div><div class="mcal__weeks" role="rowgroup"></div></div></div><div class="mcal__empty" data-state-show="empty" hidden><div class="mcal__empty-card"><p class="mcal__empty-title">No sessions</p><p class="mcal__empty-text">Booked sessions will show up here on their dates.</p><a class="vbtn vbtn--secondary vbtn--sm" href="../booking/create.html">Book session</a></div></div><div class="mcal__agenda" data-mcal-agenda hidden></div><a class="mcal__cta mcal__cta--body vbtn vbtn--primary vbtn--lg vbtn--block" href="../booking/create.html"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></svg>Book session</a></div></section>';
+var MCAL_HEAD='<section class="block mcal" aria-labelledby="mcal-title" data-mcal><div class="block__header"><h2 class="block__title" id="mcal-title" data-block-icon="calendar"></h2><div class="block__actions mcal__nav"><div class="auth-tabs--sm" role="group" aria-label="Calendar view"><button class="auth-tab auth-tab--active" type="button" data-mcal-view="month" aria-pressed="true">Month</button><button class="auth-tab" type="button" data-mcal-view="week" aria-pressed="false">Week</button><button class="auth-tab" type="button" data-mcal-view="day" aria-pressed="false">Day</button></div><button class="mcal__today vbtn vbtn--secondary vbtn--sm" type="button">Today</button><button class="vbtn vbtn--ghost vbtn--icon vbtn--sm" type="button" aria-label="Previous month"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/></svg></button><button class="vbtn vbtn--ghost vbtn--icon vbtn--sm" type="button" aria-label="Next month"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128L90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"/></svg></button><a class="mcal__cta mcal__cta--head vbtn vbtn--primary vbtn--sm" href="../booking/create.html"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></svg>Book session</a></div></div><div class="block__body mcal__body">';
+/* Google Calendar sync, for the page header slot: <template data-part="page-head" …><template data-part="gcal-sync"></template></template>.
+   Two --bare banners, one shown at a time: connect (?state=gcal-connecting = busy button) and connected (?state=gcal-connected). */
+PARTS['gcal-sync']='<div class="status-banner status-banner--bare" data-state-hide="gcal-connected"><span class="status-banner__icon status-banner__icon--plain" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" class="logo-google--blue" d="M24 9.5c3.1 0 5.8 1.1 7.9 2.9l5.9-5.9C34.2 3.3 29.4 1 24 1 14.8 1 7 6.7 3.7 14.7l6.9 5.4C12.2 14 17.6 9.5 24 9.5z"/><path fill="currentColor" class="logo-google--green" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.8-2.1 5.2-4.5 6.8l7 5.4c4-3.7 6.2-9.2 6.2-16.2z"/><path fill="currentColor" class="logo-google--yellow" d="M10.6 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-6.9-5.4A23.9 23.9 0 0 0 .1 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="currentColor" class="logo-google--red" d="M24 47c5.4 0 9.9-1.8 13.2-4.8l-7-5.4c-1.8 1.2-4.1 1.9-6.2 1.9-6.4 0-11.8-4.5-13.5-10.5l-7.9 6.1C6 41.3 14.4 47 24 47z"/></svg></span><div class="status-banner__text"><p class="status-banner__title">Connect Google Calendar</p><p class="status-banner__body">Sync your VeritEd bookings so they appear here automatically.</p></div><div class="status-banner__actions"><button class="vbtn vbtn--secondary vbtn--sm" type="button" data-state-disable="gcal-connecting" data-state-class="gcal-connecting:is-busy" data-state-text-gcal-connecting="Connecting…">Connect</button></div></div><div class="status-banner status-banner--bare" data-state-show="gcal-connected" hidden><span class="status-banner__icon status-banner__icon--plain" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" class="logo-google--blue" d="M24 9.5c3.1 0 5.8 1.1 7.9 2.9l5.9-5.9C34.2 3.3 29.4 1 24 1 14.8 1 7 6.7 3.7 14.7l6.9 5.4C12.2 14 17.6 9.5 24 9.5z"/><path fill="currentColor" class="logo-google--green" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.8-2.1 5.2-4.5 6.8l7 5.4c4-3.7 6.2-9.2 6.2-16.2z"/><path fill="currentColor" class="logo-google--yellow" d="M10.6 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-6.9-5.4A23.9 23.9 0 0 0 .1 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="currentColor" class="logo-google--red" d="M24 47c5.4 0 9.9-1.8 13.2-4.8l-7-5.4c-1.8 1.2-4.1 1.9-6.2 1.9-6.4 0-11.8-4.5-13.5-10.5l-7.9 6.1C6 41.3 14.4 47 24 47z"/></svg></span><div class="status-banner__text"><p class="status-banner__title">Google Calendar connected <span class="pill pill--sm pill--success">Synced</span></p><p class="status-banner__body">Bookings sync to your Google account. Last synced 2 minutes ago.</p></div><div class="status-banner__actions"><button class="vbtn vbtn--ghost vbtn--sm" type="button">Disconnect</button></div></div>';
+PARTS['mcal']=MCAL_HEAD+'<div class="mcal__month"><div class="mcal__grid" role="grid" aria-labelledby="mcal-title"><div class="mcal__dow" role="row"><span class="mcal__dow-cell" role="columnheader"><abbr title="Sunday">Sun</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Monday">Mon</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Tuesday">Tue</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Wednesday">Wed</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Thursday">Thu</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Friday">Fri</abbr></span><span class="mcal__dow-cell" role="columnheader"><abbr title="Saturday">Sat</abbr></span></div><div class="mcal__weeks" role="rowgroup"></div></div></div><div class="mcal__empty" data-state-show="empty" hidden><div class="mcal__empty-card"><svg class="mcal-art" viewBox="0 0 120 84" aria-hidden="true"><ellipse class="mcal-art__ground" cx="60" cy="77" rx="46" ry="5"/><circle class="mcal-art__soft" cx="16" cy="30" r="4"/><circle class="mcal-art__accent" cx="104" cy="18" r="3"/><rect class="mcal-art__page" x="28" y="14" width="60" height="58" rx="9"/><path class="mcal-art__head" d="M28 23a9 9 0 0 1 9-9h42a9 9 0 0 1 9 9v8H28z"/><path class="mcal-art__ring" d="M43 8v11M73 8v11"/><g class="mcal-art__soft"><rect x="36" y="39" width="10" height="9" rx="3"/><rect x="53" y="39" width="10" height="9" rx="3"/><rect x="70" y="39" width="10" height="9" rx="3"/><rect x="36" y="54" width="10" height="9" rx="3"/><rect x="53" y="54" width="10" height="9" rx="3"/></g><circle class="mcal-art__badge" cx="86" cy="62" r="14"/><path class="mcal-art__plus" d="M86 56v12M80 62h12"/></svg><div class="mcal__empty-main"><p class="mcal__empty-title">No sessions</p><p class="mcal__empty-text">Booked sessions will show up here on their dates.</p></div><a class="vbtn vbtn--secondary vbtn--sm" href="../booking/create.html">Book session</a><button class="mcal__empty-x vbtn vbtn--ghost vbtn--icon vbtn--sm" type="button" aria-label="Dismiss" data-mcal-empty-close><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg></button></div></div><div class="mcal__agenda" data-mcal-agenda hidden></div><a class="mcal__cta mcal__cta--body vbtn vbtn--primary vbtn--lg vbtn--block" href="../booking/create.html"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"/></svg>Book session</a></div></section>';
 ACTIVE['mcal']=function(el,_,t){
   var A=function(n){return t.getAttribute('data-'+n)||'';};
   var WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -481,7 +514,7 @@ ACTIVE['mcal']=function(el,_,t){
   if(today)el.setAttribute('data-today',today);if(A('now'))el.setAttribute('data-now',A('now'));
   el.querySelector('.block__title').textContent=MONL[m]+' '+y;
   el.querySelector('.mcal__empty-title').textContent='No sessions in '+MONL[m];
-  [].forEach.call(el.querySelectorAll('.mcal__cta,.mcal__empty-card .vbtn'),function(a){
+  [].forEach.call(el.querySelectorAll('.mcal__cta,.mcal__empty-card a.vbtn'),function(a){
     if(A('cta-href'))a.setAttribute('href',A('cta-href'));if(A('cta')&&a.lastChild)a.lastChild.nodeValue=A('cta');});
   /* weeks: Sunday on / before the 1st to Saturday on / after the last day */
   var d=new Date(y,m,1),h='';d.setDate(1-d.getDay());
@@ -517,20 +550,25 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
   while(e.firstChild)n.appendChild(e.firstChild);e.parentNode.replaceChild(n,e);
 });
 /* Settings + notifications wiring: the sidebar parts are verbatim live DOM, so Account Settings (live URL) is pointed at settings-profile.html,
-   both bells open notifications.html, and <main data-nav-current="Label"> moves the active sidebar item (empty value = none active).
+   both bells open the notifications drawer, and <main data-nav-current="Label"> moves the active sidebar item (empty value = none active).
    Runs before the More sheet and the tablet account menu read the sidebar items. */
 (function(){
   var sb=document.querySelector('.dashboard-sidebar');if(!sb)return;
   var dash=sb.querySelector('a.side-link[href$="dashboard.html"]'),base=dash?dash.getAttribute('href').replace(/dashboard\.html$/,''):'';
   [].forEach.call(document.querySelectorAll('a[href="https://www.verited.com/dashboard/setting"]'),function(a){a.setAttribute('href',base+'settings-profile.html');});
-  var bells=base+'notifications.html';
-  [].forEach.call(document.querySelectorAll('.sb-bell'),function(b){b.setAttribute('data-go',bells);});
-  [].forEach.call(document.querySelectorAll('.notify-alert a:not([href])'),function(a){var sbb=document.querySelector('.sb-bell');a.setAttribute('href',bells);a.setAttribute('aria-label',sbb&&sbb.getAttribute('aria-label')||'Notifications');});
+  [].forEach.call(document.querySelectorAll('.sb-bell,.notify-alert a:not([href])'),function(b){
+    if(b.tagName==='A'){b.setAttribute('href','#');b.setAttribute('role','button');b.setAttribute('aria-label','Notifications');}
+    b.setAttribute('data-bx-open','notif-drawer');b.setAttribute('aria-haspopup','dialog');});
   /* Parent Book Session starts at the for-whom step (booking/for-whom.html); the learner keeps booking/create.html.
      The sidebar parts are shared by both roles, so the role is read from the top bar. */
   var cw=document.querySelector('.header-container .credential-wraper'),role=cw&&cw.children[1]?cw.children[1].textContent.trim().toLowerCase():'';
   if(role==='parent')[].forEach.call(sb.querySelectorAll('a[href$="create.html"],[data-go$="create.html"]'),function(n){
     var k=n.hasAttribute('data-go')?'data-go':'href';n.setAttribute(k,n.getAttribute(k).replace(/create\.html$/,'for-whom.html'));});
+  /* notifications.html: the ?state= names belong to the drawer, so the page behind it keeps its default look */
+  var behind=document.querySelector('main[data-notif-open]');
+  if(behind)[].forEach.call(behind.querySelectorAll('*'),function(n){if(n.hasAttribute('data-state-show'))n.hidden=true;
+    [].slice.call(n.attributes).forEach(function(a){if(a.name.indexOf('data-state-')===0)n.removeAttribute(a.name);});});
+  notifDrawer(role==='program manager'?'ops':role,!!behind);
   var main=document.querySelector('main[data-nav-current]');if(!main)return;
   var want=main.getAttribute('data-nav-current').trim().toLowerCase();
   [].forEach.call(sb.querySelectorAll('a.side-link'),function(a){
@@ -1433,7 +1471,8 @@ function dsResponsive(pages,cur){
   var CHECK='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66 98.34a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88"/></svg>';
   var toastEl=null,toastT=0;
   function toast(msg){
-    if(!toastEl){toastEl=document.createElement('div');toastEl.className='bx-toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');document.body.appendChild(toastEl);}
+    if(!toastEl){toastEl=document.createElement('div');toastEl.className='bx-toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');}
+    var host=document.querySelector('.bx-modal--drawer[open]')||document.body;if(toastEl.parentNode!==host)host.appendChild(toastEl);   /* an open drawer sits in the top layer */
     toastEl.innerHTML=CHECK+'<span></span>';toastEl.lastChild.textContent=msg;
     toastEl.offsetWidth;toastEl.classList.add('is-shown');
     clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('is-shown');},3200);
@@ -1949,7 +1988,8 @@ function dsResponsive(pages,cur){
         sync();return;}
       var all=e.target.closest('[data-notif-all]');
       if(all){if(all.getAttribute('data-notif-all')==='read'){items().forEach(function(i){i.classList.remove('notif-item--unread');});toast('All notifications marked as read');}
-        else{items().forEach(function(i){i.remove();});toast('All notifications deleted');}sync();}
+        else{items().forEach(function(i){i.remove();});toast('All notifications deleted');}sync();
+        if(all.disabled){var x=root.querySelector('[data-bx-close]');if(x)x.focus();}}
     });
     root.addEventListener('keydown',function(e){
       if(!openMenu)return;var its=$$('[role=menuitem]',openMenu.menu),i=its.indexOf(document.activeElement);
@@ -1961,6 +2001,10 @@ function dsResponsive(pages,cur){
     document.addEventListener('click',function(e){if(openMenu&&!e.target.closest('.act-menu-wrap'))close(false);});
     root._notifSync=sync;sync();
   });
+  if(document.getElementById('notif-drawer')&&(document.querySelector('main[data-notif-open]')||window.ssState.is('notifications'))){
+    var bell=$$('[data-bx-open="notif-drawer"]').filter(function(b){return b.getClientRects().length;})[0]||document.querySelector('[data-bx-open="notif-drawer"]');
+    if(bell)bell.click();
+  }
 })();
 
 /* === Tutor: verification status, rewards variant, bookings ===
@@ -2180,7 +2224,7 @@ function dsResponsive(pages,cur){
    blank (editable fields cleared), verify-<not-started|review|verified|failed|expired>, verify-modal, and "<group>-<value>" for
    a segmented preview switch [data-demo-for="group"] (e.g. stripe-connect, req-empty, avail-missing). */
 (function(){
-  var S=window.ssState;if(!S||!S.list.length||!/\/(tutor|ops)\/|\/(parent|learner)\/(dashboard|dashboard-filled|menu|calendar|messages|my-bookings|transactions|classroom)\.html$/.test(location.pathname))return;
+  var S=window.ssState;if(!S||!S.list.length||!/\/(tutor|ops)\/|\/(parent|learner)\/(dashboard|dashboard-filled|menu|calendar|messages|notifications|my-bookings|transactions|classroom)\.html$/.test(location.pathname))return;
   var each=UI.each,all=function(sel){return document.querySelectorAll(sel);};
   var has=function(el,a,n){return (el.getAttribute(a)||'').split(/\s+/).indexOf(n)>-1;};
   function kids(el){return [].filter.call(el.children,function(c){return !c.hasAttribute('data-state-gen');});}
@@ -2506,8 +2550,8 @@ function dsResponsive(pages,cur){
     S.on('tickets-empty',function(){if(body)body.innerHTML='';showList();});
   });
 
-  /* ---------- notifications page ---------- */
-  $$('[data-notif]').forEach(function(root){
+  /* ---------- notifications drawer on notifications.html ---------- */
+  if($('main[data-notif-open]'))$$('#notif-drawer [data-notif]').forEach(function(root){
     var list=$('.notif-list',root),sync=function(){if(root._notifSync)root._notifSync();};
     var items=function(){return $$('.notif-item',list);};
     S.on('unread',function(){items().forEach(function(i){i.classList.add('notif-item--unread');});sync();});
@@ -2519,7 +2563,7 @@ function dsResponsive(pages,cur){
       root.setAttribute('aria-busy','true');list.hidden=true;$$('[data-notif-all]',root).forEach(function(b){b.disabled=true;});
       var c=$('[data-notif-count]',root);if(c)c.textContent='';
       var sk=document.createElement('ul');sk.className='notif-list notif-list--loading';sk.setAttribute('aria-hidden','true');
-      sk.innerHTML=new Array(5).join('<li class="notif-item"><span class="skel skel--dot"></span><span class="notif-item__body"><span class="skel skel--title"></span><span class="skel skel--line"></span><span class="skel skel--short"></span></span></li>');
+      sk.innerHTML=new Array(5).join('<li class="notif-item"><span class="skel skel--tile"></span><span class="notif-item__body"><span class="skel skel--title"></span><span class="skel skel--line"></span><span class="skel skel--short"></span></span></li>');
       var live=document.createElement('p');live.className='visually-hidden';live.setAttribute('role','status');live.textContent='Loading notifications';
       list.parentNode.insertBefore(sk,list);list.parentNode.insertBefore(live,list);
     });
@@ -2529,7 +2573,7 @@ function dsResponsive(pages,cur){
 /* === States: dashboard core ===
    Parent/learner dashboard, calendar, messages, my-bookings, transactions, classroom reuse the "States: tutor" handler above
    (data-state-class / -click / -region / -text-*; its path gate lists these pages) plus ssState data-state-show/-hide.
-   The bell dropdown (.notif-pop, ?state=notifications) is a [data-notif] root, so "Settings" wires its menus, Read All and count. */
+   ?state=notifications opens the notifications drawer ("Settings" wiring). */
 
 /* === States: booking (components.css "States: booking"; tokens.css "States: booking") ===
    ?state=<name> previews for booking/*.html, registered on ssState (top of this file). Every handler first finds its own
@@ -3257,6 +3301,9 @@ function dsResponsive(pages,cur){
   var tEmpty=null,tEmptyTitle=null;
   if(empty){tEmpty=empty.cloneNode(true);tEmpty.removeAttribute('data-state-show');tEmpty.classList.add('mcal-time__empty');tEmpty.hidden=true;
     tEmptyTitle=tEmpty.querySelector('.mcal__empty-title');time.appendChild(tEmpty);}
+  /* X on the floating "No sessions" banner: gone in every view until reload; focus goes to Today (phones hide it: to the view tabs) */
+  cal.addEventListener('click',function(e){if(!e.target.closest('[data-mcal-empty-close]'))return;
+    cal.classList.add('mcal--empty-closed');var to=[todayBtn].concat([].slice.call(cal.querySelectorAll('[data-mcal-view]'))).filter(function(b){return b&&b.offsetParent;})[0];if(to)to.focus();});
   if(monthBox)monthBox.parentNode.insertBefore(time,monthBox.nextSibling);
   function lanes(list){var cl=[],ends=[],cEnd=-1;
     function flush(){cl.forEach(function(x){x.n=ends.length;});cl=[];ends=[];cEnd=-1;}

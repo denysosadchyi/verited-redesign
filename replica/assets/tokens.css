@@ -1167,6 +1167,9 @@
   --switch-thumb-bg: var(--color-surface);
   --color-danger-soft: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
   --notif-dot: var(--size-14);
+  --notif-unread-bg: var(--color-brand-wash);      /* unread row tint */
+  --notif-unread-bg-hover: var(--color-brand-soft);
+  --bx-drawer-w: var(--size-106);                  /* 424px right drawer (.bx-modal--drawer); full width on phones */
 }
 
 /* === Tutor availability/earnings: tokens (tutor/availability, tutor/earnings, tutor/session-requests) === */
@@ -1263,7 +1266,10 @@
   --mcal-half-line: var(--color-rule-soft);          /* half-hour rule, lighter than the hour rule */
   --mcal-now-line: var(--color-brand);               /* "now" line: today's column (week/day) and the marker in today's month cell */
   --mcal-now-fg: var(--color-brand-strong);          /* "4:20p" label on the month now marker */
-  --mcal-empty-max: 320px;                           /* "No sessions" card over an empty month */
+  --mcal-empty-max: 240px;                           /* floating "No sessions" banner: narrow card, art on top */
+  --mcal-empty-art: 96px;                            /* its illustration */
+  --mcal-empty-reserve: 160px;                       /* phones: extra room under the page while the banner is shown */
+  --mcal-time-min-h: 480px;                          /* week/day on a full-height page: the card never gets shorter than this */
   /* date picker (.mcal--picker, booking slot / reschedule): compact fixed-size day buttons inside a card */
   --mcal-picker-cell: 40px;                          /* one week row */
   --mcal-picker-date: 36px;                          /* round day button */

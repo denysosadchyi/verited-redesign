@@ -244,6 +244,7 @@ a.tree__label.ds-focus{border-radius:var(--radius-sm);outline:var(--pill-focus-r
 a.data-table__title.ds-hover{color:var(--color-brand)}
 a.data-table__title.ds-focus{border-radius:var(--radius-sm);outline:var(--pill-focus-ring);outline-offset:var(--pill-focus-offset)}
 .notif-item.ds-hover{background:var(--color-surface-subtle)}
+.notif-item--unread.ds-hover{background:var(--notif-unread-bg-hover)}
 .data-table__body .data-table__row.ds-hover{background:var(--color-surface-subtle)}
 .profile-input.profile-input[aria-invalid=true].ds-focus,.otp-input.otp-input[aria-invalid=true].ds-focus{border-color:var(--field-border-error)!important;box-shadow:var(--field-ring-error)!important}
 .set-otp .otp-input.otp-input.ds-hover:not(.ds-focus):not(:disabled):not([aria-invalid=true]){border-color:var(--field-border-hover)}
