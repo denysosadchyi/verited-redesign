@@ -1169,7 +1169,7 @@
   --notif-dot: var(--size-14);
   --notif-unread-bg: var(--color-brand-wash);      /* unread row tint */
   --notif-unread-bg-hover: var(--color-brand-soft);
-  --bx-drawer-w: var(--size-103);                  /* 360px right drawer (.bx-modal--drawer); full width on phones */
+  --bx-drawer-w: var(--size-106);                  /* 424px right drawer (.bx-modal--drawer); full width on phones */
 }
 
 /* === Tutor availability/earnings: tokens (tutor/availability, tutor/earnings, tutor/session-requests) === */
