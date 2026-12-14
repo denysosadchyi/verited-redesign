@@ -1277,6 +1277,11 @@
   --mcal-empty-radius: var(--radius-5xl);                       /* its top corners */
   --mcal-empty-reserve: 48px;                        /* phones: extra room under the page while the banner is shown */
   /* date picker (.mcal--picker, booking slot / reschedule): compact fixed-size day buttons inside a card */
+  --chat-empty-art: 208px;                           /* messages: illustration of the "no open conversation" pane */
+  --chat-empty-ring: var(--color-brand-tint);
+  --chat-empty-bg: radial-gradient(circle at 50% 42%, transparent 0 159px, var(--chat-empty-ring) 160px 161px, transparent 162px 239px, var(--chat-empty-ring) 240px 241px, transparent 242px 339px, var(--chat-empty-ring) 340px 341px, transparent 342px), radial-gradient(circle at 50% 42%, var(--color-brand-tint), var(--color-brand-wash) 320px, var(--color-surface) 640px); /* teal glow + thin rings */
+  --chat-thread-bg: var(--color-surface-subtle);     /* open conversation: tint behind the bubbles */
+  --chat-bubble-out: var(--color-brand-strong);      /* own messages: white text stays readable */
   --mcal-picker-cell: 40px;                          /* one week row */
   --mcal-picker-date: 36px;                          /* round day button */
   --mcal-picker-mark: 4px;                           /* has-slots / on-leave dot under the number */
