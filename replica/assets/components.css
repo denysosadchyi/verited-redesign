@@ -491,14 +491,6 @@ svg[viewBox="0 0 256 256"]{fill:currentColor;stroke:none}
 .react-international-phone-country-selector-button__dropdown-arrow{display:none!important}
 
 /* ---------- react ---------- */
-.react-datepicker-wrapper{display:inline-block;padding:0;border:0}
-.react-datepicker__input-container{position:relative;display:inline-block;width:100%}
-.react-datepicker__input-container,.react-datepicker-wrapper{width:100%}
-.react-datepicker__input-container input{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--leading-2);letter-spacing:var(--tracking-3);width:100%;border-radius:var(--radius-3xl);background:transparent;height:var(--size-56);border:var(--border-width-1) solid var(--color-border-cool);padding:var(--space-9) var(--space-25)}
-.react-datepicker__input-container input{cursor:pointer}
-.react-datepicker__input-container input{display:flex!important;padding:var(--space-25)!important;align-items:center!important;height:var(--size-50)!important;gap:var(--space-17)!important;flex:1 0 0!important;align-self:stretch!important;border-radius:var(--radius-3xl)!important;border:var(--border-width-1) solid var(--Greyscale-400, var(--color-border-strong))!important;width:100%!important}
-.react-datepicker__input-container input{padding:var(--space-9) var(--space-38)!important}
-.react-datepicker__input-container input{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--leading-2);letter-spacing:var(--tracking-3);width:100%;border-radius:var(--radius-sm);background:var(--color-surface);height:var(--size-35);border:var(--border-width-1) solid var(--color-border-cool);padding:var(--space-9) var(--space-25)}
 
 /* ---------- calendar ---------- */
 .calendar-nav-btn{display:flex;align-items:center;justify-content:center;width:var(--size-38);height:var(--size-38);border:var(--border-width-1) solid var(--palette-sky-100);border-radius:var(--radius-lg);background:var(--color-surface);color:var(--palette-blue-550);cursor:pointer;transition:all var(--duration-4) ease}
@@ -896,7 +888,6 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
   .appointment-margin{margin-top:var(--space-25)!important}
   .appointment-bar{width:100%!important;margin-bottom:var(--space-50)!important;padding:var(--space-40) var(--space-12) var(--space-40) var(--space-24);border-radius:var(--radius-11xl)}
 }
-.appointment-bar .react-datepicker__input-container input{height:var(--size-39)!important;border-radius:var(--radius-sm)!important;padding:var(--space-9) var(--space-35)!important}
 
 /* ---------- scholar ---------- */
 .scholar-rewards-panel{background:var(--color-surface);border-radius:var(--radius-11xl);margin-top:var(--space-31);padding:var(--space-29);width:100%}
@@ -1013,7 +1004,6 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
   .class-section{height:100%!important;padding-right:var(--space-14)!important}
 }
 .class-grade{display:flex;padding:var(--space-13) var(--space-25);justify-content:center;align-items:center;gap:var(--space-17);border-radius:var(--radius-19xl);border:var(--border-width-1) solid var(--color-brand)}
-.class-height{height:calc(100vh - var(--size-104))!important;overflow-y:auto!important;padding-right:var(--space-14)}
 @media (max-width: 767.98px) {
   .class-grade{font-size:var(--text-base)!important;display:flex;padding:var(--space-12) var(--space-17);justify-content:center;align-items:center;gap:var(--space-17);border-radius:var(--radius-19xl);border:var(--border-width-1) solid var(--Prime, var(--color-brand))}
 }
@@ -1026,10 +1016,8 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
   .consid-margin{margin-top:var(--space-14)!important}
 }
 
-/* ---------- bars ---------- */
 @media (max-width: 767.98px) {
-  .bars-visible,.details-content{display:none}
-  .bars-visible.open{display:block}
+  .details-content{display:none}
 }
 
 /* ---------- small ---------- */
@@ -1046,7 +1034,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .details-content{height:calc(100vh - var(--size-73));overflow-y:auto}
 .details-content{height:calc(100vh - var(--size-74))!important;overflow-y:auto!important}
 @media (max-width: 767.98px) {
-  .details-content,.class-height{height:auto!important}
+  .details-content{height:auto!important}
   .details-content{margin-top:var(--space-14);height:auto!important;margin-bottom:var(--space-50)}
 }
 
@@ -2520,7 +2508,7 @@ html.has-page-modal{overflow:hidden}
 
 /* Tablet: two-column views share the width (the sidebar keeps full labels, see "App shell sidebar") */
 @media (min-width:768px) and (max-width:1023.98px){
-  .appointment-bar.bars-visible,.chat-history{width:44%!important;flex-shrink:0}
+  .chat-history{width:44%!important;flex-shrink:0}
   .d-md-flex>div:has(>.chat-history-recommended){width:44%;flex-shrink:0}
   .chat-history-recommended{width:100%!important}
   .appointment-bar .d-flex.gap-4{flex-wrap:wrap;gap:var(--space-12) var(--space-17)!important}
@@ -2623,8 +2611,6 @@ div.error{display:flex;align-items:center;gap:var(--space-6);margin-top:var(--sp
 .search-input>.search-image img{width:var(--size-27);height:var(--size-27)}
 :is(.input-search,.input-range):is(.input-search,.input-range){padding-left:var(--size-46)}
 .range-input .input-range{margin-right:0!important}
-.appointment-bar .react-datepicker__input-container input.input-range{height:var(--field-height-sm)!important;padding:0 var(--field-pad-x) 0 var(--size-46)!important;border-radius:var(--field-radius)!important;border:var(--line-width) solid var(--field-border)!important}
-.appointment-bar .react-datepicker__input-container input.input-range:focus{border-color:var(--field-border-focus)!important}
 
 /* Auth split: the green field is the page background; the white form card floats on it at the right */
 main:has(>.flex-1>.side-section){position:relative;isolation:isolate;overflow:hidden;background:var(--color-stat-base)}
@@ -3836,8 +3822,9 @@ html.has-bx-modal{overflow:hidden}
 @media (max-width:767.98px){.appt.bx-appt>.appt__footer{padding-left:0}.bx-actions{margin-left:0}}
 
 /* === Booking detail: My Bookings list + detail modal (components.js "booking detail"; tokens.css "Booking detail") ===
-   .appointment-bar--wide  the bookings block takes the full content width (no side detail pane).
-   .bk-list       rows list; two-up when its [data-bk-list] container is ≥ 880px, rows keep 1px top dividers.
+   .bk-board      the bookings .block: header with the status tabs (part booking-head), [data-bk-list] with one panel per tab.
+   .bk-empty      empty screen of a tab (part booking-empty): the .chat-empty layout with the calendar picture.
+   .bk-list       one-column rows with 1px dividers; ≥ 880px each row is one line on columns shared by the whole list.
    .bk-row        .appt.bx-appt row that opens the modal: whole row clickable, subject is the button (.bk-open, Enter opens);
                   footer = .bx-join hint (single line, ellipsis) + .bx-actions, min-height = small button so rows line up.
    .bx-modal--booking  dialog#booking-detail: head (.session-detail__head: avatar xl, "Session with X", sub line = status pill
@@ -3847,7 +3834,11 @@ html.has-bx-modal{overflow:hidden}
    Shared pieces it is built from: .kv-list, .section-label, .file-row, .rating-display, .bx-modal__body--divided.
    .bx-modal__foot--fill  footer modifier: every action flex:1 across the full width; phones: stacked, primary on top.
    .bk-danger     ghost destructive action (Cancel / Cancel booking): danger text, no box. */
-.appointment-bar.appointment-bar--wide.appointment-bar--wide{flex:1 1 auto;width:100%!important;min-width:0}
+/* tabs sit in the card header; rows and the empty screen run edge to edge under it */
+.bk-board>.block__header>.auth-tabs--sm{flex:none;width:var(--bk-tabs-w);margin-left:auto}
+.block.bk-board>.block__header.block__header+[data-bk-list]{margin:calc(var(--block-pad-y) * -1) calc(var(--block-pad-x) * -1) calc(var(--block-pad-y) * -1)!important}
+.bk-empty.chat-empty{min-height:var(--bk-empty-h);border-radius:0 0 var(--block-radius) var(--block-radius)}
+.bk-board .bx-panel:has(>[data-state-gen]){padding:var(--block-pad-y) var(--block-pad-x)}
 [data-bk-list]{container:bk-list/inline-size}
 .bk-row{cursor:pointer}
 .bk-row .bk-open{display:block;max-width:100%;margin:0;padding:0;border:0;border-radius:var(--radius-xs);background:none;font-family:inherit;text-align:left;cursor:pointer}
@@ -3858,9 +3849,33 @@ html.has-bx-modal{overflow:hidden}
 .bk-row .bx-join{flex:1 1 auto;margin:0}
 .bx-join>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bk-row .bx-actions{flex:none;flex-wrap:nowrap}
+.bk-list>.appt.bx-appt.bk-row{padding:var(--space-14) var(--block-pad-x);transition:background-color var(--bk-row-ease)}
+.bk-list>.bk-row:hover{background:var(--color-surface-block)}
+.bk-list>.bk-row:last-child{border-radius:0 0 var(--block-radius) var(--block-radius)}
+.bk-row:hover>.date-chip{background:var(--color-surface)}
+/* live session: filled date chip and a dot in the pill */
+.bk-list>.bk-row[data-bk-status="live"]>.date-chip{background:var(--color-brand);color:var(--color-on-brand)}
+.bk-row[data-bk-status="live"] .date-chip__dow{color:inherit}
+.bk-row[data-bk-status="live"] .pill::before{content:"";flex:none;width:var(--bk-live-dot);height:var(--bk-live-dot);margin-right:var(--rhythm-tight);border-radius:50%;background:currentColor}
+/* wide: one line per booking; every row shares the list's columns: date, subject + person, time + child, status + hint, actions */
 @container bk-list (min-width:880px){
-  .bk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--rhythm-section);overflow:hidden}
-  .bk-list>.appt.appt{padding:var(--space-14) 0;margin-top:calc(var(--border-width-1) * -1);border-top:var(--border-width-1) solid var(--block-divider)}
+  .bk-list{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr) auto;column-gap:var(--rhythm-group)}
+  .bk-list>.appt.bx-appt.bk-row{display:grid;grid-column:1/-1;grid-template-columns:subgrid;grid-template-rows:auto auto;align-items:center;row-gap:var(--rhythm-tight)}
+  .bk-list>.bk-row.bk-row.bk-row>:is(.appt__body,.appt__footer),.bk-list>.bk-row .appt__head{display:contents}
+  .bk-list>.bk-row>.date-chip{grid-area:1/1/3/2}
+  .bk-list>.bk-row.bk-row .appt__subject{grid-area:1/2;justify-self:start}
+  .bk-list>.bk-row.bk-row .appt__tutor{grid-area:2/2}
+  .bk-list>.bk-row.bk-row .appt__time{grid-area:1/3;justify-self:start}
+  .bk-list>.bk-row.bk-row .bx-appt__child.bx-appt__child{grid-area:2/3}
+  .bk-list>.bk-row.bk-row:not(:has(.bx-appt__child)) .appt__time{grid-row:1/3}
+  .bk-list>.bk-row.bk-row .appt__head>.pill{grid-area:1/4;justify-self:start}
+  .bk-list>.bk-row.bk-row:not(:has(.bx-join)) .appt__head>.pill{grid-row:1/3}
+  .bk-list>.bk-row .bx-join{grid-area:2/4}
+  .bk-list>.bk-row .bx-actions{grid-area:1/5/3/6;justify-self:end}
+}
+@media (max-width:767.98px){
+  .bk-board>.block__header.block__header.block__header:not(#block-header-wins){flex-wrap:wrap;height:auto!important;padding-block:var(--rhythm-row)!important}
+  .bk-board>.block__header>.auth-tabs--sm{flex:1 0 100%;width:100%}
 }
 @media (max-width:767.98px){.appt.bx-appt.bk-row>.appt__footer{flex-wrap:wrap}.bk-row .bx-actions{margin-left:auto}}
 .vbtn.vbtn--ghost.bk-danger{color:var(--bk-danger-fg)!important}
@@ -4983,8 +4998,8 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .data-table__title--clip{display:block;max-width:var(--size-87);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 
-/* compact list card: the body inset equals the header inset, so title icon, search and photos share one left edge */
-.chat-history.chat-history{--block-pad-x:var(--block-header-pad-x);--block-pad-y:var(--rhythm-row)}
+/* compact list card without a header: rows sit 8px from every edge of the card, the search lives in the page header */
+.chat-history.chat-history{--block-pad-x:var(--rhythm-group);--block-pad-y:var(--rhythm-related)}
 .chat-list{margin:0 calc(var(--rhythm-related) * -1);padding:0;list-style:none}  /* the item's 8px padding (hover / active fill) bleeds into the card inset, so photos sit on the card inset */
 .chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"photo name time" "photo last badge";align-items:center;gap:0 var(--rhythm-related);padding:var(--size-11) var(--rhythm-related);border-radius:var(--radius-3xl);line-height:var(--line-ratio-130);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
 .chat-list>li+li{margin-top:var(--size-4)}
@@ -5004,7 +5019,16 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .chat-item--unread .chat-item__last{grid-column-end:last;color:var(--color-text-heading);font-weight:var(--weight-medium)}
 .chat-item--unread .chat-item__name{font-weight:var(--weight-semibold)}
 .chat-item--unread .chat-item__time{color:var(--color-brand-strong)}
-.chat-search{margin-bottom:var(--rhythm-related)}
+/* .page-search: search in the page header (messages, my bookings). .page-head__tools: search / filters on the right of the header */
+.page-search{width:var(--size-96);max-width:100%}
+.page-head__tools>.range-input{width:var(--bk-range-w);max-width:100%}
+@media (max-width:767.98px){
+  .page-head__actions:has(>.page-search:not([hidden])){flex:1 1 100%}
+  .page-search{width:100%}
+  .page-head__tools:has(>.range-input){flex:1 1 100%}
+  .page-head__tools>.range-input{flex:1 1 0;min-width:0}
+  .page-head:has(+section .chat-thread:not([hidden])) .page-head__actions:has(>.page-search){display:none}
+}
 /* no open conversation: illustration, title, line, CTA on white with thin rings; fills the message pane */
 .chat-messages.chat-messages:has(>.chat-empty:not([hidden])){padding:0!important}
 .chat-messages:has(>.chat-empty:not([hidden]))>.status-banner{margin:var(--rhythm-group)}
@@ -5027,8 +5051,12 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .chat-thread__body>div:not([class]){display:contents}
 .chat-thread__day{display:flex;align-items:center;gap:var(--rhythm-row);margin:0;color:var(--color-text-secondary);font-size:var(--text-5xs)}
 .chat-thread__day::before,.chat-thread__day::after{content:"";flex:1;border-top:var(--line-width) solid var(--block-divider)}
-.chat-thread__empty{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--rhythm-related);color:var(--color-text-secondary);font-size:var(--text-3xs);text-align:center}
-.chat-thread__empty strong{color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium)}
+/* open conversation without messages: the person's photo in fading rings, a line and ready-made first messages */
+.chat-thread__empty{position:relative;display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:var(--rhythm-tight);overflow:hidden;text-align:center}
+.chat-hello{position:relative;display:inline-flex;margin-bottom:var(--rhythm-related)}
+.chat-hello::before{content:"";position:absolute;top:50%;left:50%;width:var(--chat-hello-size);height:var(--chat-hello-size);transform:translate(-50%,-50%);background:var(--chat-hello-rings);-webkit-mask-image:var(--chat-hello-mask);mask-image:var(--chat-hello-mask);pointer-events:none}
+.chat-hello>.avatar{--avatar-size:var(--chat-hello-photo)}
+.chat-starters{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rhythm-related);max-width:var(--size-109);margin-top:var(--rhythm-group)}
 .chat-group{display:flex;align-items:flex-end;gap:var(--rhythm-related);max-width:min(80%,var(--size-109))}
 .chat-group--out{align-self:flex-end}
 .chat-group__stack{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
@@ -5038,7 +5066,13 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .chat-msg{display:flex;flex-direction:column;align-items:flex-start;gap:var(--size-4);min-width:0}
 .chat-msg--out{align-items:flex-end}
 .chat-msg__meta{display:flex;align-items:center;gap:var(--size-7);height:var(--chat-meta-h);margin:0;padding:0 var(--size-7);color:var(--color-text-secondary);font-size:var(--text-7xs);line-height:var(--chat-meta-h);white-space:nowrap}
-.chat-msg__meta--failed{color:var(--color-danger)}
+.chat-msg__error{color:var(--color-danger)}
+/* not delivered: the own bubble stays as it is, a red mark stands beside it, Retry under it */
+.chat-group--failed .chat-msg{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--size-4) var(--rhythm-related)}
+.chat-group--failed .chat-bubble{grid-area:1/2}
+.chat-group--failed .chat-status{grid-area:1/1}
+.chat-group--failed .chat-status svg{width:var(--size-27);height:var(--size-27)}
+.chat-group--failed .chat-msg__meta{grid-area:2/1/3/3;justify-self:end;gap:var(--rhythm-related)}
 .chat-status{display:inline-flex;color:var(--color-text-secondary)}
 .chat-status svg{width:var(--size-21);height:var(--size-21)}
 .chat-status--read{color:var(--color-brand)}
@@ -5052,8 +5086,8 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .chat-bubble--in{border-bottom-left-radius:var(--radius-5xs);background:var(--chat-bubble-in);color:var(--color-text-heading)}
 .chat-bubble--out{border-bottom-right-radius:var(--radius-5xs);background:var(--chat-bubble-out);color:var(--color-surface)}
 .chat-bubble--sending{opacity:.6}
-.chat-bubble--failed{background:var(--color-danger-soft);color:var(--color-text-heading);border:var(--line-width) solid var(--color-danger)}
-.chat-msg__retry{padding:0;border:0;background:none;color:var(--color-danger);font:inherit;font-weight:var(--weight-medium);text-decoration:underline;cursor:pointer}
+.chat-msg__retry{display:inline-flex;align-items:center;gap:var(--size-7);padding:0;border:0;background:none;color:var(--color-brand-strong);font:inherit;font-weight:var(--weight-medium);cursor:pointer}
+.chat-msg__retry svg{width:var(--size-21);height:var(--size-21)}
 .chat-msg__retry:hover{color:var(--color-text-heading)}
 .chat-msg__retry:focus-visible{outline:none;box-shadow:var(--control-focus);border-radius:var(--radius-5xs)}
 .chat-composer{display:flex;flex:none;align-items:center;gap:var(--rhythm-tight);margin:0 var(--rhythm-group) var(--rhythm-group);padding:var(--rhythm-tight);border:var(--line-width) solid var(--field-border);border-radius:var(--control-radius);background:var(--color-surface)}
@@ -5135,9 +5169,8 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
    columns = --block-gap, --fab-clear under the last block, sticky side columns at
    --block-sticky-top. Legacy per-child margins (10/16/20/70/80/100) are zeroed here. */
 [hidden]{display:none!important}
-.has-sb-profile+.main-all-wraper.main-all-wraper :is(.mcal,.transaction-content,.create-session,.details-content,.bars-visible,.consid-margin,.card-box-small):is(*){margin-top:0!important;margin-bottom:0!important}
+.has-sb-profile+.main-all-wraper.main-all-wraper :is(.mcal,.transaction-content,.create-session,.details-content,.consid-margin,.card-box-small):is(*){margin-top:0!important;margin-bottom:0!important}
 .has-sb-profile+.main-all-wraper.main-all-wraper .details-page.gap-4{gap:var(--block-gap)!important}
-.has-sb-profile+.main-all-wraper.main-all-wraper section.d-md-flex:has(>.bars-visible){gap:var(--block-gap)!important}
 .has-sb-profile+.main-all-wraper.main-all-wraper .ss-layout{gap:var(--block-gap)}
 .has-sb-profile+.main-all-wraper.main-all-wraper .ss-right{top:var(--block-sticky-top)}
 /* messages: chat and history cards fill the scroll area (--block-gap inset on every side, no --fab-clear: the Help button floats beside the
@@ -5147,7 +5180,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .has-sb-profile+.main-all-wraper.main-all-wraper :is(.chat-messages,.chat-history):is(*){height:100%!important}
 .has-sb-profile+.main-all-wraper.main-all-wraper .chat-composer{margin-right:calc(var(--fab-clear) - var(--block-gap));margin-bottom:var(--rhythm-row)}
 .has-sb-profile+.main-all-wraper.main-all-wraper .chat-history.chat-history{display:flex;flex-direction:column}
-.has-sb-profile+.main-all-wraper.main-all-wraper .chat-history>div:has(>.history-heading){display:flex;flex:1 0 auto;flex-direction:column}
+.has-sb-profile+.main-all-wraper.main-all-wraper .chat-history>div:has(>.margin-top-chat){display:flex;flex:1 0 auto;flex-direction:column}
 .has-sb-profile+.main-all-wraper.main-all-wraper .chat-history .margin-top-chat{flex:1 0 auto;height:auto}
 @media (min-width:768px){
   /* no open thread: .chat-empty fills the card */
@@ -5170,12 +5203,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
   .has-sb-profile+.main-all-wraper.main-all-wraper section.bg-grey:has(.chat-messages-recommended){padding-left:0!important;padding-right:0!important}
   .has-sb-profile+.main-all-wraper.main-all-wraper div.ps-md-4:has(>.chat-messages-recommended){padding-left:var(--block-gap)!important}
 }
-@media (min-width:768px) and (max-width:1023.98px){
-  /* my-bookings: list and details stay top-aligned (the dashboard rail margin must not leak here) */
-  .has-sb-profile+.main-all-wraper.main-all-wraper .bars-visible.appointment-bar{margin-top:0!important}
-}
 @media (max-width:767.98px){
-  .has-sb-profile+.main-all-wraper.main-all-wraper .bars-visible+.details-content{margin-top:var(--block-gap)!important}
   .has-sb-profile+.main-all-wraper.main-all-wraper section.bg-grey:has(.chat-messages-recommended){padding-left:0!important;padding-right:0!important}
   .has-sb-profile+.main-all-wraper.main-all-wraper .chat-history-recommended{margin-top:0;margin-bottom:var(--block-gap)}
 }

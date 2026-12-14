@@ -138,7 +138,6 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .form-check-input[type=checkbox].ds-focus:not(.ds-focus){box-shadow:none}
 .btn-social-login.btn-social-login.ds-hover:not(:disabled){border-color:var(--color-brand);background:var(--color-brand-mist)}
 .react-international-phone-input-container.profile-input.ds-focus{border-color:var(--field-border-focus);box-shadow:var(--field-ring)}
-.appointment-bar .react-datepicker__input-container input.input-range.ds-focus{border-color:var(--field-border-focus)!important}
 .otp-input.otp-input.ds-focus{border-color:var(--field-border-focus)}
 .auth-tab.auth-tab.auth-tab.ds-hover:not(.auth-tab--active){background:var(--palette-neutral-1000-a4)}
 .auth-tab.auth-tab.auth-tab.ds-focus{outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-3)}
@@ -216,6 +215,8 @@ a.sb-sheet__profile.ds-focus{outline:0;border-radius:var(--radius-xl);box-shadow
 @media (prefers-reduced-motion:reduce){.bx-stars__star.ds-hover{transform:none}}
 .bk-row.ds-hover .bk-open{color:var(--color-brand-strong)}
 .bk-row .bk-open.ds-focus{outline:0;box-shadow:var(--control-focus)}
+.bk-list>.bk-row.ds-hover{background:var(--color-surface-block)}
+.bk-row.ds-hover>.date-chip{background:var(--color-surface)}
 .vbtn.vbtn--ghost.bk-danger.ds-hover:not(:disabled){color:var(--bk-danger-fg)!important;text-decoration:underline;text-underline-offset:var(--vbtn-underline-offset)}
 .bx-modal--booking .session-detail__name.ds-focus{outline:0}
 .kv-list__copy.ds-hover{background:var(--kv-copy-hover-bg);color:var(--color-text-heading)}

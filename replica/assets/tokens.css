@@ -1104,6 +1104,11 @@
 :root{
   --bk-modal-w: 560px;                            /* detail dialog: facts need a wider column than the 480px forms */
   --bk-danger-fg: var(--pill-danger-fg);          /* ghost Cancel: text only */
+  --bk-tabs-w: 400px;                              /* My Bookings: status tabs in the card header */
+  --bk-range-w: 200px;                             /* date range field in the page header */
+  --bk-empty-h: 400px;                             /* empty screen of a tab */
+  --bk-live-dot: 6px;
+  --bk-row-ease: .15s ease;
   /* Key / value list (.kv-list) */
   --kv-pad-y: var(--rhythm-row);                  /* 12px above / below each row line */
   --kv-gap: var(--rhythm-row);                    /* 12px label to value */
@@ -1280,6 +1285,10 @@
   --chat-empty-art: 136px;                           /* messages: illustration of the "no open conversation" pane */
   --chat-empty-ring: var(--color-border-muted);
   --chat-empty-bg: radial-gradient(circle at 50% 42%, transparent 0 109px, var(--chat-empty-ring) 110px 111px, transparent 112px 169px, var(--chat-empty-ring) 170px 171px, transparent 172px 239px, var(--chat-empty-ring) 240px 241px, transparent 242px); /* thin neutral rings on white */
+  --chat-hello-photo: var(--size-61);                /* empty conversation: large photo of the other person, 80px */
+  --chat-hello-size: 400px;                          /* box of the rings around that photo */
+  --chat-hello-rings: radial-gradient(circle, transparent 0 63px, var(--chat-empty-ring) 64px 65px, transparent 66px 107px, var(--chat-empty-ring) 108px 109px, transparent 110px 159px, var(--chat-empty-ring) 160px 161px, transparent 162px);
+  --chat-hello-mask: linear-gradient(180deg, transparent, black 30%, black 45%, transparent 62%); /* rings fade out before the text */
   --chat-thread-bg: var(--color-surface);            /* open conversation: plain white, no tint */
   --chat-bubble-in: var(--color-surface-block);      /* incoming messages: neutral grey */
   --chat-meta-h: var(--size-27);                     /* line under a bubble: time + status icon */

@@ -159,7 +159,8 @@ ACTIVE['dash-sidebar']=function(el,label,t){
    (default data-title, the current page, not a link). hrefs are written for a page in the role folder, like the sidebar; data-home
    (pages outside it, e.g. data-home="../parent/" on booking/) resolves them via relHref().
    Element children of the template move to the right-hand actions slot (.page-head__actions); a child <template data-part="…">
-   puts that part's markup there (calendar.html: gcal-sync). */
+   puts that part's markup there (calendar.html: gcal-sync). data-tools="part part" does the same for search / filter parts and
+   runs their setup with the page-head template's own attributes (messages: chat-search; my-bookings: booking-search date-range). */
 PARTS['page-head']='<header class="page-head"><div class="page-head__main"><h1 class="page-head__title"></h1></div></header>';
 /* === Breadcrumbs: crumbsNav(trail[, home]) -> <nav class="crumbs"> (own component, see components.css "Breadcrumbs").
    trail = [[label, href], …]; the last entry is the current page (span, aria-current, never a link). hrefs are resolved via
@@ -200,6 +201,9 @@ ACTIVE['page-head']=function(el,_,t){
     var p=k.tagName==='TEMPLATE'&&PARTS[k.getAttribute('data-part')];
     if(p){var b=document.createElement('div');b.innerHTML=p;while(b.firstChild)a.appendChild(b.firstChild);}
     else a.appendChild(document.importNode(k,true));});el.appendChild(a);}
+  var tools=(t.getAttribute('data-tools')||'').split(/\s+/).filter(function(n){return PARTS[n];});
+  if(tools.length){var w=document.createElement('div');w.className='page-head__actions page-head__tools';tools.forEach(function(n){
+    var x=document.createElement('div');x.innerHTML=PARTS[n];x=x.firstElementChild;if(ACTIVE[n])ACTIVE[n](x,'',t);w.appendChild(x);});el.appendChild(w);}
 };
 /* === Help launcher: <template data-part="help-fab"> (app pages); data-variant="home" = public-site launcher (aside.sm-chat-home) === */
 ACTIVE['help-fab']=function(el,_,t){if(t.getAttribute('data-variant')==='home')el.className='sm-chat-home';};
@@ -341,26 +345,26 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
    assignment, opens with a record notice (r.notice) and links to the assignment (r.link). data-alt-role + data-alt-states="a b" on the
    template swap the role in those states: tutor/messages.html?state=program | program-empty. */
 (function(){
-  var TUTOR={who:'Akeem R.',sub:'Basic Math tutor',photo:'../assets/site/uploads/file-1779217111032.jpg',pick:'Pick a tutor from Chat History to read and send messages.',blank:'Book a session and your chat with the tutor opens here.',cta:['../booking/create.html','Book session'],
+  var TUTOR={who:'Akeem R.',sub:'Basic Math tutor',photo:'../assets/site/uploads/file-1779217111032.jpg',pick:'Pick a tutor from the list to read and send messages.',blank:'Book a session and your chat with the tutor opens here.',cta:['../booking/create.html','Book session'],
     msgs:[['in','Hi! Jay did really well with fractions today.','4:48 PM'],['in','Great work today! I shared the worksheet for Thursday.','4:52 PM',['Fractions worksheet.pdf','PDF · 240 KB']],['out','Thank you! We will go through it on Wednesday.','4:55 PM · Read']],
-    pending:'Can we move Thursday to 6:00 PM?',
+    pending:'Can we move Thursday to 6:00 PM?',emptyNote:'Ask about homework, materials or your next session.',starters:['What should we prepare?','Can you share the worksheet?','Can we move a session?'],
     list:[['Akeem R.','Great work today! I shared the worksheet for Thursday.','4:52 PM',2],['Victor C.','See you on Thursday at 5:30 PM.','Yesterday',1],
       ['Chi C.','You: Thanks, we will practise the alphabet.','Nov 27',0],['Amara G.','The recording is ready in Classroom.','Nov 24',0]]};
   var CHAT={parent:TUTOR,learner:TUTOR,
-    tutor:{who:'Charlesi Nolan',sub:'Parent of Jay · Basic Math',photo:'../assets/site/images/avatar-parent.webp',pick:'Pick a family from Chat History to read and send messages.',blank:'A chat opens here when a family books a session with you.',
+    tutor:{who:'Charlesi Nolan',sub:'Parent of Jay · Basic Math',photo:'../assets/site/images/avatar-parent.webp',pick:'Pick a family from the list to read and send messages.',blank:'A chat opens here when a family books a session with you.',
       msgs:[['in','Hi Akeem! Could Jay have an extra session this week?','4:48 PM'],['in','Thursday at 5:30 PM would be ideal.','4:52 PM'],['out','Thursday works. I will share a fractions worksheet before then.','4:55 PM · Sent']],
-      pending:'I have shared the worksheet for Thursday.',
+      pending:'I have shared the worksheet for Thursday.',emptyNote:'Introduce yourself or share a plan for the first session.',starters:['Nice to meet you!','What would you like to focus on?','Here is the plan for our session'],
       list:[['Charlesi Nolan','Thursday at 5:30 PM would be ideal.','4:52 PM',2],['Maya Nolan','Thanks, see you on Thursday!','Yesterday',1],
         ['Daniel O.','You: Great progress on reading today.','Nov 27',0],['Priya S.','Can we move Monday to 4:00 PM?','Nov 24',0]]},
     'tutor-inst':{who:'Dana W.',sub:'Program Manager · #1047 · M8-04',thread:'program program-empty',empty:'program-empty',pick:'Pick a conversation to read and send messages.',blank:'Messages with program staff appear here.',
       link:['assignment.html','View assignment'],href:'messages.html?state=program',pending:'',
-      emptyNote:'Ask Dana about schedules, records or students in group M8-04.',
+      emptyNote:'Ask about schedules, records or students in group M8-04.',starters:['Is any record missing?','Who is in the group this week?','I need to change a session'],
       notice:['Kept with the student record','Messages about Grade 8 Math Intervention are stored until Dec 20, 2027, then deleted. Only you and program staff are in this conversation. Parent contacts are not shared with tutors.'],
       msgs:[['in','Hi Michael, the record for Dec 8 (Session 17) is still missing. Can you add it before Thursday?','9:20 AM'],['out','Yes, I will submit it today. Ava T. was absent, so Thursday starts with a short recap.','9:34 AM · Read'],['in','Thanks. Please put the absence in the record too, so her minutes stay correct.','9:41 AM']],
       list:[['Dana W.','Thanks. Please put the absence in the record too, so her minutes stay correct.','9:41 AM',0]]},
     ops:{who:'Michael R.',sub:'Tutor · #1047 · M8-04 · Lincoln MS',home:'list',empty:'empty-thread',pick:'Pick a tutor to read and send messages about Grade 8 Math Intervention.',
       link:['assignment.html','View assignment'],href:'messages.html?state=thread',pending:'Is the Dec 8 record ready to review?',
-      none:['No conversations yet','A conversation opens for each assignment when its tutor confirms.'],emptyNote:'Messages about assignment #1047 appear here.',
+      none:['No conversations yet','A conversation opens for each assignment when its tutor confirms.'],emptyNote:'Messages about assignment #1047 appear here.',starters:['Are you ready for the first session?','Please add the session record','Do you need any materials?'],
       notice:['Kept with the student record','Messages about Grade 8 Math Intervention are stored until Dec 20, 2027, then deleted. Only program staff and the assigned tutor are in this conversation.'],
       msgs:[['out','Hi Michael, the record for Dec 8 (Session 17) is still missing. Can you add it before Thursday?','9:20 AM · Read'],['in','Yes, I will submit it today. Ava T. was absent, so Thursday starts with a short recap.','9:34 AM'],['out','Thanks. Please put the absence in the record too, so her minutes stay correct.','9:41 AM · Delivered']],
       list:[['Michael R.','You: Thanks. Please put the absence in the record too, so her minutes stay correct.','9:41 AM',0],['Daniel R.','#1048 · M8-05: Both students joined on time today.','Yesterday',1],
@@ -377,11 +381,12 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
   var FILE='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg>';
   var CLIP='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M209.66,122.34a8,8,0,0,1,0,11.32l-82.05,82a56,56,0,0,1-79.2-79.21L147.67,35.73a40,40,0,1,1,56.61,56.55L105,193A24,24,0,1,1,71,159L154.3,74.38A8,8,0,1,1,165.7,85.6L82.39,170.31a8,8,0,1,0,11.27,11.36L192.93,81A24,24,0,1,0,159,47L59.76,147.68a40,40,0,1,0,56.53,56.62l82.06-82A8,8,0,0,1,209.66,122.34Z"/></svg>';
   /* under every bubble: the time, and for own messages the delivery status as an icon (its name is read out and shown on hover) */
-  var STATUS={Sending:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>',Sent:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>',Delivered:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M149.61,85.71l-89.6,88a8,8,0,0,1-11.22,0L10.39,136a8,8,0,1,1,11.22-11.41L54.4,156.79l84-82.5a8,8,0,1,1,11.22,11.42Zm96.1-11.32a8,8,0,0,0-11.32-.1l-84,82.5-18.83-18.5a8,8,0,0,0-11.21,11.42l24.43,24a8,8,0,0,0,11.22,0l89.6-88A8,8,0,0,0,245.71,74.39Z"/></svg>',Read:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M149.61,85.71l-89.6,88a8,8,0,0,1-11.22,0L10.39,136a8,8,0,1,1,11.22-11.41L54.4,156.79l84-82.5a8,8,0,1,1,11.22,11.42Zm96.1-11.32a8,8,0,0,0-11.32-.1l-84,82.5-18.83-18.5a8,8,0,0,0-11.21,11.42l24.43,24a8,8,0,0,0,11.22,0l89.6-88A8,8,0,0,0,245.71,74.39Z"/></svg>',Failed:ALERT};
+  var STATUS={Sending:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>',Sent:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>',Delivered:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M149.61,85.71l-89.6,88a8,8,0,0,1-11.22,0L10.39,136a8,8,0,1,1,11.22-11.41L54.4,156.79l84-82.5a8,8,0,1,1,11.22,11.42Zm96.1-11.32a8,8,0,0,0-11.32-.1l-84,82.5-18.83-18.5a8,8,0,0,0-11.21,11.42l24.43,24a8,8,0,0,0,11.22,0l89.6-88A8,8,0,0,0,245.71,74.39Z"/></svg>',Read:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M149.61,85.71l-89.6,88a8,8,0,0,1-11.22,0L10.39,136a8,8,0,1,1,11.22-11.41L54.4,156.79l84-82.5a8,8,0,1,1,11.22,11.42Zm96.1-11.32a8,8,0,0,0-11.32-.1l-84,82.5-18.83-18.5a8,8,0,0,0-11.21,11.42l24.43,24a8,8,0,0,0,11.22,0l89.6-88A8,8,0,0,0,245.71,74.39Z"/></svg>',Failed:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"/></svg>'};
+  var RETRY='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></svg>';
   function icon(n){return '<span class="chat-status chat-status--'+n.toLowerCase()+'" role="img" aria-label="'+n+'" title="'+n+'">'+STATUS[n]+'</span>';}
   function meta(t){var p=t.split(' · ');return '<p class="chat-msg__meta">'+esc(p[0])+(p[1]?icon(p[1]):'')+'</p>';}
   function msg(d,bubble,foot){return '<div class="chat-msg chat-msg--'+d+'">'+bubble+foot+'</div>';}
-  function pending(r,state,foot){return '<div class="chat-group chat-group--out" data-state-show="'+state+'" hidden><div class="chat-group__stack">'+msg('out','<p class="chat-bubble chat-bubble--out chat-bubble--'+state+'">'+esc(r.pending)+'</p>',foot)+'</div></div>';}
+  function pending(r,state,foot){return '<div class="chat-group chat-group--out chat-group--'+state+'" data-state-show="'+state+'" hidden><div class="chat-group__stack">'+msg('out','<p class="chat-bubble chat-bubble--out'+(state==='failed'?'':' chat-bubble--'+state)+'">'+esc(r.pending)+'</p>',foot)+'</div></div>';}
   /* messages in a row from one person = one .chat-group (their avatar once, at the last bubble); m[3] = [file name, type and size] */
   function groups(r){var g=[];r.msgs.forEach(function(m){if(g.length&&g[g.length-1][0][0]===m[0])g[g.length-1].push(m);else g.push([m]);});
     var face=r.photo?'<span class="avatar avatar--xs"><img src="'+r.photo+'" alt=""></span>':'<span class="avatar avatar--xs" aria-hidden="true">'+ini(r.who)+'</span>';
@@ -396,9 +401,8 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
     var photo=r.photo?'<span class="avatar avatar--md avatar--status"><img src="'+r.photo+'" alt=""></span>':'<span class="avatar avatar--md" aria-hidden="true">'+ini(r.who)+'</span>';
     var notice=r.notice?'<div class="status-banner status-banner--brand"><span class="status-banner__icon">'+RECORD+'</span><div class="status-banner__text"><p class="status-banner__title">'+esc(r.notice[0])+'</p><p class="status-banner__body">'+esc(r.notice[1])+'</p></div></div>':'';
     var h='<section class="flex-1 pe-md-4 pe-0"><div></div><div class="d-flex ">'+
-      '<div class="chat-history open"><div class=""><h2 class="history-heading r-h title-xl">Chat History</h2><div class="margin-top-chat" data-state-region="chat history" data-state-rows="5">'+
+      '<div class="chat-history open"><div class=""><h2 class="visually-hidden">Conversations</h2><div class="margin-top-chat" data-state-region="chat history" data-state-rows="5">'+
       '<div class="d-flex align-items-center justify-content-center h-100 w-100" '+none+'><div class="no-invite-credentials"><h3 class="appoint-text fw-600 fs-20 text-center mt-2 r-h title-lg">'+esc(none2)+'</h3></div></div>'+
-      '<div class="chat-search search-input position-relative" '+some+'><input type="text" class="input-search" placeholder="Search by name" aria-label="Search conversations"><div class="search-image">'+GLASS+'</div></div>'+
       '<ul class="chat-list" aria-label="Conversations" '+some+'>'+
       r.list.map(function(c,i){
         var av=i===0?photo:'<span class="avatar avatar--md" aria-hidden="true">'+ini(c[0])+'</span>';
@@ -414,12 +418,18 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
       '<div class="chat-thread__body" aria-live="polite">'+notice+'<div data-state-hide="'+EMPTY+'"><p class="chat-thread__day">Today</p>'+
       groups(r)+'</div>'+
       pending(r,'sending','<p class="chat-msg__meta" role="status">Now'+icon('Sending')+'</p>')+
-      pending(r,'failed','<p class="chat-msg__meta chat-msg__meta--failed" role="alert">Not delivered<button type="button" class="chat-msg__retry">Retry</button>'+icon('Failed')+'</p>')+
-      '<div class="chat-thread__empty" data-state-show="'+EMPTY+'" hidden><strong>No messages yet</strong>'+esc(r.emptyNote||'Say hello to '+r.who.replace(/\.$/,'')+'. Messages about your sessions appear here.')+'</div></div>'+
+      pending(r,'failed',icon('Failed')+'<p class="chat-msg__meta" role="alert"><span class="chat-msg__error">Not delivered</span><button type="button" class="chat-msg__retry">'+RETRY+'Retry</button></p>')+
+      '<div class="chat-thread__empty" data-state-show="'+EMPTY+'" hidden><span class="chat-hello">'+photo+'</span><h3 class="chat-empty__title">Say hello to '+esc(r.who)+'</h3><p class="chat-empty__text">'+esc(r.emptyNote)+'</p>'+
+      '<div class="chat-starters" role="group" aria-label="Suggested messages">'+r.starters.map(function(t){return '<button type="button" class="pill pill--outline pill--lg pill--interactive">'+esc(t)+'</button>';}).join('')+'</div></div></div>'+
       '<form class="chat-composer" action="#" onsubmit="return false"><button type="button" class="vbtn vbtn--ghost vbtn--icon vbtn--sm" aria-label="Attach a file" data-state-disable="restricted">'+CLIP+'</button><label class="visually-hidden" for="chat-msg">Message</label><input class="chat-composer__input" id="chat-msg" type="text" placeholder="Type a message" autocomplete="off" data-state-disable="restricted"><button type="submit" class="vbtn vbtn--primary vbtn--icon vbtn--sm" aria-label="Send" data-state-disable="sending restricted">'+SEND+'</button></form></div>'+
       '</div></div></div></section>';
     return h;
   }
+  /* search of the list, in the page header (page-head data-tools="chat-search", data-role="ops?"), shown while the list is */
+  function search(label){return '<div class="page-search search-input position-relative"><input type="text" class="input-search" placeholder="Search by name" aria-label="'+label+'"><div class="search-image">'+GLASS+'</div></div>';}
+  PARTS['chat-search']=search('Search conversations');
+  PARTS['booking-search']=search('Search bookings by name');
+  ACTIVE['chat-search']=function(el,_,t){if(t.getAttribute('data-role')==='ops')el.setAttribute('data-state-hide','empty');else{el.setAttribute('data-state-show','list unread '+THREAD+' program program-empty');el.hidden=true;}};
   PARTS['chat']=html(CHAT.parent);
   ACTIVE['chat']=function(el,_,t){var alt=(t.getAttribute('data-alt-states')||'').split(/\s+/).some(window.ssState.is),r=CHAT[t.getAttribute(alt?'data-alt-role':'data-role')];if(r&&r!==CHAT.parent)el.innerHTML=html(r).replace(/^<section[^>]*>|<\/section>$/g,'');};
 })();
@@ -427,8 +437,24 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
 PARTS['qr-code']='<div class="qr-code" role="img" aria-label="QR code for your authenticator app"><svg viewBox="0 0 25 25" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-7zM8 0h5v1h-5zM14 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM12 1h2v1h-2zM15 1h2v1h-2zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM13 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM12 5h5v1h-5zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM12 6h3v1h-3zM18 6h7v1h-7zM10 7h1v1h-1zM14 7h3v1h-3zM0 8h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM11 8h2v1h-2zM15 8h3v1h-3zM20 8h1v1h-1zM24 8h1v1h-1zM1 9h2v1h-2zM7 9h1v1h-1zM10 9h4v1h-4zM15 9h3v1h-3zM19 9h2v1h-2zM23 9h1v1h-1zM3 10h4v1h-4zM8 10h2v1h-2zM12 10h1v1h-1zM16 10h1v1h-1zM18 10h2v1h-2zM0 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM12 11h1v1h-1zM16 11h6v1h-6zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h2v1h-2zM15 12h3v1h-3zM19 12h1v1h-1zM21 12h3v1h-3zM1 13h1v1h-1zM5 13h3v1h-3zM9 13h3v1h-3zM14 13h2v1h-2zM19 13h2v1h-2zM22 13h2v1h-2zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM10 14h2v1h-2zM13 14h7v1h-7zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h3v1h-3zM5 15h2v1h-2zM8 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM21 15h4v1h-4zM0 16h1v1h-1zM2 16h3v1h-3zM8 16h7v1h-7zM18 16h1v1h-1zM20 16h5v1h-5zM8 17h3v1h-3zM17 17h2v1h-2zM20 17h1v1h-1zM23 17h1v1h-1zM0 18h7v1h-7zM14 18h5v1h-5zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h3v1h-3zM12 19h1v1h-1zM16 19h2v1h-2zM22 19h3v1h-3zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM9 20h1v1h-1zM11 20h3v1h-3zM15 20h1v1h-1zM18 20h2v1h-2zM22 20h3v1h-3zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM11 21h1v1h-1zM14 21h2v1h-2zM17 21h5v1h-5zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM10 22h5v1h-5zM16 22h1v1h-1zM18 22h2v1h-2zM21 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h2v1h-2zM14 23h4v1h-4zM20 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h8v1h-8zM19 24h2v1h-2zM22 24h3v1h-3z"/></svg></div>';
 /* === Date range filter: <template data-part="date-range" data-id="input id"> (My Bookings toolbar: learner / parent / tutor;
    components.css .range-input > .input-range + .date-image calendar glyph) === */
-PARTS['date-range']='<div class="range-input mt-10 mb-2 mt-3 position-relative"><div class="react-datepicker-wrapper"><div class="react-datepicker__input-container"><input type="text" placeholder="Select date range" class="input-range me-4" value="" aria-label="Select date range"></div></div><div class="date-image "><iconify-icon icon="ph:calendar-dots-duotone" data-shadow="1"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M216 48v40H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-68-76a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 40a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg></iconify-icon></div></div>';
+PARTS['date-range']='<div class="range-input position-relative"><input type="text" placeholder="Select dates" class="input-range" aria-label="Select date range"><div class="date-image"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M216 48v40H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-68-76a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 40a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg></div></div>';
 ACTIVE['date-range']=function(el,_,t){var i=el.querySelector('.input-range'),id=t.getAttribute('data-id');if(i&&id)i.id=id;};
+/* === My Bookings: card header with the status tabs, and the empty screen of a tab (components.css ".bk-board") ===
+   <template data-part="booking-head">; <template data-part="booking-empty" data-kind="active|completed|cancelled|absent" [data-role="tutor"]
+   [data-state-*] [hidden]> (the state attributes move to the element). */
+PARTS['booking-head']='<div class="block__header"><h2 class="block__title" data-block-icon="bookings">Bookings</h2><div class="auth-tabs--sm" role="group" aria-label="Booking status">'+
+  ['Active','Completed','Cancelled','Absent'].map(function(n,i){var k=n.toLowerCase();return '<button class="auth-tab'+(i?'':' auth-tab--active')+'" type="button" aria-pressed="'+!i+'" data-bx-filter="'+k+'" data-state-click="tab-'+k+'">'+n+'</button>';}).join('')+'</div></div>';
+PARTS['booking-empty']='<div class="chat-empty bk-empty"><svg class="mcal-art mcal-art--light" viewBox="0 0 132 96" aria-hidden="true"><ellipse class="mcal-art__ground" cx="66" cy="90" rx="46" ry="4"/><rect class="mcal-art__back" x="46" y="16" width="60" height="60" rx="10" transform="rotate(14 76 46)"/><g transform="rotate(-7 58 50)"><rect class="mcal-art__page" x="26" y="20" width="64" height="62" rx="10"/><path class="mcal-art__head" d="M26 30a10 10 0 0 1 10-10h44a10 10 0 0 1 10 10v8H26z"/><path class="mcal-art__ring" d="M42 13v12M74 13v12"/><g class="mcal-art__soft"><rect x="35" y="46" width="10" height="9" rx="3"/><rect x="53" y="46" width="10" height="9" rx="3"/><rect x="71" y="46" width="10" height="9" rx="3"/><rect x="35" y="62" width="10" height="9" rx="3"/></g><rect class="mcal-art__accent" x="53" y="62" width="10" height="9" rx="3"/></g><path class="mcal-art__spark" d="M14 20l2.2 5.8L22 28l-5.8 2.2L14 36l-2.2-5.8L6 28l5.8-2.2zM118 10l1.6 4.4L124 16l-4.4 1.6L118 22l-1.6-4.4L112 16l4.4-1.6z"/><circle class="mcal-art__soft" cx="122" cy="46" r="3"/></svg><h3 class="chat-empty__title"></h3><p class="chat-empty__text"></p></div>';
+ACTIVE['booking-empty']=function(el,_,t){
+  var k=t.getAttribute('data-kind'),tutor=t.getAttribute('data-role')==='tutor',
+      T={active:['No upcoming sessions',tutor?'New bookings appear here. Open more hours so families can book you.':'Book a session and it appears here with its Join button.'],
+        completed:['No completed sessions','Finished sessions and their ratings appear here.'],
+        cancelled:['No cancelled sessions','Cancelled sessions appear here with the reason.'],
+        absent:['No missed sessions','Sessions that someone did not join appear here.']}[k];
+  el.querySelector('.chat-empty__title').textContent=T[0];el.querySelector('.chat-empty__text').textContent=T[1];
+  if(k==='active')el.insertAdjacentHTML('beforeend','<a class="vbtn vbtn--primary vbtn--md" href="'+(tutor?'availability.html':'../booking/create.html')+'"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160z"/></svg>'+(tutor?'Edit availability':'Book session')+'</a>');
+  [].forEach.call(t.attributes,function(a){if(/^(data-state-|hidden$)/.test(a.name))el.setAttribute(a.name,a.value);});
+};
 
 BLOCK_ICONS['rating']='<g fill="currentColor"><path d="m229.06 108.79l-48.7 42l14.88 62.79a8.4 8.4 0 0 1-12.52 9.17L128 189.09l-54.72 33.65a8.4 8.4 0 0 1-12.52-9.17l14.88-62.79l-48.7-42A8.46 8.46 0 0 1 31.73 94l63.91-5.2l24.62-59.6a8.36 8.36 0 0 1 15.48 0l24.62 59.6l63.91 5.2a8.46 8.46 0 0 1 4.79 14.79" opacity=".2"/><path d="M239.18 97.26A16.38 16.38 0 0 0 224.92 86l-59-4.76l-22.78-55.09a16.36 16.36 0 0 0-30.27 0L90.11 81.23L31.08 86a16.46 16.46 0 0 0-9.37 28.86l45 38.83L53 211.75a16.38 16.38 0 0 0 24.5 17.82l50.5-31.08l50.53 31.08A16.4 16.4 0 0 0 203 211.75l-13.76-58.07l45-38.83a16.43 16.43 0 0 0 4.94-17.59m-15.34 5.47l-48.7 42a8 8 0 0 0-2.56 7.91l14.88 62.8a.37.37 0 0 1-.17.48c-.18.14-.23.11-.38 0l-54.72-33.65a8 8 0 0 0-8.38 0l-54.72 33.67c-.15.09-.19.12-.38 0a.37.37 0 0 1-.17-.48l14.88-62.8a8 8 0 0 0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16a8 8 0 0 0 6.72-4.94l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153 91.86a8 8 0 0 0 6.75 4.92l63.92 5.16c.15 0 .24 0 .33.29s0 .4-.16.5"/></g>';
 /* === Notifications drawer (components.css ".bx-modal--drawer", .notif-*): one dialog#notif-drawer per page, added by the bell
@@ -754,8 +780,8 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
 /* legacy card-title selector -> icon key (first match wins); .block__header titles are handled in blockIcons() below */
 var BLOCK_TITLES=[
   ['.activity-section .acivity-text','activity'],['.table-section .acivity-text','tutors'],['.scholar-rewards-title','rewards'],
-  ['.appointment-bar.bars-visible>.d-flex:first-child .appoint-text','bookings'],['.appointment-bar>.d-flex:first-child .appoint-text','appointments'],
-  ['.history-heading','messages'],['.transaction-content>h2.r-h','transactions'],
+  ['.appointment-bar>.d-flex:first-child .appoint-text','appointments'],
+  ['.transaction-content>h2.r-h','transactions'],
   ['.create-session>.container>.fs-md-24','classroom'],['.health-card__title',''],['.group-card__title',''],['.doc-sheet__heading','']
 ];
 /* Card header icon is REQUIRED (user rule): every .block__header leads with exactly one .block__icon tile.
@@ -772,7 +798,7 @@ var BLOCK_TITLE_ICONS={
   'session settings':'settings','weekly hours':'hours','unavailable dates':'unavailable','availability summary':'summary',
   'requests':'requests','payouts':'payouts','classes':'classroom',
   'your tutors':'tutors','recent activity':'activity','scholar rewards':'rewards','transactions':'transactions',
-  'program health':'health','programs':'programs','open alerts':'alerts','alerts':'alerts','my bookings':'bookings','appointments':'appointments','upcoming appointments':'appointments','messages':'messages','calendar':'calendar'
+  'program health':'health','programs':'programs','open alerts':'alerts','alerts':'alerts','my bookings':'bookings','bookings':'bookings','appointments':'appointments','upcoming appointments':'appointments','messages':'messages','calendar':'calendar'
 };
 var BLOCK_MONTH_RE=/^(january|february|march|april|may|june|july|august|september|october|november|december)\b/;
 function blockTitleText(t){var s='';[].forEach.call(t.childNodes,function(n){if(n.nodeType===3)s+=n.nodeValue;else if(n.nodeType===1&&!n.classList.contains('block__icon')&&!n.hasAttribute('data-notif-count'))s+=n.textContent;});
@@ -1613,14 +1639,20 @@ function dsResponsive(pages,cur){
   function bkHintHtml(d,tag){var h=bkHint(d);return '<'+tag+' class="bx-join'+(h[0]?' bx-join--'+h[0]:'')+'">'+bkSvg(h[1])+'<span>'+esc(h[2])+'</span></'+tag+'>';}
   function bkRowActions(d){
     var s=d.bkStatus;
-    if(s==='live')return '<a class="vbtn vbtn--primary vbtn--sm" href="classroom.html?state=live">Join</a>';
+    if(s==='live')return '<a class="vbtn vbtn--primary vbtn--sm" href="classroom.html?state=live">'+bkSvg('video-camera')+'Join</a>';
     if(s==='upcoming'&&bkTutor)return '';   /* tutor: Chat / attendance live in the detail modal; Cancel / Reschedule are family actions */
-    if(s==='upcoming')return '<button type="button" class="vbtn vbtn--ghost vbtn--sm bk-danger" data-bx-open="cancel-session">Cancel</button><a class="vbtn vbtn--secondary vbtn--sm" href="../booking/reschedule.html">Reschedule</a>';
-    if(s==='completed'&&!d.bkRating)return '<button type="button" class="vbtn vbtn--secondary vbtn--sm" data-bx-open="rate-tutor">Rate tutor</button>';
+    if(s==='upcoming')return '<button type="button" class="vbtn vbtn--ghost vbtn--sm bk-danger" data-bx-open="cancel-session">'+bkSvg('x-circle')+'Cancel</button><a class="vbtn vbtn--secondary vbtn--sm" href="../booking/reschedule.html">'+bkSvg('clock-clockwise')+'Reschedule</a>';
+    if(s==='completed'&&!d.bkRating)return '<button type="button" class="vbtn vbtn--secondary vbtn--sm" data-bx-open="rate-tutor">'+bkSvg('star')+'Rate tutor</button>';
     return '';
   }
   function bkPill(r,s){var p=BK_PILL[s],el=r.querySelector('.pill');if(!p||!el)return;el.textContent=p[0];el.className=el.className.replace(/\bpill--(neutral|brand|success|warning|danger|outline)\b/g,'').replace(/\s+/g,' ').trim()+' pill--'+p[1];}
-  function bkRenderRow(r){var f=r.querySelector('[data-bk-foot]');if(!f)return;var a=bkRowActions(r.dataset);f.innerHTML=bkHintHtml(r.dataset,'p')+(a?'<div class="bx-actions">'+a+'</div>':'');}
+  /* the row shows the status as a pill, so its hint only adds what the pill does not say (the modal banner keeps the full line) */
+  function bkRowHint(d){var s=d.bkStatus,m=parseFloat(d.bkEndsIn);
+    if(s==='live'&&m>0)return '<p class="bx-join bx-join--live">'+bkSvg('clock')+'<span>Ends in '+bkDur(m)+'</span></p>';
+    if(s==='live'||s==='ended'||(s==='completed'&&!d.bkRating&&bkTutor)||((s==='absent'||s==='cancelled')&&!d.bkNote))return '';
+    if(s==='completed'&&!d.bkRating)return '<p class="bx-join">'+bkSvg('star')+'<span>Not rated yet</span></p>';
+    return bkHintHtml(d,'p');}
+  function bkRenderRow(r){var f=r.querySelector('[data-bk-foot]');if(!f)return;var a=bkRowActions(r.dataset);f.innerHTML=bkRowHint(r.dataset)+(a?'<div class="bx-actions">'+a+'</div>':'');}
   /* shared .kv-list row (components.css "Key / value list"): icon = BKP key (16px muted glyph before the label); note = muted tail on
      the same line ("Mon, Nov 23 · 4:00 PM · 60 min"); copy = value gets a .kv-list__copy button (.kv-list__row--copy);
      html = the value is a widget (rating stars): used as is, row centred (.kv-list__row--center). */
@@ -1884,7 +1916,7 @@ function dsResponsive(pages,cur){
       /* the row now belongs on the Cancelled tab: move it there and refresh both panels' empty states */
       var to=r.closest('[data-bk-list]');to=to&&to.querySelector('[data-bx-panel="cancelled"] .bk-list');
       if(to&&!to.contains(r)){var from=r.parentNode;to.insertBefore(r,to.firstChild);
-        [from,to].forEach(function(u){var e=u.parentNode.querySelector(':scope>.minimal-no-data');if(e)e.hidden=u.children.length>0;});}
+        [from,to].forEach(function(u){var e=u.parentNode.querySelector(':scope>.bk-empty');if(e)e.hidden=u.children.length>0;});}
     });
   }
   /* booking detail: ?state=<name> opens the row marked data-bk-state="<name>" on its tab (attend-declined also runs the decline) */
