@@ -3809,7 +3809,7 @@
       "to": "100vw",
       "cat": "size",
       "line": 3954,
-      "from": "min(424px,100vw)"
+      "from": "min(360px,100vw)"
      },
      {
       "sel": ".bx-modal.bx-modal--drawer",

@@ -4123,14 +4123,15 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    Notifications drawer (components.js "Notifications drawer"): .notif-toolbar (bulk actions) + .notif-list of .notif-item =
                        type tile (.block__icon--<tone>) | __body (__head: title + unread __dot, text, time) | row menu.
                        Unread = tinted row, bold title and the dot. */
-.bx-modal.bx-modal--drawer{width:min(var(--bx-drawer-w),100vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:var(--bx-modal-radius) 0 0 var(--bx-modal-radius);overflow:hidden}
+/* one white sheet: no grey frame around the list (unlike the centred modal); row content lines up with the head */
+.bx-modal.bx-modal--drawer{--bx-modal-head-bg:transparent;background:var(--bx-modal-body-bg);width:min(var(--bx-drawer-w),100vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:var(--bx-modal-radius) 0 0 var(--bx-modal-radius);overflow:hidden}
 .bx-modal--drawer[open]{animation-name:bx-drawer-in;animation-duration:var(--sheet-dur)}
 @keyframes bx-drawer-in{from{transform:translateX(100%)}to{transform:none}}
 .bx-modal--drawer .bx-modal__form{--bx-modal-inset:var(--bx-modal-pad-phone);box-sizing:border-box;height:100%}
 .bx-modal--drawer .bx-modal__head{flex:none;align-items:center}
 .bx-modal--drawer .bx-modal__close{align-self:center;margin:0}
 .bx-modal--drawer .bx-modal__title{font-size:var(--text-2xl)}
-.bx-modal--drawer .bx-modal__body{flex:1;min-height:0;margin-bottom:calc(var(--bx-modal-shell-inset) + var(--safe-bottom));overflow-y:auto;overscroll-behavior:contain}
+.bx-modal--drawer .bx-modal__body{flex:1;min-height:0;margin:0;padding:0 calc(var(--bx-modal-inset) - var(--rhythm-row)) calc(var(--rhythm-group) + var(--safe-bottom));border-radius:0;overflow-y:auto;overscroll-behavior:contain}
 .bx-modal__title:has(>.block__icon){display:flex;align-items:center;gap:var(--rhythm-related)}
 @media (max-width:767.98px){.bx-modal.bx-modal--drawer{width:100vw;border-radius:0}}
 @media (prefers-reduced-motion:reduce){.bx-modal--drawer[open]{animation:none}}
