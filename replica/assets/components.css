@@ -845,7 +845,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 }
 
 /* ---------- chat ---------- */
-.chat-history{width:var(--size-104)!important;height:calc(100vh - var(--size-73))!important;padding:var(--space-27) var(--space-40) var(--space-7) var(--space-41);gap:var(--space-21);overflow-y:auto;border-left:var(--border-width-1) solid var(--palette-neutral-1000-a8-b);background:var(--color-surface);border-radius:var(--radius-11xl)}
+.chat-history{width:var(--size-98)!important;height:calc(100vh - var(--size-73))!important;padding:var(--space-27) var(--space-40) var(--space-7) var(--space-41);gap:var(--space-21);overflow-y:auto;border-left:var(--border-width-1) solid var(--palette-neutral-1000-a8-b);background:var(--color-surface);border-radius:var(--radius-11xl)}
 .chat-history-recommended{width:var(--size-104)!important;height:calc(100vh - var(--size-77))!important;padding:var(--space-27) var(--space-40) var(--space-7) var(--space-41);gap:var(--space-21);border-left:var(--border-width-1) solid var(--palette-neutral-1000-a8-b);background:var(--color-surface);border-radius:var(--radius-11xl)}
 .chat-messages{height:calc(100vh - var(--size-73))!important;background-color:var(--color-surface);border-radius:var(--radius-11xl)}
 @media (max-width: 767.98px) {
@@ -4983,32 +4983,32 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .data-table__title--clip{display:block;max-width:var(--size-87);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 
-.chat-list{margin:calc(var(--rhythm-row) * -1);padding:0;list-style:none}  /* the item's 12px padding (hover / active fill) bleeds into the card inset, so names and the first/last row sit on the card inset */
-.chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"photo name time" "photo last badge";align-items:center;gap:var(--rhythm-tight) var(--rhythm-row);padding:var(--rhythm-row);border-radius:var(--radius-3xl);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
-.chat-item+.chat-item{margin-top:var(--size-4)}
+.chat-list{margin:calc(var(--rhythm-related) * -1);padding:0;list-style:none}  /* the item's 8px padding (hover / active fill) bleeds into the card inset, so names and the first/last row sit on the card inset */
+.chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"photo name time" "photo last badge";align-items:center;gap:0 var(--rhythm-row);padding:var(--rhythm-related);border-radius:var(--radius-3xl);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
+.chat-list>li+li{margin-top:var(--space-3)}
 .chat-item:hover{background:var(--color-surface-muted)}
 .chat-item:focus-visible{outline:none;box-shadow:var(--control-focus)}
 .chat-item.is-active{background:var(--color-brand-wash)}
-.chat-item>.avatar{--avatar-size:var(--avatar-size-xl);grid-area:photo}
+.chat-item>.avatar{--avatar-size:var(--avatar-size-lg);grid-area:photo}
 .chat-item>.avatar:not(:has(img)){background:var(--color-brand-tint);color:var(--color-brand-deep)}
 .chat-list>li:nth-child(3n)>.chat-item>.avatar:not(:has(img)){background:var(--color-warning-soft);color:var(--color-warning-text)}
 .chat-list>li:nth-child(3n+1)>.chat-item>.avatar:not(:has(img)){background:var(--color-success-soft);color:var(--color-success-text)}
 .chat-item :is(.chat-item__body,.chat-item__side){display:contents}
-.chat-item__name{grid-area:name;overflow:hidden;font-size:var(--text-base);font-weight:var(--weight-medium);text-overflow:ellipsis;white-space:nowrap}
-.chat-item__last{grid-area:last;grid-column-end:-1;overflow:hidden;color:var(--color-text-secondary);font-size:var(--text-3xs);text-overflow:ellipsis;white-space:nowrap}
+.chat-item__name{grid-area:name;overflow:hidden;font-size:var(--text-3xs);font-weight:var(--weight-medium);text-overflow:ellipsis;white-space:nowrap}
+.chat-item__last{grid-area:last;grid-column-end:-1;overflow:hidden;color:var(--color-text-secondary);font-size:var(--text-5xs);text-overflow:ellipsis;white-space:nowrap}
 .chat-item__time{grid-area:time;color:var(--color-text-muted);font-size:var(--text-5xs)}
 .chat-item__badge{display:none;grid-area:badge;justify-self:end;min-width:var(--size-27);height:var(--size-27);padding:0 var(--size-9);border-radius:var(--radius-21xl);background:var(--color-brand);color:var(--color-surface);font-size:var(--text-7xs);font-weight:var(--weight-medium);line-height:var(--size-27);text-align:center}
 .chat-item--unread .chat-item__badge{display:inline-block}
 .chat-item--unread .chat-item__last{grid-column-end:last;color:var(--color-text-heading);font-weight:var(--weight-medium)}
 .chat-item--unread .chat-item__name{font-weight:var(--weight-semibold)}
 .chat-item--unread .chat-item__time{color:var(--color-brand-strong)}
-.chat-search{margin-bottom:var(--rhythm-section)}
+.chat-search{margin-bottom:var(--rhythm-group)}
 /* no open conversation: illustration, title, line, CTA on a teal glow with rings; fills the message pane */
 .chat-messages.chat-messages:has(>.chat-empty:not([hidden])){padding:0!important}
 .chat-messages:has(>.chat-empty:not([hidden]))>.status-banner{margin:var(--rhythm-group)}
-.chat-empty{--mcal-empty-art:var(--chat-empty-art);display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--rhythm-related);box-sizing:border-box;min-height:0;padding:var(--block-pad-y) var(--block-pad-x);border-radius:inherit;background:var(--chat-empty-bg);text-align:center}
+.chat-empty{--mcal-empty-art:var(--chat-empty-art);display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--rhythm-tight);box-sizing:border-box;min-height:0;padding:var(--block-pad-y) var(--block-pad-x);border-radius:inherit;background:var(--chat-empty-bg);text-align:center}
 .chat-empty.is-loading{align-items:stretch;justify-content:flex-start;background:none}
-.chat-empty__title{margin:var(--rhythm-group) 0 0;color:var(--color-text-heading);font-size:var(--text-11xl);font-weight:var(--weight-semibold);line-height:var(--line-ratio-130)}
+.chat-empty__title{margin:var(--rhythm-row) 0 0;color:var(--color-text-heading);font-size:var(--text-2xl);font-weight:var(--weight-semibold);line-height:var(--line-ratio-130)}
 .chat-empty__text{max-width:var(--size-98);margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-145)}
 .chat-empty>.vbtn{margin-top:var(--rhythm-row)}
 /* open thread = the whole card: the card drops its padding, head / body / composer carry the block insets so both dividers run edge to edge */
@@ -5018,12 +5018,12 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .chat-thread__who{display:flex;flex:1;flex-direction:column;min-width:0}
 .chat-thread__name{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium)}
 .chat-thread__sub{margin:0;color:var(--color-text-secondary);font-size:var(--text-5xs)}
-.chat-thread__body{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-related);min-height:0;padding:var(--block-pad-y) var(--block-pad-x);background:var(--chat-thread-bg);overflow-y:auto}
+.chat-thread__body{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-tight);min-height:0;padding:var(--rhythm-group);background:var(--chat-thread-bg);overflow-y:auto}
 .chat-thread__body>div:not([class]){display:contents}
 .chat-thread__day{align-self:center;margin:0 0 var(--rhythm-related);padding:var(--rhythm-tight) var(--rhythm-row);border-radius:var(--radius-21xl);background:var(--color-surface);color:var(--color-text-muted);font-size:var(--text-7xs)}
 .chat-thread__empty{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--rhythm-related);color:var(--color-text-secondary);font-size:var(--text-3xs);text-align:center}
 .chat-thread__empty strong{color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium)}
-.chat-bubble{max-width:72%;margin:0;padding:var(--rhythm-related) var(--rhythm-row);border-radius:var(--radius-5xl);font-size:var(--text-3xs);line-height:var(--line-ratio-145)}
+.chat-bubble{max-width:72%;margin:0;padding:var(--space-9) var(--rhythm-row);border-radius:var(--radius-5xl);font-size:var(--text-3xs);line-height:var(--line-ratio-145)}
 .chat-bubble--in{align-self:flex-start;border-bottom-left-radius:var(--radius-5xs);background:var(--color-surface);color:var(--color-text-heading)}
 .chat-bubble--out{align-self:flex-end;border-bottom-right-radius:var(--radius-5xs);background:var(--chat-bubble-out);color:var(--color-surface)}
 .chat-bubble__meta{display:flex;align-items:center;justify-content:flex-end;gap:var(--size-7);margin-top:var(--size-4);font-size:var(--text-7xs);opacity:.8}
@@ -5033,7 +5033,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .chat-bubble__retry{padding:0;border:0;background:none;color:var(--color-danger);font:inherit;font-weight:var(--weight-medium);text-decoration:underline;cursor:pointer}
 .chat-bubble__retry:hover{color:var(--color-text-heading)}
 .chat-bubble__retry:focus-visible{outline:none;box-shadow:var(--control-focus);border-radius:var(--radius-5xs)}
-.chat-composer{display:flex;flex:none;align-items:center;gap:var(--rhythm-related);padding:var(--rhythm-group) var(--block-pad-x);border-top:var(--line-width) solid var(--block-divider)}
+.chat-composer{display:flex;flex:none;align-items:center;gap:var(--rhythm-related);padding:var(--rhythm-related) var(--rhythm-group);border-top:var(--line-width) solid var(--block-divider)}
 .chat-composer__input{flex:1;min-width:0;height:var(--control-h-sm);padding:0 var(--rhythm-group);border:var(--line-width) solid var(--color-border-strong);border-radius:var(--control-radius);background:var(--color-surface);color:var(--color-text-heading);font:inherit;font-size:var(--text-3xs)}
 .chat-composer__input:hover{border-color:var(--field-border-hover)}
 .chat-composer__input:focus{outline:none;border-color:var(--field-border-focus);box-shadow:var(--field-ring)}
