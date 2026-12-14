@@ -856,49 +856,49 @@
   {
    "query": "@media (max-width:1279.98px)",
    "label": "≤1279",
-   "line": 597,
+   "line": 630,
    "context": "toggle sits at the bottom, just above the profile row; the rail swaps the wordmark for th…"
   },
   {
    "query": "@media (min-width:768px) and (max-width:1023.98px)",
    "label": "768–1023",
-   "line": 639,
+   "line": 672,
    "context": "Tablet (768-1023) account menu: no More tab there, so the app-bar avatar opens a popover …"
   },
   {
    "query": "@media (min-width:768px)",
    "label": "≥768",
-   "line": 660,
+   "line": 693,
    "context": "Tablet (768-1023) account menu: no More tab there, so the app-bar avatar opens a popover …"
   },
   {
    "query": "@media (max-width:639.98px)",
    "label": "≤639",
-   "line": 799,
+   "line": 832,
    "context": "JS-computed inline styles that the live site sets differently on phones (e.g. swiper slid…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 1037,
+   "line": 1070,
    "context": "Phones: the picker runs as 3 steps (category -> subjects of that category -> review & mat…"
   },
   {
    "query": "@media (min-width:992px)",
    "label": "≥992",
-   "line": 1104,
+   "line": 1137,
    "context": "Phones and tablets (<992): burger, then the logo on the left; sign-in as an icon on the r…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 2923,
+   "line": 2956,
    "context": "select.value = … / selectedIndex = … from page scripts repaint the upgraded trigger"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3145,
+   "line": 3178,
    "context": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; compone…"
   }
  ],
@@ -1391,8 +1391,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024",
-    "≥1024 + (prefers-reduced-motion:reduce)"
+    "≥1024 + (prefers-reduced-motion:reduce)",
+    "≥1024"
    ]
   },
   "dashboard-topbar": {
@@ -1844,8 +1844,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "@container appt-list ≤339",
     "≤339",
+    "@container appt-list ≤339",
     "@container appt-list ≤479",
     "≤767",
     "@container bk-list ≥880"
@@ -2184,6 +2184,18 @@
     "@container data-table 480–719",
     "@container data-table ≥480"
    ]
+  },
+  "qr-code": {
+   "name": "QR code",
+   "roots": [],
+   "specimens": 1,
+   "rows": []
+  },
+  "code-list": {
+   "name": "Code list",
+   "roots": [],
+   "specimens": 1,
+   "rows": []
   }
  },
  "roots": {
@@ -4712,7 +4724,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 799,
+      "line": 832,
       "js": true
      }
     ]
@@ -4729,7 +4741,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1037,
+      "line": 1070,
       "js": true
      }
     ]
@@ -4746,7 +4758,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1104,
+      "line": 1137,
       "js": true
      }
     ]
@@ -8294,7 +8306,7 @@
       "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 597,
+      "line": 630,
       "js": true
      }
     ]
@@ -8311,7 +8323,7 @@
       "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 639,
+      "line": 672,
       "js": true
      }
     ]
@@ -8328,7 +8340,7 @@
       "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 660,
+      "line": 693,
       "js": true
      }
     ]
@@ -9869,7 +9881,7 @@
       "to": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.htm…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3145,
+      "line": 3178,
       "js": true
      }
     ]
@@ -18665,7 +18677,7 @@
       "to": "Select: one listbox component for every form <select> (.vsel; components.css \"S…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 2923,
+      "line": 2956,
       "js": true
      }
     ]
@@ -19173,6 +19185,8 @@
   "tree",
   "mark-strip",
   "score-track",
-  "note-list-facts"
+  "note-list-facts",
+  "qr-code",
+  "code-list"
  ]
 }
