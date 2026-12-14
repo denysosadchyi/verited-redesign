@@ -1,0 +1,10 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "replica",
+  "redirects": [
+    { "source": "/", "destination": "/app.html", "permanent": false },
+    { "source": "/replica/:path*", "destination": "/:path*", "permanent": false }
+  ]
+}

@@ -1274,18 +1274,20 @@
   --mcal-now-line: var(--color-brand);               /* "now" line: today's column (week/day) and the marker in today's month cell */
   --mcal-now-fg: var(--color-brand-strong);          /* "4:20p" label on the month now marker */
   --mcal-empty-max: 560px;                           /* "No sessions" banner: art | title + line | CTA | X */
-  --mcal-empty-art: 84px;                            /* its illustration */
+  --mcal-empty-art: 96px;                            /* its illustration */
   --mcal-empty-title: var(--text-xl);                        /* its title size */
   --mcal-empty-radius: var(--radius-5xl);                       /* its top corners */
   --mcal-empty-reserve: 48px;                        /* phones: extra room under the page while the banner is shown */
   /* date picker (.mcal--picker, booking slot / reschedule): compact fixed-size day buttons inside a card */
-  --empty-unit: 16px;                                /* empty state: 1em of the picture (176 x 80) */
-  --empty-unit-sm: 12px;                             /* inside a card or a list (132 x 60) */
+  --empty-art-w: 180px;                              /* empty state: the scene (3:2) */
+  --empty-art-w-sm: 126px;                           /* inside a card or a list */
+  --empty-art-ground: var(--palette-teal-50-c);      /* scene colours; brand, deep, surface and danger are the shared tokens */
+  --empty-art-line: var(--color-border-muted);
+  --empty-art-soft: var(--palette-teal-75-mist);
+  --empty-art-tint: var(--palette-teal-200-b);
+  --empty-art-warm: var(--palette-yellow-450);
   --empty-fill-h: 320px;                             /* empty screen of a tab */
-  --empty-text-w: var(--size-98);                    /* measure of the line */
-  --empty-intro-w: 480px;                            /* same, on a B2B card with a longer explanation */
-  --empty-card-shadow: var(--shadow-2);
-  --empty-tile-shadow: var(--shadow-24);
+  --empty-text-w: 440px;                              /* measure of the line */
   --chat-empty-ring: var(--color-border-muted);
   --chat-hello-photo: var(--size-61);                /* empty conversation: large photo of the other person, 80px */
   --chat-hello-size: 400px;                          /* box of the rings around that photo */
@@ -1389,8 +1391,6 @@
   /* .site-footer */
   --site-footer-tagline-max-w: 34ch;
   --site-footer-heading-ls: .06em;
-  /* .ss-empty-text */
-  --ss-empty-text-max-w: 32ch;
   /* .how-work */
   --how-work-dur: .6s;
   --how-work-dur-2: .35s;
