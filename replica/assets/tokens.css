@@ -1249,7 +1249,6 @@
   --mcal-cell-pad: 6px;
   --mcal-day-radius: var(--radius-3xl);              /* month view: every day is a rounded tile */
   --mcal-day-gap: var(--line-width);                            /* between day tiles */
-  --mcal-day-inset: 8px;                             /* grey grid to the card edge */
   --mcal-date-size: 24px;                            /* date circle in a full cell */
   --mcal-date-size-compact: 32px;                    /* date circle in the compact grid (tap target) */
   --mcal-cell-bg: var(--color-surface);
@@ -1272,7 +1271,7 @@
   --mcal-empty-max: 320px;                           /* floating "No sessions" banner: art | title over CTA | X */
   --mcal-empty-bg: var(--ink-950);                   /* black card, white text */
   --mcal-empty-lift: 56px;                           /* banner to the bottom of the screen (or the tab bar) */
-  --mcal-empty-art: 72px;                            /* its illustration */
+  --mcal-empty-art: 60px;                            /* its illustration */
   --mcal-empty-reserve: 48px;                        /* phones: extra room under the page while the banner is shown */
   --mcal-time-min-h: 480px;                          /* week/day on a full-height page: the card never gets shorter than this */
   /* date picker (.mcal--picker, booking slot / reschedule): compact fixed-size day buttons inside a card */
