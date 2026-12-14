@@ -1260,10 +1260,14 @@
   --mcal-today-fg: var(--color-on-brand);
   --mcal-today-line: var(--color-brand);            /* today: 1px inset frame around the cell (no fill) */
   --mcal-dot: 6px;                                   /* session dot (compact grid and chip mark) */
-  --mcal-hour-h: 48px;                               /* week/day time grid: one hour row */
+  --mcal-hour-h: 72px;                               /* week/day time grid: one hour row */
+  --mcal-ev-radius: var(--radius-xl);                /* week/day session block */
+  --mcal-page-top: var(--shell-gap);                 /* calendar page: gap above the page head */
+  --mcal-ev-tile: 40px;                              /* day: white icon tile */
+  --mcal-ev-tile-icon: 22px;
+  --mcal-ev-shadow: 0 2px 4px color-mix(in srgb, var(--shadow-modal-color) 8%, transparent), 0 6px 16px color-mix(in srgb, var(--shadow-modal-color) 12%, transparent); /* live / hover: lifted */
   --mcal-gutter: 56px;                               /* week/day time grid: hour label column */
   --mcal-time-head-h: 48px;                          /* week/day: day header row ("Thu 26") */
-  --mcal-time-max-h: 640px;                          /* week/day: the hours scroll inside the card past this height */
   --mcal-half-line: var(--color-rule-soft);          /* half-hour rule, lighter than the hour rule */
   --mcal-now-line: var(--color-brand);               /* "now" line: today's column (week/day) and the marker in today's month cell */
   --mcal-now-fg: var(--color-brand-strong);          /* "4:20p" label on the month now marker */
@@ -1272,7 +1276,6 @@
   --mcal-empty-title: var(--text-xl);                        /* its title size */
   --mcal-empty-radius: var(--radius-5xl);                       /* its top corners */
   --mcal-empty-reserve: 48px;                        /* phones: extra room under the page while the banner is shown */
-  --mcal-time-min-h: 480px;                          /* week/day on a full-height page: the card never gets shorter than this */
   /* date picker (.mcal--picker, booking slot / reschedule): compact fixed-size day buttons inside a card */
   --mcal-picker-cell: 40px;                          /* one week row */
   --mcal-picker-date: 36px;                          /* round day button */

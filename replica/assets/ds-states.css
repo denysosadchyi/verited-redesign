@@ -286,7 +286,7 @@ a.data-table__title.ds-focus{border-radius:var(--radius-sm);outline:var(--pill-f
 .mcal .cal-event.ds-hover{box-shadow:inset 0 0 0 var(--line-width) var(--cat-fg,var(--cal-event-line));color:var(--cal-event-fg)}
 .mcal .cal-event.ds-focus{outline:none}
 .mcal .cal-event.ds-focus{box-shadow:var(--control-focus)}
-.mcal-time__ev.ds-hover{box-shadow:inset 0 0 0 var(--line-width) var(--cat-fg,var(--cal-event-line));color:var(--cal-event-fg)}
+.mcal-time__ev.ds-hover{box-shadow:var(--mcal-ev-shadow);color:var(--cal-event-fg)}
 .mcal-time__ev.ds-focus{outline:none}
 .mcal-time__ev.ds-focus{box-shadow:var(--control-focus)}
 .mcal--picker .mcal__day:is(.ds-hover,.is-selected,.is-today){box-shadow:none}

@@ -5203,8 +5203,8 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
              .cal-event--row = agenda row (40px, 14px).
    Views: Month / Week / Day use the shared segmented control (.auth-tab) in the header. Week and Day add .mcal--week / .mcal--day
              on the card, hide .mcal__month and show .mcal-time, built by components.js from the same chips:
-             .mcal-time > __head (gutter corner + .mcal-time__dh "Thu 26", today = teal circle) + __scroll (hours 8 AM-10 PM, scrolls past
-             --mcal-time-max-h) > __grid > __gutter (.mcal-time__hour) + __col per day (1px hour rules, lighter half-hour rules) >
+             .mcal-time > __head (gutter corner + .mcal-time__dh "Thu 26", today = teal circle) + __scroll (hours 8 AM-10 PM, full height: the page
+             scrolls, __head sticks) > __grid > __gutter (.mcal-time__hour) + __col per day (1px hour rules, lighter half-hour rules) >
              .mcal-time__ev blocks (--start/--dur minutes from 8 AM, --lane/--lanes side by side when they overlap) + .mcal-time__now line.
              Day blocks add a Join / View details label.
              ≤767 Week shows the 7-day agenda instead of the time grid; Day stays a single column.
@@ -5320,48 +5320,62 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .mcal-time{position:relative;box-sizing:border-box;min-width:0;margin:0 calc(var(--block-pad-x) * -1)}
 .mcal-time__head,.mcal-time__grid{display:grid;grid-template-columns:var(--mcal-gutter) repeat(7,minmax(0,1fr))}
 .mcal--day .mcal-time__head,.mcal--day .mcal-time__grid{grid-template-columns:var(--mcal-gutter) minmax(0,1fr)}
-.mcal-time__head{height:var(--mcal-time-head-h);border-bottom:var(--line-width) solid var(--mcal-line)}
+/* the page scrolls, not the card: the day row sticks to the top of the page */
+.mcal-time__head{position:sticky;top:0;z-index:var(--layer-3);background:var(--color-surface);height:var(--mcal-time-head-h);border-bottom:var(--line-width) solid var(--mcal-line)}
 .mcal-time__dh{display:flex;align-items:center;gap:var(--space-9);min-width:0;padding:0 var(--mcal-cell-pad);color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:var(--line-ratio-100);white-space:nowrap}
 .mcal-time__num{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--mcal-date-size);height:var(--mcal-date-size);border-radius:50%;color:var(--color-text-heading);font-size:var(--text-4xs);font-variant-numeric:tabular-nums}
 .mcal-time__dh.is-weekend .mcal-time__num{color:var(--mcal-weekend-fg)}
 .mcal-time__dh.is-today .mcal-time__num{background:var(--mcal-today-bg);color:var(--mcal-today-fg)}
 .mcal-time__dh.is-today .mcal-time__wd{color:var(--color-brand-strong)}
-.mcal-time__scroll{max-height:var(--mcal-time-max-h);overflow-x:hidden;overflow-y:auto;border-radius:0 0 var(--block-radius) var(--block-radius);overscroll-behavior:contain}
+.mcal-time__scroll{overflow:hidden;border-radius:0 0 var(--block-radius) var(--block-radius)}
 .mcal-time__gutter{display:flex;flex-direction:column}
 .mcal-time__hour{box-sizing:border-box;height:var(--mcal-hour-h);padding:var(--space-3) var(--space-9) 0 0;color:var(--color-text-secondary);font-size:var(--text-6xs);line-height:var(--line-ratio-120);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mcal-time__col{position:relative;min-width:0;border-left:var(--line-width) solid var(--mcal-line);background-image:linear-gradient(var(--mcal-line) var(--line-width),transparent var(--line-width)),linear-gradient(var(--mcal-half-line) var(--line-width),transparent var(--line-width));background-size:100% var(--mcal-hour-h);background-position:0 0,0 calc(var(--mcal-hour-h) / 2)}
-.mcal-time__ev{--lane:0;--lanes:1;position:absolute;top:calc(var(--start) * var(--mcal-hour-h) / 60 + var(--line-width));left:calc((100% - var(--space-6)) * var(--lane) / var(--lanes) + var(--space-3));z-index:var(--layer-1);display:flex;align-items:flex-start;gap:var(--space-9);box-sizing:border-box;width:calc((100% - var(--space-6)) / var(--lanes) - var(--space-3));height:calc(var(--dur) * var(--mcal-hour-h) / 60 - var(--space-3));margin:0;padding:var(--space-6) var(--space-9);overflow:hidden;border:0;border-radius:var(--cal-event-radius);background:var(--cat-bg,var(--cal-event-bg));color:var(--cal-event-fg);font:inherit;font-size:var(--text-5xs);line-height:var(--line-ratio-130);text-align:left;text-decoration:none;cursor:pointer;transition:box-shadow var(--duration-3)}
-.mcal-time__ev:hover{box-shadow:inset 0 0 0 var(--line-width) var(--cat-fg,var(--cal-event-line));color:var(--cal-event-fg)}
+.mcal-time__ev{--lane:0;--lanes:1;position:absolute;top:calc(var(--start) * var(--mcal-hour-h) / 60 + var(--line-width));left:calc((100% - var(--space-6)) * var(--lane) / var(--lanes) + var(--space-3));z-index:var(--layer-2);display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center;gap:var(--space-3) var(--space-6);box-sizing:border-box;width:calc((100% - var(--space-6)) / var(--lanes) - var(--space-3));height:calc(var(--dur) * var(--mcal-hour-h) / 60 - var(--space-3));margin:0;padding:var(--rhythm-related);overflow:hidden;border:0;border-radius:var(--mcal-ev-radius);background:var(--cat-bg,var(--cal-event-bg));color:var(--cal-event-fg);font:inherit;font-size:var(--text-5xs);line-height:var(--line-ratio-130);text-align:left;text-decoration:none;cursor:pointer;transition:box-shadow var(--duration-3)}
+.mcal-time__ev:hover{box-shadow:var(--mcal-ev-shadow);color:var(--cal-event-fg)}
 .mcal-time__ev:focus{outline:none}
 .mcal-time__ev:focus-visible{box-shadow:var(--control-focus)}
-.mcal-time__ev--live{box-shadow:inset 0 0 0 var(--line-width) var(--cal-event-live-line)}
+.mcal-time__ev--live{box-shadow:var(--mcal-ev-shadow)}
 .mcal-time__ev--done{opacity:var(--cal-event-done-opacity)}
 .mcal-time__icon{flex:none;width:var(--cal-event-icon);height:var(--cal-event-icon);color:var(--cat-fg,var(--cal-event-line))}
-.mcal-time__body{display:flex;flex:1 1 auto;flex-direction:column;min-width:0}
-.mcal-time__subj,.mcal-time__meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mcal-time__subj{font-weight:var(--weight-medium)}
-.mcal-time__meta{color:var(--color-text-secondary)}
-.mcal-time__ev--short .mcal-time__meta{display:none}
+/* week: icon + subject, then time and name on their own lines under them */
+.mcal-time__body{display:contents}
+.mcal-time__subj,.mcal-time__meta,.mcal-time__who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcal-time__subj{font-weight:var(--weight-semibold)}
+.mcal-time__meta,.mcal-time__who{grid-column:1/-1;color:var(--color-text-secondary)}
+.mcal-time__ev--short{padding-top:var(--space-6);padding-bottom:var(--space-6)}
+.mcal-time__ev--short :is(.mcal-time__meta,.mcal-time__who,.mcal-time__act,.pill){display:none}
 .mcal-time__act.vbtn{flex:none;align-self:center;pointer-events:none}
-.mcal--day .mcal-time__ev{align-items:center;gap:var(--rhythm-related);padding:var(--space-6) var(--rhythm-related);font-size:var(--text-4xs)}
-.mcal--day .mcal-time__icon{width:var(--mcal-date-size);height:var(--mcal-date-size)}
-.mcal-time__now{position:absolute;top:calc(var(--start) * var(--mcal-hour-h) / 60);left:0;right:0;z-index:var(--layer-2);height:0;border-top:var(--line-width) solid var(--mcal-now-line);pointer-events:none}
+/* day: one row, icon tile | subject + "Live now" over time and name | action */
+.mcal--day .mcal-time__ev{display:flex;gap:var(--rhythm-row);padding:var(--rhythm-related) var(--rhythm-row);font-size:var(--text-4xs)}
+.mcal--day .mcal-time__tile{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--mcal-ev-tile);height:var(--mcal-ev-tile);border-radius:var(--radius-xl);background:var(--color-surface)}
+.mcal--day .mcal-time__tile .mcal-time__icon{width:var(--mcal-ev-tile-icon);height:var(--mcal-ev-tile-icon)}
+.mcal--day .mcal-time__body{display:flex;flex:1 1 auto;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
+.mcal--day .mcal-time__title{display:flex;align-items:center;gap:var(--rhythm-related);min-width:0}
+.mcal--day .mcal-time__subj{font-size:var(--text-xs)}
+.mcal--day .mcal-time__ev--short{padding-top:0;padding-bottom:0}
+.mcal--day .mcal-time__ev--short .mcal-time__tile{height:auto;background:transparent}
+.mcal-time__act.vbtn--secondary{--btn-secondary-bg:var(--color-surface);--btn-secondary-border:transparent}
+
+.mcal-time__now{position:absolute;top:calc(var(--start) * var(--mcal-hour-h) / 60);left:0;right:0;z-index:var(--layer-1);height:0;border-top:var(--line-width) solid var(--mcal-now-line);pointer-events:none}
 .mcal-time__now::before{content:"";position:absolute;top:calc(var(--mcal-dot) / -2 - var(--line-width) / 2);left:calc(var(--mcal-dot) / -2);width:var(--mcal-dot);height:var(--mcal-dot);border-radius:50%;background:var(--mcal-now-line)}
 /* phones: the page scrolls past the fixed Help button */
 .header-container+.main-all-wraper:has(>.mcal).main-all-wraper{padding-bottom:var(--fab-clear)!important}
+/* the top gap sits on the page head, not on the scroller: the sticky day row (.mcal-time__head) then sticks flush with the top edge */
+.header-container.has-sb-profile+.main-all-wraper:has(>.mcal).main-all-wraper.main-all-wraper{padding-top:0!important}
+.main-all-wraper:has(>.mcal)>.page-head{margin-top:var(--mcal-page-top)}
 /* the grid starts right under the card header */
 .main-all-wraper>.mcal>.mcal__body{margin-top:calc(var(--block-pad-y) * -1)!important}
 @media (min-width:768px){
-  /* calendar page: the card always fills the page height; month rows share the space, week / day hours scroll inside it */
+  /* calendar page: the card always fills the page height; month rows share the space, week / day show every hour and the page scrolls */
   .header-container+.main-all-wraper:has(>.mcal).main-all-wraper.main-all-wraper{display:flex;flex-direction:column;padding-bottom:var(--shell-gap)!important}
   .main-all-wraper>.mcal{display:flex;flex:1 0 auto;flex-direction:column;margin-bottom:0}
-  .main-all-wraper>.mcal:is(.mcal--week,.mcal--day){flex:1 1 0;min-height:var(--mcal-time-min-h)}
   .main-all-wraper>.mcal>.mcal__body{flex:1 1 auto;min-height:0}
   .main-all-wraper>.mcal :is(.mcal__month,.mcal-time):not([hidden]){display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
   .main-all-wraper>.mcal .mcal__grid{display:flex;flex:1 1 auto;flex-direction:column}
   .main-all-wraper>.mcal .mcal__weeks{flex:1 1 auto;grid-auto-rows:minmax(var(--mcal-cell-h),1fr)}
   .main-all-wraper>.mcal .mcal-time__head{flex:none}
-  .main-all-wraper>.mcal .mcal-time__scroll{flex:1 1 0;min-height:0;max-height:none}
+  .main-all-wraper>.mcal .mcal-time__scroll{flex:none}
   /* the grid is the card's last part: no bottom padding, the bleeding grid closes the card */
   .block.mcal.mcal:not(.mcal--picker){padding-bottom:0!important}
 }
@@ -5387,8 +5401,9 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
   .mcal .mcal__today.vbtn{display:none}
   .mcal__nav>div:has(>.auth-tab){margin-right:var(--space-3)}
   .mcal__nav .auth-tab.auth-tab.auth-tab{padding-inline:var(--space-12)}
+  .mcal-time__act.vbtn--secondary{display:none}
   .mcal--week .mcal-time__head,.mcal--week .mcal-time__scroll{display:none}
-  .mcal-time__scroll{max-height:none;border-radius:0;border-bottom:var(--line-width) solid var(--mcal-line)}
+  .mcal-time__scroll{border-radius:0;border-bottom:var(--line-width) solid var(--mcal-line)}
   /* left of the Help button; the page keeps room for it so the last dates scroll clear */
   /* phones: art | title over CTA | X */
   .mcal__empty-card{--mcal-empty-art:72px;--mcal-empty-title:var(--text-3xs);grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--rhythm-row);padding:var(--rhythm-row)}

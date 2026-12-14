@@ -3297,7 +3297,7 @@ function dsResponsive(pages,cur){
   /* week / day time grid */
   var time=document.createElement('div');time.className='mcal-time';time.hidden=true;
   time.innerHTML='<div class="mcal-time__head"><span class="mcal-time__corner" aria-hidden="true"></span></div><div class="mcal-time__scroll"><div class="mcal-time__grid"></div></div>';
-  var tHead=time.querySelector('.mcal-time__head'),tScroll=time.querySelector('.mcal-time__scroll'),tGrid=time.querySelector('.mcal-time__grid');
+  var tHead=time.querySelector('.mcal-time__head'),tGrid=time.querySelector('.mcal-time__grid');
   var tEmpty=null,tEmptyTitle=null;
   if(empty){tEmpty=empty.cloneNode(true);tEmpty.removeAttribute('data-state-show');tEmpty.classList.add('mcal-time__empty');tEmpty.hidden=true;
     tEmptyTitle=tEmpty.querySelector('.mcal__empty-title');time.appendChild(tEmpty);}
@@ -3320,15 +3320,18 @@ function dsResponsive(pages,cur){
     b.style.setProperty('--start',String(s-H0*60));b.style.setProperty('--dur',String(e-s));
     b.style.setProperty('--lane',String(x.lane));b.style.setProperty('--lanes',String(x.n));
     var subj=c.getAttribute('data-subject')||'',who=c.getAttribute('data-who')||'',rg=range(x.s,x.e);
-    b.innerHTML=icon(c.getAttribute('data-cat'),'mcal-time__icon')+'<span class="mcal-time__body"><span class="mcal-time__subj"></span><span class="mcal-time__meta"></span></span>';
+    var ic=icon(c.getAttribute('data-cat'),'mcal-time__icon'),sj='<span class="mcal-time__subj"></span>',day=view==='day';
+    b.innerHTML=day?'<span class="mcal-time__tile">'+ic+'</span><span class="mcal-time__body"><span class="mcal-time__title">'+sj+(live?'<span class="pill pill--sm pill--success">Live now</span>':'')+'</span><span class="mcal-time__meta"></span></span>'
+      :ic+'<span class="mcal-time__body">'+sj+'<span class="mcal-time__meta"></span><span class="mcal-time__who"></span></span>';
     b.querySelector('.mcal-time__subj').textContent=subj||who;
-    b.querySelector('.mcal-time__meta').textContent=view==='day'?rg+(who?' · with '+who:''):rg+(who?' · '+who:'');
+    b.querySelector('.mcal-time__meta').textContent=day?rg+(who?' · with '+who:''):rg;
+    if(!day)b.querySelector('.mcal-time__who').textContent=subj?who:'';
     b.setAttribute('aria-label',[subj,who,rg].filter(Boolean).join(', ')+(live?', live now':done?', completed':''));
     if(view==='day'){var act=document.createElement('span');act.className='mcal-time__act vbtn vbtn--sm '+(live?'vbtn--primary':'vbtn--secondary');
       act.setAttribute('aria-hidden','true');act.textContent=live?'Join':'View details';b.appendChild(act);}
     return b;}
   function buildTime(keys){
-    var tk=todayKey(),now=NOW,total=0,first=null,nowIn=false;
+    var tk=todayKey(),now=NOW,total=0;
     [].slice.call(tHead.querySelectorAll('.mcal-time__dh')).forEach(function(n){tHead.removeChild(n);});
     tGrid.textContent='';
     var g=document.createElement('div');g.className='mcal-time__gutter';g.setAttribute('aria-hidden','true');
@@ -3343,15 +3346,11 @@ function dsResponsive(pages,cur){
       var col=document.createElement('div');col.className='mcal-time__col'+(isT?' is-today':'');
       col.setAttribute('role','group');col.setAttribute('aria-label',d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
       var list=lanes(sessionsOn(k));total+=list.length;
-      list.forEach(function(x){col.appendChild(block(x));if(first===null||x.s<first)first=x.s;});
+      list.forEach(function(x){col.appendChild(block(x));});
       if(isT&&now>=H0*60&&now<=H1*60){var nl=document.createElement('span');nl.className='mcal-time__now';nl.setAttribute('aria-hidden','true');
-        nl.style.setProperty('--start',String(now-H0*60));col.appendChild(nl);nowIn=true;}
+        nl.style.setProperty('--start',String(now-H0*60));col.appendChild(nl);}
       tGrid.appendChild(col);});
     if(tEmpty){tEmpty.hidden=total>0;if(tEmptyTitle)tEmptyTitle.textContent=view==='week'?'No sessions this week':'No sessions on this day';}
-    var colEl=tGrid.querySelector('.mcal-time__col'),hourPx=colEl?colEl.offsetHeight/(H1-H0):0;
-    /* the week / day holding today opens on the now line; otherwise on the first session */
-    var at=nowIn?now:first;
-    tScroll.scrollTop=at===null||!hourPx?0:Math.max(0,(at-H0*60-120)*hourPx/60);
     return total;}
   function render(){
     cal.classList.toggle('mcal--week',view==='week');cal.classList.toggle('mcal--day',view==='day');
