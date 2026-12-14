@@ -94,6 +94,7 @@ var ACTIVE={}
   PARTS['dash-sidebar-tutor']=sb.outerHTML;
   PARTS['dash-topbar-tutor']=tbH.replace('>Maya N.<','>Akeem R.<').replace('>Learner<','>Tutor<')
     .replace(/src="[^"]*dummy\.verit\.png" alt="dummy\.verit"/,'src="../assets/site/uploads/file-1779217111032.jpg" alt="Akeem R."');
+  PARTS['dash-topbar-tutor-inst']=PARTS['dash-topbar-tutor'].replace('>Akeem R.<','>Michael R.<').replace('alt="Akeem R."','alt="Michael R."'); // institutional tutor pages: sample tutor of Assignment #1047
   ACTIVE['dash-sidebar-tutor']=function(el,label){label=label||'Dashboard';
     [].forEach.call(el.querySelectorAll('.side-link'),function(a){var t=a.querySelector('.link-text'),on=!!t&&t.textContent.trim()===label;
       a.classList.toggle('active-link',on);a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');});};
@@ -101,7 +102,7 @@ var ACTIVE={}
 /* === Ops: shell parts ===
    dash-sidebar-ops / dash-topbar-ops: the institutional Program Manager (VeritEd ops) shell, derived from the parent parts like the tutor shell,
    so every sidebar, tab bar and rail rule applies. Sidebar: Dashboard · Programs · Organizations · Opportunities · Tutors · Alerts · Reports ·
-   Audit log · Users & roles; the CTA is "New Program" (program-new.html). Top bar: Dana K. / Program Manager.
+   Audit log · Users & roles; the CTA is "New Program" (program-new.html). Top bar: Dana W. / Program Manager.
    <template data-part="dash-sidebar-ops" data-active="Alerts"> marks the current item by its label (default Dashboard). */
 (function(){
   var sbH=PARTS['dash-sidebar'],tbH=PARTS['dash-topbar~2'];if(!sbH||!tbH)return;
@@ -120,7 +121,7 @@ var ACTIVE={}
   var cta=sb.querySelector('.btn-request');
   if(cta){cta.setAttribute('data-go','program-new.html');cta.title='New Program';var cl=cta.querySelector('.btn-request__label');if(cl)cl.textContent='New Program';}
   PARTS['dash-sidebar-ops']=sb.outerHTML;
-  PARTS['dash-topbar-ops']=tbH.replace('>Maya N.<','>Dana K.<').replace('>Learner<','>Program Manager<').replace('alt="dummy.verit"','alt="Dana K."');
+  PARTS['dash-topbar-ops']=tbH.replace('>Maya N.<','>Dana W.<').replace('>Learner<','>Program Manager<').replace('alt="dummy.verit"','alt="Dana W."');
   ACTIVE['dash-sidebar-ops']=function(el,label){label=label||'Dashboard';
     [].forEach.call(el.querySelectorAll('.side-link'),function(a){var t=a.querySelector('.link-text'),on=!!t&&t.textContent.trim()===label;
       a.classList.toggle('active-link',on);a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');});};
