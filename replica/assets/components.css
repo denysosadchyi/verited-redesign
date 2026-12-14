@@ -554,7 +554,6 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .success-text.success-text{color:var(--palette-green-600)!important}
 
 /* ---------- minimal ---------- */
-.minimal-no-data .title-2xl{font-size:var(--text-11xl);font-weight:var(--weight-semibold);opacity:.5}
 
 /* ---------- break ---------- */
 .break-all{word-wrap:break-word!important}
@@ -1361,7 +1360,6 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 /* ---------- sizing ---------- */
 .w-100{width:100%!important}
 .w-auto{width:auto!important}
-.h-75{height:75%!important}
 .h-100{height:100%!important}
 .h-200{height:var(--size-82)!important}
 .h-auto{height:auto}
@@ -1400,7 +1398,6 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .mt-5{margin-top:var(--space-42)!important}
 .me-2{margin-right:var(--space-11)!important}
 .me-3{margin-right:var(--space-22)!important}
-.me-4{margin-right:var(--space-28)!important}
 .mb-0{margin-bottom:0!important}
 .mb-1{margin-bottom:var(--space-5)!important}
 .mb-2{margin-bottom:var(--space-11)!important}
@@ -1408,13 +1405,11 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .mb-4{margin-bottom:var(--space-28)!important}
 .mb-5{margin-bottom:var(--space-42)!important}
 .ms-auto{margin-left:auto!important}
-.p-0{padding:0!important}
 .p-4{padding:var(--space-28)!important}
 .px-0{padding-right:0!important;padding-left:0!important}
 .px-1{padding-right:var(--space-5)!important;padding-left:var(--space-5)!important}
 .px-2{padding-right:var(--space-11)!important;padding-left:var(--space-11)!important}
 .px-3{padding-right:var(--space-22)!important;padding-left:var(--space-22)!important}
-.px-5{padding-right:var(--space-42)!important;padding-left:var(--space-42)!important}
 .py-1{padding-top:var(--space-5)!important;padding-bottom:var(--space-5)!important}
 .py-2{padding-top:var(--space-11)!important;padding-bottom:var(--space-11)!important}
 .py-3{padding-top:var(--space-22)!important;padding-bottom:var(--space-22)!important}
@@ -2491,15 +2486,6 @@ html.has-page-modal{overflow:hidden}
 /* Card headings: the home display weight and tracking */
 .calendar-text.calendar-text{font-weight:var(--weight-bold);letter-spacing:var(--tracking-display);color:var(--color-text-heading)}
 
-/* Empty states: a soft brand disc with an inbox glyph, calm type (copy unchanged) */
-.minimal-no-data{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--space-14);margin:0;padding:var(--space-29) var(--space-21);color:var(--color-text-secondary);font-size:var(--text-2xl);text-align:center}  /* bare-text empty (<p class="minimal-no-data">) reads the same as the h1/h2 one */
-.minimal-no-data::before{content:"";width:var(--size-55);height:var(--size-55);border-radius:50%;background:var(--color-brand-wash)}
-.minimal-no-data::after{content:"";position:absolute;top:var(--space-29);left:50%;width:var(--size-55);height:var(--size-55);transform:translateX(-50%);background:var(--color-brand);-webkit-mask:var(--icon-empty) center/42% no-repeat;mask:var(--icon-empty) center/42% no-repeat}
-.minimal-no-data .title-2xl,.minimal-no-data h1,.minimal-no-data h2{margin:0!important;font-size:var(--text-2xl)!important;font-weight:var(--weight-semibold)!important;color:var(--color-text-secondary)!important;opacity:1}
-.d-flex.flex-wrap>.minimal-no-data{flex-direction:row;padding:0;gap:var(--space-12)}
-.d-flex.flex-wrap>.minimal-no-data::before,.d-flex.flex-wrap>.minimal-no-data::after{display:none}
-.d-flex.flex-wrap>.minimal-no-data .title-2xl{font-size:var(--text-3xs)!important;font-weight:var(--weight-medium)!important}
-.no-invite-credentials .appoint-text{font-size:var(--text-2xl)!important;font-weight:var(--weight-regular)!important;color:var(--color-text-secondary)!important}
 
 /* ---------- App polish pass: widths, tablet rail, empty states, auth details ---------- */
 /* Columns may shrink below their content (the chart no longer pushes the appointments panel off screen) */
@@ -2523,16 +2509,10 @@ html.has-page-modal{overflow:hidden}
 .ss-layout{align-items:flex-start}
 .ss-right{margin-top:0!important}
 
-/* Chat empty states join the shared empty-state look */
-.no-invite-credentials{display:flex;flex-direction:column;align-items:center;gap:var(--space-14);text-align:center}
-.no-invite-credentials::before{content:"";width:var(--size-55);height:var(--size-55);border-radius:50%;background:var(--color-brand-wash)}
-.no-invite-credentials{position:relative}
-.no-invite-credentials::after{content:"";position:absolute;top:0;left:50%;width:var(--size-55);height:var(--size-55);transform:translateX(-50%);background:var(--color-brand);-webkit-mask:var(--icon-chat) center/42% no-repeat;mask:var(--icon-chat) center/42% no-repeat}
-.no-invite-credentials .appoint-text{margin-top:0!important}
 
 /* Empty card bodies: the message sits in the optical centre, not glued under the title */
 .transaction-content{display:flex;flex-direction:column;min-height:calc(100vh - var(--size-73))}
-.transaction-content>.d-flex:has(>.minimal-no-data){flex:1;align-items:center!important}
+.transaction-content>.d-flex:has(>.empty-state){flex:1;align-items:center!important}
 
 /* Profile menu: every item the same full-width pill */
 .dropdown-item>vr-a{display:block}
@@ -3115,7 +3095,9 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .block--plain>.block__header::after{content:none}
 .block__body{min-width:0}
 :is(.block__title,.acivity-text,.scholar-rewards-title,.appointment-bar>.d-flex:first-child .appoint-text,.history-heading,.transaction-content>h2.r-h,.create-session>.container>.fs-md-24):is(*){margin:0!important;color:var(--color-text-heading)!important;font-size:var(--text-2xl)!important;font-weight:var(--block-title-weight)!important;letter-spacing:normal!important;line-height:var(--line-ratio-130)!important}
-.block--empty>.block__body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-12);min-height:var(--size-80);text-align:center;color:var(--color-text-secondary)}
+.block--empty>.block__body{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--rhythm-related);padding-block:var(--rhythm-section);text-align:center;color:var(--color-text-secondary)}
+.block--empty>.block__body>.empty-art{margin:0 calc((100% - 11em) / 2) var(--rhythm-related)}
+.block--empty>.block__body>.block-intro{flex:none;box-sizing:border-box;width:100%;margin:0 0 var(--rhythm-related);padding-inline:max(0px,calc((100% - var(--empty-intro-w)) / 2))}
 :is(.block--stat,.scholar-rewards-stat):is(*){padding:var(--space-17) var(--space-17)!important;border:0!important;border-radius:var(--radius-5xl)!important;background:var(--color-surface-block)!important;box-shadow:none!important}
 /* decorative title icons are not part of the block header */
 .callender-image,.scholar-rewards-icon,.create-session .fs-md-24>.mt-2:has(>iconify-icon){display:none!important}
@@ -3696,7 +3678,7 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
    .bx-choice   plain radio group (fieldset): __legend + __item (native input.bx-radio + label). Circle + label only, no fills.
                 --row: options side by side, wrapping (auth role "Learner / Parent / Tutor", availability 30 / 60 min).
    .bx-children nested "List of children" under "Select Children": __head (__title + Add Child), .bx-choice of .bx-child rows
-                (radio + avatar + name), .bx-empty when none. [hidden] until "Select Children" is picked (components.js).
+                (radio + avatar + name), the shared .empty-state when none. [hidden] until "Select Children" is picked (components.js).
    .bx-modal    <dialog> opened by [data-bx-open="id"] (showModal): __form > __head(__title, __desc, __close), body, __foot.
                 Grey shell (--bx-modal-shell-bg): __head and __foot sit on it; __body (wrapped by components.js) is a white rounded card, no borders.
                 Esc, backdrop click and [data-bx-close] close it; focus returns to the opener. Phones: bottom sheet.
@@ -3706,7 +3688,7 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
    .bx-appt     .appt modifier for My Bookings cards: child line (__child), footer with .bx-join + .bx-actions.
    .bx-join     one-line status hint (icon + text, muted meta style): join opens in / ended / rated / note; --live is the only accent.
    .bx-state    centred searching / no-match state (+ .bx-loader).  .bx-summary  reschedule "New time slot" row.
-   .slot-card.is-selected / .is-current, .bx-slots-empty: reschedule slot states.
+   .slot-card.is-selected / .is-current: reschedule slot states.
    ========================================================================== */
 .bx-step{display:flex;flex-direction:column;gap:var(--space-29);width:100%;max-width:var(--bx-step-max-w);margin:0 auto}
 .bx-step__head{display:flex;align-items:flex-start;gap:var(--space-12)}
@@ -3736,8 +3718,6 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 .bx-children__title{margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-140)}
 .bx-child .avatar{flex:none}
 .bx-child__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bx-empty{margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-150)}
-.bx-empty[hidden]{display:none}
 
 /* modal */
 .bx-modal{box-sizing:border-box;width:min(var(--bx-modal-w),calc(100vw - var(--space-34)));max-width:none;max-height:calc(100dvh - var(--space-34) * 2);margin:auto;padding:0;border:0;border-radius:var(--bx-modal-radius);background:var(--bx-modal-shell-bg);color:var(--color-text-heading);box-shadow:var(--bx-modal-shadow);overflow:auto;overscroll-behavior:contain}
@@ -3823,7 +3803,6 @@ html.has-bx-modal{overflow:hidden}
 
 /* === Booking detail: My Bookings list + detail modal (components.js "booking detail"; tokens.css "Booking detail") ===
    .bk-board      the bookings .block: header with the status tabs (part booking-head), [data-bk-list] with one panel per tab.
-   .bk-empty      empty screen of a tab (part booking-empty): the .chat-empty layout with the calendar picture.
    .bk-list       one-column rows with 1px dividers; ≥ 880px each row is one line on columns shared by the whole list.
    .bk-row        .appt.bx-appt row that opens the modal: whole row clickable, subject is the button (.bk-open, Enter opens);
                   footer = .bx-join hint (single line, ellipsis) + .bx-actions, min-height = small button so rows line up.
@@ -3837,7 +3816,31 @@ html.has-bx-modal{overflow:hidden}
 /* tabs sit in the card header; rows and the empty screen run edge to edge under it */
 .bk-board>.block__header>.auth-tabs--sm{flex:none;width:var(--bk-tabs-w);margin-left:auto}
 .block.bk-board>.block__header.block__header+[data-bk-list]{margin:calc(var(--block-pad-y) * -1) calc(var(--block-pad-x) * -1) calc(var(--block-pad-y) * -1)!important}
-.bk-empty.chat-empty{min-height:var(--bk-empty-h);border-radius:0 0 var(--block-radius) var(--block-radius)}
+/* ── Empty state (.empty-state) ── one look for every "nothing here yet": picture, title, line, action.
+   <template data-part="empty-state" data-kind="…"> or UI.empty(); --fill  the whole pane (messages, a bookings tab); --sm  inside a card or a list.
+   .empty-art: two tilted blank cards behind a brand tile with the block's own glyph and a small badge; every size is in em of --empty-unit.
+   Spacing: picture 16 title 4 line 16 button, 24 around (--sm: 12 / 4 / 12, 8 above and below: the card has its own padding). */
+.empty-state{--empty-gap:var(--rhythm-group);display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:100%;margin:0;padding:var(--rhythm-section);text-align:center}
+.empty-state--sm{--empty-unit:var(--empty-unit-sm);--empty-gap:var(--rhythm-row);padding:var(--rhythm-related) 0}
+.empty-state--fill{flex:1;min-height:var(--empty-fill-h)}
+.empty-state.is-loading{align-items:stretch;justify-content:flex-start}
+.empty-state__title{margin:var(--empty-gap) 0 0;color:var(--color-text-heading);font-size:var(--text-2xl);font-weight:var(--weight-semibold);line-height:var(--line-ratio-130)}
+.empty-state--sm>.empty-state__title{font-size:var(--text-base)}
+.empty-state__text{max-width:var(--empty-text-w);margin:var(--rhythm-tight) 0 0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-145)}
+.empty-state>.vbtn{margin-top:var(--empty-gap)}
+.empty-art{position:relative;display:block;flex:none;width:11em;height:5em;font-size:var(--empty-unit);line-height:1}
+.empty-art__card{position:absolute;top:.8em;left:.4em;width:5em;height:3.4em;box-sizing:border-box;border:var(--line-width) solid var(--color-border-muted);border-radius:.8em;background:var(--color-surface);box-shadow:var(--empty-card-shadow);transform:rotate(-10deg)}
+.empty-art__card+.empty-art__card{right:.4em;left:auto;transform:rotate(10deg)}
+.empty-art__card::before{content:"";position:absolute;top:.7em;left:.7em;width:.9em;height:.9em;border-radius:50%;background:var(--color-brand-tint)}
+.empty-art__card::after{content:"";position:absolute;top:2em;left:.7em;width:2.2em;height:.4em;border-radius:1em;background:var(--color-border-muted)}
+.empty-art__card+.empty-art__card::before{right:.7em;left:auto}
+.empty-art__card+.empty-art__card::after{right:.7em;left:auto}
+.empty-art__tile{position:absolute;top:.3em;left:50%;display:flex;align-items:center;justify-content:center;width:4.4em;height:4.4em;border-radius:1.3em;background:var(--gradient-brand-card);color:var(--color-on-brand);box-shadow:var(--empty-tile-shadow);transform:translateX(-50%)}
+.empty-art__tile>svg{width:2.3em;height:2.3em}
+.empty-art__badge{position:absolute;bottom:-.1em;left:calc(50% + 1.1em);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:1.8em;height:1.8em;border:.2em solid var(--color-surface);border-radius:50%;background:var(--color-brand);color:var(--color-on-brand)}
+.empty-art__badge>svg{width:.8em;height:.8em;fill:currentColor}
+.empty-art__badge--x{background:var(--pill-danger-fg)}
+.empty-art__badge--clock{background:var(--color-text-secondary)}
 .bk-board .bx-panel:has(>[data-state-gen]){padding:var(--block-pad-y) var(--block-pad-x)}
 [data-bk-list]{container:bk-list/inline-size}
 .bk-row{cursor:pointer}
@@ -3856,7 +3859,6 @@ html.has-bx-modal{overflow:hidden}
 /* live session: filled date chip and a dot in the pill */
 .bk-list>.bk-row[data-bk-status="live"]>.date-chip{background:var(--color-brand);color:var(--color-on-brand)}
 .bk-row[data-bk-status="live"] .date-chip__dow{color:inherit}
-.bk-row[data-bk-status="live"] .pill::before{content:"";flex:none;width:var(--bk-live-dot);height:var(--bk-live-dot);margin-right:var(--rhythm-tight);border-radius:50%;background:currentColor}
 /* wide: one line per booking; every row shares the list's columns: date, subject + person, time + child, status + hint, actions */
 @container bk-list (min-width:880px){
   .bk-list{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr) auto;column-gap:var(--rhythm-group)}
@@ -3895,14 +3897,35 @@ html.has-bx-modal{overflow:hidden}
 .bx-modal__foot.bx-modal__foot--fill{flex-wrap:nowrap;justify-content:stretch;gap:var(--bx-foot-fill-gap)}
 .bx-modal__foot--fill>.vbtn{flex:1 1 0;min-width:0;justify-content:center}
 @media (max-width:767.98px){.bx-modal__foot.bx-modal__foot--fill{flex-direction:column-reverse}.bx-modal__foot--fill>.vbtn{flex:none;width:100%}}
-.bx-modal--booking .bx-modal__body>.status-banner{margin:0}
+/* spacing: one 16px step between the parts of the body, 12px between the fact rows */
+.bx-modal--booking{--bx-modal-divided-pad-y:var(--rhythm-group)}
+.bk-when{display:flex;align-items:center;gap:var(--rhythm-row)}
+.bk-when__text{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
+.bk-when>.vbtn{flex:none}
+.bk-when__date{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.bk-when__time{margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-130);font-variant-numeric:tabular-nums}
+/* with a Cancel action: it stands alone on the left, the other two keep their width on the right */
+@media (min-width:768px){.bx-modal__foot--fill:has(>.bk-danger)>.vbtn{flex:0 0 auto}.bx-modal__foot--fill>.bk-danger{margin-right:auto}}
+/* no footer actions (live: Join is in the banner): the white body closes the grey shell */
+.bx-modal__form>.bx-modal__body:has(+.bx-modal__foot[hidden]){margin-bottom:var(--bx-modal-shell-inset)}
+/* ── Live (.live-icon, .vbtn--live) ── on-air glyph for the Live pill and the Join button: the waves light up one after the other;
+   the button also sends out a soft ring. Still under prefers-reduced-motion. */
+.live-icon{flex:none;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:20;stroke-linecap:round}
+.live-icon__dot{fill:currentColor;stroke:none}
+.live-icon__wave{animation:live-wave var(--live-dur) ease-in-out infinite}
+.live-icon__wave--far{animation-delay:var(--live-delay)}
+.pill>.live-icon{margin-right:var(--rhythm-tight)}
+.vbtn.vbtn--live{animation:live-ring var(--live-dur) ease-out infinite}
+@keyframes live-wave{0%,100%{opacity:.25}40%{opacity:1}}
+@keyframes live-ring{0%{box-shadow:0 0 0 0 var(--live-ring)}80%,100%{box-shadow:0 0 0 var(--live-ring-w) transparent}}
+@media (prefers-reduced-motion:reduce){.live-icon__wave,.vbtn.vbtn--live{animation:none}}
 /* ── Key / value list (.kv-list) ───────────────────────────────────────────────────────────────────────────────────────
    <dl class="kv-list"><div class="kv-list__row"><dt class="kv-list__label"><svg class="kv-list__icon"/><span>Label</span></dt>
    <dd class="kv-list__value"><span>Value<span class="kv-list__note"> · secondary</span></span></dd></div>…</dl>
    16px muted glyph + label left, value right (500, strong) on one baseline; 1px lines only BETWEEN rows (none above the first
    or under the last). .kv-list__row--copy: value + .kv-list__copy icon button, centred (Session ID). */
 .kv-list{display:flex;flex-direction:column;margin:0}
-.kv-list__row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--kv-gap);min-width:0;padding:var(--kv-pad-y) 0}
+.kv-list__row{display:flex;align-items:center;justify-content:space-between;gap:var(--kv-gap);min-width:0;padding:var(--kv-pad-y) 0}
 .kv-list__row+.kv-list__row{border-top:var(--kv-line)}
 .kv-list__row:first-child{padding-top:0}
 .kv-list__row:last-child{padding-bottom:0}
@@ -3965,8 +3988,7 @@ html.has-bx-modal{overflow:hidden}
 .slot-card.is-selected .slot-time{color:var(--color-brand-strong)}
 .slot-card.is-current{opacity:.55;cursor:not-allowed}
 .slot-card .slot-status-label:empty{display:none}
-.bx-slots-empty{margin:0;padding:var(--space-29) var(--space-12);color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-150);text-align:center}
-.bx-slots-empty[hidden],.slot-grid[hidden]{display:none}
+.slot-grid[hidden]{display:none}
 .bx-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-17);margin-top:var(--space-29);padding:var(--space-17) var(--space-21);border:var(--line-width) solid var(--color-border);border-radius:var(--radius-5xl);background:var(--color-surface)}
 .bx-summary__label{margin:0 0 var(--space-3);color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:var(--line-ratio-130)}
 .bx-summary__value{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
@@ -5029,16 +5051,9 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
   .page-head__tools>.range-input{flex:1 1 0;min-width:0}
   .page-head:has(+section .chat-thread:not([hidden])) .page-head__actions:has(>.page-search){display:none}
 }
-/* no open conversation: illustration, title, line, CTA on white with thin rings; fills the message pane */
-.chat-messages.chat-messages:has(>.chat-empty:not([hidden])){padding:0!important}
-.chat-messages:has(>.chat-empty:not([hidden]))>.status-banner{margin:var(--rhythm-group)}
-.chat-empty{--mcal-empty-art:var(--chat-empty-art);display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:var(--rhythm-tight);box-sizing:border-box;min-height:0;padding:var(--block-pad-y) var(--block-pad-x);border-radius:inherit;background:var(--chat-empty-bg);text-align:center}
-.chat-empty.is-loading{align-items:stretch;justify-content:flex-start;background:none}
-.chat-empty__title{margin:var(--rhythm-row) 0 0;color:var(--color-text-heading);font-size:var(--text-2xl);font-weight:var(--weight-semibold);line-height:var(--line-ratio-130)}
-.chat-empty__text{max-width:var(--size-98);margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-145)}
-.chat-empty>.vbtn{margin-top:var(--rhythm-row)}
 /* open thread = the whole card: the card drops its padding, head / body / composer carry the block insets so both dividers run edge to edge */
-.chat-messages.chat-messages:has(>.chat-thread:not([hidden])){padding:0!important}
+.chat-messages.chat-messages:has(>:is(.chat-thread,.empty-state):not([hidden])){padding:0!important}
+.chat-messages:has(>.empty-state:not([hidden]))>.status-banner{margin:var(--rhythm-group)}
 .chat-thread{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;border-radius:inherit;background:var(--chat-thread-bg)}
 .chat-thread__head{box-sizing:border-box;display:flex;flex:none;align-items:center;gap:var(--rhythm-row);height:var(--block-header-h);padding:0 var(--block-header-pad-x);background:var(--color-surface);border-bottom:var(--line-width) solid var(--block-divider)}
 .chat-thread__who{display:flex;flex:1;flex-direction:column;min-width:0}
@@ -5183,7 +5198,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .has-sb-profile+.main-all-wraper.main-all-wraper .chat-history>div:has(>.margin-top-chat){display:flex;flex:1 0 auto;flex-direction:column}
 .has-sb-profile+.main-all-wraper.main-all-wraper .chat-history .margin-top-chat{flex:1 0 auto;height:auto}
 @media (min-width:768px){
-  /* no open thread: .chat-empty fills the card */
+  /* no open thread: .empty-state--fill fills the card */
   .has-sb-profile+.main-all-wraper.main-all-wraper .chat-messages:not(:has(>.chat-thread:not([hidden]))){display:flex;flex-direction:column}
 }
 @media (max-width:767.98px){
@@ -5227,7 +5242,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .check-row--muted{--check-lh:calc(var(--text-4xs) * 1.5)}
 .check-row .consent-check{margin-top:calc((var(--check-lh) - var(--size-21)) / 2)}
 /* empty states: icon → title → text → action on one stack gap (12) */
-.minimal-no-data,.no-invite-credentials,.block--empty>.block__body,.bx-state,.bx-done,.chat-thread__empty{gap:var(--rhythm-row)}
+.bx-state,.bx-done,.chat-thread__empty{gap:var(--rhythm-row)}
 
 /* === Chat: phone back button ===
    .chat-thread__back  40px round icon button (vbtn--secondary vbtn--icon, 1px line) injected first in .chat-thread__head by components.js;
@@ -5347,9 +5362,6 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .mcal-art__page{fill:var(--color-surface);stroke:var(--color-brand-tint);stroke-width:2}
 .mcal-art__head,.mcal-art__badge{fill:var(--color-brand)}
 .mcal-art__badge{stroke:var(--color-surface);stroke-width:3}
-.mcal-art--light .mcal-art__ground{fill:var(--color-brand-tint)}
-.mcal-art--light .mcal-art__back{fill:var(--color-brand-tint);stroke:none}
-.mcal-art--light .mcal-art__spark{fill:var(--color-brand)}
 .mcal-art__ring{fill:none;stroke:var(--color-brand-tint);stroke-width:3;stroke-linecap:round}
 .mcal-art__plus{fill:none;stroke:var(--color-surface);stroke-width:2.5;stroke-linecap:round}
 /* week / day show their own copy of the banner */

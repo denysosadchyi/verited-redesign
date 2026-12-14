@@ -52,8 +52,6 @@
   --mesh-glance-layers: radial-gradient(40% 50% at 10% 10%, var(--color-stat-mint), transparent 70%), radial-gradient(40% 50% at 90% 85%, var(--color-stat-aqua), transparent 70%), radial-gradient(35% 45% at 60% 30%, var(--color-stat-teal), transparent 70%), radial-gradient(30% 40% at 35% 80%, var(--color-stat-deep), transparent 70%);
   --mesh-glance-blur: var(--space-47);
   --mesh-glance-arcs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='white' stroke-opacity='.12' stroke-width='1.2'%3E%3Ccircle cx='1300' cy='620' r='140'/%3E%3Ccircle cx='1300' cy='620' r='240'/%3E%3Ccircle cx='1300' cy='620' r='340'/%3E%3Ccircle cx='1300' cy='620' r='440'/%3E%3Ccircle cx='1300' cy='620' r='540'/%3E%3Ccircle cx='1300' cy='620' r='640'/%3E%3Ccircle cx='80' cy='-40' r='120'/%3E%3Ccircle cx='80' cy='-40' r='220'/%3E%3Ccircle cx='80' cy='-40' r='320'/%3E%3C/g%3E%3C/svg%3E"); /* thin white 12% concentric arcs */
-  --icon-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M216 48v112h-36.69a8 8 0 0 0-5.66 2.34l-19.31 19.32a8 8 0 0 1-5.66 2.34h-41.37a8 8 0 0 1-5.66-2.34l-19.31-19.32a8 8 0 0 0-5.66-2.34H40V48a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8' opacity='.2'/%3E%3Cpath d='M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 16v104h-28.7a15.86 15.86 0 0 0-11.3 4.69L148.69 176h-41.38L88 156.68A15.9 15.9 0 0 0 76.69 152H48V48Zm0 160H48v-40h28.69L96 187.32a15.9 15.9 0 0 0 11.31 4.68h41.38a15.86 15.86 0 0 0 11.31-4.69L179.31 168H208z'/%3E%3C/g%3E%3C/svg%3E"); /* empty-state glyph (mask) */
-  --icon-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg fill='black'%3E%3Cpath d='M224 128a96 96 0 0 1-144.07 83.11l-37.39 12.47a8 8 0 0 1-10.12-10.12l12.47-37.39A96 96 0 1 1 224 128' opacity='.2'/%3E%3Cpath d='M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-4-1.08a7.9 7.9 0 0 0-2.53.42L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12'/%3E%3C/g%3E%3C/svg%3E"); /* empty chat glyph (mask) */
   --shell-gap: 8px; /* app shell: inset of the sidebar card and content from the viewport, and gap between dashboard cards */
   --dash-content-max: 1440px; /* ≥1024: dashboard content (main + appointments column) caps here and centres beside the sidebar on huge screens */
   --sidebar-w: 192px; /* app sidebar (dashboard-sidebar), expanded width ≥1024 (inner 168px after 12px sides); collapses to --sidebar-w-rail */
@@ -868,7 +866,6 @@
   --size-36: 34px;
   --size-37: 35px;
   --size-38: 36px;
-  --size-39: 37px;
   --size-40: 38px;
   --size-41: 40px;
   --size-42: 44px;
@@ -879,13 +876,11 @@
   --size-47: 49px;
   --size-48: 50px;
   --size-49: 54px;
-  --size-50: 55px;
   --size-51: 56px;
   --size-52: 58px;
   --size-53: 60px;
   --size-54: 61px;
   --size-55: 64px;
-  --size-56: 66px;
   --size-57: 68px;
   --size-58: 70px;
   --size-59: 75px;
@@ -1106,8 +1101,10 @@
   --bk-danger-fg: var(--pill-danger-fg);          /* ghost Cancel: text only */
   --bk-tabs-w: 400px;                              /* My Bookings: status tabs in the card header */
   --bk-range-w: 200px;                             /* date range field in the page header */
-  --bk-empty-h: 400px;                             /* empty screen of a tab */
-  --bk-live-dot: 6px;
+  --live-dur: 1.6s;                                  /* Live pill / Join button: one wave */
+  --live-delay: .25s;
+  --live-ring: color-mix(in srgb, var(--color-brand) 45%, transparent);
+  --live-ring-w: 8px;
   --bk-row-ease: .15s ease;
   /* Key / value list (.kv-list) */
   --kv-pad-y: var(--rhythm-row);                  /* 12px above / below each row line */
@@ -1282,9 +1279,14 @@
   --mcal-empty-radius: var(--radius-5xl);                       /* its top corners */
   --mcal-empty-reserve: 48px;                        /* phones: extra room under the page while the banner is shown */
   /* date picker (.mcal--picker, booking slot / reschedule): compact fixed-size day buttons inside a card */
-  --chat-empty-art: 136px;                           /* messages: illustration of the "no open conversation" pane */
+  --empty-unit: 16px;                                /* empty state: 1em of the picture (176 x 80) */
+  --empty-unit-sm: 12px;                             /* inside a card or a list (132 x 60) */
+  --empty-fill-h: 320px;                             /* empty screen of a tab */
+  --empty-text-w: var(--size-98);                    /* measure of the line */
+  --empty-intro-w: 480px;                            /* same, on a B2B card with a longer explanation */
+  --empty-card-shadow: var(--shadow-2);
+  --empty-tile-shadow: var(--shadow-24);
   --chat-empty-ring: var(--color-border-muted);
-  --chat-empty-bg: radial-gradient(circle at 50% 42%, transparent 0 109px, var(--chat-empty-ring) 110px 111px, transparent 112px 169px, var(--chat-empty-ring) 170px 171px, transparent 172px 239px, var(--chat-empty-ring) 240px 241px, transparent 242px); /* thin neutral rings on white */
   --chat-hello-photo: var(--size-61);                /* empty conversation: large photo of the other person, 80px */
   --chat-hello-size: 400px;                          /* box of the rings around that photo */
   --chat-hello-rings: radial-gradient(circle, transparent 0 63px, var(--chat-empty-ring) 64px 65px, transparent 66px 107px, var(--chat-empty-ring) 108px 109px, transparent 110px 159px, var(--chat-empty-ring) 160px 161px, transparent 162px);
