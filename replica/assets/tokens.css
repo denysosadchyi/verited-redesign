@@ -1270,7 +1270,8 @@
   --mcal-now-line: var(--color-brand);               /* "now" line: today's column (week/day) and the marker in today's month cell */
   --mcal-now-fg: var(--color-brand-strong);          /* "4:20p" label on the month now marker */
   --mcal-empty-max: 320px;                           /* floating "No sessions" banner: art | title over CTA | X */
-  --mcal-empty-lift: 32px;                           /* banner to the bottom of the screen (or the tab bar) */
+  --mcal-empty-bg: var(--ink-950);                   /* black card, white text */
+  --mcal-empty-lift: 56px;                           /* banner to the bottom of the screen (or the tab bar) */
   --mcal-empty-art: 72px;                            /* its illustration */
   --mcal-empty-reserve: 48px;                        /* phones: extra room under the page while the banner is shown */
   --mcal-time-min-h: 480px;                          /* week/day on a full-height page: the card never gets shorter than this */
