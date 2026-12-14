@@ -5209,8 +5209,8 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
              Day blocks add a Join / View details label.
              ≤767 Week shows the 7-day agenda instead of the time grid; Day stays a single column.
    Full bleed: .mcal__month cancels the card's side inset (margin 0 -var(--block-pad-x)), so the grid runs edge to edge of the card.
-             Every day is its own rounded tile: 1px inset frame, --mcal-day-radius corners, --mcal-day-gap between tiles and
-             --mcal-day-inset to the card edge. ≥768 the grid is the last part and the card drops its bottom padding;
+             White day tiles with --mcal-day-radius corners lie on the grey .mcal__weeks (--mcal-line), 1px apart and 1px from its
+             edge, so the grey reads as the grid lines; its bottom corners follow the card. ≥768 the grid is the last part and the card drops its bottom padding;
              every column (first and last included) uses the same --mcal-cell-pad, so labels, dates and chips sit at one offset.
              ≤767 the compact grid also bleeds; agenda and CTA keep the card padding.
              ≥768 the card fills the page height; ≤767 Help button clearance (--fab-clear) is the page's bottom padding.
@@ -5235,9 +5235,9 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .mcal__dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--mcal-day-gap);height:var(--mcal-dow-h);padding:0 var(--mcal-day-inset)}
 .mcal__dow-cell{display:flex;align-items:center;min-width:0;padding:0 var(--mcal-cell-pad);color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:var(--line-ratio-100)}
 .mcal__dow-cell abbr{text-decoration:none;cursor:default}
-.mcal__weeks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--mcal-day-gap);padding:0 var(--mcal-day-inset) var(--mcal-day-inset)}
+.mcal__weeks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--mcal-day-gap);overflow:hidden;padding:var(--mcal-day-inset);border-radius:0 0 var(--block-radius) var(--block-radius);background:var(--mcal-line)}
 .mcal__week{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
-.mcal__day{position:relative;display:flex;flex-direction:column;gap:var(--space-3);min-width:0;min-height:var(--mcal-cell-h);padding:var(--mcal-cell-pad);border-radius:var(--mcal-day-radius);background:var(--mcal-cell-bg);box-shadow:inset 0 0 0 var(--line-width) var(--mcal-line);transition:box-shadow var(--duration-3)}
+.mcal__day{position:relative;display:flex;flex-direction:column;gap:var(--space-3);min-width:0;min-height:var(--mcal-cell-h);padding:var(--mcal-cell-pad);border-radius:var(--mcal-day-radius);background:var(--mcal-cell-bg);transition:box-shadow var(--duration-3)}
 .mcal__day:hover{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-hover-line)}
 .mcal__day.is-selected{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-selected-line)}
 .mcal__day.is-today{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-today-line)}
@@ -5341,7 +5341,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 /* phones: the page scrolls past the fixed Help button */
 .header-container+.main-all-wraper:has(>.mcal).main-all-wraper{padding-bottom:var(--fab-clear)!important}
 /* the grid starts right under the card header */
-.main-all-wraper>.mcal>.mcal__body{margin-top:calc(var(--block-pad-y) * -1)}
+.main-all-wraper>.mcal>.mcal__body{margin-top:calc(var(--block-pad-y) * -1)!important}
 @media (min-width:768px){
   /* calendar page: the card always fills the page height; month rows share the space, week / day hours scroll inside it */
   .header-container+.main-all-wraper:has(>.mcal).main-all-wraper.main-all-wraper{display:flex;flex-direction:column;padding-bottom:var(--shell-gap)!important}
@@ -5373,6 +5373,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
   .mcal .mcal__events .cal-event{width:var(--mcal-dot);height:var(--mcal-dot);padding:0;border-radius:50%;background:var(--cat-fg,var(--cal-event-line));box-shadow:none;font-size:0;line-height:0}
   .mcal .mcal__events :is(.cal-event__icon,.cal-event__time,.cal-event__text),.mcal .mcal__events .cal-more{display:none}
   .mcal__now{display:none}
+  .mcal__weeks{border-radius:0}
   .mcal .mcal__today.vbtn{display:none}
   .mcal__nav>div:has(>.auth-tab){margin-right:var(--space-3)}
   .mcal__nav .auth-tab.auth-tab.auth-tab{padding-inline:var(--space-12)}
@@ -5395,7 +5396,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
    .mcal__legend: the same marks in a row (Available, On leave, No slots ring, Today ring). */
 .mcal--picker .mcal__month{margin:0}
 .mcal--picker .mcal__dow-cell{justify-content:center;padding:0;font-size:var(--text-6xs)}
-.mcal--picker :is(.mcal__dow,.mcal__weeks){gap:0;padding:0}
+.mcal--picker :is(.mcal__dow,.mcal__weeks){gap:0;overflow:visible;padding:0;border-radius:0;background:transparent}
 .mcal--picker .mcal__day{align-items:center;justify-content:center;min-height:0;height:var(--mcal-picker-cell);padding:0;background:transparent;box-shadow:none}
 .mcal--picker .mcal__day:is(:hover,.is-selected,.is-today){box-shadow:none}
 .mcal--picker .mcal__date{position:relative;align-self:center;width:var(--mcal-picker-date);height:var(--mcal-picker-date);font-size:var(--text-4xs);font-weight:var(--weight-regular)}

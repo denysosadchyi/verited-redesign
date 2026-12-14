@@ -1391,8 +1391,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024",
-    "≥1024 + (prefers-reduced-motion:reduce)"
+    "≥1024 + (prefers-reduced-motion:reduce)",
+    "≥1024"
    ]
   },
   "dashboard-topbar": {

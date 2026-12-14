@@ -1248,8 +1248,8 @@
   --mcal-cell-min-compact: 48px;                     /* compact grid (phones, narrow cards): date + dots */
   --mcal-cell-pad: 6px;
   --mcal-day-radius: var(--radius-3xl);              /* month view: every day is a rounded tile */
-  --mcal-day-gap: 4px;                               /* between day tiles */
-  --mcal-day-inset: 8px;                             /* tiles to the card edge */
+  --mcal-day-gap: var(--line-width);                            /* between day tiles */
+  --mcal-day-inset: var(--line-width);                           /* tiles to the card edge */
   --mcal-date-size: 24px;                            /* date circle in a full cell */
   --mcal-date-size-compact: 32px;                    /* date circle in the compact grid (tap target) */
   --mcal-cell-bg: var(--color-surface);
