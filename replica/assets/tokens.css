@@ -1247,6 +1247,9 @@
   --mcal-cell-min-tablet: 96px;                      /* 768-1023 */
   --mcal-cell-min-compact: 48px;                     /* compact grid (phones, narrow cards): date + dots */
   --mcal-cell-pad: 6px;
+  --mcal-day-radius: var(--radius-3xl);              /* month view: every day is a rounded tile */
+  --mcal-day-gap: 4px;                               /* between day tiles */
+  --mcal-day-inset: 8px;                             /* tiles to the card edge */
   --mcal-date-size: 24px;                            /* date circle in a full cell */
   --mcal-date-size-compact: 32px;                    /* date circle in the compact grid (tap target) */
   --mcal-cell-bg: var(--color-surface);
@@ -1266,7 +1269,7 @@
   --mcal-half-line: var(--color-rule-soft);          /* half-hour rule, lighter than the hour rule */
   --mcal-now-line: var(--color-brand);               /* "now" line: today's column (week/day) and the marker in today's month cell */
   --mcal-now-fg: var(--color-brand-strong);          /* "4:20p" label on the month now marker */
-  --mcal-empty-max: var(--size-88);                /* 220px floating "No sessions" banner: narrow card, art on top */
+  --mcal-empty-max: 320px;                           /* floating "No sessions" banner: narrow card, art on top */
   --mcal-empty-art: 96px;                            /* its illustration */
   --mcal-empty-reserve: 160px;                       /* phones: extra room under the page while the banner is shown */
   --mcal-time-min-h: 480px;                          /* week/day on a full-height page: the card never gets shorter than this */

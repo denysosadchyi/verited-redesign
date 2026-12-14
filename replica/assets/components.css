@@ -2870,7 +2870,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .page-head__title{min-width:0;margin:0;color:var(--page-head-title-color);font-size:var(--page-head-title);font-weight:var(--page-head-title-weight);letter-spacing:var(--tracking-title);line-height:var(--line-ratio-130)}
 .page-head__crumbs{max-width:100%}
 .page-head__actions{display:flex;flex:none;align-items:center;gap:var(--space-12)}
-/* a --bare banner in the slot (Google Calendar sync): the text may wrap instead of squeezing the title; full row on phones */
+/* an --inline banner in the slot (Google Calendar sync): the text may wrap instead of squeezing the title; full row on phones */
 .page-head__actions:has(>.status-banner){flex:0 1 auto;min-width:0}
 /* a page head on top of <main>: main stacks it over the page; full-height pages (messages, classroom) fill what is left */
 .main-all-wraper:has(>.page-head){display:flex;flex-direction:column}
@@ -4198,7 +4198,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    The one banner component: a horizontal strip with an icon, a message and optional actions. Used for account status above the
    dashboard blocks (verification, Stripe payouts, missing phone, restricted messaging), the availability required-fields warning,
    booking errors / success (components.js), the Google Calendar sync row and settings form notes.
-   Markup: .status-banner[--tone][--outline][--compact][--bare][--flow]
+   Markup: .status-banner[--tone][--outline][--compact][--inline][--flow]
              > .status-banner__icon[--plain] (svg)
              + .status-banner__text > .status-banner__title (may hold a .pill) + .status-banner__body (p, or ul.status-banner__list)
              + .status-banner__actions (small .vbtn buttons)
@@ -4235,21 +4235,21 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .status-banner--compact .status-banner__icon svg{width:var(--banner-compact-icon-glyph);height:var(--banner-compact-icon-glyph)}
 .status-banner--compact .status-banner__text{flex-direction:row;flex-wrap:wrap;align-content:center;align-items:baseline;justify-content:flex-start;column-gap:var(--rhythm-related);row-gap:var(--rhythm-tight)}
 .status-banner--compact .status-banner__title{font-size:var(--banner-compact-title-size)}
-/* --bare: no fill, no inset, one vertically centred row (mark, title over a small second line, action) at every width; for the
+/* --inline: light teal fill, 8/12px inset, 12px radius, one vertically centred row (mark, title over a small second line, action) at every width; for the
    right-hand slot of a page header (.page-head__actions: the calendar's Google Calendar sync) */
-.status-banner--bare{--banner-_icon:var(--banner-compact-icon);--banner-_gap:var(--banner-compact-gap);--banner-_pad:0;align-items:center;width:auto;min-width:0;border-radius:0;background:none}
-.status-banner--bare .status-banner__text{gap:0}
-.status-banner--bare .status-banner__title{font-size:var(--banner-compact-title-size)}
-.status-banner--bare .status-banner__body{font-size:var(--text-5xs);line-height:var(--line-ratio-140)}
-.status-banner--bare .status-banner__actions{flex-wrap:nowrap;margin-left:var(--rhythm-related)}
+.status-banner--inline{--banner-_icon:var(--banner-compact-icon);--banner-_gap:var(--banner-compact-gap);--banner-_pad:var(--rhythm-related) var(--rhythm-row);align-items:center;width:auto;min-width:0;border-radius:var(--radius-3xl);background:var(--color-brand-soft)}
+.status-banner--inline .status-banner__text{gap:0}
+.status-banner--inline .status-banner__title{font-size:var(--banner-compact-title-size)}
+.status-banner--inline .status-banner__body{font-size:var(--text-5xs);line-height:var(--line-ratio-140)}
+.status-banner--inline .status-banner__actions{flex-wrap:nowrap;margin-left:var(--rhythm-related)}
 .status-banner[hidden]{display:none}
 @media (max-width:767.98px){
   .status-banner{flex-wrap:wrap;row-gap:var(--rhythm-related)}
   .status-banner__text,.status-banner--compact .status-banner__text{flex-direction:column;justify-content:center;flex-basis:calc(100% - var(--banner-_icon) - var(--banner-_gap))}
   .status-banner__actions{flex-basis:100%;min-height:0;padding-left:calc(var(--banner-_icon) + var(--banner-_gap))}
-  .status-banner--bare{flex-wrap:nowrap}
-  .status-banner--bare .status-banner__text{flex-basis:0}
-  .status-banner--bare .status-banner__actions{flex-basis:auto;padding-left:0}
+  .status-banner--inline{flex-wrap:nowrap}
+  .status-banner--inline .status-banner__text{flex-basis:0}
+  .status-banner--inline .status-banner__actions{flex-basis:auto;padding-left:0}
 }
 
 /* === Tutor: verification (.verify-status, .feature-list) ===
@@ -5187,8 +5187,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
    The Calendar page of every role (parent, learner, tutor): one .block card in the dashboard rhythm.
    .block.mcal > .block__header      month title (block icon "calendar") + .mcal__nav: Today, prev/next (ghost icons), role CTA .mcal__cta--head
                > .block__body.mcal__body   column, --rhythm-group between the parts:
-                   .mcal__month > .mcal__grid[role=grid] > .mcal__dow (weekday row) + .mcal__weeks[role=rowgroup] (1px hairline grid,
-                                  12px frame) > .mcal__week[role=row] (subgrid) > .mcal__day[role=gridcell]
+                   .mcal__month > .mcal__grid[role=grid] > .mcal__dow (weekday row) + .mcal__weeks[role=rowgroup] (rounded day tiles) > .mcal__week[role=row] (subgrid) > .mcal__day[role=gridcell]
                    .mcal__empty > .mcal__empty-card   "No sessions" banner fixed at the bottom centre of the screen in every view (month, week,
                                   day): .mcal-art + .mcal__empty-main (title, text) + role CTA + .mcal__empty-x (hides it until reload).
                                   ≤1023 above the tab bar, ≤767 left of the Help button. The Google Calendar sync sits in the page header (part gcal-sync)
@@ -5210,10 +5209,10 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
              Day blocks add a Join / View details label.
              ≤767 Week shows the 7-day agenda instead of the time grid; Day stays a single column.
    Full bleed: .mcal__month cancels the card's side inset (margin 0 -var(--block-pad-x)), so the grid runs edge to edge of the card.
-             No outer frame: the 1px gap lines live only between cells, plus one 1px rule under the weekday row. ≥768 the grid is the
-             last part, the card drops its bottom padding and .mcal__weeks takes the card radius on its bottom corners (clips the cells);
+             Every day is its own rounded tile: 1px inset frame, --mcal-day-radius corners, --mcal-day-gap between tiles and
+             --mcal-day-inset to the card edge. ≥768 the grid is the last part and the card drops its bottom padding;
              every column (first and last included) uses the same --mcal-cell-pad, so labels, dates and chips sit at one offset.
-             ≤767 the compact grid also bleeds (square ends, 1px rule above and below); agenda and CTA keep the card padding.
+             ≤767 the compact grid also bleeds; agenda and CTA keep the card padding.
              ≥768 the card fills the page height; ≤767 Help button clearance (--fab-clear) is the page's bottom padding.
    Widths: ≥1024 cells --mcal-cell-min; 768-1023 --mcal-cell-min-tablet; ≤767 compact: 48px cells, centred 32px dates, chips become
              6px dots (a tap selects the day), "+N more" hidden, agenda + full-width CTA under the grid. Columns are minmax(0,1fr): no
@@ -5233,12 +5232,12 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .mcal{width:100%}
 .mcal__grid,.mcal__dow,.mcal__weeks{box-sizing:border-box;width:100%;max-width:none;min-width:0;margin-left:0;margin-right:0}
 .mcal__month{position:relative;box-sizing:border-box;width:auto;max-width:none;min-width:0;margin:0 calc(var(--block-pad-x) * -1)}
-.mcal__dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:var(--mcal-dow-h);padding:0}
+.mcal__dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--mcal-day-gap);height:var(--mcal-dow-h);padding:0 var(--mcal-day-inset)}
 .mcal__dow-cell{display:flex;align-items:center;min-width:0;padding:0 var(--mcal-cell-pad);color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:var(--line-ratio-100)}
 .mcal__dow-cell abbr{text-decoration:none;cursor:default}
-.mcal__weeks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--line-width);overflow:hidden;border:0;border-top:var(--line-width) solid var(--mcal-line);border-radius:0 0 var(--block-radius) var(--block-radius);background:var(--mcal-line)}
+.mcal__weeks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--mcal-day-gap);padding:0 var(--mcal-day-inset) var(--mcal-day-inset)}
 .mcal__week{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
-.mcal__day{position:relative;display:flex;flex-direction:column;gap:var(--space-3);min-width:0;min-height:var(--mcal-cell-h);padding:var(--mcal-cell-pad);background:var(--mcal-cell-bg);transition:background-color var(--duration-3)}
+.mcal__day{position:relative;display:flex;flex-direction:column;gap:var(--space-3);min-width:0;min-height:var(--mcal-cell-h);padding:var(--mcal-cell-pad);border-radius:var(--mcal-day-radius);background:var(--mcal-cell-bg);box-shadow:inset 0 0 0 var(--line-width) var(--mcal-line);transition:box-shadow var(--duration-3)}
 .mcal__day:hover{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-hover-line)}
 .mcal__day.is-selected{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-selected-line)}
 .mcal__day.is-today{box-shadow:inset 0 0 0 var(--line-width) var(--mcal-today-line)}
@@ -5273,7 +5272,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 /* nothing booked: narrow banner floating at the bottom of the screen. .mcal__empty is a zero-height row across the card that only
    centres the fixed .mcal__empty-card on the content column (left/right stay auto), so nothing but the card takes clicks. */
 .mcal__empty{position:absolute;top:0;right:0;left:0;display:flex;justify-content:center;height:0}
-.mcal__empty-card{position:fixed;bottom:calc(var(--help-fab-gap) + var(--safe-bottom));z-index:var(--layer-3);display:flex;flex-direction:column;align-items:center;gap:var(--rhythm-row);box-sizing:border-box;width:var(--mcal-empty-max);max-width:100%;padding:var(--rhythm-row);border-radius:var(--mcal-radius);background:var(--color-surface);box-shadow:var(--shadow-modal);text-align:center}
+.mcal__empty-card{position:fixed;bottom:calc(var(--help-fab-gap) + var(--safe-bottom));z-index:var(--layer-3);display:flex;flex-direction:column;align-items:center;gap:var(--rhythm-row);box-sizing:border-box;width:var(--mcal-empty-max);max-width:100%;padding:var(--rhythm-group);border-radius:var(--mcal-radius);background:var(--color-surface);box-shadow:var(--shadow-modal);text-align:center}
 .mcal__empty-main{min-width:0}
 .mcal__empty-title{margin:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
 .mcal__empty-text{margin:var(--rhythm-tight) 0 0;color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:var(--line-ratio-140)}
@@ -5342,7 +5341,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 /* phones: the page scrolls past the fixed Help button */
 .header-container+.main-all-wraper:has(>.mcal).main-all-wraper{padding-bottom:var(--fab-clear)!important}
 /* the grid starts right under the card header */
-.main-all-wraper>.mcal :is(.mcal__month,.mcal-time){margin-top:calc(var(--block-pad-y) * -1)}
+.main-all-wraper>.mcal>.mcal__body{margin-top:calc(var(--block-pad-y) * -1)}
 @media (min-width:768px){
   /* calendar page: the card always fills the page height; month rows share the space, week / day hours scroll inside it */
   .header-container+.main-all-wraper:has(>.mcal).main-all-wraper.main-all-wraper{display:flex;flex-direction:column;padding-bottom:var(--shell-gap)!important}
@@ -5379,9 +5378,8 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
   .mcal__nav .auth-tab.auth-tab.auth-tab{padding-inline:var(--space-12)}
   .mcal--week .mcal-time__head,.mcal--week .mcal-time__scroll{display:none}
   .mcal-time__scroll{max-height:none;border-radius:0;border-bottom:var(--line-width) solid var(--mcal-line)}
-  .mcal__weeks{border-bottom:var(--line-width) solid var(--mcal-line);border-radius:0}
   /* left of the Help button; the page keeps room for it so the last dates scroll clear */
-  .mcal__empty-card:not(.ds-static){left:var(--rhythm-row)}
+  .mcal__empty-card:not(.ds-static){left:var(--rhythm-row);max-width:calc(100vw - var(--fab-clear) - var(--rhythm-row))}
   .header-container.has-sb-profile+.main-all-wraper.main-all-wraper:has(>.mcal:not(.mcal--empty-closed,.mcal--week,.mcal--day) .mcal__body>.mcal__empty:not([hidden]),>.mcal:is(.mcal--week,.mcal--day):not(.mcal--empty-closed) .mcal-time__empty:not([hidden])){padding-bottom:calc(var(--fab-clear) + var(--mcal-empty-reserve))!important}
   .mcal__agenda.mcal__agenda{display:block}
   .mcal__agenda.mcal__agenda[hidden]{display:none}
@@ -5397,8 +5395,8 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
    .mcal__legend: the same marks in a row (Available, On leave, No slots ring, Today ring). */
 .mcal--picker .mcal__month{margin:0}
 .mcal--picker .mcal__dow-cell{justify-content:center;padding:0;font-size:var(--text-6xs)}
-.mcal--picker .mcal__weeks{gap:0;overflow:visible;border:0;border-radius:0;background:transparent}
-.mcal--picker .mcal__day{align-items:center;justify-content:center;min-height:0;height:var(--mcal-picker-cell);padding:0;background:transparent}
+.mcal--picker :is(.mcal__dow,.mcal__weeks){gap:0;padding:0}
+.mcal--picker .mcal__day{align-items:center;justify-content:center;min-height:0;height:var(--mcal-picker-cell);padding:0;background:transparent;box-shadow:none}
 .mcal--picker .mcal__day:is(:hover,.is-selected,.is-today){box-shadow:none}
 .mcal--picker .mcal__date{position:relative;align-self:center;width:var(--mcal-picker-date);height:var(--mcal-picker-date);font-size:var(--text-4xs);font-weight:var(--weight-regular)}
 .mcal--picker .mcal__date::before{content:none}

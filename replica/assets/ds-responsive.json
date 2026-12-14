@@ -83,10 +83,10 @@
    "min": null,
    "max": 767,
    "queries": {
-    "@media (max-width:767.98px)": 313,
+    "@media (max-width:767.98px)": 312,
     "components.js (max-width:767.98px)": 3
    },
-   "rules": 313,
+   "rules": 312,
    "roots": [
     "about-hero-section",
     "accordion-body",
@@ -9489,7 +9489,7 @@
       "prop": "padding-bottom",
       "to": "calc(calc(16px + 48px + 16px) + 160px)",
       "cat": "size",
-      "line": 4983
+      "line": 4982
      }
     ]
    },
@@ -9870,33 +9870,25 @@
       "from": "8px"
      },
      {
-      "sel": ".mcal__weeks",
-      "prop": "border-bottom",
-      "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
-      "cat": "size",
-      "line": 4980
-     },
-     {
-      "sel": ".mcal__weeks",
-      "prop": "border-radius",
-      "to": "0",
-      "cat": "size",
-      "line": 4980,
-      "from": "0 0 24px 24px"
-     },
-     {
       "sel": ".mcal__empty-card:not(.ds-static)",
       "prop": "left",
       "to": "12px",
       "cat": "layout",
-      "line": 4981
+      "line": 4980
+     },
+     {
+      "sel": ".mcal__empty-card:not(.ds-static)",
+      "prop": "max-width",
+      "to": "calc(100vw - calc(16px + 48px + 16px) - 12px)",
+      "cat": "size",
+      "line": 4980
      },
      {
       "sel": ".mcal__agenda.mcal__agenda",
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 4984,
+      "line": 4983,
       "from": "none"
      },
      {
@@ -9904,7 +9896,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 4985
+      "line": 4984
      },
      {
       "sel": "components.js",
@@ -17147,7 +17139,7 @@
       "line": 4046
      },
      {
-      "sel": ".status-banner--bare",
+      "sel": ".status-banner--inline",
       "prop": "flex-wrap",
       "to": "nowrap",
       "cat": "layout",
