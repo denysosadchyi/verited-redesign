@@ -5189,7 +5189,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
                > .block__body.mcal__body   column, --rhythm-group between the parts:
                    .mcal__month > .mcal__grid[role=grid] > .mcal__dow (weekday row) + .mcal__weeks[role=rowgroup] (rounded day tiles) > .mcal__week[role=row] (subgrid) > .mcal__day[role=gridcell]
                    .mcal__empty > .mcal__empty-card   "No sessions" banner fixed at the bottom centre of the screen in every view (month, week,
-                                  day): .mcal-art + .mcal__empty-main (title, text) + role CTA + .mcal__empty-x (hides it until reload).
+                                  day): .mcal-art + .mcal__empty-main (title) + role CTA under it + .mcal__empty-x (hides it until reload).
                                   ≤1023 above the tab bar, ≤767 left of the Help button. The Google Calendar sync sits in the page header (part gcal-sync)
                    .mcal__agenda      sessions grouped by day, built by components.js ("Calendar: month view"); phones only
                    .mcal__cta--body   full-width role CTA; phones only
@@ -5272,12 +5272,12 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 /* nothing booked: narrow banner floating at the bottom of the screen. .mcal__empty is a zero-height row across the card that only
    centres the fixed .mcal__empty-card on the content column (left/right stay auto), so nothing but the card takes clicks. */
 .mcal__empty{position:absolute;top:0;right:0;left:0;display:flex;justify-content:center;height:0}
-.mcal__empty-card{position:fixed;bottom:calc(var(--help-fab-gap) + var(--safe-bottom));z-index:var(--layer-3);display:flex;flex-direction:column;align-items:center;gap:var(--rhythm-row);box-sizing:border-box;width:var(--mcal-empty-max);max-width:100%;padding:var(--rhythm-group);border-radius:var(--mcal-radius);background:var(--color-surface);box-shadow:var(--shadow-modal);text-align:center}
+.mcal__empty-card{position:fixed;bottom:calc(var(--mcal-empty-lift) + var(--safe-bottom));z-index:var(--layer-3);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--rhythm-tight) var(--rhythm-row);box-sizing:border-box;width:var(--mcal-empty-max);max-width:100%;padding:var(--rhythm-row);border-radius:var(--mcal-radius);background:var(--color-surface);box-shadow:var(--shadow-modal)}
+.mcal__empty-card>.mcal-art{grid-row:1/3}
 .mcal__empty-main{min-width:0}
 .mcal__empty-title{margin:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
-.mcal__empty-text{margin:var(--rhythm-tight) 0 0;color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:var(--line-ratio-140)}
-.mcal__empty-card>a.vbtn{width:100%}
-.mcal__empty-card>.mcal__empty-x.vbtn{position:absolute;top:var(--rhythm-related);right:var(--rhythm-related)}
+.mcal__empty-card>a.vbtn{grid-area:2/2;justify-self:start}
+.mcal__empty-card>.mcal__empty-x.vbtn{grid-area:1/3/3/4;align-self:start}
 /* its illustration: an empty calendar page with a plus */
 .mcal-art{display:block;flex:none;width:var(--mcal-empty-art);height:auto}
 .mcal-art__ground{fill:var(--color-brand-soft)}
@@ -5359,7 +5359,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 @media (max-width:1023.98px){
   .mcal{--mcal-cell-h:var(--mcal-cell-min-tablet)}
   /* above the tab bar */
-  .mcal__empty-card:not(.ds-static){bottom:calc(var(--bottom-nav-total) + var(--help-fab-gap))}
+  .mcal__empty-card:not(.ds-static){bottom:calc(var(--bottom-nav-total) + var(--mcal-empty-lift))}
 }
 @media (max-width:767.98px){
   .mcal{--mcal-cell-h:var(--mcal-cell-min-compact)}

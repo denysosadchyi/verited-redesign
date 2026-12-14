@@ -1269,9 +1269,10 @@
   --mcal-half-line: var(--color-rule-soft);          /* half-hour rule, lighter than the hour rule */
   --mcal-now-line: var(--color-brand);               /* "now" line: today's column (week/day) and the marker in today's month cell */
   --mcal-now-fg: var(--color-brand-strong);          /* "4:20p" label on the month now marker */
-  --mcal-empty-max: 320px;                           /* floating "No sessions" banner: narrow card, art on top */
-  --mcal-empty-art: 96px;                            /* its illustration */
-  --mcal-empty-reserve: 160px;                       /* phones: extra room under the page while the banner is shown */
+  --mcal-empty-max: 320px;                           /* floating "No sessions" banner: art | title over CTA | X */
+  --mcal-empty-lift: 32px;                           /* banner to the bottom of the screen (or the tab bar) */
+  --mcal-empty-art: 72px;                            /* its illustration */
+  --mcal-empty-reserve: 48px;                        /* phones: extra room under the page while the banner is shown */
   --mcal-time-min-h: 480px;                          /* week/day on a full-height page: the card never gets shorter than this */
   /* date picker (.mcal--picker, booking slot / reschedule): compact fixed-size day buttons inside a card */
   --mcal-picker-cell: 40px;                          /* one week row */
