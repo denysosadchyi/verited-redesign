@@ -4,7 +4,7 @@
   python3 dev-server.py            # serves replica/ on 0.0.0.0:8786
 
 - Every response carries Cache-Control: no-store, so the browser never shows stale files.
-- /__reload is a Server-Sent Events stream; it fires when any .html/.css/.js/image in replica/ changes.
+- /__version changes when any .html/.css/.js/image in replica/ changes; pages ask for it every 1.5 s.
 - Each HTML page gets a tiny script injected in the response (files on disk stay untouched).
   Every page (including the nav and content iframes) reloads itself; the app.html shell stays, so the open page is kept.
 """
@@ -14,8 +14,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "replica")
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8786
 EXTS = (".html", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".woff2")
 
+BOOT = int(time.time())
 state = {"v": 0}
-cond = threading.Condition()
 
 
 def snapshot():
@@ -38,13 +38,18 @@ def watcher():
         cur = snapshot()
         if cur != prev:
             prev = cur
-            with cond:
-                state["v"] += 1
-                cond.notify_all()
+            state["v"] += 1
 
 
-SNIPPET = b"""<script>(function(){if(/\\/app\\.html$/.test(location.pathname))return;
-var es=new EventSource('/__reload');es.onmessage=function(){es.close();location.reload();};})();</script>"""
+# The page asks for the version with short requests. A permanent stream per page would hold one of the six connections
+# a browser allows per host, so a few open pages or iframes would leave none for the photos.
+SNIPPET = """<script>(function(){if(/\\/app\\.html$/.test(location.pathname))return;var v='%s';
+(function ask(){setTimeout(function(){if(document.hidden)return ask();
+fetch('/__version').then(function(r){return r.text()}).then(function(n){if(n!==v)location.reload();else ask();},ask);},1500);})();})();</script>"""
+
+
+def version():
+    return "%d-%d" % (BOOT, state["v"])
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -62,31 +67,28 @@ class H(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0].split("#")[0]
-        if path == "/__reload":
+        if path == "/__version":
+            body = version().encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if path == "/__reload":  # pages opened before the change still listen here: tell them to reload once
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream")
             self.end_headers()
-            v = state["v"]
-            try:
-                while True:
-                    with cond:
-                        cond.wait(timeout=15)
-                        nv = state["v"]
-                    if nv != v:
-                        v = nv
-                        self.wfile.write(b"data: reload\n\n")
-                    else:
-                        self.wfile.write(b": ping\n\n")
-                    self.wfile.flush()
-            except (BrokenPipeError, ConnectionResetError, OSError):
-                return
+            self.wfile.write(b"data: reload\n\n")
+            return
         fs = self.translate_path(path)
         if os.path.isdir(fs):
             fs = os.path.join(fs, "index.html")
         if fs.endswith(".html") and os.path.isfile(fs):
+            snippet = (SNIPPET % version()).encode()
             body = open(fs, "rb").read()
             i = body.lower().rfind(b"</body>")
-            body = body[:i] + SNIPPET + body[i:] if i >= 0 else body + SNIPPET
+            body = body[:i] + snippet + body[i:] if i >= 0 else body + snippet
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))

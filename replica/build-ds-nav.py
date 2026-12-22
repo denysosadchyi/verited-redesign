@@ -36,5 +36,18 @@ for t in re.finditer(r'<(/?)ul\b', nav[start:]):
     depth += -1 if t.group(1) else 1
     if depth == 0: k = start + t.start(); break
 new = nav[:m.start()] + m.group(1) + str(total) + m.group(2) + inner + nav[k:]
+# Design system is always the last group of the panel
+s0 = new.index('<details class="role" data-role="system"'); depth = 0
+for t in re.finditer(r'<(/?)details\b[^>]*>', new[s0:]):
+    depth += -1 if t.group(1) else 1
+    if depth == 0: s1 = s0 + t.end(); break
+last = new.rfind('<details class="role" ')
+if last != s0:
+    block, rest = new[s0:s1], new[:s0].rstrip('\n') + new[s1:]
+    at = rest.rfind('<details class="role" '); depth = 0
+    for t in re.finditer(r'<(/?)details\b[^>]*>', rest[at:]):
+        depth += -1 if t.group(1) else 1
+        if depth == 0: at += t.end(); break
+    new = rest[:at] + '\n' + block + rest[at:]
 if new != nav: open(navp, 'w').write(new)
 print(f'nav: {total} design system pages')

@@ -31,8 +31,14 @@
   --color-surface-muted: var(--palette-neutral-50);
   --color-surface-subtle: var(--palette-neutral-50-b);
   --color-surface-block: var(--palette-neutral-50-b);
+  --color-surface-hover: var(--palette-neutral-100-b);   /* hover step of a filled block */
+  --color-surface-raised: var(--color-surface);          /* menus, popovers, toasts: lighter than a card in the dark theme */
+  --color-surface-raised-hover: var(--color-surface-muted); /* hovered row on a raised panel */
+  --color-page: var(--color-surface-block);          /* app page background, under the blocks */
+  --color-brand-fill: var(--color-brand);            /* brand background that carries white text or a white glyph */
+  --color-brand-fill-strong: var(--color-brand-strong);
+  --color-on-cat: var(--color-on-dark);              /* glyph on a subject category colour */
   --container-max: 1320px;
-  --form-card-max: 640px; /* centred single-column form card (contact): 560px of fields + 40px padding */
   --color-on-dark: var(--palette-neutral-0);
   --color-stat-base: #04454d; /* stat band mesh */
   --color-stat-mint: rgba(45, 190, 150, 0.85);
@@ -108,7 +114,6 @@
   --crumbs-color: var(--color-text-subtle);      /* separators and the "…" fold */
   --crumbs-link: var(--color-text-secondary);
   --crumbs-link-hover: var(--color-brand-strong);
-  --crumbs-current: var(--color-text-subtle);    /* last item = current page, not a link */
   --crumbs-space-hero: var(--space-21);          /* under the trail on public page heads (pricing, FAQ) */
   /* Dashboard rhythm: one 4/8 scale inside blocks (tight 4, related 8, row 12, group 16, section 24) */
   --rhythm-tight: 4px;                  /* lines inside one item (title / sub / time) */
@@ -186,6 +191,9 @@
   --color-border-strong: color-mix(in srgb, var(--palette-neutral-250) 80%, var(--palette-neutral-0));
   --color-border-cool: color-mix(in srgb, var(--palette-blue-100-b) 80%, var(--palette-neutral-0));
   --color-overlay: var(--palette-neutral-1000-a30); /* modal backdrop */
+  --page-modal-backdrop: var(--palette-neutral-1000-a15);
+  --qr-code-bg: var(--color-surface);       /* the code needs dark modules on a light plate in both themes */
+  --qr-code-fg: var(--color-text-heading);
   --color-link: var(--color-brand-strong);
   --color-success: var(--palette-green-700);
   --color-danger: var(--palette-red-450);
@@ -222,6 +230,7 @@
   --avatar-size-md: var(--size-35);
   --avatar-size-lg: var(--size-41);
   --avatar-size-xl: var(--size-46);
+  --avatar-size-2xl: 88px;                        /* profile header photo */
   --appt-next-mesh: var(--mesh-glance-layers);
   --appt-next-mesh-base: var(--mesh-glance-base);
   --appt-next-mesh-blur: 24px; /* glance blur scaled down so the glows stay visible on a ~165-300px card */
@@ -230,6 +239,7 @@
   --appt-next-mesh-dur: 7s;
   --appt-next-shimmer-dur: 4.5s;
   --appt-next-sheen: var(--palette-neutral-0-a15);
+  --flow-steps-sheen: var(--palette-neutral-0-a62);
   --color-on-brand-soft: var(--palette-neutral-0-a88);
   --appt-next-badge-bg: var(--color-on-brand-chip);
   --appt-next-badge-backdrop: blur(8px) brightness(0.8); /* mild dim keeps "Confirmed" over the teal band >=4.5:1 */
@@ -584,7 +594,9 @@
   --bottom-nav-icon: var(--size-30);      /* 24px */
   --bottom-nav-gap: var(--space-3);       /* 2px icon to label */
   --bottom-nav-max-w: 720px;              /* tablets: the tab group is centred and capped at this width */
-  --acct-menu-w: 256px;                   /* tablet avatar menu width */
+  --acct-menu-w: 256px;                   /* account menu (profile row, tablet avatar) */
+  --acct-menu-gap: var(--space-12);       /* to the opener and the viewport edge */
+  --acct-menu-shift: var(--space-12);     /* slide distance on open */
   --bottom-nav-label-size: 10px;          /* tab label, phone and tablet bar */
   --bottom-nav-label-lh: 12px;
   --bottom-nav-label: var(--bottom-nav-label-size); /* one line, no ellipsis */
@@ -674,7 +686,6 @@
   --leading-1: 10px;
   --leading-2: 24px;
   --leading-3: 25px;
-  --leading-4: 26px;
   --leading-5: 28px;
   --leading-6: 30px;
   --leading-7: 32px;
@@ -687,6 +698,7 @@
   --line-ratio-120: 1.2;
   --line-ratio-125: 1.25;
   --line-ratio-130: 1.3;
+  --line-ratio-135: 1.35;
   --line-ratio-140: 1.4;
   --line-ratio-145: 1.45;
   --line-ratio-150: 1.5;
@@ -896,13 +908,11 @@
   --size-69: 120px;
   --size-70: 125px;
   --size-71: 130px;
-  --size-72: 135px;
   --size-73: 140px;
   --size-74: 142px;
   --size-75: 143px;
   --size-76: 144px;
   --size-77: 150px;
-  --size-78: 152px;
   --size-79: 10rem;
   --size-80: 160px;
   --size-81: 170px;
@@ -916,20 +926,17 @@
   --size-89: 230px;
   --size-90: 237px;
   --size-91: 240px;
-  --size-92: 250px;
   --size-93: 260px;
   --size-94: 263px;
   --size-95: 273px;
   --size-96: 300px;
   --size-97: 310px;
   --size-98: 320px;
-  --size-99: 323px;
   --size-100: 334px;
   --size-101: 340px;
   --size-102: 350px;
   --size-103: 360px;
   --size-104: 380px;
-  --size-105: 383px;
   --size-106: 424px;
   --size-107: 448px;
   --size-108: 461px;
@@ -939,7 +946,6 @@
   --size-112: 663px;
   --size-113: 720px;
   --size-114: 768px;
-  --size-115: 800px;
   --size-116: 960px;
   --size-117: 992px;
   --size-118: 997px;
@@ -1037,7 +1043,7 @@
   --shadow-modal-color: var(--ink-950);
   --shadow-modal: 0 1px 2px color-mix(in srgb, var(--shadow-modal-color) 4%, transparent), 0 4px 8px color-mix(in srgb, var(--shadow-modal-color) 4%, transparent), 0 12px 24px color-mix(in srgb, var(--shadow-modal-color) 5%, transparent), 0 24px 48px color-mix(in srgb, var(--shadow-modal-color) 6%, transparent), 0 48px 96px color-mix(in srgb, var(--shadow-modal-color) 8%, transparent), 0 80px 160px color-mix(in srgb, var(--shadow-modal-color) 8%, transparent);
   --shadow-modal-up: 0 -1px 2px color-mix(in srgb, var(--shadow-modal-color) 4%, transparent), 0 -4px 8px color-mix(in srgb, var(--shadow-modal-color) 4%, transparent), 0 -12px 24px color-mix(in srgb, var(--shadow-modal-color) 5%, transparent), 0 -24px 48px color-mix(in srgb, var(--shadow-modal-color) 6%, transparent), 0 -48px 96px color-mix(in srgb, var(--shadow-modal-color) 8%, transparent), 0 -80px 160px color-mix(in srgb, var(--shadow-modal-color) 8%, transparent);
-  --shadow-popover: 0 0 0 var(--size-1) var(--palette-neutral-1000-a6), 0 var(--size-7) var(--size-11) var(--palette-neutral-1000-a5), 0 var(--size-30) var(--size-55) calc(var(--size-19) * -1) var(--palette-neutral-1000-a15);
+  --shadow-popover: 0 var(--size-7) var(--size-11) var(--palette-neutral-1000-a5), 0 var(--size-30) var(--size-55) calc(var(--size-19) * -1) var(--palette-neutral-1000-a15);
   --ease-out-expo: cubic-bezier(.16,1,.3,1);
 }
 :root{--color-scrollbar: var(--palette-neutral-200);--color-scrollbar-hover: var(--palette-neutral-300)}
@@ -1091,8 +1097,8 @@
   --bx-person-line-gap: var(--space-3);           /* between name / meta / price lines */
   --bx-person-pick-pad: var(--space-12);          /* pick-list row inset */
   --bx-person-pick-radius: var(--radius-7xl);
-  --bx-person-pick-bg: var(--color-brand-soft);   /* hover + selected tint */
-  --bx-person-pick-bg-active: var(--color-brand-tint);
+  --bx-person-pick-bg: var(--color-surface-block); /* hover + selected, neutral */
+  --bx-person-pick-bg-active: var(--color-border-muted);
 }
 
 /* === Booking detail (components.css "Booking detail"): My Bookings detail modal + list === */
@@ -1100,12 +1106,19 @@
   --bk-modal-w: 560px;                            /* detail dialog: facts need a wider column than the 480px forms */
   --bk-danger-fg: var(--pill-danger-fg);          /* ghost Cancel: text only */
   --bk-tabs-w: 400px;                              /* My Bookings: status tabs in the card header */
-  --bk-range-w: 200px;                             /* date range field in the page header */
+  --bk-range-w: 168px;                             /* date range filter */
+  --filter-search-w: 220px;                        /* filters in a card toolbar (.block__header--tools): borderless grey pills like the segmented track */
+  --filter-bg: var(--segmented-track);
+  --filter-bg-hover: var(--palette-neutral-100-b);
   --live-dur: 1.6s;                                  /* Live pill / Join button: one wave */
   --live-delay: .25s;
   --live-ring: color-mix(in srgb, var(--color-brand) 45%, transparent);
   --live-ring-w: 8px;
   --bk-row-ease: .15s ease;
+  --bk-card-w: 300px;                              /* booking card: below this the grid drops to one column */
+  --bk-hint-min: 120px;                            /* footer hint: narrower than this, the buttons wrap under it */
+  --bk-card-radius: var(--radius-5xl);
+  --bk-card-shadow-hover: 0 4px 16px color-mix(in srgb, var(--ink-950) 8%, transparent);
   /* Key / value list (.kv-list) */
   --kv-pad-y: var(--rhythm-row);                  /* 12px above / below each row line */
   --kv-gap: var(--rhythm-row);                    /* 12px label to value */
@@ -1150,10 +1163,6 @@
   --bx-skel-avatar: var(--size-46);               /* 48px tutor photo */
   --bx-skel-avatar-lg: var(--size-66);            /* 100px profile photo */
   --bx-skel-slot-h: var(--size-55);               /* 64px slot card */
-  --bx-spin-size: var(--size-23);                 /* 16px */
-  --bx-spin-track: color-mix(in srgb, currentColor 30%, transparent);
-  --bx-spin-dur: .8s;
-  --bx-spin-dur-2: 2.4s;
   --bx-option-on: var(--color-brand);
   --bx-option-dot: var(--size-14);                /* 8px inner dot */
 }
@@ -1169,9 +1178,12 @@
   --switch-thumb-bg: var(--color-surface);
   --color-danger-soft: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
   --notif-dot: var(--size-14);
-  --notif-unread-bg: var(--color-brand-wash);      /* unread row tint */
-  --notif-unread-bg-hover: var(--color-brand-soft);
-  --bx-drawer-w: var(--size-106);                  /* 424px right drawer (.bx-modal--drawer); full width on phones */
+  --bx-drawer-w: var(--size-106);                  /* 424px: right drawer (.bx-modal--drawer, full width on phones) and popover (.bx-modal--popover) */
+  --bx-pop-h: var(--size-110);                     /* popover height ceiling, 576px; the list scrolls inside */
+  --bx-pop-edge: var(--space-12);                  /* 8px: smallest distance to the viewport edge */
+  --bx-pop-gap: var(--space-17);                   /* 12px between the anchor and the panel; the arrow sits in it */
+  --bx-pop-arrow-size: var(--size-23);             /* 16px square turned 45deg, outer half shown */
+  --bx-pop-arrow-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
 }
 
 /* === Tutor availability/earnings: tokens (tutor/availability, tutor/earnings, tutor/session-requests) === */
@@ -1192,8 +1204,8 @@
   --data-table-cols-payouts-tablet: minmax(160px, 1.2fr) minmax(132px, 1fr) 80px minmax(max-content, auto);
 }
 :root{
-  --data-table-cols-tickets: minmax(120px, .8fr) minmax(160px, 2fr) minmax(max-content, auto) minmax(max-content, auto) auto;
-  --data-table-cols-tickets-tablet: minmax(100px, .8fr) minmax(140px, 2fr) minmax(max-content, auto) auto;
+  --data-table-cols-tickets: max-content minmax(160px, 1fr) minmax(max-content, auto) minmax(max-content, auto) auto;
+  --data-table-cols-tickets-tablet: max-content minmax(140px, 1fr) minmax(max-content, auto) auto;
 }
 
 /* === Banner (.status-banner) — components.css "Banner". The banner fills with the tone tint (--pill-*-bg), the icon sits
@@ -1279,15 +1291,19 @@
   --mcal-empty-radius: var(--radius-5xl);                       /* its top corners */
   --mcal-empty-reserve: 48px;                        /* phones: extra room under the page while the banner is shown */
   /* date picker (.mcal--picker, booking slot / reschedule): compact fixed-size day buttons inside a card */
-  --empty-art-w: 180px;                              /* empty state: the scene (3:2) */
-  --empty-art-w-sm: 126px;                           /* inside a card or a list */
-  --empty-art-ground: var(--palette-teal-50-c);      /* scene colours; brand, deep, surface and danger are the shared tokens */
-  --empty-art-line: var(--color-border-muted);
-  --empty-art-soft: var(--palette-teal-75-mist);
-  --empty-art-tint: var(--palette-teal-200-b);
-  --empty-art-warm: var(--palette-yellow-450);
+  --empty-art-w: 200px;                              /* empty state: the scene (3:2) */
+  --empty-art-w-sm: 132px;                           /* inside a card or a list */
+  --class-stage-min-h: 400px;                        /* classroom stage: smallest height, grows to fill the card */
+  --class-stage-photo: 112px;
+  --class-stage-photo-phone: 88px;
+  --class-stage-ring-gap: 8px;                       /* photo to the ring around it */
+  --class-stage-ring-w: 2px;
+  --class-stage-ring-dur: 2.4s;
+  --class-stage-name-size: var(--text-18xl);
   --empty-fill-h: 320px;                             /* empty screen of a tab */
   --empty-text-w: 440px;                              /* measure of the line */
+  --rec-player-bg: var(--color-text-heading);
+  --rec-player-scrim: linear-gradient(transparent, rgba(0, 0, 0, 0.72)); /* under the controls, over the poster */
   --chat-empty-ring: var(--color-border-muted);
   --chat-hello-photo: var(--size-61);                /* empty conversation: large photo of the other person, 80px */
   --chat-hello-size: 400px;                          /* box of the rings around that photo */
@@ -1308,6 +1324,7 @@
   --mcal-picker-hover-line: var(--color-brand-tint); /* hover: 1px ring, no fill */
   --mcal-picker-today-line: var(--color-brand);      /* today: 1px ring + teal number */
   --mcal-picker-selected-bg: var(--color-brand-strong); /* selected day: filled circle */
+  --mcal-picker-range-bg: var(--color-surface-muted); /* band between the two ends of a range */
   --mcal-picker-selected-fg: var(--color-on-brand);
   --mcal-popover-shadow: var(--shadow-popover);      /* .mcal--popover: the date picker floating under a date field */
   --mcal-popover-radius: var(--radius-7xl);
@@ -1316,13 +1333,15 @@
   --mcal-popover-edge: var(--space-17);              /* components.js: keep 12px off the viewport edges */
   --mcal-popover-min-w: var(--size-96);
   --mcal-popover-layer: 30;
+  --mcal-field-w: 320px;                             /* .mcal--field: calendar of a date field, whatever the field's width */
+  --mcal-field-hover-bg: var(--mcal-picker-range-bg); /* its day hover */
+  --date-field-icon: var(--size-27);                 /* 20px calendar icon at the right edge of a date field */
   /* select (.vsel): every form <select> upgraded by components.js. Trigger = the field itself (--control-h, --field-radius-ctl,
      1px --field-border); panel = white listbox floating under it (above when there is no room), a bottom sheet on phones */
   --vsel-chevron: var(--size-27);                    /* 20px chevron, rotates 180deg while open */
   --vsel-chevron-color: var(--color-text-secondary);
   --vsel-chevron-inset: var(--space-19);             /* chevron to the right edge, as the native select had it */
   --vsel-panel-bg: var(--color-surface);
-  --vsel-panel-line: var(--color-border);            /* 1px panel border */
   --vsel-panel-shadow: var(--shadow-popover);
   --vsel-panel-radius: var(--field-radius-ctl);      /* 12px = 8px row radius + 4px inset */
   --vsel-panel-pad: var(--space-6);                  /* 4px around the rows */
@@ -1383,8 +1402,6 @@
   --btn-icon-h: 1.15em;
   /* .appt-section-label */
   --appt-section-label-ls: .06em;
-  /* .slot-status-label */
-  --slot-status-label-ls: .04em;
   /* .otp-input */
   --otp-input-m: .5em;
   --otp-input-fs: 1.2em;
@@ -1467,12 +1484,9 @@
   --feature-card-text-max-w-2: 60ch;
   /* .register-text-color */
   --register-text-color-underline-offset: .18em;
-  /* .login-card */
-  --login-card-max-w: 28ch;
   /* .price-hero-section */
   --price-hero-section-max-w: 60ch;
   /* .pricing-feature-card */
-  --pricing-feature-card-col-gap: .28em;
   /* .value-code */
   --value-code-max-w: 60ch;
   /* .sb-sheet */
@@ -1534,26 +1548,26 @@
   --device-laptop-screen-radius-image: 0;
 
   /* Phone mockup (.device-phone): the same idea as the laptop; the page lays out at a phone viewport and is scaled to the slot */
-  --device-phone-viewport-w: 390px;
-  --device-phone-viewport-h: 883px;                    /* 390 / 883 = the 0.4415 screen of the picture, so the page fills it edge to edge */
-  --device-phone-safe-top: 54px;                       /* status bar under the Dynamic Island, in viewport px (iPhone 390-wide) */
-  --device-phone-safe-bottom: 34px;                    /* home indicator strip, in viewport px */
-  --device-phone-safe-top-pad: calc(54 / 390 * 100%);   /* the same strip as padding on the screen slot (padding % reads the slot width) */
-  --device-phone-safe-bottom-pad: calc(34 / 390 * 100%);
+  --device-phone-viewport-w: 402px; /* iPhone Pro screen in points */
+  --device-phone-viewport-h: 874px; /* 402 / 874: the real screen ratio */
+  --device-phone-safe-top: 62px; /* status bar strip with the Dynamic Island, in viewport px */
+  --device-phone-safe-bottom: 0px; /* the bottom bar of the page already leaves 30px for the home indicator */
+  --device-phone-safe-top-pad: calc(62 / 402 * 100%); /* the same strip as padding on the screen slot (padding % reads the slot width) */
+  --device-phone-safe-bottom-pad: 0%;
   --device-phone-page-h: calc(var(--device-phone-viewport-h) - var(--device-phone-safe-top) - var(--device-phone-safe-bottom)); /* the page itself, between the strips */
   --device-phone-scale: calc(100cqw / var(--device-phone-viewport-w)); /* components.js sets a number where typed calc is unsupported */
   --device-phone-max-w: 260px;                         /* standalone width cap */
-  --device-phone-bezel: 4.854%;                        /* drawn fallback frame: bezel, of the phone width */
-  --device-phone-radius: 14% / 6.5%;                   /* drawn fallback frame corners */
+  --device-phone-bezel: 3.44%; /* 15 / 436: bezel, of the phone width */
+  --device-phone-radius: 17.7% / 8.5%; /* 77pt corners of the body */
   --device-phone-body: var(--device-laptop-lid-bg);
   --device-phone-rim: var(--device-laptop-rim);
   --device-phone-shadow: 0 16px 28px color-mix(in srgb, var(--device-laptop-shadow-color) 45%, transparent);
-  /* .device-phone--image: device-phone.webp (824 x 1753, iPhone: titanium frame, Dynamic Island); its screen is transparent and the frame sits on top */
-  --device-phone-screen-top: 1.940%;
-  --device-phone-screen-left: 4.854%;
-  --device-phone-screen-width: 90.291%;
-  --device-phone-screen-height: 96.121%;
-  --device-phone-screen-radius: 8.578cqw;              /* 9.5% of the screen width, read off the phone width (90.291%) */
+  /* .device-phone--image: device-phone.svg (436 x 904, drawn in points from iPhone Pro sizes: titanium frame, continuous corners, Dynamic Island, status bar, home indicator); its screen is transparent and the frame sits on top */
+  --device-phone-screen-top: 1.659%;
+  --device-phone-screen-left: 3.899%;
+  --device-phone-screen-width: 92.202%;
+  --device-phone-screen-height: 96.681%;
+  --device-phone-screen-radius: 12.8cqw; /* a little tighter than the 62pt corners of the picture, which covers it */
 
   /* Pop card (.device-pop): a real component lifted off a device screen; laid out at its own width, scaled to a share of the stage */
   --device-pop-w: var(--size-104);                     /* the card's dashboard width */
@@ -1566,7 +1580,7 @@
      Phone front-left (over the laptop's left part), pop card on the right over the screen. */
   --device-stage-pop-top: -12%;                        /* of the laptop height: the card rises above the lid */
   --device-stage-pop-right: -8%;                       /* of the laptop width: the card pops out past the laptop's right edge */
-  --device-stage-phone-w: 27%;                         /* of the laptop width: phone height = 27% x 1753/824 x 1836/1091 = about 97% of the laptop height */
+  --device-stage-phone-w: 27%;                         /* of the laptop width: phone height = 27% x 904/436 x 1836/1091 = about 94% of the laptop height */
   --device-stage-phone-inset: var(--space-37);         /* phone's distance from the container's left edge (never clipped) */
   --device-stage-phone-left: var(--device-stage-phone-inset);
   --device-stage-phone-bottom: -12%;                   /* of the laptop height: in front of the laptop, clearly below the base */
@@ -1604,7 +1618,19 @@
   --meter-key: 8px;                                 /* legend swatch */
   --alert-row-pad-y: var(--rhythm-group);           /* 16px row inset */
   --alert-row-line: var(--line-width) solid var(--block-divider);
-  --alert-sev-w: 4px;                               /* severity rail at the row's leading edge */
+  --alert-icon: var(--size-27);                     /* 20px severity glyph before the alert text */
+  --alert-queue-row-h: 64px;                        /* work queue row: two text lines + 12px above and below */
+  --alert-queue-where-w: 208px;                     /* program + organization column */
+  --alert-queue-age-w: 80px;                        /* age column */
+  --alert-queue-action-w: 168px;                    /* one action width for every row, fits the longest label */
+  --state-icon: var(--size-23);                     /* 16px glyph of a quiet status (tables, small cards) */
+  --state-glyph-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");
+  --state-glyph-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z'/%3E%3C/svg%3E");
+  --state-glyph-bad: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z'/%3E%3C/svg%3E");
+  --state-glyph-idle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Z'/%3E%3C/svg%3E");
+  --block-section-gap: var(--rhythm-section);       /* 24px above and below the line between two parts of one card */
+  --list-filter-w: 180px;                           /* one select in a filter row */
+  --kv-grid-min: 140px;                             /* fact strip column floor: 2 columns on a 390px phone */
   --data-table-cols-programs: minmax(200px, 2fr) minmax(140px, 1.2fr) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto);
   --data-table-cols-programs-tablet: minmax(180px, 2fr) minmax(max-content, auto) minmax(max-content, auto) minmax(max-content, auto);
 }
@@ -1613,19 +1639,32 @@
 :root{
   --data-table-col-first: minmax(160px, 1.6fr);     /* records table: the first column takes the rest of the row */
   --data-table-col-hug: minmax(max-content, auto);  /* records table: every other column hugs its content */
-  --group-card-min: 280px;                          /* group grid column floor: 1 col in a half column, 2–3 full width */
+  --data-table-col-even: minmax(min-content, 1fr);  /* permission matrix: mark columns share the row evenly, headings wrap */
+  --data-table-cols-duo: minmax(200px, 1.4fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(max-content, 0.8fr); /* two-line table: main fact, second fact, third fact, status or date */
+  --data-table-cols-duo-3: minmax(200px, 1.6fr) minmax(0, 1.4fr) minmax(max-content, 0.8fr); /* the same with three columns */
+  --data-table-cols-duo-5: minmax(180px, 1.4fr) repeat(3, minmax(0, 1fr)) minmax(max-content, 0.8fr); /* and with five */
+  --data-table-duo-row-h: 56px;                     /* two text lines (37px) + about 10px above and below */
+  --data-table-duo-wash: var(--rhythm-row);         /* hover wash and focus ring reach 12px past the text on both sides */
+  --data-table-duo-chevron: var(--size-23);         /* 16px */
+  --group-card-min: 340px;                          /* group grid column floor: 1 col in a half column, 2–3 full width */
   --group-card-pad: var(--health-card-pad);
   --group-card-radius: var(--health-card-radius);
   --group-card-line: var(--health-card-line);
   --pick-row-pad-y: var(--rhythm-row);              /* 12px row inset in a pick list */
+  --pick-row-select-w: 140px;                       /* select next to a button in a pick row */
   --pick-row-line: var(--line-width) solid var(--block-divider);
+  --group-card-min-compact: 400px;                  /* compact cards: 2 per row on a laptop, 3 on a wide screen */
+  --pick-row-dot-w: var(--rhythm-group);            /* 16px slot of the dot before a meta item */
+  --pick-list-select-w: 300px;                      /* stacked row of a column list: focus and time fit in the closed select */
+  --pick-list-side-min: 240px;                      /* column list: select + button at the right end */
+  --pick-list-side: 380px;
+  --pick-list-panel-w: min(480px, calc(100vw - 32px)); /* its open select list: long option texts */
 }
 
 /* -- ops: setup & import -- components.css "Institutional (ops)": wizard, fluid stepper, check grid, drop zone, setup/import tables */
 :root{
   --wizard-max-w: 880px;                            /* one setup flow column: stepper + step panels */
   --check-grid-min: 220px;                          /* checkbox option column floor */
-  --check-grid-min-compact: 96px;                   /* short options: grades, weekdays */
   --check-locked-opacity: .6;                       /* always-on (required) checkbox */
   --drop-zone-pad: var(--space-34);
   --drop-zone-line: var(--line-width) dashed var(--color-border-strong);
@@ -1691,15 +1730,19 @@
 }
 /* -- ops: tutors & organizations -- components.css "Institutional (ops)": badge list, tree */
 :root{
-  --tree-indent: var(--rhythm-section);             /* 24px step per level */
-  --tree-rail-x: var(--rhythm-row);                 /* rail sits 12px into the indent, under the parent's leading edge */
-  --tree-rail: var(--line-width);
-  --tree-rail-color: var(--color-border);
-  --tree-node-h: 40px;                              /* one-line node; the elbow meets its middle */
-  --tree-node-pad-y: var(--rhythm-related);
-  --tree-node-pad-x: var(--rhythm-row);
-  --tree-node-line: var(--line-width) solid var(--block-divider);
-  --tree-node-radius: var(--radius-xl);
+  --tree-icon: var(--size-27);                      /* 20px type glyph; also the line height of the name, so both share one middle */
+  --tree-pad-y: var(--rhythm-related);              /* 8px row inset, every side */
+  --tree-pad-x: var(--rhythm-related);
+  --tree-gap: var(--rhythm-related);                /* glyph, name, status, chevron */
+  --tree-line-gap: var(--space-3);                  /* 2px name to facts */
+  --tree-rail-x: calc(var(--tree-pad-x) + var(--tree-icon) / 2); /* rail runs under the middle of the parent glyph */
+  --tree-indent: calc(var(--tree-pad-x) + var(--tree-icon));     /* 28px step per level */
+  --tree-elbow-y: calc(var(--tree-pad-y) + var(--tree-icon) / 2); /* elbow meets the middle of the child glyph */
+  --tree-rail: var(--line-width) solid var(--color-border-strong);
+  --tree-radius: var(--radius-xl);
+  --tree-chevron: var(--size-23);                   /* 16px; its column is kept on every row, so statuses line up */
+  --tree-row-hover: var(--color-surface-subtle);    /* same wash as a hovered table row */
+  --tree-row-pressed: var(--color-surface-hover);
 }
 /* -- ops: audit & access -- components.css "Institutional (ops)": change list, disabled table row */
 :root{
@@ -1710,4 +1753,286 @@
   --change-list-arrow-fg: var(--color-text-muted);
   --data-row-disabled-fg: var(--color-text-muted);  /* planned / unavailable table row */
   --data-row-disabled-opacity: 0.45;                /* its status marks fade back */
+}
+
+/* === Dark theme ===
+   <html data-theme="dark"> on the app pages with a sidebar. Only token values change here, components stay the same.
+   Surfaces, each a visible step lighter: page < card (surface) < filled block and field (surface-block) < hover (surface-hover)
+   < raised (surface-raised: menus, popovers, modal shell, toast, tooltip, segmented thumb) < raised-hover.
+   Text on a brand or mesh fill stays white (--color-on-dark); --color-brand* are the lighter text and icon tones,
+   --color-brand-fill* are the darker backgrounds that carry white text. */
+:root[data-theme="dark"]{
+  color-scheme: dark;
+
+  /* ink ramp, inverted */
+  --ink-950: #f8fafa;
+  --ink-900: #eef1f2;
+  --ink-800: #e1e6e7;
+  --ink-700: #d3dadb;
+  --ink-600: #bac3c5;
+  --ink-500: #a6afb1;
+  --ink-400: #949da0;
+
+  /* surfaces */
+  --color-page: #050708;
+  --color-surface: #1b1f21;
+  --color-surface-muted: #222729;
+  --color-surface-subtle: #2a2f31;
+  --color-surface-block: #2a2f31;
+  --color-surface-sunken: #121516;
+  --color-surface-hover: #343a3c;
+  --color-surface-raised: #3b4245;
+  --color-surface-raised-hover: #475053;
+  --bs-body-bg: var(--color-page);
+  --bs-border-color: #475053;
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.12);
+  --bs-body-color-rgb: 248, 250, 250;
+  --bs-secondary-color: #bac3c5;
+  --bs-dark-rgb: 248, 250, 250;
+  --bs-link-color-rgb: 74, 220, 234;
+  --bs-link-hover-color-rgb: 134, 234, 244;
+  --react-international-phone-text-color: #f8fafa;
+  --react-international-phone-background-color: var(--field-bg);
+  --react-international-phone-dropdown-item-text-color: #f8fafa;
+  --react-international-phone-dropdown-item-background-color: var(--color-surface-raised);
+  --react-international-phone-selected-dropdown-item-background-color: var(--color-surface-raised-hover);
+
+  /* text */
+  --color-text-muted: #a0a9ab;
+  --color-black: #f8fafa;
+
+  /* borders */
+  --color-border: #475053;
+  --color-border-cool: #475053;
+  --color-border-muted: #3a4144;
+  --color-border-strong: #808a8d;
+  --field-border: #808a8d;
+  --field-border-focus: #4adcea;
+  --field-border-hover: #a6afb1;
+  --field-bg: var(--color-surface-block);
+  --field-ring: 0 0 0 var(--space-3) color-mix(in srgb, var(--field-border-focus) 40%, transparent);
+  --field-ring-error: 0 0 0 var(--space-3) color-mix(in srgb, var(--field-border-error) 40%, transparent);
+  --shadow-5: 0 0 0 .25rem color-mix(in srgb, var(--color-brand) 60%, transparent);
+  --color-overlay: rgba(0, 0, 0, 0.8);
+  --page-modal-backdrop: rgba(0, 0, 0, 0.6);
+  --color-scrollbar: #475053;
+  --color-scrollbar-hover: #6b7578;
+
+  /* brand */
+  --color-brand: #1cc8da;
+  --color-brand-strong: #4adcea;
+  --color-brand-deep: #86eaf4;
+  --color-brand-deeper: #b0f2f8;
+  --color-brand-soft: #0c3f48;
+  --color-brand-wash: #163238;
+  --color-brand-mist: #17373d;
+  --color-brand-mist-strong: #20464d;
+  --color-brand-tint: #105662;
+  --color-brand-fill: #007f8c;
+  --color-brand-fill-strong: #007f8c;
+  --gradient-brand-card: linear-gradient(135deg, #006b76 0%, #005962 100%);
+  --control-focus: 0 0 0 var(--space-6) color-mix(in srgb, var(--color-brand) 75%, transparent);
+
+  /* statuses */
+  --color-danger: #ff929a;
+  --color-danger-soft: #4c1f26;
+  --ta-danger-soft: #55232b;
+  --ta-danger-text: #ffb3ba;
+  --color-success: #4fd197;
+  --color-success-soft: #12432d;
+  --color-success-text: #8fe8bd;
+  --color-warning-soft: #46370f;
+  --color-warning-text: #f3cf86;
+  --bx-danger-bg: #d13a47;
+  --notif-dot-color: #e5485a;
+  --notif-dot-ring: 0 0 0 var(--space-3) var(--color-surface);
+
+  /* buttons */
+  --btn-primary-bg: #007f8c;
+  --btn-primary-bg-hover: #00737f;
+  --btn-primary-bg-active: #006570;
+  --btn-accent-sheen: linear-gradient(var(--btn-gradient-dir), color-mix(in srgb, var(--palette-teal-650) 6%, transparent) 0%, color-mix(in srgb, var(--palette-teal-850) 30%, transparent) 100%);
+  --btn-primary-fg: var(--color-on-dark);
+  --bx-danger-fg: var(--color-on-dark);
+  --btn-secondary-bg-hover: rgba(255, 255, 255, 0.07);
+  --btn-secondary-bg-active: rgba(255, 255, 255, 0.12);
+  --btn-secondary-border: #808a8d;
+  --btn-disabled-bg: #343a3c;
+  --btn-disabled-fg: #9aa3a6;
+  --btn-on-dark-bg: #ffffff;
+  --btn-on-dark-fg: #006b76;
+  --btn-on-dark-bg-hover: #effcfd;
+  --btn-on-dark-fg-hover: #005962;
+
+  /* controls */
+  --pill-outline-border: var(--color-border);
+  --pill-selected-bg: var(--color-brand-fill);
+  --segmented-track: #0e1112;
+  --segmented-thumb: var(--color-surface-raised);
+  --filter-bg: var(--color-surface-block);
+  --filter-bg-hover: var(--color-surface-hover);
+  --file-row-hover: var(--color-surface-hover);
+  --switch-off: #778184;
+  --switch-on: #0093a2;
+  --switch-thumb-bg: #ffffff;
+  --bx-option-on: #0093a2;
+  --bx-modal-shell-bg: var(--color-surface-raised);
+  --bx-modal-close-hover-bg: var(--color-surface-raised-hover);
+  --skel-bg: var(--color-surface-block);
+  --qr-code-bg: #ffffff;
+  --qr-code-fg: #101a1c;
+  --vsel-panel-bg: var(--color-surface-raised);
+  --vsel-option-bg-hover: var(--color-surface-raised-hover);
+  --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bac3c5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* raised, always darker than their text */
+  --bx-toast-bg: var(--color-surface-raised);
+  --bx-toast-fg: #ffffff;
+  --sidebar-tip-bg: var(--color-surface-raised);
+  --sidebar-tip-fg: #f8fafa;
+  --rec-player-bg: #0a1011;
+
+  /* calendar, date picker, chart */
+  --mcal-today-bg: var(--color-brand-fill);
+  --mcal-picker-selected-bg: var(--color-brand-fill);
+  --mcal-hover-line: #2b8592;
+  --mcal-picker-hover-line: #2b8592;
+  --color-chart-upcoming: color-mix(in srgb, var(--color-brand) 58%, var(--color-surface));
+
+  /* subject categories: light glyph or label on a dark tint */
+  --color-on-cat: #101a1c;
+  --cat-1-fg: #5fd0da;
+  --cat-1-bg: #11424a;
+  --cat-2-fg: #efb463;
+  --cat-2-bg: #49350f;
+  --cat-3-fg: #c0a3f5;
+  --cat-3-bg: #3b2f5e;
+  --cat-4-fg: #8dbaf8;
+  --cat-4-bg: #203c63;
+  --cat-5-fg: #85cf88;
+  --cat-5-bg: #1c4424;
+  --cat-6-fg: #f29ab5;
+  --cat-6-bg: #562835;
+  --cat-7-fg: #a9b4f5;
+  --cat-7-bg: #30375f;
+  --cat-8-fg: #f5a27c;
+  --cat-8-bg: #552f1c;
+
+  /* device artwork keeps its dark body */
+  --device-laptop-lid-bg: linear-gradient(180deg, #1d282b, #101a1c);
+  --device-laptop-camera: #445255;
+  --device-laptop-base-bg: linear-gradient(180deg, #303d40 0 14%, var(--palette-neutral-50-e) 14% 34%, var(--palette-neutral-200-f) 70%, var(--palette-neutral-400) 100%);
+
+  /* shadows */
+  --shadow-modal-color: #000000;
+  --bk-card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-1: 0 8px 16px rgba(0, 0, 0, 0.45);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-17: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-21: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-23: 0 1px 6px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 4px 8px rgba(0, 0, 0, 0.3), 0 24px 56px rgba(0, 0, 0, 0.5);
+  --shadow-modal-up: 0 -1px 0 rgba(255, 255, 255, 0.06), 0 -12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-popover: 0 4px 10px rgba(0, 0, 0, 0.35), 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+  --shadow-header-float: 0 12px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  /* palette steps that components use directly */
+  --palette-neutral-50-d: #0e1112;
+  --palette-neutral-50-f: #3a4144;
+  --palette-neutral-50-g: #3a4144;
+  --palette-neutral-100-b: #343a3c;
+  --palette-neutral-100-c: #343a3c;
+  --palette-neutral-150: #475053;
+  --palette-neutral-150-b: #475053;
+  --palette-neutral-200: #475053;
+  --palette-neutral-200-b: #475053;
+  --palette-neutral-200-c: #5c6669;
+  --palette-neutral-200-d: #475053;
+  --palette-neutral-200-g: #475053;
+  --palette-neutral-250-b: #a0a9ab;
+  --palette-neutral-400-b: #a0a9ab;
+  --palette-neutral-1000-a4: rgba(255, 255, 255, 0.07);
+  --palette-neutral-1000-a8-b: rgba(255, 255, 255, 0.11);
+  --palette-blue-50-b: #3a4144;
+  --palette-blue-550: #bac3c5;
+  --palette-blue-550-c: #bac3c5;
+  --palette-blue-750: #d3dadb;
+  --palette-blue-850: #eef1f2;
+  --palette-blue-950: #f8fafa;
+  --palette-sky-50: #2a2f31;
+  --palette-sky-50-b: #3a4144;
+  --palette-sky-50-d: #222729;
+  --palette-sky-50-e: #222729;
+  --palette-sky-100: #475053;
+  --palette-sky-500-b: #6cb6ff;
+  --palette-sky-550-b: #bac3c5;
+  --palette-sky-650: #d3dadb;
+  --palette-sky-700: #007f8c;
+  --palette-blue-250: #4adcea;
+  --palette-teal-50-c: #2b3639;
+  --palette-teal-50-e: #0c3f48;
+  --palette-teal-750: #4adcea;
+  --palette-green-50: #12432d;
+  --palette-green-250: #2f6b4c;
+  --palette-green-750: #8fe8bd;
+  --palette-red-350: #ff929a;
+  --palette-red-350-b: #ff929a;
+}
+
+/* Raised panels in the dark theme: menus, popovers, selects and sheets have no outline, so they separate from the cards by a
+   lighter surface. The panel re-points the card tokens for everything inside it; tokens derived on <html> are listed again. */
+:root[data-theme="dark"] :is(.pop-panel,.act-menu,.acct-menu,.dropdown-menu,.vsel__panel,.sb-sheet__panel,.mcal--popover){
+  --color-surface: var(--color-surface-raised);
+  --color-surface-muted: var(--color-surface-raised-hover);
+  --color-surface-subtle: var(--color-surface-raised-hover);
+  --color-surface-block: var(--color-surface-raised-hover);
+  --block-surface: var(--color-surface-raised);
+  --block-icon-bg: var(--color-surface-raised-hover);
+  --pill-neutral-bg: var(--color-surface-raised-hover);
+  --color-text-muted: var(--ink-600);
+  --color-text-subtle: var(--ink-600);
+  --ink-500: var(--ink-600);
+  --color-border: #687275;
+  --color-border-muted: #596366;
+  --color-border-strong: #9ca5a8;
+  --block-divider: #596366;
+  --field-border: #9ca5a8;
+  --btn-secondary-border: #9ca5a8;
+  --btn-disabled-bg: var(--color-surface-raised-hover);
+  --btn-disabled-fg: #adb6b8;
+  --switch-off: #8f999c;
+  --color-danger: #ffaab0;
+  --color-danger-soft: #6a2b35;
+  --color-brand-wash: #1d5560;
+  --color-brand-soft: #14505b;
+  --color-brand-mist: #1d5560;
+  --vsel-option-off-fg: #adb6b8;
+  --vsel-group-fg: var(--ink-600);
+  --vsel-empty-fg: var(--ink-600);
+  --vsel-search-line: #596366;
+  --mcal-cell-bg: var(--color-surface-raised);
+  --mcal-picker-off-fg: #adb6b8;
+  --mcal-picker-range-bg: var(--color-surface-raised-hover);
+  --mcal-picker-hover-line: #4aa3b0;
+}
+
+/* Popover (.bx-modal--popover) has no backdrop: its shell takes the raised surface to stand off the page. */
+:root[data-theme="dark"] .bx-modal--popover{
+  --color-surface-subtle: var(--color-surface-raised-hover);
+  --color-border-muted: var(--color-surface-raised-hover);   /* borders, row hover and neutral tiles must show on the raised shell */
+  --block-icon-bg: var(--color-surface-raised-hover);
+  --bx-modal-shell-bg: var(--color-surface-raised);
+  --bx-modal-head-bg: var(--color-surface-raised);
+  --bx-pop-arrow-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Modals: the shell is raised and the body is a card, so only lines and quiet text on the shell get lighter. */
+:root[data-theme="dark"] .bx-modal{
+  --color-text-muted: var(--ink-600);
+  --field-border: #9ca5a8;
+  --btn-secondary-border: #9ca5a8;
+  --btn-disabled-bg: var(--color-surface-raised-hover);
+  --btn-disabled-fg: #adb6b8;
+  --color-border-strong: #9ca5a8;
 }

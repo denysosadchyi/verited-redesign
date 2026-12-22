@@ -81,7 +81,7 @@
   },
   "breadcrumbs": {
    "bps": {
-    "≤767": {"layout": "Only the current page stays; the middle levels fold into one “…” item", "hides": "Every item except the last (and the “…” fold)"}
+    "≤767": {"layout": "Home and the direct parent stay; the middle levels fold into one “…” item", "hides": "The levels between Home and the last parent"}
    }
   },
   "page-header": {
@@ -102,7 +102,7 @@
     "≥768": {"layout": "Centred dialog; .bx-modal--wide widens to min(720, 100vw − 32)"}
    }
   },
-  "sign-up-modal": {
+  "auth-form-card": {
    "bps": {
     "≥992": {"layout": "Card turns into a plain 448px column on the split auth layout", "hides": "Card surface (background, radius, padding) is removed"},
     "≤991": {"size": "Padding 80/64 → 40/24, H1 32 → 24"},

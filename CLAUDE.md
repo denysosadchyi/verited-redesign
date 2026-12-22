@@ -1,5 +1,18 @@
 # VeritEd replica: rules
 
+## Main rule: small edits directly, everything else to a separate agent
+
+- Small edits (one or two lines: a text, a token, a line, a spacing, a link) the main session makes itself, right away, in the shared layer. They never wait for a running agent or get bundled into its task.
+- For every other edit the main session does not touch `replica/`. It finds the place, writes the brief, starts an agent, reviews the diff and commits.
+- Pick the model by the difficulty of the edit:
+  - `haiku`: one obvious change (a text, a token, one CSS property, a link).
+  - `sonnet`: one component with its states, markup plus CSS plus a little JS.
+  - `opus`: several components at once, tricky behaviour, or a new screen that needs design judgement.
+- Pass only what the edit needs: the goal, the files and lines, the rules that touch it, and how to check it. No product history, no list of other tasks, no whole-project context.
+- Edits always run in parallel, never in a queue. If two edits touch the same files, each extra agent works in its own git worktree (made from a snapshot that includes uncommitted changes) and the main session merges the results.
+
+## Component layer
+
 - **Fix in the component, not on the page.** Every visual change in `replica/` goes into the shared layer:
   - tokens: `replica/assets/tokens.css`
   - components and modifiers: `replica/assets/components.css`
@@ -46,13 +59,18 @@
 - The card around an empty state has no header. The title of the empty state is the title.
 - One illustration per screen at a time. Two different states never share a scene on the same page.
 - One muted line instead of an illustration only: inside a modal or a filled card where one row is missing (`.bx-modal__empty`, `.date-set__none`), in a select menu ("No results"), and the new chat with a person's photo.
-- New kind: add a line to `EMPTY` in `components.js`. Reuse a scene of `EMPTY_ART` if the subject is the same, otherwise draw a new one.
-- New scene (the set was drawn by Astra through Codex; the gallery is in `design-system.html`, "Empty state"):
-  - SVG 240 x 160, flat shapes, no text, no gradients, no shadow filters, under 3.5 KB.
-  - One clear object or person that names the subject, about 180 wide, standing on a `__ground` ellipse. It must read at 126px.
-  - Its silhouette differs from every other scene. No "icon on a card" pictures.
-  - Colours only through the `.empty-art__*` classes: teal for the object, one yellow accent, red only for off, cancelled or locked.
-  - Add it to the gallery in the same change.
+- New kind: add a line to `EMPTY` in `components.js`. Reuse a scene of `EMPTY_ART` if the subject is the same, otherwise make a new one.
+- New scene (the gallery is in `design-system.html`, "Empty state"):
+  - Soft 3D clay render, gentle natural colours (realistic skin, hair and material tones; teal, yellow, lilac and peach accents), one clear subject, no text.
+  - Transparent WebP 540 x 360, about 30 KB; the subject about 88% wide, standing 8px above the bottom.
+  - It must read at the small size, and its silhouette differs from every other scene.
+  - Save it in `replica/assets/site/images/empty/`, then add its key to `EMPTY_ART` and to the gallery in the same change.
+
+## Everything sits in a block
+
+- On app pages no design element sits on the page background: tabs, filters, counters, notes and buttons go inside a white block (`.block`, `.page-head`).
+- Tabs that switch the content of a card go in that card's header.
+- In a block header the status pill follows the title and the actions stand at the right edge. Nothing floats in the middle.
 
 ## Titles (no repeats)
 
@@ -60,6 +78,11 @@
   - The header held only that title: remove the header and keep `aria-label` on the section.
   - The header also holds a subtitle, filter or action: give the card its own specific name ("Payouts", "Open exceptions", "Student data activity").
 - The same card keeps the same name in its filled, empty and loading variants.
+- In a step form the stepper names the step. The content never opens with a block that repeats the step name; it starts with the first real card (keep the step name as a visually hidden heading).
+- Breadcrumbs hold only the parents ("Home › Programs"). The current page is the title above them.
+- A page with one card: the card joins the page header (`data-join` on the `page-head` template), split by a line only, no gap and no second title.
+  - Its header row, if there is one, holds only tabs (left) and filters (right), without an icon: `block__header--tools`.
+  - `.block--fill` makes that card reach the bottom of the screen without page scroll.
 - Counters in a row use `.scholar-rewards-stats` (neutral strip with an icon per label). No large coloured numbers or labels.
 
 ## Component gate (everything is built from components)
