@@ -1634,11 +1634,10 @@ document.querySelectorAll('.how-work .row').forEach(function(row){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, idx=0, on=false;
   function vid(i){return cols[i].querySelector('video');}
   function play(i){
-    cols.forEach(function(c,k){c.classList.toggle('is-active',k===i);if(k!==i){var v=vid(k);v.pause();v.currentTime=0;c.querySelector('.img-box').style.setProperty('--hw-progress','0');}});
+    cols.forEach(function(c,k){c.classList.toggle('is-active',k===i);if(k!==i){var v=vid(k);v.pause();v.currentTime=0;}});
     row.classList.add('is-playing');idx=i;var v=vid(i);v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});
   }
-  cols.forEach(function(c,k){var v=vid(k),box=c.querySelector('.img-box');
-    v.addEventListener('timeupdate',function(){if(v.duration)box.style.setProperty('--hw-progress',String(v.currentTime/v.duration));});
+  cols.forEach(function(c,k){var v=vid(k);
     v.addEventListener('ended',function(){if(on)play((k+1)%cols.length);});
     c.addEventListener('mouseenter',function(){if(on&&idx!==k)play(k);});
   });

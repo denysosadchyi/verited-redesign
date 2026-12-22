@@ -1599,13 +1599,11 @@ p,li,blockquote{text-wrap:pretty}
 .web-header.web-header{border-bottom:var(--border-width-1) solid var(--color-rule-soft)}
 .sticky-cta{border-top:var(--border-width-1) solid var(--color-rule-soft)}
 /* How it works: three numbered steps. Concentric radii (24 outer / 12 pad / 12 inner), landscape photos, step pill, arrow between steps. */
-.how-work .row{counter-reset:hw-step}
-.how-work .card{counter-increment:hw-step;position:relative;gap:var(--space-21);padding:var(--space-17)!important;border-color:var(--color-rule-soft)!important;transition:border-color var(--duration-7) var(--ease-out-expo)}
+.how-work .card{position:relative;gap:var(--space-21);padding:var(--space-17)!important;border-color:var(--color-rule-soft)!important;transition:border-color var(--duration-7) var(--ease-out-expo)}
 .how-work .card:hover{border-color:var(--color-brand-tint)!important}
 .how-work .card .img-box{position:relative;height:auto;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-3xl)!important;background:var(--color-surface-subtle)}
 .how-work .card .img-box img{object-fit:cover;transition:transform var(--how-work-dur) var(--ease-out-expo)}
 .how-work .card:hover .img-box img{transform:scale(1.04)}
-.how-work .card .img-box::before{content:"Step " counter(hw-step);position:absolute;z-index:var(--layer-1);top:var(--space-17);left:var(--space-17);padding:var(--space-9) var(--space-17);border-radius:var(--radius-21xl);background:var(--color-surface);color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-semibold);line-height:var(--line-ratio-100)}
 .how-work .card .cd-footer{padding:0 var(--space-12) var(--space-12);gap:var(--space-9)}
 .how-work .card .cd-footer p{font-size:var(--text-base);color:var(--color-text-secondary)}
 @media (prefers-reduced-motion:reduce){.how-work .card .img-box img{transition:none}.how-work .card:hover .img-box img{transform:none}}
@@ -1727,12 +1725,8 @@ html.has-page-modal{overflow:hidden}
 /* Blocks on grey: no borders */
 .card-box,.login-card,.activity-section,.table-section,.ss-left,.ss-right,.how-work .card{border:0!important}
 
-/* How it works: each step plays its clip in turn; the playing step gets the brand pill and a progress bar, the arrow after it nudges */
+/* How it works: each step plays its clip in turn; the arrow after the playing step nudges */
 .how-work .card .img-box video{display:block;object-fit:cover;transition:transform var(--how-work-dur) var(--ease-out-expo),filter var(--how-work-dur) var(--ease-out-expo)}
-.how-work .card .img-box::before{transition:background-color var(--how-work-dur-2) var(--ease-out-expo),color var(--how-work-dur-2) var(--ease-out-expo)}
-.how-work .card .img-box::after{content:"";position:absolute;z-index:var(--layer-1);left:0;bottom:0;height:var(--space-3);width:100%;background:var(--color-brand);transform:scaleX(var(--hw-progress,0));transform-origin:left;opacity:0;transition:opacity var(--duration-7)}
-.how-work .row>div.is-active .card .img-box::before{background:var(--color-brand);color:var(--color-on-dark)}
-.how-work .row>div.is-active .card .img-box::after{opacity:1}
 .how-work .row.is-playing>div:not(.is-active) .card .img-box video{filter:saturate(.6)}
 .how-work__arrow svg{transition:transform var(--duration-8) var(--ease-out-expo)}
 .how-work .row>div.is-active .how-work__arrow svg{animation:hw-nudge var(--how-work-arrow-dur) var(--ease-out-expo) infinite}
@@ -1866,7 +1860,6 @@ html.has-page-modal{overflow:hidden}
 .how-work .row>div{transition:flex-grow var(--how-work-dur-3) var(--ease-out-expo)}
 .how-work .card{height:var(--size-108)!important;padding:0!important;gap:0;overflow:hidden;background:var(--color-stat-base)!important;transition:box-shadow var(--duration-8) var(--ease-out-expo)}
 .how-work .card .img-box{position:absolute;inset:0;height:100%;aspect-ratio:auto;border-radius:0!important;background:transparent}
-.how-work .card .img-box::after{top:0;bottom:auto;z-index:var(--layer-2)}
 .how-work .card::after{content:"";position:absolute;inset:0;z-index:var(--layer-1);background:linear-gradient(180deg,var(--palette-neutral-1000-a0) 42%,var(--palette-teal-950-a90));pointer-events:none}
 .how-work .card .cd-footer{position:absolute;z-index:var(--layer-2);left:0;right:0;bottom:0;padding:var(--space-29)!important;gap:var(--space-6)}
 .how-work .card .cd-footer .title-xs{color:var(--color-on-dark)}
