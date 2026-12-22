@@ -2957,8 +2957,8 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .hero-section,.photo-band.site-section{border-radius:0 0 var(--radius-band) var(--radius-band)}
 .hero-section{z-index:var(--layer-1);overflow:hidden}
 /* home hero: faces stay clear at the top, the text stands at the bottom on the dark end of the shade */
-.hero-section.hero-section{justify-content:flex-end;min-height:var(--size-110);padding-bottom:var(--space-47);background-image:url(site/images/hero-online.webp);background-position:50% 0}
-.hero-section.hero-section::before{background:linear-gradient(to top,color-mix(in srgb,var(--palette-neutral-1000) 85%,transparent),color-mix(in srgb,var(--palette-neutral-1000) 55%,transparent) 45%,transparent 80%)}
+.hero-section.hero-section{justify-content:flex-end;min-height:var(--size-110);padding-bottom:var(--space-47);background-image:url(site/images/hero-online.webp);background-position:33% 0}
+.hero-section.hero-section::before{background:linear-gradient(to top,color-mix(in srgb,var(--palette-neutral-1000) 92%,transparent),color-mix(in srgb,var(--palette-neutral-1000) 68%,transparent) 40%,color-mix(in srgb,var(--palette-neutral-1000) 30%,transparent) 65%)}
 @media (max-width:767.98px){.hero-section.hero-section{padding-bottom:var(--space-37)}}
 .trust,.choose-verited .stat-band{border-radius:var(--radius-band)}
 main>.choose-verited:last-child>:is(.trust:last-child,.cta-band:only-child),main>.choose-verited>.mission+.cta-band,.site-section--flush>.cta-band{border-radius:var(--radius-band) var(--radius-band) 0 0}
