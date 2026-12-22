@@ -547,16 +547,13 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .choose-verited:has(> .first-banner){padding:0 0 var(--space-47)}
 .choose-verited .stat-strip{margin:0 var(--space-47)}
 .choose-verited .first-banner{padding:var(--space-47);border-radius:0;background:var(--color-surface-block)}
-.choose-verited .first-banner .headers{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:var(--space-47)}
+.choose-verited .first-banner .headers{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:var(--space-37)}
 .choose-verited .first-banner .title-md{font-weight:var(--weight-bold);font-size:var(--text-25xl);color:var(--color-text)}
 .choose-verited .first-banner .title-sm{font-weight:var(--weight-regular);font-size:var(--text-13xl);color:var(--color-text-heading)}
 .choose-verited .first-banner .card{display:flex;flex-direction:column;gap:var(--space-17);padding:var(--space-17);background:var(--color-surface)!important;align-items:center;text-align:center;border:var(--border-width-1) solid var(--palette-neutral-50-e)!important;border-radius:var(--radius-4xl)!important;height:100%}
 .choose-verited .first-banner .card p{font-weight:var(--weight-regular);font-size:var(--text-xs);line-height:var(--line-ratio-155);color:var(--color-text-secondary)}
 .why-grid{--bs-gutter-x:var(--rhythm-section);row-gap:var(--rhythm-section)}
 .why-grid .card{height:100%}
-.choose-verited .first-banner .icon-box{width:var(--size-57);height:var(--size-57);border-radius:var(--radius-19xl)}
-.choose-verited .first-banner .icon-box.icon-box--illustration{width:100%;max-width:var(--size-90);height:auto;aspect-ratio:1;border-radius:0}
-.icon-box--illustration img{object-fit:contain}
 @media (max-width: 767.98px) {
   .choose-verited{gap:var(--space-26);padding:var(--space-37) var(--space-29)}
   .choose-verited:has(> .first-banner){padding:0 0 var(--space-37)}
@@ -567,8 +564,6 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
   .choose-verited .first-banner .title-sm{font-weight:var(--weight-regular);font-size:var(--text-base)}
   .choose-verited .first-banner .card{border-radius:var(--radius-lg)!important}
   .choose-verited .first-banner .card p{font-size:var(--text-3xs)}
-  .choose-verited .first-banner .icon-box{width:var(--size-46);height:var(--size-46)}
-  .choose-verited .first-banner .icon-box.icon-box--illustration{width:100%;max-width:var(--size-77);height:auto}
   .choose-verited .first-banner .headers{padding-bottom:var(--space-24)}
 }
 
@@ -2006,11 +2001,11 @@ html.has-page-modal{overflow:hidden}
 /* Subject showcase: outer frame back (inner dividers stay) */
 .subject-showcase__grid{border:var(--border-width-1) solid var(--color-rule-soft);border-radius:var(--radius-7xl);overflow:hidden}
 
-/* Why cards: cut-out people standing in a soft tinted panel */
-.choose-verited .first-banner .icon-box.icon-box--person{position:relative;max-width:none;aspect-ratio:4/3;margin-bottom:var(--space-21);border-radius:var(--radius-9xl);background:radial-gradient(70% 80% at 50% 100%,var(--color-brand-tint),transparent 75%),var(--color-surface-muted, var(--color-surface));overflow:hidden}
-.icon-box--person img{position:absolute;left:0;right:0;bottom:0;height:92%!important;width:100%!important;object-fit:contain;object-position:center bottom;transition:transform var(--icon-box-dur) var(--ease-out-expo);transform-origin:center bottom}
-.why-grid .card:hover .icon-box--person img{transform:scale(1.05)}
-@media (prefers-reduced-motion:reduce){.icon-box--person img{transition:none}.why-grid .card:hover .icon-box--person img{transform:none}}
+/* Why cards: a freestanding 3:2 illustration, shown whole on a calm panel */
+.choose-verited .first-banner .icon-box.icon-box--illustration{position:relative;flex-shrink:0;width:100%;aspect-ratio:3/2;max-height:var(--size-91);border-radius:var(--radius-9xl);background:var(--color-surface-muted);overflow:hidden}
+.icon-box--illustration img{position:absolute;top:0;left:0;padding:var(--space-17);object-fit:contain;transition:transform var(--icon-box-dur) var(--ease-out-expo)}
+.why-grid .card:hover .icon-box--illustration img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.icon-box--illustration img{transition:none}.why-grid .card:hover .icon-box--illustration img{transform:none}}
 
 /* Adaptive pass: tablet + mobile */
 /* stat band no longer bleeds into How It Works: its negative bottom margin ate the section's top padding */
@@ -2018,12 +2013,10 @@ html.has-page-modal{overflow:hidden}
 @media (max-width:767.98px){.choose-verited .stat-band{margin-bottom:0}}
 /* testimonial slides never wider than the visible track (375px clipped the rating) */
 .how-work--plain .testimonial-slide{width:var(--size-96)!important}   /* no %: a % width inside the max-content track makes the track wider than its slides and leaves a hole in the loop */
-/* why cards: always one row of four from tablet up; a short fixed photo panel keeps the narrow cards compact */
+/* why cards: always one row of four from tablet up; thinner panel padding keeps the narrow cards' picture large */
 @media (min-width:768px) and (max-width:1199.98px){
-  .choose-verited .first-banner .icon-box.icon-box--person{aspect-ratio:auto;height:var(--size-77);margin-bottom:var(--space-12)}
+  .icon-box--illustration img{padding:var(--space-12)}
 }
-/* mobile: shorter photo panel so the four cards don't take four screens */
-@media (max-width:767.98px){.choose-verited .first-banner .icon-box.icon-box--person{aspect-ratio:3/2;margin-bottom:var(--space-17)}}
 .site-footer__links a{white-space:nowrap}
 /* g-5 rows overhang the 16px mobile container padding (pricing): smaller gutter on phones */
 @media (max-width:767.98px){.row.g-5{--bs-gutter-x:var(--space-29)}}
@@ -2687,6 +2680,12 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
   .site-section--split{row-gap:var(--space-21)}
   :is(.site-section,.feature-section)>.site-section__head:not(:only-child){margin-bottom:var(--space-29)}
 }
+
+/* Contact card: tinted card that closes a public page; copy and button left, illustration right, stacked on phones */
+.contact-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-21) var(--space-37);width:100%;max-width:var(--size-116);margin-inline:auto;padding:var(--space-29) var(--space-47);border-radius:var(--radius-9xl);background:var(--color-brand-soft)}
+.contact-card__art{display:block;width:var(--size-102);max-width:100%;height:auto}
+@media (max-width:991.98px){.contact-card{padding:var(--space-29) var(--space-37)}.contact-card__art{width:var(--size-93)}}
+@media (max-width:767.98px){.contact-card{grid-template-columns:minmax(0,1fr);padding:var(--space-29)}.contact-card__art{width:var(--size-91);justify-self:center}}
 
 /* Spec list: term left, plain fact right, hairline between rows (pricing terms, tutor requirements, contact details); --stack puts the term above */
 .spec-list{margin:0}
@@ -4465,13 +4464,12 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
                             on top, the other figures two per line with their __unit.
    .data-table--duo         two-line table (audit log, users): four columns, every cell a main fact over a second one (__name > __title +
                             __subtitle; __cell--status = .pill + __subtitle), used without --records. __mark (--danger) = marker after a title.
-                            A row that opens holds one button.data-table__title.data-table__open in its first cell; the whole row is its target,
+                            A row that opens holds one button or a.data-table__title.data-table__open in its first cell; the whole row is its target,
                             with a chevron, hover, pressed and focus. Name the record for screen readers in a .visually-hidden inside it.
                             <640 of table width: first and last cell on top, the middle two in one line under them.
-                            Three or five columns: add --duo-3 / --duo-5.
+                            Three or five columns: add --duo-3 / --duo-5. Figures: __cell--num on the cell and its heading; the word that
+                            the heading already says goes in a __unit, shown when the headings are gone ("40" > "40 students").
    .data-table--matrix      with --records: a role column + evenly spread mark columns with wrapping headings (permissions)
-   .data-table--facts       with --records: <480 the __cell--num figures read as one line, "2 sites · 2 programs · 40 students";
-                            __cell--none marks a missing value (the dash of the wide table), left out of that line.
    .auth-tabs--scroll       segmented control with many segments: segments keep their width and the track scrolls sideways when it runs out
                             of room. With [role=tablist][data-tabs] it drives [data-tab-panel] siblings (components.js "Tab panels";
                             ?state=<tab> opens a tab).
@@ -4501,15 +4499,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
   .data-table--records .data-table__cell--status{grid-column:2;grid-row:1;justify-self:end}
   .data-table--records .data-table__cell:not(.data-table__cell--primary):not(.data-table__cell--status):not(.data-table__cell--action){color:var(--color-text-secondary);font-size:var(--text-4xs)}
   .data-table--records .data-table__cell--action{grid-column:1/-1;justify-content:flex-start}
-  /* --facts: name + status, a forced line break (::after), the figures in one run, the action */
-  .data-table--facts .data-table__row{display:flex;flex-wrap:wrap;gap:0}
-  .data-table--facts .data-table__row::after{content:"";order:1;flex:0 0 100%}
-  .data-table--facts .data-table__cell--primary{flex:1 1 0;min-width:0}
-  .data-table--facts .data-table__cell--status{flex:none;margin-left:var(--rhythm-row)}
-  .data-table--facts .data-table__cell--num{order:2;margin-top:var(--rhythm-tight)}
-  .data-table--facts .data-table__cell--none{display:none}
-  .data-table--facts .data-table__cell--num:not(.data-table__cell--none):has(~.data-table__cell--num:not(.data-table__cell--none))::after{content:"·";margin-inline:var(--rhythm-tight)}
-  .data-table--facts .data-table__cell--action{order:3;flex:0 0 100%;margin-top:var(--rhythm-tight)}
 }
 
 .auth-tabs--scroll{overflow-x:auto;scrollbar-width:none}
@@ -5892,9 +5881,12 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 /* marker after the main fact: only for what needs attention */
 .data-table__mark{flex:none;width:var(--state-icon);height:var(--state-icon);background:var(--pill-warning-fg);-webkit-mask:var(--state-glyph-warn) center/contain no-repeat;mask:var(--state-glyph-warn) center/contain no-repeat}
 .data-table__mark--danger{background:var(--pill-danger-fg);-webkit-mask-image:var(--state-glyph-bad);mask-image:var(--state-glyph-bad)}
-/* a row that opens: one button, stretched over the row by its ::after; the row draws the wash (::before) and the chevron (::after) */
+.data-table--duo .data-table__title:has(>.data-table__mark){display:flex;align-items:center;gap:var(--rhythm-tight)}
+/* a row that opens: one button or link, stretched over the row by its ::after; the row draws the wash (::before) and the chevron (::after) */
 .data-table__open{display:flex;align-items:center;gap:var(--rhythm-tight);margin:0;padding:0;border:0;background:none;text-align:left;cursor:pointer}
 .data-table__open::after{content:"";position:absolute;inset:0 calc(var(--data-table-duo-wash) * -1);border-radius:var(--radius-lg)}
+a.data-table__open:hover{color:var(--color-text-heading)}   /* the row reacts, not the link text */
+a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the row */
 .data-table__open:focus-visible::after{outline:var(--pill-focus-ring);outline-offset:calc(var(--pill-focus-offset) * -1)}
 .data-table--duo .data-table__row:has(.data-table__open){padding-right:calc(var(--data-table-duo-chevron) + var(--rhythm-related))}
 .data-table--duo .data-table__row:has(.data-table__open)::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--data-table-duo-wash) * -1);border-radius:var(--radius-lg);transition:background-color var(--duration-3)}
@@ -5925,6 +5917,12 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
   .data-table--duo .data-table__cell:not(:first-child,:last-child) :is(.data-table__title,.data-table__subtitle){display:inline;color:inherit;font-size:inherit;font-weight:var(--weight-regular)}
   .data-table--duo .data-table__cell:not(:first-child,:last-child) .data-table__subtitle::before{content:" · "}
   .data-table--duo .data-table__cell:not(:first-child)>.avatar,.data-table--duo .data-table__cell:not(:first-child)>.avatar+.data-table__name>.data-table__subtitle{display:none}
+  /* figures: left with the rest of the line, units back, no dot or stacking context of the plain table */
+  .data-table--duo .data-table__cell--num:not(:last-child){text-align:left}
+  .data-table--duo .data-table__unit{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}
+  .data-table--duo .data-table__cell--num+.data-table__cell--num{position:static}
+  .data-table--duo .data-table__cell--num+.data-table__cell--num::before{content:none}
+  .data-table--duo .data-table__cell:not(:first-child,:last-child) .data-table__mark{display:inline-block;margin-left:var(--rhythm-tight);vertical-align:text-bottom}
 }
 /* permission matrix: narrow role column, mark columns evenly spread */
 @container data-table (min-width:480px){

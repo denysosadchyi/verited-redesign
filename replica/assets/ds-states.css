@@ -99,8 +99,8 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .how-work .card.ds-hover .img-box video{transform:scale(1.04)}
 .subject-pill.ds-hover,.subject-pill.ds-focus{transform:scale(1.08);box-shadow:var(--shadow-2);position:relative;z-index:var(--layer-1)}
 @media (prefers-reduced-motion:reduce){.subject-pill.ds-hover,.subject-pill.ds-focus{transform:none}}
-.why-grid .card.ds-hover .icon-box--person img{transform:scale(1.05)}
-@media (prefers-reduced-motion:reduce){.why-grid .card.ds-hover .icon-box--person img{transform:none}}
+.why-grid .card.ds-hover .icon-box--illustration img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.why-grid .card.ds-hover .icon-box--illustration img{transform:none}}
 @media (max-width:767.98px){.ss-steps__back.ds-active{background:var(--color-surface-muted)}}
 @media (max-width:767.98px){.subject-tile.ds-hover .subject-tile__count{opacity:1;transform:none}
 .subject-tile.ds-hover .subject-tile__name{color:var(--color-text-heading)}}
@@ -294,6 +294,8 @@ a.data-table__title.ds-focus{border-radius:var(--radius-sm);outline:var(--pill-f
 .vsel__option.ds-hover{background:var(--vsel-option-bg-hover)}
 .vsel__search-input.ds-focus{background:var(--vsel-option-bg-hover)}
 .set-fold>summary.ds-focus{border-radius:var(--radius-3xl);outline:0;box-shadow:var(--control-focus)}
+a.data-table__open.ds-hover{color:var(--color-text-heading)}
+a.data-table__open.ds-focus{outline:none}
 .data-table__open.ds-focus::after{outline:var(--pill-focus-ring);outline-offset:calc(var(--pill-focus-offset) * -1)}
 .data-table--duo .data-table__body .data-table__row.ds-hover{background:none}
 .data-table--duo .data-table__row.ds-hover:has(.data-table__open)::before{background:var(--color-surface-subtle)}
