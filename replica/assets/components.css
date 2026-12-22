@@ -2908,7 +2908,10 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .photo-band .site-section__head :is(.site-section__title,.site-section__text){color:var(--color-on-dark)}
 .photo-band.site-section .site-section__title{font-size:var(--text-24xl)}
 /* --low: the content stands at the bottom, under the face in the photo; __points = icon, name and line in three columns */
-.photo-band--low.site-section{justify-content:flex-end;min-height:var(--size-110);gap:var(--space-29)}
+.photo-band--low.site-section{justify-content:flex-end;min-height:var(--size-114);gap:var(--space-29)}
+/* the grey blocks of the next section stand over the bottom edge of the photo */
+.photo-band--low.site-section:has(+.site-section--bleed){padding-bottom:calc(var(--space-47) + var(--size-51))}
+.site-section.photo-band--low+.site-section.site-section--bleed{position:relative;z-index:var(--layer-1);margin-top:calc(var(--space-47) * -1);padding-top:0;background:none}
 .photo-band--low>.photo-band__img{object-position:50% 0}
 .photo-band--low.site-section::before{background:linear-gradient(to top,color-mix(in srgb,var(--palette-neutral-1000) 88%,transparent),color-mix(in srgb,var(--palette-neutral-1000) 60%,transparent) 55%,transparent)}
 .photo-band__points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-29);width:100%;max-width:calc(var(--container-max) * .6);margin:0 auto;padding:0;list-style:none}
