@@ -2,9 +2,10 @@
 :root{
   --gutter-page: var(--space-47); /* side inset of every public page on desktop, same as the home page */
   --gutter-page-mobile: var(--space-21); /* side inset of every public page on phones and tablets */
-  --rhythm-section-tablet: var(--space-43); /* section top/bottom padding, 768-1023 */
-  --rhythm-head-tablet: var(--space-37);    /* heading block to content, 768-1023 */
-  --rhythm-section-mobile: var(--space-34); /* section top/bottom padding, phones */
+  --rhythm-section-tablet: var(--space-37); /* section top/bottom padding, 768-1199 */
+  --rhythm-head-tablet: var(--space-31);    /* heading block to content, 768-1199 */
+  --rhythm-section-mobile: var(--space-31); /* section top/bottom padding, phones */
+  --rhythm-head-mobile: var(--space-21);    /* heading block to content, phones */
   /* Ink ramp: one neutral family, tinted toward the brand teal (h190). Text roles below map onto it. */
   --ink-950: #101a1c;
   --ink-900: #1d282b;
@@ -578,6 +579,8 @@
   --help-fab-bg-hover: var(--btn-accent-bg-hover);
   --help-fab-shadow: var(--shadow-24);    /* soft teal elevation */
   --help-fab-shadow-hover: 0 var(--size-11) var(--size-23) var(--palette-teal-650-a25); /* deeper on hover (lift) */
+  --help-edge-w: var(--space-25);         /* 20px: the public Help button below 1200px is a slim tab on the right screen edge, about as wide as the page gutter */
+  --help-edge-icon: var(--space-19);
   --help-fab-lift: calc(var(--size-4) * -1); /* 2px up on hover */
   /* Phone safe areas */
   --safe-top: env(safe-area-inset-top, 0px);

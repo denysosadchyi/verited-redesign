@@ -3349,7 +3349,137 @@ main>.choose-verited>.mission+.cta-band{align-self:stretch;max-width:none;margin
 .how-work .cd-footer :is(.title-xs,p){margin:0}
 .how-work .img-box :is(img,video){width:100%;height:100%}
 .how-work--plain>.container-fluid{padding:0}
-@media (max-width:767.98px){.how-work .row{row-gap:var(--space-28)}}
+/* ---- Public pages below 1200px: one tighter rhythm. Phones use --rhythm-*-mobile, tablets --rhythm-*-tablet, both between the text size and the desktop gaps ---- */
+@media (min-width:768px) and (max-width:1199.98px){
+  .hero-section.hero-section{padding-bottom:var(--rhythm-section-tablet)}
+  .subject-showcase{padding-bottom:0}
+  .subject-showcase__head,.how-work--plain .site-section__head,.site-section>.site-section__head:not(:only-child){margin-bottom:var(--rhythm-head-tablet)}
+  .subject-showcase__sub{margin-top:var(--rhythm-head-tablet)}
+  .step-list{margin-top:calc(var(--space-47) + var(--space-25))}
+  .step-list+.learn-btn{margin-top:var(--rhythm-head-tablet)}
+  .trust.trust{min-height:var(--size-106)}
+  .site-section--flush>.cta-band--photo{min-height:var(--size-108);padding-block:var(--rhythm-section-tablet)}
+  .photo-band--low.site-section{min-height:calc(var(--size-98) * 2)}
+  .photo-band--low.site-section:has(+.site-section--bleed){padding-bottom:calc(var(--space-47) + var(--rhythm-section-tablet))}
+  .photo-band--form.site-section{padding-bottom:var(--rhythm-section-tablet)}
+  .ledger__never{gap:var(--rhythm-head-tablet)}
+  .topic-layout__main{gap:var(--rhythm-section-tablet)}
+  .topic{gap:var(--space-25)}
+  .contact-card.contact-card--bar{padding:var(--space-31) var(--space-37)}
+  .perks__panel{gap:var(--rhythm-head-tablet);padding:var(--space-34)}
+  .perks__list{gap:var(--space-29);padding-top:var(--rhythm-head-tablet)}
+  .site-section__half,.site-section__panel{padding:var(--space-34)}
+  .agreement{row-gap:calc(var(--space-37) + var(--space-21))}
+  .site-footer{padding-block:var(--space-43) var(--space-29)}
+  .site-footer__inner{row-gap:var(--space-29)}
+}
+@media (max-width:767.98px){
+  .hero-section.hero-section{min-height:var(--size-109);padding-bottom:var(--rhythm-section-mobile)}
+  .choose-verited .first-banner .headers,.how-work .headers{padding-bottom:var(--rhythm-head-mobile)}
+  .subject-showcase__head,.how-work--plain .site-section__head,.site-section>.site-section__head:not(:only-child){margin-bottom:var(--rhythm-head-mobile)}
+  .how-work .learn-btn{padding-top:var(--space-25)}
+  .how-work .row{row-gap:var(--space-17)}
+  .how-work .card{height:var(--size-95)!important}
+  .subject-showcase{margin-inline:var(--gutter-page-mobile);padding-bottom:0}
+  .subject-showcase__sub{margin-top:var(--space-29)}
+  .choose-verited .stat-band{padding-inline:var(--gutter-page-mobile);gap:var(--rhythm-head-mobile)}
+  .choose-verited .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choose-verited .stat-strip .stat-strip__item{padding:var(--space-17)}
+  .choose-verited .stat-strip__art{max-height:var(--size-55);margin-bottom:var(--space-6)}
+  .choose-verited .stat-strip__value{gap:var(--space-6);font-size:var(--text-18xl)}
+  .choose-verited .stat-strip__label{font-size:var(--text-base)}
+  .blob-row{row-gap:var(--space-29);padding-inline:var(--space-5)}
+  .blob-row__item>.blob-art{margin-bottom:var(--space-6)}
+  .price-hero-section.price-hero-section{padding-bottom:var(--space-21)}
+  .trust .trust__copy{gap:var(--space-17);padding:var(--rhythm-section-mobile) var(--gutter-page-mobile) var(--space-21)}
+  .step-list{gap:var(--space-46);margin-top:calc(var(--space-37) + var(--space-21))}
+  .step-list .step-list__item{gap:var(--space-12);padding:var(--space-25)}
+  .step-list .step-list__art{max-width:var(--size-80);margin-top:calc((var(--space-25) + var(--space-37)) * -1)}
+  .step-list+.learn-btn{margin-top:var(--space-25)}
+  .photo-band__cards{gap:var(--space-17)}
+  .photo-band__cards>.photo-band__card{padding:var(--space-21)}
+  .photo-band__card>.icon-tile{margin-bottom:var(--space-12)}
+  .photo-band--low.site-section{min-height:calc(var(--size-98) * 2);gap:var(--space-25)}
+  .photo-band--low.site-section:has(+.site-section--bleed){padding-bottom:calc(var(--space-47) + var(--rhythm-section-mobile))}
+  .photo-band--form.site-section{padding-bottom:var(--rhythm-section-mobile)}
+  .site-section__half,.site-section__panel{padding:var(--space-25)}
+  .agreement{row-gap:var(--space-43)}
+  .agreement__row{padding:var(--space-25)}
+  .agreement__art{margin-top:calc((var(--space-25) + var(--space-34)) * -1)}
+  .photo-scene .photo-scene__card{gap:var(--space-25);padding-block:var(--space-25) 0}
+  .photo-scene .check-steps{gap:var(--space-17)}
+  .photo-scene .check-steps__item{row-gap:var(--space-6)}
+  .ledger__term{padding:var(--space-21)}
+  .ledger__clay{margin-bottom:var(--space-12)}
+  .ledger__figure{margin-bottom:var(--space-12)}
+  .ledger__never{gap:var(--rhythm-head-mobile)}
+  .ledger__list{gap:var(--space-29)}
+  .ledger__pic{margin-bottom:var(--space-6)}
+  .ledger__label{margin-top:var(--space-6)}
+  .perks{gap:var(--space-17)}
+  .perks__panel{gap:var(--space-25)}
+  .perks__list{gap:var(--space-21);padding-top:var(--space-25)}
+  .topic-layout{gap:var(--space-29)}
+  .topic-layout__main{gap:var(--rhythm-section-mobile)}
+  .topic{gap:var(--space-17)}
+  .contact-card.contact-card--bar{padding:var(--space-25)}
+  .site-footer{padding-block:var(--space-37) var(--space-21)}
+  .site-footer__inner{gap:var(--space-25)}
+}
+
+/* One gap where two white blocks meet: only the upper one keeps its space */
+@media (max-width:1199.98px){
+  .choose-verited:has(>.trust,>.mission){padding-bottom:0}
+  .site-section--display:not(.photo-band)+.site-section--display:not(.photo-band,.site-section--bleed,.site-section--flush,.how-work){padding-top:0}
+}
+@media (max-width:767.98px){
+  .choose-verited .subject-showcase{padding-top:var(--space-6)}
+  .choose-verited .stat-band{margin-top:var(--space-6)}
+  .photo-band.ledger{margin-bottom:0}
+}
+@media (min-width:768px) and (max-width:1199.98px){
+  .choose-verited .subject-showcase{padding-top:var(--space-12)}
+  .choose-verited .stat-band{margin-top:var(--space-12)}
+}
+
+/* ---- Photos below 1200px: the face stands in the middle of the visible part. A face near the edge of its picture gets a picture box taller than the visible part (cover then draws it wider);
+   the rest of the box is clipped or lies under the block that follows ---- */
+@media (max-width:1199.98px){
+  .cta-band__photo{object-position:100% 0}
+}
+@media (max-width:991.98px){
+  .photo-band--form.site-section{padding-top:var(--size-101)}
+  .photo-band--form>.photo-band__img{height:calc(var(--size-98) * 2);object-position:0 0;clip-path:inset(0 0 calc(100% - var(--size-104)) 0)}
+  .photo-band--form>.hero-section__grain{height:var(--size-104)}
+}
+@media (min-width:768px) and (max-width:991.98px){
+  .photo-scene__photo{aspect-ratio:1;object-position:0 0;margin-bottom:-50%;clip-path:inset(0 0 50% 0)}
+}
+@media (max-width:767.98px){
+  .trust .trust__media{height:var(--size-96)}
+  .trust .trust__photo{height:130%;object-position:100% 0;-webkit-mask-image:linear-gradient(180deg,transparent,var(--color-black) 12%);mask-image:linear-gradient(180deg,transparent,var(--color-black) 12%)}
+  .site-section--flush>.cta-band--photo{padding:var(--size-96) var(--gutter-page-mobile) var(--rhythm-section-mobile)}
+  .cta-band__photo,.cta-band.cta-band--photo::before{height:var(--size-109)}
+  .cta-band.cta-band--photo::before{background:linear-gradient(to top,var(--palette-teal-850) 48%,transparent 64%)}
+  .photo-band--form.site-section{padding-top:var(--size-93)}
+  .photo-band--form>.photo-band__img{height:var(--size-109);clip-path:inset(0 0 calc(100% - var(--size-96)) 0)}
+  .photo-band--form>.hero-section__grain{height:var(--size-96)}
+  .photo-scene__photo{aspect-ratio:2/3;object-position:0 0;margin-bottom:-80%}
+  .perks__photo{aspect-ratio:4/3;object-position:100% center}
+}
+
+/* ---- Touch below 1200px: every button, field and link of the public pages reacts on at least 44px; where the look must stay, ::after carries the area ---- */
+@media (max-width:1199.98px){
+  .web-header .navbar-brand a,.focus-page__bar>a,.ss-cat-toggle,.photo-band--form .react-international-phone-country-selector-button,.check-steps__text a{position:relative}
+  :is(.web-header .navbar-brand a,.focus-page__bar>a,.ss-cat-toggle,.photo-band--form .react-international-phone-country-selector-button,.check-steps__text a)::after{content:"";position:absolute;inset:calc(var(--space-14) * -1) 0}
+  .ss-cat-toggle::after{inset:calc(var(--space-6) * -1 - var(--space-3))}
+  .photo-band--form .react-international-phone-country-selector-button::after{inset:calc(var(--space-6) * -1) calc(var(--space-3) * -1)}
+  .check-steps__text a::after{inset:calc(var(--space-17) * -1 - var(--space-3)) 0}
+  .subject-pill.pill,.topic-nav>.nav-item{height:var(--size-42)}
+  .site-footer__field{padding:var(--space-3)}
+  .site-footer__input{height:var(--size-42)}
+  .site-footer__btn.vbtn.vbtn--md,.web-header .custom-tutor.nav-link.nav-link,.focus-page .ss-search-input.ss-search-input,.focus-page .date-field--sm .profile-input.profile-input,.focus-page .sticky-cta__btn.sticky-cta__btn{height:var(--size-42)!important}
+}
 
 /* ==========================================================================
    App shell sidebar (dashboard-sidebar): compact SaaS nav, ≥768px
@@ -3875,6 +4005,14 @@ img.avatar{display:block}
   .d-md-flex:has(>.dashboard-sidebar) :is(.help-tab-dock,.sm-chat,.sm-chat-home):is(*){bottom:calc(var(--bottom-nav-total) + var(--help-fab-gap))!important}
 }
 html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
+/* Public pages below 1200px: a slim tab on the right screen edge. It stands in the page gutter, so texts, fields and buttons stay free */
+@media (max-width:1199.98px){
+  .sm-chat-home.sm-chat-home:not(.ds-static){right:0!important}
+  .sm-chat-home:not(.ds-static) .sm-headersecond.sm-headersecond{width:var(--help-edge-w);border-radius:var(--radius-5xl) 0 0 var(--radius-5xl)}
+  .sm-chat-home:not(.ds-static) .chat-header.chat-header{border-radius:var(--radius-5xl) 0 0 var(--radius-5xl)}
+  .sm-chat-home:not(.ds-static) .sm-headersecond.sm-headersecond::before{content:"";position:absolute;inset:0 0 0 calc(var(--space-12) * -1)}
+  .sm-chat-home:not(.ds-static) .sm-headersecond .fs-md-22.fs-md-22{width:var(--help-edge-icon);height:var(--help-edge-icon);font-size:var(--help-edge-icon)!important}
+}
 
 /* ==========================================================================
    Phone app bar (<768, dashboard top bar = .header-container.has-sb-profile)
