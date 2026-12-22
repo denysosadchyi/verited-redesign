@@ -1403,8 +1403,8 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .testimonial__bubble p{margin:0}
 .testimonial__bubble::after{content:"";position:absolute;left:var(--space-34);bottom:calc(-1 * var(--space-17));border-width:var(--space-17) var(--space-17) 0 0;border-style:solid;border-color:var(--color-surface-block) transparent transparent transparent}
 /* Neumorphic volume: light from the top left, a soft shade and shadow at the bottom right; the tail shares both */
-.testimonial__bubble.testimonial__bubble{background:linear-gradient(155deg,var(--clay-top),var(--clay-bottom));box-shadow:var(--shadow-clay)}
-.testimonial__bubble.testimonial__bubble::after{bottom:calc(-1 * var(--space-17) + 1px);border-top-color:color-mix(in srgb,var(--clay-bottom) 97%,var(--ink-950));filter:drop-shadow(3px 5px 4px color-mix(in srgb,var(--ink-950) 12%,transparent))}
+.testimonial__bubble.testimonial__bubble{isolation:isolate}
+.testimonial__bubble::before{content:"";position:absolute;inset:var(--space-6) var(--space-6) auto;z-index:calc(var(--layer-1) * -1);height:50%;border-radius:calc(var(--radius-9xl) - var(--space-6));background:var(--bubble-gloss);pointer-events:none}
 .testimonial__author{display:flex;align-items:center;gap:var(--space-12);padding-left:var(--space-17)}
 .testimonial__avatar{width:var(--size-46);height:var(--size-46);border-radius:50%;object-fit:cover;flex:none}
 .testimonial__who{display:flex;flex-direction:column;line-height:var(--line-ratio-125)}
