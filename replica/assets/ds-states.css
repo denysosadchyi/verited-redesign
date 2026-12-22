@@ -93,7 +93,7 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.choose-verited .stat-strip__item.ds-hover{transform:none}}
 .trust .book-btn button.ds-hover{background:var(--color-brand-tint);color:var(--color-brand-strong)}
 .trust .book-btn button.ds-hover .btn-icon{transform:translateX(var(--space-6))}
-.cta-band .book-btn button.ds-hover{background:var(--color-brand-tint);color:var(--color-brand-strong)}
+.cta-band .book-btn button.ds-hover,.photo-band .book-btn button.ds-hover{background:var(--color-brand-tint);color:var(--color-brand-strong)}
 .cta-band .book-btn button.ds-hover .btn-icon{transform:translateX(var(--space-6))}
 .swiper.is-marquee.ds-hover .swiper-wrapper,.swiper.is-marquee.ds-focus .swiper-wrapper{animation-play-state:paused}
 .how-work .card.ds-hover .img-box video{transform:scale(1.04)}
