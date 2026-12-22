@@ -6813,21 +6813,22 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 .bx-choice__track>.bx-choice__item:has(:checked){background:var(--segmented-thumb);font-weight:var(--weight-medium);box-shadow:var(--segmented-thumb-shadow)}
 .bx-choice__track>.bx-choice__item:has(:focus-visible){outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-3)}
 .bx-choice--segment[aria-invalid="true"]>.bx-choice__track{box-shadow:inset 0 0 0 var(--border-width-1) var(--color-danger)}
-/* Stepper in the sign-up card: one compact line and a thin bar on a grey panel.
+/* Stepper in the sign-up card: one line on a grey panel: step name, count in a white pill, thin bar, next step.
    Desktop: it is the header of the white block, 8px from its top and sides, corners concentric with it */
-.login-card .booking-stepper{box-sizing:border-box;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--space-12);padding:var(--space-14) var(--space-17) var(--space-17);border-radius:var(--radius-3xl);background:var(--color-surface-block)}
+.login-card .booking-stepper{position:relative;box-sizing:border-box;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;column-gap:var(--space-17);padding:var(--space-14) var(--space-17);border-radius:var(--radius-3xl);background:var(--color-surface-block)}
 .login-card .booking-stepper::before{background:var(--color-border-strong)}
-.login-card .booking-stepper::before,.login-card .booking-stepper::after{height:var(--size-7);margin-top:var(--space-12)}
+.login-card .booking-stepper::before,.login-card .booking-stepper::after{grid-area:1/3;height:var(--size-7);margin-top:0}
 .login-card .booking-stepper .booking-step:is(.active,.done:last-child)::before{grid-area:1/2;justify-self:start;font-size:var(--text-4xs);padding:var(--space-6) var(--space-14);border-radius:var(--radius-21xl);background:var(--color-surface);white-space:nowrap}
-.login-card .booking-stepper .booking-step.active:last-child::after{grid-area:1/3;font-size:var(--text-4xs)}
-.login-card .booking-stepper .booking-step-label{grid-area:1/1;font-size:var(--text-3xs)}
+.login-card .booking-stepper .booking-step.active:last-child::after{grid-area:1/4;font-size:var(--text-4xs)}
+.login-card .booking-stepper .booking-step-label{position:absolute;grid-area:1/1;font-size:var(--text-3xs);white-space:nowrap}
+.login-card .booking-stepper .booking-step:is(.active,.done:last-child)>.booking-step-label{position:static}
 @container stepper (min-width:360px){
-  .login-card .booking-stepper .booking-step.active+.booking-step>.booking-step-label{grid-area:1/3;opacity:1;color:var(--color-text-secondary);font-family:var(--font-text);font-size:var(--text-4xs);font-weight:var(--weight-regular);white-space:nowrap}
+  .login-card .booking-stepper .booking-step.active+.booking-step>.booking-step-label{position:static;grid-area:1/4;opacity:1;color:var(--color-text-secondary);font-family:var(--font-text);font-size:var(--text-4xs);font-weight:var(--weight-regular);white-space:nowrap}
   .login-card .booking-stepper .booking-step.active+.booking-step>.booking-step-label::before{content:"Next: "}
 }
 @media (min-width:992px){
   main:has(>.flex-1>.side-section) .login-section:has(.booking-stepper){position:relative;padding-top:calc(var(--size-61) + var(--space-21))!important}
-  main:has(>.flex-1>.side-section) .login-card .booking-stepper{position:absolute;top:var(--space-12);left:var(--space-12);right:var(--space-12);width:auto;padding:var(--space-21) var(--space-29) var(--space-25);border-radius:var(--radius-9xl)}
+  main:has(>.flex-1>.side-section) .login-card .booking-stepper{position:absolute;top:var(--space-12);left:var(--space-12);right:var(--space-12);width:auto;padding:var(--space-21) var(--space-29);border-radius:var(--radius-9xl)}
 }
 .login-card .set-otp .otp-input.otp-input{flex:1 1 0;width:auto;min-width:0}
 .login-card .otp-input.otp-input.is-filled:not(:focus):not([aria-invalid=true]){border-color:var(--field-border);background:var(--field-bg)}
