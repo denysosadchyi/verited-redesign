@@ -2974,7 +2974,8 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 @keyframes hero-rise{from{opacity:0;filter:blur(var(--space-12));transform:translateY(var(--space-37))}to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){.hero-section.hero-section::after,.hero-section :is(.title-md,.title-sm),.hero-section>div:has(>button),.hero-section>.hero-section__icons{animation:none}}
 /* Fine film grain over every big photo or green banner (components.js adds it); it stays under the text, cards and forms */
-.hero-section__grain{position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);border-radius:inherit;pointer-events:none;background:var(--grain);opacity:.28;mix-blend-mode:overlay}
+.hero-section__grain{position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);border-radius:inherit;pointer-events:none;background:var(--grain);opacity:.07;mix-blend-mode:overlay}
+.stat-band>.hero-section__grain{opacity:.14}
 .trust>.hero-section__grain,.photo-scene>.hero-section__grain,.hero-section>.hero-section__grain{z-index:var(--layer-1)}
 .photo-band--cards>.hero-section__grain{bottom:auto;height:var(--size-110)}
 @media (max-width:991.98px){.photo-band--form>.hero-section__grain{bottom:auto;height:var(--size-103)}}
