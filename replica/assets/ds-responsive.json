@@ -1100,25 +1100,25 @@
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 1544,
+   "line": 1545,
    "context": "Phones: the picker runs as 3 steps (category -> subjects of that category -> review & mat…"
   },
   {
    "query": "@media (min-width:992px)",
    "label": "≥992",
-   "line": 1612,
+   "line": 1613,
    "context": "Phones and tablets (<992): burger, then the logo on the left; sign-in as an icon on the r…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3508,
+   "line": 3509,
    "context": "select.value = … / selectedIndex = … from page scripts repaint the upgraded trigger"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3731,
+   "line": 3732,
    "context": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; compone…"
   }
  ],
@@ -2128,8 +2128,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767 + (prefers-reduced-motion:no-preference)",
     "≤767",
+    "≤767 + (prefers-reduced-motion:no-preference)",
     "≥768"
    ]
   },
@@ -2159,8 +2159,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767 + (prefers-reduced-motion:no-preference)",
     "≤767",
+    "≤767 + (prefers-reduced-motion:no-preference)",
     "≥768"
    ]
   },
@@ -2178,8 +2178,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767 + (prefers-reduced-motion:no-preference)",
     "≤767",
+    "≤767 + (prefers-reduced-motion:no-preference)",
     "≥768",
     "≥1024"
    ]
@@ -2520,8 +2520,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤339",
     "@container appt-list ≤339",
+    "≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
@@ -7114,7 +7114,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1544,
+      "line": 1545,
       "js": true
      }
     ]
@@ -7148,7 +7148,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1612,
+      "line": 1613,
       "js": true
      }
     ]
@@ -13393,7 +13393,7 @@
       "to": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.htm…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3731,
+      "line": 3732,
       "js": true
      }
     ]
@@ -24639,7 +24639,7 @@
       "to": "Select: one listbox component for every form <select> (.vsel; components.css \"S…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3508,
+      "line": 3509,
       "js": true
      }
     ]

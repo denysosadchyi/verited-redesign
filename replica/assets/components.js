@@ -1393,7 +1393,8 @@ var CAT_ILLOS={"English and Writing": "<rect x=\"14\" y=\"20\" width=\"56\" heig
   box.addEventListener('animationiteration',function(e){if(e.target.classList.contains('hero-section__icon'))e.target.innerHTML=svg(K[next++%K.length]);});
   h.insertBefore(box,hero?h.firstChild:null);
 });
-[].forEach.call(document.querySelectorAll('.subject-picker__popular>[data-ss-pick]'),function(b){b.insertAdjacentHTML('afterbegin',subjSvg(b.getAttribute('data-ss-pick')));});
+var pickCat=function(b){var ci=SUBJ_CATS.indexOf(b.getAttribute('data-cat'));if(ci>=0)b.classList.add('ss-cat--'+(ci+1));};   /* icon in the colour of the subject's category */
+[].forEach.call(document.querySelectorAll('.subject-picker__popular>[data-ss-pick]'),function(b){pickCat(b);b.insertAdjacentHTML('afterbegin',subjSvg(b.getAttribute('data-ss-pick')));});
 window.subjSvg=subjSvg;   /* used by the popular subjects marquee below, outside this scope */
 window.veCatIllo=function(n){var b=CAT_ILLOS[n];return b?'<svg class="cat-illo" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b+'</svg>':'';};
 
@@ -1529,14 +1530,14 @@ if(ssRoot){
     var pop=ssRoot.querySelector('.subject-picker__popular'),all=ssRoot.querySelector('.subject-picker__all');
     pop.addEventListener('click',function(e){var b=e.target.closest('[data-ss-pick]');if(b)toggle(b.getAttribute('data-ss-pick'));});
     var from=null,openAll=function(e){from=e.currentTarget;document.documentElement.classList.add('has-page-modal');all.showModal();search.focus();};
-    [].forEach.call(ssRoot.querySelectorAll('[data-ss-browse]'),function(b){b.addEventListener('click',openAll);
+    [].forEach.call(document.querySelectorAll('[data-ss-browse]'),function(b){b.addEventListener('click',openAll);
       if(b.tagName==='INPUT')b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openAll(e);}});});
     all.addEventListener('click',function(e){if(e.target===all||e.target.closest('.page-modal__close,[data-ss-done]'))all.close();});
     all.addEventListener('close',function(){document.documentElement.classList.remove('has-page-modal');search.value='';ssRoot.classList.remove('ss-root--searching');filter();if(from)from.focus();});
     ssRoot.addEventListener('ss-change',function(){
       pop.querySelectorAll('[data-ss-extra]').forEach(function(p){p.remove();});
       picked.forEach(function(n){if([].some.call(pop.children,function(p){return p.getAttribute('data-ss-pick')===n;}))return;
-        var p=document.createElement('button');p.type='button';p.className='pill pill--lg pill--outline pill--interactive';p.setAttribute('data-ss-pick',n);p.setAttribute('data-ss-extra','');p.textContent=n;p.insertAdjacentHTML('afterbegin',subjSvg(n));pop.insertBefore(p,pop.firstChild);});
+        var p=document.createElement('button');p.type='button';p.className='pill pill--lg pill--outline pill--interactive';p.setAttribute('data-ss-pick',n);p.setAttribute('data-ss-extra','');p.textContent=n;var c=chips.filter(function(x){return nameOf(x)===n;})[0],s=c&&c.closest('.ss-cat-section');if(s){p.setAttribute('data-cat',s.getAttribute('data-cat'));pickCat(p);}p.insertAdjacentHTML('afterbegin',subjSvg(n));pop.insertBefore(p,pop.firstChild);});
       pop.querySelectorAll('[data-ss-pick]').forEach(function(p){var on=picked.indexOf(p.getAttribute('data-ss-pick'))>=0;p.classList.toggle('pill--active',on);p.setAttribute('aria-pressed',on?'true':'false');});
     });
   }else{
