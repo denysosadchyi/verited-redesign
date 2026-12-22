@@ -78,10 +78,10 @@
    "min": null,
    "max": 767,
    "queries": {
-    "@media (max-width:767.98px)": 387,
+    "@media (max-width:767.98px)": 390,
     "components.js (max-width:767.98px)": 3
    },
-   "rules": 387,
+   "rules": 390,
    "roots": [
     "about-hero-section",
     "acivity-text",
@@ -142,6 +142,7 @@
     "icon-tile",
     "img-box",
     "learn-btn",
+    "ledger",
     "link-text",
     "list-filter",
     "login-card",
@@ -229,9 +230,9 @@
    "min": null,
    "max": 991,
    "queries": {
-    "@media (max-width:991.98px)": 115
+    "@media (max-width:991.98px)": 112
    },
-   "rules": 115,
+   "rules": 112,
    "roots": [
     "about-hero-section",
     "blob-row",
@@ -241,7 +242,6 @@
     "filter-bar",
     "form-panel",
     "lead-split",
-    "ledger",
     "login-card",
     "login-section",
     "main-heading",
@@ -1565,7 +1565,7 @@
    "specimens": 1,
    "rows": [
     "≤575",
-    "≤991"
+    "≤767"
    ]
   },
   "perks": {
@@ -2375,8 +2375,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "@container appt-list ≤339",
     "≤339",
+    "@container appt-list ≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
@@ -10839,19 +10839,33 @@
     ]
    },
    {
-    "bp": "≤991",
+    "bp": "≤767",
     "queries": [
-     "@media (max-width:991.98px)"
+     "@media (max-width:767.98px)"
     ],
     "changes": [
      {
       "sel": ".ledger__sum",
-      "prop": "grid-template-columns",
-      "to": "minmax(0,1fr)",
+      "prop": "flex-direction",
+      "to": "column",
+      "cat": "layout",
+      "line": 2877
+     },
+     {
+      "sel": ".ledger__sum",
+      "prop": "align-items",
+      "to": "center",
       "cat": "layout",
       "line": 2877,
-      "from": "minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)",
-      "summary": "grid 5 → 1 col"
+      "from": "stretch"
+     },
+     {
+      "sel": ".ledger__sum",
+      "prop": "gap",
+      "to": "8px",
+      "cat": "size",
+      "line": 2877,
+      "from": "12px"
      },
      {
       "sel": ".ledger__term",
@@ -10859,22 +10873,15 @@
       "to": "16px",
       "cat": "size",
       "line": 2878,
-      "from": "20px 24px"
-     },
-     {
-      "sel": ".ledger__figure",
-      "prop": "margin-bottom",
-      "to": "8px",
-      "cat": "size",
-      "line": 2879
+      "from": "16px 20px"
      },
      {
       "sel": ".ledger__figure",
       "prop": "font-size",
-      "to": "36px",
+      "to": "28px",
       "cat": "size",
       "line": 2879,
-      "from": "64px"
+      "from": "36px"
      }
     ]
    }
