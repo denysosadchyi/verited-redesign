@@ -1404,7 +1404,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .testimonial__bubble::after{content:"";position:absolute;left:var(--space-34);bottom:calc(-1 * var(--space-17));border-width:var(--space-17) var(--space-17) 0 0;border-style:solid;border-color:var(--color-surface-block) transparent transparent transparent}
 /* Flat grey bubble with a blurred white reflex strip near the top edge, no shadows */
 .testimonial__bubble.testimonial__bubble{isolation:isolate}
-.testimonial__bubble::before{content:"";position:absolute;top:var(--space-6);left:var(--space-21);right:var(--space-21);z-index:calc(var(--layer-1) * -1);height:var(--space-6);border-radius:var(--radius-19xl);background:var(--color-surface);filter:blur(2px);pointer-events:none}
+:is(.testimonial__bubble,.subject-showcase__grid .subject-tile)::before{content:"";position:absolute;top:var(--space-6);left:var(--space-21);right:var(--space-21);z-index:calc(var(--layer-1) * -1);height:var(--space-6);border-radius:var(--radius-19xl);background:var(--color-surface);filter:blur(2px);pointer-events:none}
 .testimonial__author{display:flex;align-items:center;gap:var(--space-12);padding-left:var(--space-17)}
 .testimonial__avatar{width:var(--size-46);height:var(--size-46);border-radius:50%;object-fit:cover;flex:none}
 .testimonial__who{display:flex;flex-direction:column;line-height:var(--line-ratio-125)}
@@ -2001,8 +2001,8 @@ main>.choose-verited:last-child>.cta-band:only-child{border-radius:0}
 
 /* Subject showcase: outer frame back (inner dividers stay) */
 .subject-showcase__grid{border:var(--border-width-1) solid var(--color-rule-soft);border-radius:var(--radius-7xl);overflow:hidden}
-/* Soft highlight: each cell runs from white at the top to the light grey of the testimonial bubbles */
-.subject-showcase__grid .subject-tile{background:var(--bubble-gloss),var(--color-surface-block)}
+/* Each cell is flat light grey with the same blurred reflex strip at the top as the testimonial bubbles */
+.subject-showcase__grid .subject-tile{position:relative;isolation:isolate;background:var(--color-surface-block)}
 
 
 /* Adaptive pass: tablet + mobile */
