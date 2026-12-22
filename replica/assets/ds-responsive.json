@@ -1987,8 +1987,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024",
-    "≥1024 + (prefers-reduced-motion:reduce)"
+    "≥1024 + (prefers-reduced-motion:reduce)",
+    "≥1024"
    ]
   },
   "dashboard-topbar": {
@@ -2170,8 +2170,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767",
     "≤767 + (prefers-reduced-motion:no-preference)",
+    "≤767",
     "≥768"
    ]
   },
@@ -2201,8 +2201,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767",
     "≤767 + (prefers-reduced-motion:no-preference)",
+    "≤767",
     "≥768"
    ]
   },
@@ -2220,8 +2220,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767",
     "≤767 + (prefers-reduced-motion:no-preference)",
+    "≤767",
     "≥768",
     "≥1024"
    ]
@@ -5202,13 +5202,6 @@
       "sel": ".booking-step-label",
       "prop": "grid-area",
       "to": "1/3",
-      "cat": "layout",
-      "line": 6285
-     },
-     {
-      "sel": ".booking-step-label",
-      "prop": "text-align",
-      "to": "right",
       "cat": "layout",
       "line": 6285
      },
