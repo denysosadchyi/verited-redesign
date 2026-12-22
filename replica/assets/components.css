@@ -1404,7 +1404,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .testimonial__bubble::after{content:"";position:absolute;left:var(--space-34);bottom:calc(-1 * var(--space-17));border-width:var(--space-17) var(--space-17) 0 0;border-style:solid;border-color:var(--color-surface-block) transparent transparent transparent}
 /* Flat grey bubble with a soft white highlight at the top, no shadows */
 .testimonial__bubble.testimonial__bubble{isolation:isolate}
-:is(.testimonial__bubble,.subject-tile)::before{content:"";position:absolute;inset:var(--space-6) var(--space-6) auto;z-index:calc(var(--layer-1) * -1);height:50%;border-radius:calc(var(--radius-9xl) - var(--space-6));background:var(--bubble-gloss);pointer-events:none}
+.testimonial__bubble::before{content:"";position:absolute;inset:var(--space-6) var(--space-6) auto;z-index:calc(var(--layer-1) * -1);height:50%;border-radius:calc(var(--radius-9xl) - var(--space-6));background:var(--bubble-gloss);pointer-events:none}
 .testimonial__author{display:flex;align-items:center;gap:var(--space-12);padding-left:var(--space-17)}
 .testimonial__avatar{width:var(--size-46);height:var(--size-46);border-radius:50%;object-fit:cover;flex:none}
 .testimonial__who{display:flex;flex-direction:column;line-height:var(--line-ratio-125)}
@@ -2000,12 +2000,9 @@ main>.choose-verited:last-child>.cta-band:only-child{border-radius:0}
 @media (prefers-reduced-motion:reduce){.sr,.sr--title{opacity:1;transform:none;filter:none;clip-path:none;transition:none}.trust__media{animation:none}}
 
 /* Subject showcase: outer frame back (inner dividers stay) */
-/* Subject tiles: separate grey blocks with the same top highlight as the testimonial bubbles, icons on white */
-.subject-showcase__grid{gap:var(--space-12)}
-.subject-showcase__grid>li{box-shadow:none}
-.subject-showcase__grid .subject-tile{position:relative;isolation:isolate;border-radius:var(--radius-9xl);background:var(--color-surface-block)}
-.subject-showcase__grid .subject-tile__icon{background:var(--color-surface)}
-.subject-showcase__grid .subject-tile__count{color:var(--color-text-secondary)}
+.subject-showcase__grid{border:var(--border-width-1) solid var(--color-rule-soft);border-radius:var(--radius-7xl);overflow:hidden}
+/* Soft highlight: each cell runs from white at the top to the light grey of the testimonial bubbles */
+.subject-showcase__grid .subject-tile{background:var(--bubble-gloss),var(--color-surface-block)}
 
 
 /* Adaptive pass: tablet + mobile */
