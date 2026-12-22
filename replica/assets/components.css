@@ -3958,7 +3958,7 @@ img.avatar{display:block}
 .scholar-rewards-stat.scholar-rewards-stat>span:not(.stat__icon){grid-area:label;align-self:center;margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--size-23)}
 .scholar-rewards-stat.scholar-rewards-stat>strong{grid-area:value;align-self:start;margin:0!important;color:var(--stat-value-color);font-size:var(--stat-value-size);line-height:var(--stat-value-lh);letter-spacing:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scholar-rewards-stat.scholar-rewards-credit>strong{color:var(--stat-value-spendable)}
-.scholar-rewards-stat__of{color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-100)}
+.scholar-rewards-stat__of{margin-left:var(--space-9);color:var(--color-text-secondary);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-100)}
 /* progress sits 16px under the group: label 8px above its bar */
 .scholar-rewards-progress-row.scholar-rewards-progress-row{margin-top:var(--rhythm-group)}
 .scholar-rewards-progress-label.scholar-rewards-progress-label{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--rhythm-related);margin-bottom:var(--rhythm-related);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--size-23)}
