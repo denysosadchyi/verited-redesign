@@ -2147,8 +2147,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767 + (prefers-reduced-motion:no-preference)",
     "≤767",
+    "≤767 + (prefers-reduced-motion:no-preference)",
     "≥768"
    ]
   },
@@ -2178,8 +2178,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767 + (prefers-reduced-motion:no-preference)",
     "≤767",
+    "≤767 + (prefers-reduced-motion:no-preference)",
     "≥768"
    ]
   },
@@ -2197,8 +2197,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767 + (prefers-reduced-motion:no-preference)",
     "≤767",
+    "≤767 + (prefers-reduced-motion:no-preference)",
     "≥768",
     "≥1024"
    ]
@@ -2539,8 +2539,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "@container appt-list ≤339",
     "≤339",
+    "@container appt-list ≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
