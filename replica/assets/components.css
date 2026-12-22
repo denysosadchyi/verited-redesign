@@ -2014,7 +2014,7 @@ main>.choose-verited:last-child>.cta-band:only-child{border-radius:0}
 @media (min-width:768px) and (max-width:1199.98px){.subject-showcase__grid>li:nth-child(2){border-top-right-radius:var(--tile-corner)}.subject-showcase__grid>li:nth-child(7){border-bottom-left-radius:var(--tile-corner)}}
 @media (max-width:767.98px){.subject-showcase__grid>li:first-child{border-top-right-radius:var(--tile-corner)}.subject-showcase__grid>li:last-child{border-bottom-left-radius:var(--tile-corner)}}
 /* hover: a white block over the lines around it, with a large, very faint shadow */
-.subject-showcase__grid .subject-tile::after{content:"";position:absolute;inset:calc(var(--border-width-1) * -1);z-index:calc(var(--layer-1) * -1);border-radius:inherit;background:var(--color-surface);box-shadow:0 var(--space-29) var(--space-47) color-mix(in srgb,var(--ink-950) 8%,transparent);opacity:0;transition:opacity var(--duration-7) var(--ease-out-expo);pointer-events:none}
+.subject-showcase__grid .subject-tile::after{content:"";position:absolute;inset:calc(var(--border-width-1) * -1);z-index:calc(var(--layer-1) * -1);border-radius:inherit;background:var(--color-surface);box-shadow:0 var(--space-29) var(--space-47) color-mix(in srgb,var(--ink-950) 8%,transparent),0 calc(var(--space-6) * -1) var(--space-29) color-mix(in srgb,var(--ink-950) 4%,transparent);opacity:0;transition:opacity var(--duration-7) var(--ease-out-expo);pointer-events:none}
 @media (hover:hover){
   .subject-showcase__grid>li:hover{z-index:var(--layer-2)}
   .subject-showcase__grid .subject-tile:hover::after{opacity:1}
