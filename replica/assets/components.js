@@ -1594,6 +1594,7 @@ document.querySelectorAll('.subject-tile[data-cat]').forEach(function(t){var ic=
 document.querySelectorAll('.subject-marquee').forEach(function(m){
   var list=m.querySelector('.subject-showcase__pills');if(!list)return;
     if(m.querySelector('.subject-showcase__pills--clone'))return;
+  list.querySelectorAll('.subject-pill').forEach(function(b){if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',subjSvg(b.textContent.trim()));});
   var c=list.cloneNode(true);c.classList.add('subject-showcase__pills--clone');c.setAttribute('aria-hidden','true');c.querySelectorAll('button').forEach(function(b){b.tabIndex=-1;});
   list.parentNode.appendChild(c);
 });

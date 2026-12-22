@@ -1679,7 +1679,7 @@ html.has-page-modal{overflow:hidden}
 .cat-illo .il-w-s{stroke:var(--color-surface)}
 .cat-illo .il-a-s{stroke:var(--cat-fg,var(--color-brand));opacity:.55}
 /* Tiles: compact row, illustration in a 64px tinted square */
-.subject-tile__icon{width:var(--size-55);height:var(--size-55);padding:var(--space-9);border-radius:var(--radius-4xl)}
+.subject-tile__icon{width:var(--size-51);height:var(--size-51);padding:var(--space-9);border-radius:var(--radius-4xl)}
 .subject-tile__icon .cat-illo{transition:transform var(--duration-8) var(--ease-out-expo)}
 .subject-tile:hover .subject-tile__icon .cat-illo{transform:scale(1.08) rotate(-3deg)}
 /* Picker category rows use the same illustrations */
@@ -1699,10 +1699,10 @@ html.has-page-modal{overflow:hidden}
 /* Subject showcase as one table: shared perimeter border + radius, 1px hairlines between cells */
 .subject-showcase__grid{gap:var(--size-1);background:var(--color-rule-soft);border:var(--border-width-1) solid var(--color-rule-soft);border-radius:var(--radius-7xl);overflow:hidden}
 .subject-showcase__grid>li{display:flex}
-.subject-tile{border:0;border-radius:0;background:var(--color-surface);padding:var(--space-17) var(--space-21);transition:background-color var(--duration-6) var(--ease-out-expo)}
+.subject-tile{gap:var(--space-21);border:0;border-radius:0;background:var(--color-surface);padding:var(--space-31) var(--space-25);transition:background-color var(--duration-6) var(--ease-out-expo)}
 .subject-tile:hover{transform:none;background:var(--color-surface-subtle)}
 .subject-tile:focus-visible{outline-offset:calc(var(--space-3) * -1)}
-@media (max-width:767.98px){.subject-showcase__grid{gap:var(--size-1)}}
+@media (max-width:767.98px){.subject-showcase__grid{gap:var(--size-1)}.subject-tile{padding-block:var(--space-21)}}
 /* Stat strip as a teal band: brand panel, white type, translucent dividers and icon chips */
 .choose-verited .stat-strip{margin-top:var(--space-47);padding:var(--space-37) var(--space-37);border-radius:var(--radius-9xl);background:var(--color-brand-strong);color:var(--color-on-dark)}
 .stat-strip__item{border-left-color:var(--color-on-dark-border)}
@@ -1713,7 +1713,7 @@ html.has-page-modal{overflow:hidden}
 @media (max-width:767.98px){.choose-verited .stat-strip{padding:var(--space-29) var(--space-25);row-gap:var(--space-29)}}
 /* Row hover: no fill; "Find a tutor" swaps in for the subject count (under the name, never over it), arrow nudges, illustration tilts */
 .subject-tile:hover{background:var(--color-surface)}
-.subject-tile__go{display:inline-flex;align-items:center;gap:var(--space-9);margin-left:auto;flex:none;color:var(--cat-fg,var(--color-brand-strong))}
+.subject-tile__go{display:inline-flex;align-items:center;gap:var(--space-9);margin-left:calc(-1 * var(--space-12));flex:none;color:var(--cat-fg,var(--color-brand-strong))}
 .subject-tile__go .subject-tile__arrow{position:static;color:inherit;transition:transform var(--subject-tile-arrow-dur-2) var(--ease-out-expo)}
 .subject-tile__body{display:grid;grid-template-columns:minmax(0,1fr)}
 .subject-tile__count,.subject-tile__cta{grid-area:2/1;transition:opacity var(--duration-7) var(--ease-out-expo),transform var(--subject-tile-count-dur) var(--ease-out-expo)}
@@ -1973,6 +1973,7 @@ html.has-page-modal{overflow:hidden}
 
 
 /* Subject pills grow on hover */
+.subject-pill{gap:var(--space-12)}
 .subject-pill:hover,.subject-pill:focus-visible{transform:scale(1.08);box-shadow:var(--shadow-2);position:relative;z-index:var(--layer-1)}
 @media (prefers-reduced-motion:reduce){.subject-pill:hover,.subject-pill:focus-visible{transform:none}}
 
