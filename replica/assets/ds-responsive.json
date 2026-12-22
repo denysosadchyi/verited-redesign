@@ -2373,8 +2373,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "@container appt-list ≤339",
     "≤339",
+    "@container appt-list ≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
@@ -6690,6 +6690,14 @@
       "to": "32px",
       "cat": "size",
       "line": 2025
+     },
+     {
+      "sel": ".cta-band--photo",
+      "prop": "border-radius",
+      "to": "24px 24px 0 0",
+      "cat": "size",
+      "line": 2636,
+      "from": "48px 48px 0 0"
      },
      {
       "sel": ".cta-band--photo",
