@@ -1621,6 +1621,8 @@ p,li,blockquote{text-wrap:pretty}
 .page-modal__close:hover{background:var(--color-border-muted)}
 .page-modal__close:focus-visible{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--space-3)}
 .page-modal__close svg{width:var(--size-23);height:var(--size-23)}
+.page-modal__body{flex:1;min-height:0;padding:var(--space-29);overflow-y:auto;overscroll-behavior:contain;background:var(--color-surface)}
+.page-modal__foot{display:flex;flex:none;justify-content:flex-end;padding:var(--space-17) var(--space-29);border-top:var(--border-width-1) solid var(--color-rule-soft);background:var(--color-surface)}
 .page-modal__frame{flex:1;width:100%;border:0;display:block;background:var(--color-surface-muted)}
 html.has-page-modal{overflow:hidden}
 .is-embed .focus-page__bar{display:none}
@@ -6356,7 +6358,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .mcal__foot{display:flex;align-items:center;justify-content:space-between;padding-top:var(--rhythm-related);border-top:var(--line-width) solid var(--mcal-line)}
 .mcal__foot>:last-child{margin-left:auto}
 .mcal--field .mcal__quick{padding-top:var(--rhythm-related)}
-.mcal--field .mcal__quick>.pill{flex:1 1 auto;padding:0 var(--space-9)}
+.mcal--field .mcal__quick>.pill{flex:1 1 auto;padding:0 var(--space-9);font-size:var(--text-5xs)}
 
 
 /* ==========================================================================
@@ -6834,7 +6836,7 @@ div.error>svg{flex:none;width:var(--size-21);height:var(--size-21)}
                         __foot sticks to the bottom: Back left, __hint (what is missing) and the one primary right
    .flow-steps          progress: three tracks with labels; phones show __now ("Step 1 of 3 · Request") over the tracks
    .booking-summary     "Your booking": right column from 1200, under the step below that
-   .subject-picker      search, popular subjects as pills, the whole catalogue (__all) on demand
+   .subject-picker      search, popular subjects as pills, the whole catalogue (__all, a .page-modal) from the search field or Browse all
    .tutor-list          tutors to choose from; .tutor-intro = the picked one
    .slot-picker         calendar without a card of its own (.mcal--inset) + start times; wraps by itself
    .slot-card           one start time; .is-selected ring, .is-current muted */
@@ -6850,6 +6852,7 @@ div.error>svg{flex:none;width:var(--size-21);height:var(--size-21)}
 .booking-flow>.bx-rate{flex:1 0 auto;gap:0}
 .booking-flow__step{display:flex;flex:1 1 auto;flex-direction:column;min-width:0}
 .booking-flow__section{display:flex;flex-direction:column;gap:var(--rhythm-group);min-width:0;padding:var(--block-pad-y) var(--block-pad-x)}
+.booking-flow__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--rhythm-related);min-width:0}
 .booking-flow__section+.booking-flow__section{border-top:var(--border-width-1) solid var(--block-divider)}
 .booking-flow__title{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
 .booking-flow__desc{margin:var(--rhythm-tight) 0 0;color:var(--color-text-secondary);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-150)}
@@ -6916,14 +6919,16 @@ a.flow-steps__link:hover{color:var(--color-text-heading)}
   .booking-summary{position:sticky;top:var(--block-sticky-top);flex:none;align-self:flex-start;width:var(--split-aside-w);border-top:0}
 }
 @media (min-width:1280px){
+  .booking-flow__head{flex-direction:column;align-items:flex-start;justify-content:flex-start}
   .booking-flow__body:not(.booking-flow__body--tutor) .booking-flow__section{display:grid;grid-template-columns:var(--size-82) minmax(0,1fr);align-items:start;gap:var(--rhythm-section)}
 }
 .subject-picker{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rhythm-row);min-width:0}
 .subject-picker .ss-search-wrap{width:100%;margin:0}
+.subject-picker__all .ss-search-wrap{margin-bottom:var(--space-21)}
 .subject-picker__popular{display:flex;flex-wrap:wrap;gap:var(--rhythm-related)}
-.subject-picker__all{display:none;width:100%;min-width:0}
-.subject-picker__all.is-open,.ss-root--searching .subject-picker__all{display:block}
-.ss-root--searching :is(.subject-picker__popular,.subject-picker__browse,.subject-picker>.section-label){display:none}
+.subject-picker__popular>.pill{gap:var(--space-12)}
+.subject-picker__popular>.pill--active>.subject-list__icon{color:inherit}
+.subject-picker .ss-search-input[readonly]{cursor:pointer}
 .subject-picker__all .ss-subjects-scroll{padding-top:0}
 .split-layout[hidden]{display:none}
 .avatar--2xl{--avatar-size:var(--avatar-size-2xl)}

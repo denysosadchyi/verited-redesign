@@ -1393,6 +1393,7 @@ var CAT_ILLOS={"English and Writing": "<rect x=\"14\" y=\"20\" width=\"56\" heig
   box.addEventListener('animationiteration',function(e){if(e.target.classList.contains('hero-section__icon'))e.target.innerHTML=svg(K[next++%K.length]);});
   h.insertBefore(box,hero?h.firstChild:null);
 });
+[].forEach.call(document.querySelectorAll('.subject-picker__popular>[data-ss-pick]'),function(b){b.insertAdjacentHTML('afterbegin',subjSvg(b.getAttribute('data-ss-pick')));});
 window.subjSvg=subjSvg;   /* used by the popular subjects marquee below, outside this scope */
 window.veCatIllo=function(n){var b=CAT_ILLOS[n];return b?'<svg class="cat-illo" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+b+'</svg>':'';};
 
@@ -1403,7 +1404,7 @@ if(ssRoot){
   var chips=[].slice.call(ssRoot.querySelectorAll('.ss-subject-chip'));
   var sections=[].slice.call(ssRoot.querySelectorAll('.ss-cat-section'));
   var cats=[].slice.call(ssRoot.querySelectorAll('.ss-cat-chip'));
-  var search=ssRoot.querySelector('.ss-search-input');
+  var search=ssRoot.querySelector('.subject-picker__all .ss-search-input')||ssRoot.querySelector('.ss-search-input');
   var list=ssRoot.querySelector('.ss-selected-list');
   var empty=list&&list.querySelector('[data-empty-subjects]');
   var date=ssRoot.querySelector('.date-field>input');
@@ -1523,15 +1524,19 @@ if(ssRoot){
     new IntersectionObserver(function(en){mbar.classList.toggle('is-hidden',en[0].isIntersecting);}).observe(sum);
   }
   if(ssRoot.hasAttribute('data-ss-flat')){
-    /* booking/create.html (.subject-picker): popular subjects as pills, the whole catalogue opens on demand, no steps on phones.
+    /* booking/create.html (.subject-picker): popular subjects as pills, the whole catalogue opens in a .page-modal (from the search field or Browse all), no steps on phones.
        A picked subject that is not among the popular ones gets its own pill in front, so it can be removed there. */
-    var pop=ssRoot.querySelector('.subject-picker__popular'),browse=ssRoot.querySelector('[data-ss-browse]'),all=ssRoot.querySelector('.subject-picker__all');
+    var pop=ssRoot.querySelector('.subject-picker__popular'),all=ssRoot.querySelector('.subject-picker__all');
     pop.addEventListener('click',function(e){var b=e.target.closest('[data-ss-pick]');if(b)toggle(b.getAttribute('data-ss-pick'));});
-    browse.addEventListener('click',function(){var on=all.classList.toggle('is-open');browse.setAttribute('aria-expanded',on?'true':'false');browse.textContent=on?'Hide all subjects':'Browse all '+chips.length+' subjects';});
+    var from=null,openAll=function(e){from=e.currentTarget;document.documentElement.classList.add('has-page-modal');all.showModal();search.focus();};
+    [].forEach.call(ssRoot.querySelectorAll('[data-ss-browse]'),function(b){b.addEventListener('click',openAll);
+      if(b.tagName==='INPUT')b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openAll(e);}});});
+    all.addEventListener('click',function(e){if(e.target===all||e.target.closest('.page-modal__close,[data-ss-done]'))all.close();});
+    all.addEventListener('close',function(){document.documentElement.classList.remove('has-page-modal');search.value='';ssRoot.classList.remove('ss-root--searching');filter();if(from)from.focus();});
     ssRoot.addEventListener('ss-change',function(){
       pop.querySelectorAll('[data-ss-extra]').forEach(function(p){p.remove();});
       picked.forEach(function(n){if([].some.call(pop.children,function(p){return p.getAttribute('data-ss-pick')===n;}))return;
-        var p=document.createElement('button');p.type='button';p.className='pill pill--lg pill--outline pill--interactive';p.setAttribute('data-ss-pick',n);p.setAttribute('data-ss-extra','');p.textContent=n;pop.insertBefore(p,pop.firstChild);});
+        var p=document.createElement('button');p.type='button';p.className='pill pill--lg pill--outline pill--interactive';p.setAttribute('data-ss-pick',n);p.setAttribute('data-ss-extra','');p.textContent=n;p.insertAdjacentHTML('afterbegin',subjSvg(n));pop.insertBefore(p,pop.firstChild);});
       pop.querySelectorAll('[data-ss-pick]').forEach(function(p){var on=picked.indexOf(p.getAttribute('data-ss-pick'))>=0;p.classList.toggle('pill--active',on);p.setAttribute('aria-pressed',on?'true':'false');});
     });
   }else{
