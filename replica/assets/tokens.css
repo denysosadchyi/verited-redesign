@@ -501,10 +501,9 @@
   --btn-accent-bg-hover: var(--btn-accent-sheen), var(--btn-primary-bg-hover);
   --btn-primary-fg: var(--color-surface);
   --btn-secondary-bg: transparent;                         /* no fill: 1px border + text only, on white cards and the grey modal shell */
-  --btn-secondary-bg-hover: var(--palette-neutral-1000-a4);  /* 4% black wash: visible on white and on grey alike */
   --btn-secondary-bg-active: var(--palette-neutral-1000-a8); /* pressed: one step deeper wash */
   --btn-secondary-border: var(--field-border);
-  --btn-secondary-border-hover: var(--field-border-hover);
+  --btn-secondary-border-hover: var(--color-brand-strong);  /* hover = accent line only, the fill does not change */
   --btn-secondary-fg: var(--color-text-heading);
   --btn-disabled-bg: var(--palette-neutral-100-b);
   --btn-disabled-fg: var(--palette-neutral-400);
@@ -1854,7 +1853,6 @@
   --btn-accent-sheen: linear-gradient(var(--btn-gradient-dir), color-mix(in srgb, var(--palette-teal-650) 6%, transparent) 0%, color-mix(in srgb, var(--palette-teal-850) 30%, transparent) 100%);
   --btn-primary-fg: var(--color-on-dark);
   --bx-danger-fg: var(--color-on-dark);
-  --btn-secondary-bg-hover: rgba(255, 255, 255, 0.07);
   --btn-secondary-bg-active: rgba(255, 255, 255, 0.12);
   --btn-secondary-border: #808a8d;
   --btn-disabled-bg: #343a3c;
