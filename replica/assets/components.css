@@ -6816,7 +6816,7 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 /* Stepper in the sign-up card: one line on a grey panel: step name, count with a short bar under it in a white notch that flows out of the bottom edge in smooth curves, next step.
    Desktop: it is the header of the white block, 8px from its top and sides, corners concentric with it */
 .login-card .booking-stepper{--step-side:var(--space-17);--step-pad:var(--space-9);--step-h:var(--size-35);--step-r:calc(var(--step-h) / 2);position:relative;box-sizing:border-box;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:var(--space-17);padding:var(--step-pad) var(--space-17);border-radius:var(--radius-3xl);background:var(--color-surface-block)}
-.login-card .booking-stepper::before,.login-card .booking-stepper::after{z-index:1;grid-area:1/2;align-self:end;justify-self:start;transform:translateY(calc(var(--step-pad) - var(--space-3)));width:calc(100% - var(--step-side) * 2);height:var(--size-7);margin:0 0 0 var(--step-side)}
+.login-card .booking-stepper::before,.login-card .booking-stepper::after{z-index:1;grid-area:1/2;align-self:end;justify-self:start;transform:translateY(calc(var(--step-pad) + var(--space-6)));width:calc(100% - var(--step-side) * 2);height:var(--size-7);margin:0 0 0 var(--step-side)}
 .login-card .booking-stepper::after{width:calc((100% - var(--step-side) * 2) * var(--step-now) / var(--step-all))}
 .login-card .booking-stepper .booking-step:is(.active,.done:last-child)::before{
   --step-fill:var(--color-surface);
