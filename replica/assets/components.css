@@ -2915,13 +2915,13 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 
 /* Ledger: what a price is made of. __sum = terms with big figures joined by operators, --total is the result;
    __never = one band of rows with "none" pills. Terms become rows on tablets and phones */
-.ledger.site-section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:var(--size-110);gap:var(--space-34);padding-block:var(--size-51);overflow:hidden;isolation:isolate;background:var(--color-stat-base)}
+.ledger.site-section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:var(--size-110);gap:var(--space-21);padding-block:var(--size-51);overflow:hidden;isolation:isolate;background:var(--color-stat-base)}
 .ledger__photo{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .ledger.site-section::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--palette-neutral-1000) 50%,transparent)}
 .ledger .site-section__head{align-self:center;align-items:center;margin:0;text-align:center}
 .ledger .site-section__head :is(.site-section__title,.site-section__text){color:var(--color-on-dark)}
 .ledger__sum{display:flex;justify-content:center;align-items:stretch}
-.ledger__term{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:var(--space-21) var(--space-25);border:var(--border-width-1) solid color-mix(in srgb,var(--color-on-dark) 16%,transparent);border-radius:var(--radius-9xl);background:color-mix(in srgb,var(--palette-neutral-1000) 60%,transparent);-webkit-backdrop-filter:blur(var(--space-21));backdrop-filter:blur(var(--space-21));text-align:left}
+.ledger__term{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:var(--space-29) var(--space-34);border:var(--border-width-1) solid color-mix(in srgb,var(--color-on-dark) 16%,transparent);border-radius:var(--radius-9xl);background:color-mix(in srgb,var(--palette-neutral-1000) 60%,transparent);-webkit-backdrop-filter:blur(var(--space-21));backdrop-filter:blur(var(--space-21));text-align:left}
 .ledger__term :is(.ledger__figure,.ledger__name){color:var(--color-on-dark)}
 .ledger__figure{margin:0 0 var(--space-12);font-size:var(--text-22xl);font-weight:var(--weight-bold);line-height:var(--line-ratio-100);letter-spacing:var(--tracking-display);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ledger__figure small{color:color-mix(in srgb,var(--color-on-dark) 76%,transparent);font-size:var(--text-base);font-weight:var(--weight-medium);letter-spacing:0}
@@ -2937,7 +2937,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .ledger__row .ledger__text{font-size:var(--text-base)}
 @media (max-width:767.98px){
   .ledger__sum{flex-direction:column;align-items:center}
-  .ledger__term{padding:var(--space-21)}
+  .ledger__term{padding:var(--space-25) var(--space-29)}
   .ledger__figure{font-size:var(--text-18xl)}
 }
 @media (max-width:575.98px){.ledger__list{grid-template-columns:minmax(0,1fr)}}
