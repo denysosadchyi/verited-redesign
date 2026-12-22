@@ -603,7 +603,6 @@
   --bottom-nav-max-w: 720px;              /* tablets: the tab group is centred and capped at this width */
   --acct-menu-w: 256px;                   /* account menu (profile row, tablet avatar) */
   --acct-menu-gap: var(--space-12);       /* to the opener and the viewport edge */
-  --acct-menu-shift: var(--space-12);     /* slide distance on open */
   --bottom-nav-label-size: 10px;          /* tab label, phone and tablet bar */
   --bottom-nav-label-lh: 12px;
   --bottom-nav-label: var(--bottom-nav-label-size); /* one line, no ellipsis */
@@ -989,6 +988,36 @@
   --duration-8: .5s;
   --duration-9: 1s;
 
+  /* Motion roles (components.css "Motion: micro-interactions", design-system.html "Motion"). Components use these, not --duration-* */
+  --motion-control: var(--duration-3);        /* hover, press, focus */
+  --motion-popup-in: var(--duration-4);       /* menus, popovers, backdrops, fades: opening */
+  --motion-popup-out: var(--duration-2);      /* the same, closing */
+  --motion-dialog-in: .35s;                   /* modals and toasts arriving on a spring */
+  --motion-dialog-out: var(--duration-3);     /* modals and toasts leaving */
+  --motion-drawer-out: var(--duration-4);     /* drawer / phone sheet leaving (arrives with --sheet-dur) */
+  --motion-height-in: var(--duration-6);      /* FAQ answer, subject category: opening */
+  --motion-height-out: var(--duration-4);     /* the same, closing */
+  --motion-indicator: var(--duration-7);      /* tab thumb, switch thumb */
+  --motion-reveal: var(--duration-7);         /* one staggered item coming in */
+  --motion-pop: .4s;                          /* one-shot pop: check, star, toast icon, badge */
+  --motion-swing: .7s;                        /* bell swing when the notifications open */
+  --motion-stagger: .03s;                     /* delay between neighbours in a list */
+  --motion-ease: var(--ease-out-expo);        /* everything calm */
+  --motion-ease-exit: ease-in;                /* leaving */
+  --motion-ease-swing: ease-in-out;           /* the bell, there and back */
+  --motion-spring: cubic-bezier(.3,1.35,.5,1);     /* soft overshoot: modals, toasts, thumbs */
+  --motion-spring-pop: cubic-bezier(.34,1.7,.5,1); /* livelier overshoot: small icons */
+  --motion-distance-sm: var(--space-6);       /* 4px: nudges, errors, tab panels */
+  --motion-distance-md: var(--space-17);      /* 12px: modals, staggered items */
+  --motion-scale-in: .97;                     /* start scale of modals and popovers */
+  --motion-scale-press: .98;                  /* pressed button */
+  --motion-scale-press-icon: .88;             /* pressed icon button, checkbox */
+  --motion-scale-hover: 1.08;                 /* hovered icon, star */
+  --motion-scale-pop: .5;                     /* start scale of a pop */
+  --motion-angle: -8deg;                      /* hovered icon tilt */
+  --motion-angle-swing: 14deg;                /* first swing of the bell, then it dies down */
+  --motion-turn: 90deg;                       /* close cross on hover */
+
   /* Breakpoints: the one list of widths. CSS cannot read custom properties inside @media / @container, so
      components.css and design-system.css write these widths as literals and components.js mirrors them in its
      BP object; all three must match this list (gate rule raw-values checks the CSS). One pair per width N:
@@ -1085,7 +1114,6 @@
   --bx-modal-divided-line: var(--kv-line);        /* the same 1px row line as .kv-list */
   --bx-modal-section-gap: var(--rhythm-related);  /* 8px section label to content */
   --bx-modal-close-size: var(--size-38);           /* 36px ghost icon button, top aligned */
-  --bx-modal-dur: .28s;
   --bx-toast-bg: var(--color-text-heading);
   --bx-toast-fg: var(--color-surface);
   --bx-toast-icon: var(--color-success);
@@ -1421,9 +1449,6 @@
   --how-work-dur-2: .35s;
   --how-work-arrow-dur: 1.2s;
   --how-work-dur-3: .9s;
-  /* .page-modal */
-  --page-modal-dur: .32s;
-  --page-modal-dur-2: .18s;
   /* .subject-tile */
   --subject-tile-dur: .35s;
   --subject-tile-arrow-dur: .35s;

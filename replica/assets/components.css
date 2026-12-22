@@ -358,7 +358,6 @@ svg[viewBox="0 0 256 256"]{fill:currentColor;stroke:none}
 }
 .btn.btn{padding:var(--space-14) var(--space-26);font-size:var(--text-sm);font-weight:var(--weight-medium);border-radius:var(--radius-lg);transition:all var(--duration-4);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 
-/* ---------- accordion ---------- */
 .collapse:not(.show){display:none}
 
 /* ---------- dropdown ---------- */
@@ -1612,12 +1611,8 @@ p,li,blockquote{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.how-work .card .img-box img{transition:none}.how-work .card:hover .img-box img{transform:none}}
 /* Page modal (find-a-tutor in a dialog): full width, 16px inset on every side */
 .page-modal{position:fixed;inset:var(--space-21);width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:var(--radius-7xl);background:var(--color-surface-muted);color:var(--color-text);overflow:hidden;display:none;flex-direction:column;box-shadow:var(--shadow-popover)}
-.page-modal[open]{display:flex;animation:page-modal-in var(--page-modal-dur) var(--ease-out-expo)}
-.page-modal::backdrop{background:var(--page-modal-backdrop);backdrop-filter:blur(2px);animation:page-modal-fade var(--page-modal-dur) var(--ease-out-expo)}
-.page-modal.is-closing{animation:page-modal-out var(--page-modal-dur-2) ease-in forwards}
-.page-modal.is-closing::backdrop{animation:page-modal-fade var(--page-modal-dur-2) ease-in reverse forwards}
-@keyframes page-modal-in{from{opacity:0;transform:translateY(var(--space-21)) scale(.985)}to{opacity:1;transform:none}}
-@keyframes page-modal-out{to{opacity:0;transform:translateY(var(--space-12)) scale(.99)}}
+.page-modal[open]{display:flex}
+.page-modal::backdrop{background:var(--page-modal-backdrop);backdrop-filter:blur(2px)}
 @keyframes page-modal-fade{from{opacity:0}to{opacity:1}}
 .page-modal__head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--space-17);padding:var(--space-25) var(--space-25) var(--space-25) var(--space-29);background:var(--color-surface);border-bottom:var(--border-width-1) solid var(--color-rule-soft)}
 .page-modal__heading{min-width:0}
@@ -1634,7 +1629,6 @@ html.has-page-modal{overflow:hidden}
 .is-embed .filter-bar{position:static;padding-top:0}
 .is-embed .ss-right{top:var(--space-25)}
 @media (max-width:767.98px){.page-modal{border-radius:var(--radius-5xl)}.page-modal__head{padding:var(--space-17) var(--space-17) var(--space-17) var(--space-21);align-items:center}.page-modal__title{font-size:var(--text-2xl)}}
-@media (prefers-reduced-motion:reduce){.page-modal[open],.page-modal::backdrop,.page-modal.is-closing,.page-modal.is-closing::backdrop{animation:none}}
 /* Landing: stats sit on the same grey band as the cards above (no white strip) */
 .choose-verited:has(> .stat-strip){background:var(--color-surface-block)}
 /* Landing subject showcase: 8 category tiles + popular subjects; each opens the picker modal on that category/subject */
@@ -2394,11 +2388,11 @@ div:has(>.auth-tab){display:flex;gap:0!important;width:100%;padding:var(--segmen
 /* primary */
 :is(.login-btn,.btn-confirm,.make-payment-btn,.btn-thomas:not(.thomas-bg),.sticky-cta__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button):is(*){border:0!important;background:var(--btn-accent-bg)!important;color:var(--btn-primary-fg)!important}
 :is(.login-btn,.btn-confirm,.make-payment-btn,.btn-thomas:not(.thomas-bg),.sticky-cta__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button):is(*):hover:not(:disabled,.is-disabled){background-color:var(--btn-primary-bg-hover)!important}
-:is(.login-btn,.btn-confirm,.make-payment-btn,.btn-thomas:not(.thomas-bg),.sticky-cta__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button):is(*):active:not(:disabled,.is-disabled){background-color:var(--btn-primary-bg-active)!important;transform:scale(.98)}
+:is(.login-btn,.btn-confirm,.make-payment-btn,.btn-thomas:not(.thomas-bg),.sticky-cta__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button):is(*):active:not(:disabled,.is-disabled){background-color:var(--btn-primary-bg-active)!important;transform:scale(var(--motion-scale-press))}
 /* secondary */
 :is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.custom-tutor.nav-link):is(*){border:var(--border-width-1) solid var(--btn-secondary-border)!important;background:var(--btn-secondary-bg)!important;color:var(--btn-secondary-fg)!important}
 :is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.custom-tutor.nav-link):is(*):hover:not(:disabled,.is-disabled){border-color:var(--btn-secondary-border-hover)!important;background:var(--btn-secondary-bg)!important}
-:is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.custom-tutor.nav-link):is(*):active:not(:disabled,.is-disabled){background:var(--btn-secondary-bg-active)!important;transform:scale(.98)}
+:is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.custom-tutor.nav-link):is(*):active:not(:disabled,.is-disabled){background:var(--btn-secondary-bg-active)!important;transform:scale(var(--motion-scale-press))}
 /* shared focus + disabled */
 :is(.login-btn,.btn-confirm,.make-payment-btn,.btn-thomas,.sticky-cta__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button,.btn-social-login,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.custom-tutor.nav-link):is(*):focus-visible{outline:0;box-shadow:var(--control-focus)!important}
 :is(.login-btn,.btn-confirm,.make-payment-btn,.btn-thomas,.btn-social-login,.ss-match-btn,.tutor-back-btn):is(*):is(:disabled,.is-disabled){border-color:transparent!important;background:var(--btn-disabled-bg)!important;color:var(--btn-disabled-fg)!important;opacity:1!important;cursor:not-allowed;transform:none}
@@ -3914,7 +3908,7 @@ img.avatar{display:block}
 .vbtn.vbtn--on-dark{border-color:transparent!important;background:var(--btn-on-dark-bg)!important;color:var(--btn-on-dark-fg)!important}
 .vbtn.vbtn--on-dark:hover:not(:disabled,.is-disabled,[aria-disabled=true]){background:var(--btn-on-dark-bg-hover)!important;color:var(--btn-on-dark-fg-hover)!important}
 /* states */
-.vbtn.vbtn:active:not(:disabled,.is-disabled,[aria-disabled=true]){transform:scale(.98)}
+.vbtn.vbtn:active:not(:disabled,.is-disabled,[aria-disabled=true]){transform:scale(var(--motion-scale-press))}
 .vbtn.vbtn:focus-visible{outline:0;box-shadow:var(--btn-focus)!important}
 .vbtn.vbtn--on-dark:focus-visible{box-shadow:var(--btn-on-dark-focus)!important}
 .vbtn.vbtn:is(:disabled,.is-disabled,[aria-disabled=true]){border-color:transparent!important;background:var(--btn-disabled-bg)!important;color:var(--btn-disabled-fg)!important;opacity:1!important;cursor:not-allowed;transform:none}
@@ -4112,11 +4106,10 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
    sidebar profile row, --down under the tablet avatar. __head (avatar + .sb-sheet__who), __sep, .sb-sheet__item links, .theme-row, __logout
    (neutral, red on hover). --static: in the flow (design system). */
 .acct-menu{--acct-menu-x:0px;--acct-menu-y:0px} /* set by place(): left edge, distance from the bottom (--down: top) of the viewport */
-.acct-menu.acct-menu{position:fixed;top:auto;right:auto;bottom:var(--acct-menu-y);left:var(--acct-menu-x);gap:0;width:var(--acct-menu-w);padding:var(--space-12);font-family:var(--font-body);animation:acct-menu-in var(--duration-3) ease-out}
+.acct-menu.acct-menu{position:fixed;top:auto;right:auto;bottom:var(--acct-menu-y);left:var(--acct-menu-x);gap:0;width:var(--acct-menu-w);padding:var(--space-12);font-family:var(--font-body)}
 .acct-menu:focus{outline:0}
-.acct-menu--down.acct-menu--down{--acct-menu-shift:calc(var(--space-12) * -1);top:var(--acct-menu-y);bottom:auto}
-.acct-menu--static.acct-menu--static{position:static;animation:none}
-@keyframes acct-menu-in{from{opacity:0;transform:translateY(var(--acct-menu-shift))}}
+.acct-menu--down.acct-menu--down{top:var(--acct-menu-y);bottom:auto}
+.acct-menu--static.acct-menu--static{position:static}
 .acct-menu__head{display:flex;align-items:center;gap:var(--space-14);padding:var(--space-6) var(--space-12)}
 .acct-menu__sep{flex:none;height:var(--space-6)} /* groups are split by space, no lines */
 .acct-menu__sep[hidden],.acct-menu .sb-sheet__item[hidden]{display:none}
@@ -4131,7 +4124,6 @@ html.has-sb-sheet :is(.help-tab-dock,.sm-chat,.sm-chat-home){visibility:hidden}
 .theme-row .auth-tab--active.auth-tab--active.auth-tab--active{color:var(--color-text-heading)}
 .theme-row .auth-tab svg{width:var(--size-23);height:var(--size-23)}
 .sb-sheet .theme-row{flex:none;margin-top:var(--space-6)}
-@media (prefers-reduced-motion:reduce){.acct-menu.acct-menu{animation:none}}
 
 /* ==========================================================================
    More sheet (phones): bottom sheet dialog built in components.js from the sidebar
@@ -4271,9 +4263,8 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 
 /* modal */
 .bx-modal{box-sizing:border-box;width:min(var(--bx-modal-w),calc(100vw - var(--space-34)));max-width:none;max-height:calc(100dvh - var(--space-34) * 2);margin:auto;padding:0;border:0;border-radius:var(--bx-modal-radius);background:var(--bx-modal-shell-bg);color:var(--color-text-heading);box-shadow:var(--bx-modal-shadow);overflow:auto;overscroll-behavior:contain}
-.bx-modal[open]{display:block;animation:bx-modal-in var(--bx-modal-dur) var(--ease-out-expo)}
+.bx-modal[open]{display:block}
 .bx-modal::backdrop{background:var(--bx-modal-backdrop)}
-@keyframes bx-modal-in{from{opacity:0;transform:translateY(var(--space-21))}to{opacity:1;transform:none}}
 .bx-modal__form{--bx-modal-inset:var(--bx-modal-pad);--bx-modal-inset-end:var(--bx-modal-inset);--bx-modal-gap:var(--space-21);display:flex;flex-direction:column;gap:var(--bx-modal-gap);margin:0;padding:var(--bx-modal-inset) var(--bx-modal-inset) var(--bx-modal-inset-end)}
 /* grey shell + white body card: components.js wraps everything between __head and __foot in .bx-modal__body. Head and foot sit on
    the grey shell with the full inset as padding; the body is inset by --bx-modal-shell-inset and pads the rest, so its text column
@@ -4303,7 +4294,6 @@ html.has-bx-modal{overflow:hidden}
   .bx-modal__form{--bx-modal-inset:var(--bx-modal-pad-phone);--bx-modal-inset-end:calc(var(--bx-modal-pad-phone) + var(--safe-bottom))}
   .bx-modal__foot>.vbtn{flex:1}
 }
-@media (prefers-reduced-motion:reduce){.bx-modal[open]{animation:none}}
 
 /* fields inside steps and modals */
 .bx-field{display:flex;flex-direction:column;gap:var(--space-9);min-width:0}
@@ -4327,16 +4317,16 @@ html.has-bx-modal{overflow:hidden}
 .bx-stars__star{display:inline-flex;width:var(--bx-star-size);height:var(--bx-star-size);border-radius:var(--radius-sm);color:var(--bx-star-off);cursor:pointer;transition:color var(--duration-3),transform var(--duration-4) var(--ease-out-expo)}
 .bx-stars__star svg{width:100%;height:100%;fill:currentColor}
 .bx-stars__star.is-on{color:var(--bx-star-on)}
-.bx-stars__star:hover{transform:scale(1.08)}
+.bx-stars__star:hover{transform:scale(var(--motion-scale-hover))}
 .bx-stars__input:focus-visible+.bx-stars__star{box-shadow:var(--control-focus)}
 @media (prefers-reduced-motion:reduce){.bx-stars__star{transition:none}.bx-stars__star:hover{transform:none}}
 
 /* toast */
-.bx-toast{box-sizing:border-box;position:fixed;left:50%;bottom:calc(var(--space-29) + var(--safe-bottom));z-index:var(--layer-12);display:flex;align-items:center;gap:var(--space-12);width:max-content;max-width:calc(100vw - var(--space-34));padding:var(--space-14) var(--space-21);border-radius:var(--bx-toast-radius);background:var(--bx-toast-bg);color:var(--bx-toast-fg);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-140);box-shadow:var(--bx-toast-shadow);opacity:0;pointer-events:none;transform:translate(-50%,var(--space-21));transition:opacity var(--duration-4) ease-out,transform var(--duration-7) var(--ease-out-expo)}
-.bx-toast.is-shown{opacity:1;transform:translate(-50%,0)}
+.bx-toast{box-sizing:border-box;position:fixed;left:50%;bottom:calc(var(--space-29) + var(--safe-bottom));z-index:var(--layer-12);display:flex;align-items:center;gap:var(--space-12);width:max-content;max-width:calc(100vw - var(--space-34));padding:var(--space-14) var(--space-21);border-radius:var(--bx-toast-radius);background:var(--bx-toast-bg);color:var(--bx-toast-fg);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-140);box-shadow:var(--bx-toast-shadow);opacity:0;pointer-events:none;transform:translate(-50%,var(--space-21));transition:opacity var(--motion-dialog-out) var(--motion-ease-exit),transform var(--motion-dialog-out) var(--motion-ease-exit)}
+.bx-toast.is-shown{opacity:1;transform:translate(-50%,0);transition:opacity var(--motion-popup-in) var(--motion-ease),transform var(--motion-dialog-in) var(--motion-spring)}
 .bx-toast svg{flex:none;width:var(--size-27);height:var(--size-27);color:var(--bx-toast-icon)}
 @media (max-width:1023.98px){.bx-toast{bottom:calc(var(--bottom-nav-total) + var(--space-21))}}
-@media (prefers-reduced-motion:reduce){.bx-toast{transition:opacity var(--duration-4) ease-out;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.bx-toast.bx-toast{transition:opacity var(--motion-popup-in) var(--motion-ease);transform:translate(-50%,0)}}
 
 /* My Bookings card: child line, join timer, actions */
 .appt.bx-appt{flex-wrap:wrap;row-gap:var(--space-12)}
@@ -4679,8 +4669,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
                        toolbar and row icons share one edge --space-25 from the panel; close and "..." glyphs share the other.
                        Unread = the dot and a heavier title, never a row tint. */
 .bx-modal.bx-modal--drawer{width:min(var(--bx-drawer-w),100vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:var(--bx-modal-radius) 0 0 var(--bx-modal-radius);overflow:hidden}
-.bx-modal--drawer[open]{animation-name:bx-drawer-in;animation-duration:var(--sheet-dur)}
-@keyframes bx-drawer-in{from{transform:translateX(100%)}to{transform:none}}
 .bx-modal--drawer .bx-modal__form{--bx-modal-inset:var(--bx-modal-pad-phone);box-sizing:border-box;height:100%}
 :is(.bx-modal--drawer,.bx-modal--popover) .bx-modal__head{flex:none;align-items:center}
 :is(.bx-modal--drawer,.bx-modal--popover) .bx-modal__close{align-self:center;margin:0}
@@ -4688,7 +4676,8 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 :is(.bx-modal--drawer,.bx-modal--popover) .bx-modal__body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .bx-modal--drawer .bx-modal__body{flex-basis:0;margin-bottom:calc(var(--bx-modal-shell-inset) + var(--safe-bottom))}
 .bx-modal.bx-modal--popover{--bx-modal-radius:var(--pop-panel-radius);--bx-modal-shell-bg:var(--color-surface);--bx-modal-head-bg:var(--color-surface);position:fixed;inset:var(--bx-pop-top,var(--bx-pop-edge)) auto auto var(--bx-pop-left,var(--bx-pop-edge));width:min(var(--bx-drawer-w),calc(100vw - var(--bx-pop-edge) * 2));max-height:var(--bx-pop-max-h,var(--bx-pop-h));margin:0;border-radius:var(--bx-modal-radius);box-shadow:var(--shadow-popover);overflow:visible}
-.bx-modal.bx-modal--popover[open]{display:flex;flex-direction:column;animation-name:bx-pop-in;transform-origin:left var(--bx-pop-arrow,50%)}
+.bx-modal.bx-modal--popover{flex-direction:column;transform-origin:left var(--bx-pop-arrow,50%)}
+.bx-modal.bx-modal--popover[open]{display:flex}
 .bx-modal--popover::backdrop{background:transparent}
 .bx-modal--popover .bx-modal__form>.bx-modal__head{padding-bottom:var(--space-6)}
 .bx-modal--popover .bx-modal__head .bx-modal__title{gap:var(--space-17)}
@@ -4706,10 +4695,8 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .bx-modal.bx-modal--popover[data-side="left"]{transform-origin:right var(--bx-pop-arrow,50%)}
 .bx-modal.bx-modal--popover[data-side="bottom"]{transform-origin:var(--bx-pop-arrow,50%) top}
 .bx-modal.bx-modal--popover[data-side="top"]{transform-origin:var(--bx-pop-arrow,50%) bottom}
-@keyframes bx-pop-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .bx-modal__title:has(>.block__icon){display:flex;align-items:center;gap:var(--rhythm-related)}
 @media (max-width:767.98px){.bx-modal.bx-modal--drawer{width:100vw;border-radius:0}.bx-modal.bx-modal--popover{width:calc(100vw - var(--bx-pop-edge) * 2)}}
-@media (prefers-reduced-motion:reduce){.bx-modal--drawer[open],.bx-modal.bx-modal--popover[open]{animation:none}}
 /* tones of the 32px icon tile, the same pairs as .pill */
 .block__icon--brand{background:var(--pill-brand-bg);color:var(--pill-brand-fg)}
 .block__icon--success{background:var(--pill-success-bg);color:var(--pill-success-fg)}
@@ -5706,7 +5693,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 @media (max-width:767.98px){.set-form__status{flex-basis:100%;margin:0}}
 /* profile photo: initials when there is no photo; upload error under the button */
 .avatar__initials{line-height:var(--line-ratio-100)}
-.bx-upload:active .avatar{transform:scale(.97)}
+.bx-upload:active .avatar{transform:scale(var(--motion-scale-in))}
 /* children: a long name ends in an ellipsis; the full name is the row's title */
 .child-row__name[title]{cursor:default}
 /* checkbox focus: the brand ring, never the legacy blue */
@@ -6316,7 +6303,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
    weekday row and day buttons as the picker card; .mcal__quick under the grid holds quick-pick pill chips above a 1px rule.
    The modifier only makes it float: absolute under its field, popover shadow and radius from tokens, fade-in. --up opens above the
    field; --fixed pins it to the viewport (JS sets --mcal-pop-top / -left / -width / -maxh). */
-.mcal--popover.mcal--popover{position:absolute;z-index:var(--mcal-popover-layer);top:calc(100% + var(--mcal-popover-gap));left:0;right:0;box-sizing:border-box;min-width:var(--mcal-popover-min-w);border-radius:var(--mcal-popover-radius)!important;box-shadow:var(--mcal-popover-shadow)!important;transform-origin:top center;animation:mcal-pop-in var(--duration-6) var(--ease-out-expo)}
+.mcal--popover.mcal--popover{position:absolute;z-index:var(--mcal-popover-layer);top:calc(100% + var(--mcal-popover-gap));left:0;right:0;box-sizing:border-box;min-width:var(--mcal-popover-min-w);border-radius:var(--mcal-popover-radius)!important;box-shadow:var(--mcal-popover-shadow)!important;transform-origin:top center}
 .mcal--popover[hidden]{display:none}
 .mcal--popover.mcal--popover-end{left:auto}
 /* the range filter: a click anywhere opens the calendar; × clears the chosen dates */
@@ -6328,11 +6315,8 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .range-input__clear:hover{background:var(--color-surface-muted);color:var(--color-text-heading)}
 .range-input__clear:focus-visible{outline:0;box-shadow:var(--control-focus)}
 .range-input__clear svg{width:var(--rhythm-group);height:var(--rhythm-group)}
-.mcal--popover.mcal--popover-up{top:auto;bottom:calc(100% + var(--mcal-popover-gap));transform-origin:bottom center;animation-name:mcal-pop-in-up}
+.mcal--popover.mcal--popover-up{top:auto;bottom:calc(100% + var(--mcal-popover-gap));transform-origin:bottom center}
 .mcal--popover.mcal--popover-fixed{position:fixed;top:var(--mcal-pop-top);left:var(--mcal-pop-left);right:auto;bottom:auto;width:var(--mcal-pop-width);max-height:var(--mcal-pop-maxh);overflow-y:auto;overscroll-behavior:contain}
-@keyframes mcal-pop-in{from{opacity:0;transform:translateY(calc(var(--size-7) * -1)) scale(.98)}to{opacity:1;transform:none}}
-@keyframes mcal-pop-in-up{from{opacity:0;transform:translateY(var(--size-7)) scale(.98)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mcal--popover.mcal--popover{animation:none}}
 .mcal__quick{display:flex;flex-wrap:wrap;gap:var(--rhythm-related);padding-top:var(--rhythm-group);border-top:var(--line-width) solid var(--mcal-line)}
 /* ----- Date field (.date-field) -----
    Every input.profile-input[type=date] is wrapped by components.js "Calendar: date picker": .date-field > the input (text "Oct 6, 2026",
@@ -6387,10 +6371,10 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .vsel__chevron svg{width:100%;height:100%}
 .vsel.is-open .vsel__chevron{transform:rotate(180deg)}
 .vsel__trigger:disabled .vsel__chevron{opacity:.5}
-.vsel__panel{box-sizing:border-box;position:fixed;top:var(--vsel-top,0);left:var(--vsel-left,0);z-index:var(--vsel-layer);display:flex;flex-direction:column;width:var(--vsel-width,auto);min-width:var(--vsel-panel-min-w);max-width:calc(100vw - var(--vsel-panel-edge) * 2);max-height:var(--vsel-maxh,var(--vsel-panel-maxh));padding:var(--vsel-panel-pad);border:0;border-radius:var(--vsel-panel-radius);background:var(--vsel-panel-bg);box-shadow:var(--vsel-panel-shadow);color:var(--vsel-option-fg);font-family:var(--font-body);font-size:var(--control-font);text-align:left;transform-origin:top center;animation:mcal-pop-in var(--duration-6) var(--ease-out-expo)}
+.vsel__panel{box-sizing:border-box;position:fixed;top:var(--vsel-top,0);left:var(--vsel-left,0);z-index:var(--vsel-layer);display:flex;flex-direction:column;width:var(--vsel-width,auto);min-width:var(--vsel-panel-min-w);max-width:calc(100vw - var(--vsel-panel-edge) * 2);max-height:var(--vsel-maxh,var(--vsel-panel-maxh));padding:var(--vsel-panel-pad);border:0;border-radius:var(--vsel-panel-radius);background:var(--vsel-panel-bg);box-shadow:var(--vsel-panel-shadow);color:var(--vsel-option-fg);font-family:var(--font-body);font-size:var(--control-font);text-align:left;transform-origin:top center}
 .vsel__panel[hidden]{display:none}
-.vsel__panel--up{transform-origin:bottom center;animation-name:mcal-pop-in-up}
-.vsel__panel--static{position:relative;top:auto;left:auto;z-index:auto;width:100%;min-width:0;max-width:none;margin-top:var(--vsel-panel-gap);animation:none}
+.vsel__panel--up{transform-origin:bottom center}
+.vsel__panel--static{position:relative;top:auto;left:auto;z-index:auto;width:100%;min-width:0;max-width:none;margin-top:var(--vsel-panel-gap)}
 .vsel__list{flex:1 1 auto;min-height:0;margin:0;padding:0;list-style:none;overflow-y:auto;overscroll-behavior:contain;outline:0}
 .vsel__option{display:flex;align-items:center;gap:var(--space-12);min-height:var(--vsel-option-h);padding:var(--space-6) calc(var(--field-pad-x) - var(--vsel-panel-pad));border-radius:var(--vsel-option-radius);color:var(--vsel-option-fg);font-weight:var(--weight-regular);line-height:var(--line-ratio-130);cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--duration-2)}
 .vsel__option+.vsel__option{margin-top:var(--border-width-1)}
@@ -6411,11 +6395,11 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .vsel__search-input::placeholder{color:var(--ink-500);opacity:1}
 .vsel__search-input:focus-visible{background:var(--vsel-option-bg-hover)}
 /* phones: the panel sits in the shared bottom sheet (.sb-sheet markup, "More sheet"), titled with the field label */
-.vsel-sheet .vsel__panel{position:static;width:auto;min-width:0;max-width:none;max-height:none;flex:1 1 auto;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;animation:none}
+.vsel-sheet .vsel__panel{position:static;width:auto;min-width:0;max-width:none;max-height:none;flex:1 1 auto;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none}
 .vsel-sheet .vsel__search{margin:0 0 var(--space-6);padding:0 0 var(--space-6)}
 .vsel-sheet .vsel__option{min-height:var(--size-46)}
 .vsel-sheet .sb-sheet__panel{overflow:hidden}
-@media (prefers-reduced-motion:reduce){.vsel__panel{animation:none}.vsel__chevron{transition:none}}
+@media (prefers-reduced-motion:reduce){.vsel__chevron{transition:none}}
 
 /* ======================================================================
    Laptop mockup (.device-laptop): a reusable device frame with a screen slot.
@@ -6482,6 +6466,131 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .qr-code>svg{display:block;width:100%;height:100%}
 .code-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rhythm-related) var(--rhythm-group);margin:0;padding:var(--rhythm-group);border-radius:var(--radius-lg);background:var(--color-surface-muted);list-style:none}
 .code-list code{color:var(--color-text-heading);font-family:var(--font-mono);font-size:var(--text-3xs)}
+
+/* ==========================================================================
+   Motion: micro-interactions
+   One system for everything that opens, switches or answers a touch. All values are --motion-* tokens (tokens.css, shown in
+   design-system.html "Motion"). Calm base for what is used all the time (menus, fields, rows), a spring where it is felt
+   (modals, toasts, checks, switches, tabs). Each effect runs once per action, never delays it, and is off with reduced motion:
+   the whole block sits in one no-preference query, so without it every component simply shows its end state.
+   Closing: [hidden] / a closed <dialog> stays painted while it fades (display + overlay allow-discrete) and lets clicks through.
+   ========================================================================== */
+@keyframes motion-rise{from{opacity:0;translate:0 var(--motion-distance-md)}}
+@keyframes motion-pop{from{opacity:0;scale:var(--motion-scale-pop)}}
+@keyframes motion-swing{20%{rotate:var(--motion-angle-swing)}40%{rotate:calc(var(--motion-angle-swing) * -.8)}60%{rotate:calc(var(--motion-angle-swing) * .5)}80%{rotate:calc(var(--motion-angle-swing) * -.25)}}
+@media (prefers-reduced-motion:no-preference){
+  /* --- modals: arrive on a spring, leave faster --- */
+  dialog:is(.bx-modal,.page-modal){transition:opacity var(--motion-popup-in) var(--motion-ease),translate var(--motion-dialog-in) var(--motion-spring),scale var(--motion-dialog-in) var(--motion-spring),display var(--motion-dialog-in) allow-discrete,overlay var(--motion-dialog-in) allow-discrete}
+  dialog:is(.bx-modal,.page-modal)::backdrop{transition:opacity var(--motion-popup-in) var(--motion-ease),display var(--motion-dialog-in) allow-discrete,overlay var(--motion-dialog-in) allow-discrete}
+  dialog:is(.bx-modal,.page-modal):not([open]){opacity:0;translate:0 var(--motion-distance-sm);scale:var(--motion-scale-in);pointer-events:none;transition-duration:var(--motion-dialog-out);transition-timing-function:var(--motion-ease-exit)}
+  dialog.bx-modal:not([open],.bx-modal--popover){position:fixed;inset:0}
+  dialog:is(.bx-modal,.page-modal):not([open])::backdrop{opacity:0;pointer-events:none;transition-duration:var(--motion-dialog-out);transition-timing-function:var(--motion-ease-exit)}
+  @starting-style{
+    dialog:is(.bx-modal,.page-modal)[open]{opacity:0;translate:0 var(--motion-distance-md);scale:var(--motion-scale-in)}
+    dialog:is(.bx-modal,.page-modal)[open]::backdrop{opacity:0}
+  }
+  /* drawer: slides from its edge, no spring (an overshoot would open a gap at the edge) */
+  dialog.bx-modal.bx-modal--drawer{transition:translate var(--sheet-dur) var(--motion-ease),display var(--sheet-dur) allow-discrete,overlay var(--sheet-dur) allow-discrete}
+  dialog.bx-modal.bx-modal--drawer:not([open]){opacity:1;translate:100% 0;scale:none;transition-duration:var(--motion-drawer-out);transition-timing-function:var(--motion-ease-exit)}
+  @starting-style{dialog.bx-modal.bx-modal--drawer[open]{opacity:1;translate:100% 0;scale:none}}
+  /* popover: grows from its arrow, so it only scales */
+  dialog.bx-modal.bx-modal--popover{transition:opacity var(--motion-popup-in) var(--motion-ease),scale var(--motion-dialog-in) var(--motion-spring),display var(--motion-dialog-in) allow-discrete,overlay var(--motion-dialog-in) allow-discrete}
+  dialog.bx-modal.bx-modal--popover:not([open]){translate:none;transition-duration:var(--motion-popup-out);transition-timing-function:var(--motion-ease-exit)}
+  @starting-style{dialog.bx-modal.bx-modal--popover[open]{opacity:0;translate:none;scale:var(--motion-scale-in)}}
+  :is(.bx-modal--drawer,.bx-modal--popover)[open] .notif-item{animation:motion-rise var(--motion-reveal) var(--motion-ease) calc(var(--motion-i,8) * var(--motion-stagger)) backwards}
+  :is(.bx-modal--drawer,.bx-modal--popover)[open] .bx-modal__title>.block__icon svg{transform-origin:top center;animation:motion-swing var(--motion-swing) var(--motion-ease-swing) var(--motion-popup-in)}
+
+  /* --- menus and popovers: grow from the trigger --- */
+  :is(.act-menu,.pop-panel){transform-origin:top right}
+  .acct-menu.acct-menu{transform-origin:bottom left}
+  .acct-menu--down.acct-menu--down{transform-origin:top right}
+  :is(.act-menu,.pop-panel,.mcal--popover,.vsel__panel){transition:opacity var(--motion-popup-in) var(--motion-ease),scale var(--motion-popup-in) var(--motion-ease),display var(--motion-popup-in) allow-discrete}
+  :is(.act-menu,.pop-panel,.mcal--popover,.vsel__panel)[hidden]{opacity:0;scale:var(--motion-scale-in);pointer-events:none;transition-duration:var(--motion-popup-out);transition-timing-function:var(--motion-ease-exit)}
+  @starting-style{:is(.act-menu,.pop-panel,.mcal--popover,.vsel__panel):not([hidden]){opacity:0;scale:var(--motion-scale-in)}}
+  .vsel__panel.vsel__panel--static,.vsel-sheet .vsel__panel.vsel__panel{transition:none}
+  .sb-sheet:not(.is-open){pointer-events:none}
+  :is(.act-menu,.sb-sheet.is-open .sb-sheet__list)>*{animation:motion-rise var(--motion-reveal) var(--motion-ease) calc(var(--motion-i,8) * var(--motion-stagger)) backwards}
+  /* stagger: place in the list, everything after the eighth comes with it */
+  :is(.act-menu,.sb-sheet__list,.notif-list,.mnav__links)>:nth-child(1){--motion-i:0}
+  :is(.act-menu,.sb-sheet__list,.notif-list,.mnav__links)>:nth-child(2){--motion-i:1}
+  :is(.act-menu,.sb-sheet__list,.notif-list,.mnav__links)>:nth-child(3){--motion-i:2}
+  :is(.act-menu,.sb-sheet__list,.notif-list,.mnav__links)>:nth-child(4){--motion-i:3}
+  :is(.act-menu,.sb-sheet__list,.notif-list,.mnav__links)>:nth-child(5){--motion-i:4}
+  :is(.act-menu,.sb-sheet__list,.notif-list,.mnav__links)>:nth-child(6){--motion-i:5}
+  :is(.act-menu,.sb-sheet__list,.notif-list,.mnav__links)>:nth-child(7){--motion-i:6}
+  :is(.act-menu,.sb-sheet__list,.notif-list,.mnav__links)>:nth-child(8){--motion-i:7}
+  /* mobile menu: links follow the panel one by one, and leave together with it */
+  .mnav :is(.mnav__link,.mnav__auth){opacity:0;translate:0 var(--motion-distance-md);transition:background-color var(--motion-control),opacity var(--motion-popup-out),translate 0s var(--mnav-dur)}
+  .mnav.is-open :is(.mnav__link,.mnav__auth){opacity:1;translate:none;transition:background-color var(--motion-control),opacity var(--motion-reveal) var(--motion-ease) calc(var(--motion-i,8) * var(--motion-stagger)),translate var(--motion-dialog-in) var(--motion-spring) calc(var(--motion-i,8) * var(--motion-stagger))}
+
+  /* --- toast: the check pops in after the pill lands --- */
+  .bx-toast.is-shown svg{animation:motion-pop var(--motion-pop) var(--motion-spring-pop) var(--motion-popup-out) backwards}
+  /* --- success: the round icon pops --- */
+  :is(.bx-state--success,.bx-done) .bx-state__icon{animation:motion-pop var(--motion-pop) var(--motion-spring-pop) backwards}
+
+  /* --- checkbox: the tick draws itself from left to right --- */
+  :is(.consent-check.consent-check,.form-check-input[type=checkbox]):not(:indeterminate)::before{content:"";display:block;width:100%;height:100%;background:var(--icon-check-white) center/var(--space-19) no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path var(--motion-control) var(--motion-ease)}
+  :is(.consent-check.consent-check,.form-check-input[type=checkbox]):checked:not(:indeterminate){background-image:none}
+  :is(.consent-check.consent-check,.form-check-input[type=checkbox]):checked:not(:indeterminate)::before{clip-path:inset(0);transition:clip-path var(--motion-indicator) var(--motion-ease)}
+  :is(.consent-check.consent-check,.form-check-input[type=checkbox]){transition:background-color var(--motion-control) var(--motion-ease),border-color var(--motion-control) var(--motion-ease),box-shadow var(--motion-control) var(--motion-ease),scale var(--motion-indicator) var(--motion-spring-pop)}
+  :is(.consent-check.consent-check,.form-check-input[type=checkbox],.bx-radio):active:not(:disabled){scale:var(--motion-scale-press-icon)}
+  .bx-radio{transition:border-width var(--motion-popup-in) var(--motion-ease),border-color var(--motion-popup-in) var(--motion-ease),box-shadow var(--motion-control) var(--motion-ease),scale var(--motion-indicator) var(--motion-spring-pop)}
+  /* --- switch: the leading edge of the thumb runs ahead, the other springs after it --- */
+  .switch__input::before{left:var(--switch-near);right:calc(var(--switch-w) - var(--switch-thumb) - var(--switch-near));width:auto;border-radius:var(--switch-h);transform:translateY(-50%);transition:left var(--motion-indicator) var(--motion-ease),right var(--motion-indicator) var(--motion-spring)}
+  .switch__input{--switch-near:calc((var(--switch-h) - var(--switch-thumb)) / 2)}
+  .switch__input:checked::before{left:calc(var(--switch-w) - var(--switch-thumb) - var(--switch-near));right:var(--switch-near);transform:translateY(-50%);transition:left var(--motion-indicator) var(--motion-spring),right var(--motion-indicator) var(--motion-ease)}
+  /* --- stars: the chosen ones pop in a wave --- */
+  .bx-stars__star.is-on svg{animation:motion-pop var(--motion-pop) var(--motion-spring-pop) backwards}
+  .bx-stars__star:nth-of-type(2) svg{animation-delay:var(--motion-stagger)}
+  .bx-stars__star:nth-of-type(3) svg{animation-delay:calc(2 * var(--motion-stagger))}
+  .bx-stars__star:nth-of-type(4) svg{animation-delay:calc(3 * var(--motion-stagger))}
+  .bx-stars__star:nth-of-type(5) svg{animation-delay:calc(4 * var(--motion-stagger))}
+  .bx-stars__star{transition:color var(--motion-control),transform var(--motion-indicator) var(--motion-spring-pop)}
+  /* --- segmented tabs: the thumb is a layer of the active tab, components.js "Motion" glides it --- */
+  div:has(>.auth-tab){isolation:isolate}
+  .auth-tab--active.auth-tab--active.auth-tab--active{position:relative;background:transparent;box-shadow:none}
+  .auth-tab--active.auth-tab--active.auth-tab--active::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--segmented-radius);background:var(--segmented-thumb);box-shadow:var(--segmented-thumb-shadow)}
+
+  /* --- FAQ: the answer opens and closes by height --- */
+  .qa-list__item{interpolate-size:allow-keywords}
+  .qa-list__item::details-content{height:0;opacity:0;overflow:clip;transition:height var(--motion-height-out) var(--motion-ease),opacity var(--motion-height-out) var(--motion-ease),content-visibility var(--motion-height-out) allow-discrete}
+  .qa-list__item[open]::details-content{height:auto;opacity:1;transition-duration:var(--motion-height-in)}
+
+  /* --- things that appear after an action: errors, chips, badges, tab panels --- */
+  div.error,.time-range__error,[data-tab-panel],.chip,.count-badge,.chat-item__badge{transition:opacity var(--motion-popup-in) var(--motion-ease),translate var(--motion-popup-in) var(--motion-ease),scale var(--motion-pop) var(--motion-spring-pop)}
+  @starting-style{
+    .has-motion :is(div.error,.time-range__error):not([hidden]){opacity:0;translate:0 calc(var(--motion-distance-sm) * -1)}
+    .has-motion [data-tab-panel]:not([hidden]){opacity:0;translate:0 var(--motion-distance-sm)}
+    .has-motion :is(.chip,.count-badge,.chat-item__badge){opacity:0;scale:var(--motion-scale-pop)}
+  }
+
+  /* --- press and hover --- */
+  :is(.act-menu__item,.data-table__body .data-table__row,.notif-item,.chat-item,.link-btn,.set-menu__link,.tree__label,.data-table__title,.bk-open){transition:background-color var(--motion-control) var(--motion-ease),color var(--motion-control) var(--motion-ease)}
+  :is(.bx-modal__close,.page-modal__close,.sb-sheet__close,.mnav__close,.chip__remove){transition:background-color var(--motion-control) var(--motion-ease),color var(--motion-control) var(--motion-ease),scale var(--motion-indicator) var(--motion-spring-pop)}
+  :is(.bx-modal__close,.page-modal__close,.sb-sheet__close,.mnav__close,.chip__remove):active{scale:var(--motion-scale-press-icon)}
+  :is(.bx-modal__close,.page-modal__close,.sb-sheet__close,.mnav__close) svg{transition:rotate var(--motion-dialog-in) var(--motion-spring)}
+  .vbtn>svg,.learn-btn .btn-icon,.ss-subject-chip .ss-subject-icon{transition:scale var(--motion-dialog-in) var(--motion-spring-pop),translate var(--motion-dialog-in) var(--motion-spring-pop),rotate var(--motion-dialog-in) var(--motion-spring-pop)}
+  .slot-card{transition:transform var(--motion-indicator) var(--motion-spring-pop),box-shadow var(--motion-control),border-color var(--motion-control),background-color var(--motion-control)}
+  .ss-subject-chip--selected .ss-subject-indicator--on{animation:motion-pop var(--motion-pop) var(--motion-spring-pop)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  :is(.bx-modal__close,.page-modal__close,.sb-sheet__close,.mnav__close):hover svg{rotate:var(--motion-turn)}
+  .vbtn:hover:not(:disabled,.is-disabled,[aria-disabled=true])>svg{scale:var(--motion-scale-hover)}
+  .learn-btn button:hover .btn-icon{translate:var(--motion-distance-sm)}
+  .ss-subject-chip:hover .ss-subject-icon{scale:var(--motion-scale-hover);rotate:var(--motion-angle)}
+}
+/* phones: the modal is a bottom sheet, so it slides from the bottom edge, again without a spring */
+@media (prefers-reduced-motion:no-preference) and (max-width:767.98px){
+  dialog.bx-modal:not(.bx-modal--drawer,.bx-modal--popover){transition:translate var(--sheet-dur) var(--motion-ease),display var(--sheet-dur) allow-discrete,overlay var(--sheet-dur) allow-discrete}
+  dialog.bx-modal:not(.bx-modal--drawer,.bx-modal--popover,[open]){opacity:1;translate:0 100%;scale:none;transition-duration:var(--motion-drawer-out);transition-timing-function:var(--motion-ease-exit)}
+  @starting-style{dialog.bx-modal[open]:not(.bx-modal--drawer,.bx-modal--popover){opacity:1;translate:0 100%;scale:none}}
+}
+/* subject categories fold by height (on phones the list is a step of its own, so it only switches) */
+@media (prefers-reduced-motion:no-preference) and (min-width:768px){
+  .ss-root:not(.ss-root--searching) .ss-chips{interpolate-size:allow-keywords;transition:height var(--motion-height-in) var(--motion-ease),margin var(--motion-height-in) var(--motion-ease),opacity var(--motion-height-in) var(--motion-ease),display var(--motion-height-in) allow-discrete}
+  .ss-root:not(.ss-root--searching) .ss-cat-section.is-collapsed .ss-chips{height:0;margin-block:0;opacity:0;pointer-events:none;transition-duration:var(--motion-height-out)}
+  @starting-style{.has-motion .ss-root:not(.ss-root--searching) .ss-cat-section:not(.is-collapsed) .ss-chips{height:0;margin-block:0;opacity:0}}
+}
 
 /* Mockup mode (html.is-mockup, from ?mockup=1 in components.js): a page shown as a still picture inside .device-laptop.
    No help launcher, toasts or dialogs, no motion, no scrollbars, scroll-reveal blocks shown at rest. */
