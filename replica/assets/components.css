@@ -1708,16 +1708,11 @@ html.has-page-modal{overflow:hidden}
 .subject-tile__go{display:inline-flex;align-items:center;gap:var(--space-9);margin-left:calc(-1 * var(--space-12));flex:none;color:var(--cat-fg,var(--color-brand-strong))}
 .subject-tile__go .subject-tile__arrow{position:static;color:inherit;transition:transform var(--subject-tile-arrow-dur-2) var(--ease-out-expo)}
 .subject-tile__body{display:grid;grid-template-columns:minmax(0,1fr)}
-.subject-tile__count,.subject-tile__cta{grid-area:2/1;transition:opacity var(--duration-7) var(--ease-out-expo),transform var(--subject-tile-count-dur) var(--ease-out-expo)}
-.subject-tile__cta{justify-self:start;font-size:var(--text-3xs);font-weight:var(--weight-medium);white-space:nowrap;color:var(--cat-fg,var(--color-brand-strong));opacity:0;transform:translateY(var(--space-6))}
-.subject-tile:hover .subject-tile__cta,.subject-tile:focus-visible .subject-tile__cta{opacity:1;transform:none}
-.subject-tile:hover .subject-tile__count,.subject-tile:focus-visible .subject-tile__count{opacity:0;transform:translateY(calc(var(--space-6) * -1))}
 .subject-tile:hover .subject-tile__arrow,.subject-tile:focus-visible .subject-tile__arrow{transform:translateX(var(--space-3))}
 .subject-tile__body{padding-right:0}
 .subject-tile__name{transition:color var(--subject-tile-name-dur) var(--ease-out-expo)}
 .subject-tile:hover .subject-tile__name{color:var(--cat-fg)}
-@media (hover:none){.subject-tile__cta{display:none}.subject-tile:hover .subject-tile__count{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.subject-tile__cta,.subject-tile__arrow,.subject-tile__name{transition:none}}
+@media (prefers-reduced-motion:reduce){.subject-tile__arrow,.subject-tile__name{transition:none}}
 .subject-showcase__grid{border:0}
 
 /* Stat band: full-bleed photo under a teal scrim, no column dividers */
@@ -2137,7 +2132,7 @@ main>.choose-verited:last-child>.cta-band:only-child{border-radius:0}
 /* Page modal on phones: edge to edge, a sheet from the top inset down */
 @media (max-width:767.98px){.page-modal{inset:var(--space-21) 0 0;border-radius:var(--radius-5xl) var(--radius-5xl) 0 0}}
 /* Phones have no hover: the category rows don't reveal the "Find a tutor" label (it overlapped long names) */
-@media (max-width:767.98px){.subject-tile__cta{display:none}.subject-tile:hover .subject-tile__count{opacity:1;transform:none}.subject-tile:hover .subject-tile__name{color:var(--color-text-heading)}}
+@media (max-width:767.98px){.subject-tile:hover .subject-tile__name{color:var(--color-text-heading)}}
 
 /* Header on phones and tablets: burger + logo on the left, sign-in icon on the right; full-screen menu */
 .web-header__burger,.mnav{display:none}
