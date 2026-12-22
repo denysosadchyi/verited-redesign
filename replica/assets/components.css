@@ -2905,7 +2905,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 /* --low: the content stands at the bottom, under the face in the photo; __points = icon and name in three columns */
 .photo-band--low.site-section{justify-content:flex-end;min-height:var(--size-114);gap:var(--space-29)}
 /* the grey blocks of the next section stand over the bottom edge of the photo */
-.photo-band--low.site-section:has(+.site-section--bleed){padding-bottom:calc(var(--space-47) + var(--size-51))}
+.photo-band--low.site-section:has(+.site-section--bleed){border-radius:0 0 var(--radius-15xl) var(--radius-15xl);padding-bottom:calc(var(--space-47) + var(--size-51))}
 .site-section.photo-band--low+.site-section.site-section--bleed{position:relative;z-index:var(--layer-1);margin-top:calc(var(--space-47) * -1);padding-top:0;background:none}
 .photo-band--low>.photo-band__img{object-position:50% 0}
 .photo-band--low.site-section::before{background:linear-gradient(to top,color-mix(in srgb,var(--palette-neutral-1000) 88%,transparent),color-mix(in srgb,var(--palette-neutral-1000) 60%,transparent) 55%,transparent)}
@@ -2914,6 +2914,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .photo-band__icon{display:block;width:var(--space-29);height:var(--space-29)}
 .photo-band__name{font-size:var(--text-lg);font-weight:var(--weight-bold);line-height:var(--line-ratio-130)}
 @media (max-width:767.98px){.photo-band__points{grid-template-columns:minmax(0,1fr);gap:var(--space-21)}}
+@media (max-width:767.98px){.photo-band--low.site-section:has(+.site-section--bleed){border-radius:0 0 var(--radius-9xl) var(--radius-9xl)}}
 
 /* Ledger: what a price is made of. __sum = terms with big figures joined by operators, --total is the result;
    __never = one band of rows with "none" pills. Terms become rows on tablets and phones */
