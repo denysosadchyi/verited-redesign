@@ -1429,21 +1429,11 @@
   --choose-verited-dur-2: .4s;
   /* .trust */
   --trust-copy-dur: 20s;
-  --trust-text-max-w: 44ch;
+  --trust-text-max-w: 34ch;
   --trust-dur: .4s;
   --trust-photo-dur: 2.4s;
-  --trust-shield-dur: 2.4s;
   --trust-title-dur: .8s;
-  --trust-tick-dur: .6s;
-  --trust-chip-dur: 5s;
-  --trust-chip-dur-2: 1.6s;
   --trust-delay: .4s;
-  --trust-tick-delay: .9s;
-  --trust-chip-delay: .7s;
-  --trust-tick-delay-2: 1.1s;
-  --trust-chip-delay-2: .9s;
-  --trust-chip-delay-3: 2.4s;
-  --trust-tick-delay-3: 1.3s;
   --trust-dur-2: 22s;
   /* .mission */
   --mission-title-ls: .08em;
