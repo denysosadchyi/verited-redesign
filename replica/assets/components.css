@@ -1402,8 +1402,9 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 .testimonial__bubble{position:relative;margin:0;min-height:var(--size-66);padding:var(--space-29);border-radius:var(--radius-9xl);background:var(--color-surface-block);color:var(--color-text);font-size:var(--text-base);line-height:var(--line-ratio-150)}
 .testimonial__bubble p{margin:0}
 .testimonial__bubble::after{content:"";position:absolute;left:var(--space-34);bottom:calc(-1 * var(--space-17));border-width:var(--space-17) var(--space-17) 0 0;border-style:solid;border-color:var(--color-surface-block) transparent transparent transparent}
-/* Flat grey bubble with a soft white highlight at the top, no shadows */
-.testimonial__bubble.testimonial__bubble{background:linear-gradient(color-mix(in srgb,var(--color-surface-block) 35%,var(--color-surface)),var(--color-surface-block) 75%)}
+/* Flat grey bubble with a blurred white reflex strip near the top edge, no shadows */
+.testimonial__bubble.testimonial__bubble{isolation:isolate}
+.testimonial__bubble::before{content:"";position:absolute;top:var(--space-14);left:var(--space-21);right:var(--space-21);z-index:calc(var(--layer-1) * -1);height:var(--space-14);border-radius:var(--radius-19xl);background:var(--color-surface);filter:blur(4px);pointer-events:none}
 .testimonial__author{display:flex;align-items:center;gap:var(--space-12);padding-left:var(--space-17)}
 .testimonial__avatar{width:var(--size-46);height:var(--size-46);border-radius:50%;object-fit:cover;flex:none}
 .testimonial__who{display:flex;flex-direction:column;line-height:var(--line-ratio-125)}
