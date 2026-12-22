@@ -6792,7 +6792,7 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
    __brand (logo, only where the side panel is hidden) · sign-up steps (data-part="signup-steps") · __head (__title + one __lead line) ·
    __body (fields, one primary button, optional __or + Google) · __foot (one quiet link) · __legal.
    __row = two short things on one line (Remember me / Forgot password). */
-.login-card__brand{align-self:flex-start;line-height:0}
+.login-card__brand{align-self:center;line-height:0}
 .login-card__brand img{width:auto;height:var(--size-35)}
 .login-card__head{display:flex;flex-direction:column;gap:var(--rhythm-related)}
 .login-card__title{margin:0;color:var(--color-text-heading);font-size:var(--text-18xl);font-weight:var(--weight-semibold);line-height:var(--line-ratio-115);letter-spacing:var(--tracking-display)}
