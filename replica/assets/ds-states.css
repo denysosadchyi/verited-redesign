@@ -102,7 +102,8 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 @media (max-width:767.98px){.ss-steps__back.ds-active{background:var(--color-surface-muted)}}
 @media (max-width:767.98px){.subject-tile.ds-hover .subject-tile__count{opacity:1;transform:none}
 .subject-tile.ds-hover .subject-tile__name{color:var(--color-text-heading)}}
-@media (max-width:991.98px){.web-header__burger.ds-hover,.web-header__burger.ds-active{background:var(--color-brand-mist)}
+@media (max-width:991.98px){.web-header__burger.ds-hover span:nth-child(2){width:100%}
+.web-header__burger.ds-hover,.web-header__burger.ds-active{background:var(--color-brand-mist)}
 .web-header__burger.ds-focus,.web-header__signin.ds-focus{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
 .mnav__close.ds-focus,.mnav__link.ds-focus,.mnav__btn.ds-focus{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
 .mnav__link.ds-active{background:var(--color-brand-mist-strong)}
