@@ -525,7 +525,7 @@ div.error{color:var(--palette-red-350-b);font-size:var(--text-5xs);margin-top:va
 }
 
 /* ---------- hero ---------- */
-.hero-section{position:relative;background-image:url(site/images/tutoring.webp);height:72vh;background-position:center;background-size:cover;background-repeat:no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:var(--space-34);color:var(--color-surface)!important}
+.hero-section{position:relative;background-image:url(site/images/online-monitor.webp);height:72vh;background-position:center;background-size:cover;background-repeat:no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:var(--space-34);color:var(--color-surface)!important}
 .hero-section .title-md{font-weight:var(--weight-bold);font-size:var(--text-26xl);line-height:120%;text-align:center}
 .hero-section .title-sm{font-weight:var(--weight-medium);font-size:var(--text-6xl);text-align:center}
 .hero-section button{width:auto;height:var(--size-54);padding:0 var(--space-37);gap:var(--space-14);border:0;border-radius:var(--radius-19xl);background:var(--color-brand)!important;position:relative;z-index:var(--layer-10);color:var(--color-on-dark)!important;font-weight:var(--weight-medium);font-size:var(--text-xl);box-shadow:var(--shadow-2);transition:background-color var(--duration-4)}
@@ -1939,7 +1939,7 @@ main>.choose-verited:last-child>.cta-band:only-child{border-radius:0}
 
 /* CTA band: faint photo under the mesh tint */
 .cta-band::before{z-index:calc(var(--layer-2) * -1)}
-.cta-band::after{content:"";position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);pointer-events:none;background:url(site/images/tutoring.webp) center 35%/cover no-repeat;opacity:.16;mix-blend-mode:luminosity}
+.cta-band::after{content:"";position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);pointer-events:none;background:url(site/images/online-monitor.webp) center 35%/cover no-repeat;opacity:.16;mix-blend-mode:luminosity}
 
 
 /* Subject pills grow on hover */
@@ -2677,11 +2677,11 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 /* --flush: the closing CTA band fills the section and meets the footer */
 .site-section.site-section--flush{padding:0}
 .site-section--flush>.cta-band{padding-block:var(--space-50);border-radius:0}
-/* --photo: a photo across the band, title, line and button at the left edge over a teal gradient; the photo is mirrored so the faces stay clear of the text */
+/* --photo: a photo across the band, title, line and button at the left edge over a teal gradient, the faces stand at the right, clear of the text */
 .site-section--flush>.cta-band--photo{align-items:flex-start;justify-content:center;min-height:var(--size-110);padding-inline:var(--gutter-page) 55%;text-align:left}
 .cta-band--photo .book-btn{--btn-accent-bg:var(--palette-neutral-0);--btn-primary-fg:var(--palette-teal-850);--btn-primary-bg-hover:var(--palette-teal-100);--btn-primary-bg-active:var(--palette-teal-100)}
 .cta-band.cta-band--photo::before{inset:0;background:linear-gradient(to right,color-mix(in srgb,var(--palette-teal-850) 94%,transparent) 25%,transparent 75%);filter:none;animation:none;z-index:calc(var(--layer-1) * -1)}
-.cta-band__photo{position:absolute;inset:0;z-index:calc(var(--layer-2) * -1);display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:scaleX(-1)}
+.cta-band__photo{position:absolute;inset:0;z-index:calc(var(--layer-2) * -1);display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 @media (max-width:767.98px){
   .site-section--flush>.cta-band--photo{justify-content:flex-end;padding-inline:var(--gutter-page)}
   .cta-band.cta-band--photo::before{background:linear-gradient(to top,color-mix(in srgb,var(--palette-teal-850) 94%,transparent) 35%,transparent 80%)}
