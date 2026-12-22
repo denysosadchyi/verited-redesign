@@ -2974,6 +2974,8 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .ledger.photo-band.site-section{margin-bottom:var(--space-50);padding-bottom:0;overflow:visible}
 .ledger>.photo-band__img,.ledger.photo-band.site-section::before{border-radius:inherit}
 .ledger.site-section.photo-band>.site-section__head.site-section__head{margin-block:auto}
+/* the people are cut out: behind them stands the same dark mesh as on the cards */
+.ledger.photo-band.site-section::before{z-index:-3;background:var(--mesh-glance-arcs) center/cover no-repeat,var(--mesh-glance-layers),var(--mesh-glance-base)}
 .ledger>.ledger__sum{margin-bottom:calc(var(--space-50) * -1)}
 /* clay picture over the top edge of a card: 40px above it, the rest in its padding */
 .ledger__clay{display:block;width:calc(var(--space-47) * 1.5);height:auto;margin:calc(var(--space-37) * -2) 0 var(--space-25)}
@@ -3003,6 +3005,15 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
   .ledger>.ledger__sum{grid-template-columns:minmax(0,1fr);align-self:stretch;width:auto;margin-bottom:0}
   .ledger__term{padding:var(--space-29)}
   .ledger__figure{font-size:var(--text-18xl)}
+}
+/* phones: title, picture and sum are three rows; the mesh covers the first two */
+@media (max-width:767.98px){
+  .ledger.photo-band.site-section{display:grid;grid-template-columns:minmax(0,1fr);background:none}
+  .ledger.photo-band.site-section::before{content:"";position:relative;inset:auto;grid-area:1/1/3/2;margin-inline:calc(var(--gutter-page-mobile) * -1)}
+  .ledger.site-section.photo-band>.site-section__head.site-section__head{grid-area:1/1;justify-self:center}
+  .ledger.photo-band>.photo-band__img{grid-area:2/1;width:calc(100% + var(--gutter-page-mobile) * 2);-webkit-mask-image:none;mask-image:none}
+  .ledger.photo-band>.ledger__sum{grid-area:3/1}
+  .ledger.photo-band>.hero-section__grain{inset:auto;position:relative;grid-area:1/1/3/2;margin-inline:calc(var(--gutter-page-mobile) * -1)}
 }
 @media (max-width:575.98px){.ledger__list{flex-direction:column;align-items:center}}
 /* Full-width bands of public pages: one corner radius. Openers round the bottom, closers the top, bands in the middle all four */
@@ -5760,9 +5771,9 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 
 /* compact list card without a header: rows sit 8px from every edge of the card, the search lives in the page header */
 .chat-history.chat-history{--block-pad-x:var(--rhythm-group);--block-pad-y:var(--rhythm-related)}
-.chat-list{margin:0 calc(var(--rhythm-related) * -1);padding:0;list-style:none}  /* the item's 8px padding (hover / active fill) bleeds into the card inset, so photos sit on the card inset */
-.chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"photo name time" "photo last badge";align-items:center;gap:0 var(--rhythm-related);padding:var(--size-11) var(--rhythm-related);border-radius:var(--radius-3xl);line-height:var(--line-ratio-130);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
-.chat-list>li+li{margin-top:var(--size-4)}
+.chat-list{margin:0 calc(var(--rhythm-related) * -1);padding:0;list-style:none}  /* the hover / active fill stands 8px from the card edge, 12px of air inside it */
+.chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"photo name time" "photo last badge";align-items:center;gap:var(--space-6) var(--space-17);padding:var(--space-17);border-radius:var(--radius-3xl);line-height:var(--line-ratio-130);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
+.chat-list>li+li{margin-top:var(--space-6)}
 .chat-item:hover{background:var(--color-surface-muted)}
 .chat-item:focus-visible{outline:none;box-shadow:var(--control-focus)}
 .chat-item.is-active{background:var(--color-surface-block)}

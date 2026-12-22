@@ -86,7 +86,6 @@
    "token-drift|unused|--font-heading",
    "token-drift|unused|--layer-4",
    "token-drift|unused|--size-100",
-   "token-drift|unused|--size-101",
    "token-drift|unused|--size-118",
    "token-drift|unused|--size-121",
    "token-drift|unused|--size-32",
@@ -104,7 +103,6 @@
    "undefined-class|assets/components.js|mcal__day--blank",
    "undefined-class|assets/components.js|navbar-light",
    "undefined-class|assets/components.js|notif-list--loading",
-   "undefined-class|assets/components.js|site-footer__btn",
    "undefined-class|assets/components.js|sm-logos",
    "undefined-class|assets/components.js|toggle-icon"
   ]
