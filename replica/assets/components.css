@@ -3001,7 +3001,73 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .trust .hero-section__icon:nth-child(14){left:48%;right:auto;top:87%}
 .trust .hero-section__icon:nth-child(15){left:40%;right:auto;top:82%}
 .trust .hero-section__icon:nth-child(16){left:33%;right:auto;top:90%}
-@media (max-width:991.98px){.trust .hero-section__icons{display:none}}
+/* The same icons in the other dark photo bands, only over empty places; they lie under the text */
+:is(.cta-band,.photo-band)>.hero-section__icons{z-index:calc(var(--layer-1) * -1)}
+.cta-band .hero-section__icon:nth-child(1){left:4%;right:auto;top:14%}
+.cta-band .hero-section__icon:nth-child(2){left:11%;right:auto;top:26%}
+.cta-band .hero-section__icon:nth-child(3){left:19%;right:auto;top:12%}
+.cta-band .hero-section__icon:nth-child(4){left:6%;right:auto;top:46%}
+.cta-band .hero-section__icon:nth-child(5){left:15%;right:auto;top:56%}
+.cta-band .hero-section__icon:nth-child(6){left:23%;right:auto;top:40%}
+.cta-band .hero-section__icon:nth-child(7){left:4%;right:auto;top:74%}
+.cta-band .hero-section__icon:nth-child(8){left:12%;right:auto;top:86%}
+.cta-band .hero-section__icon:nth-child(9){left:21%;right:auto;top:76%}
+.cta-band .hero-section__icon:nth-child(10){left:77%;right:auto;top:12%}
+.cta-band .hero-section__icon:nth-child(11){left:86%;right:auto;top:24%}
+.cta-band .hero-section__icon:nth-child(12){left:94%;right:auto;top:13%}
+.cta-band .hero-section__icon:nth-child(13){left:80%;right:auto;top:46%}
+.cta-band .hero-section__icon:nth-child(14){left:92%;right:auto;top:54%}
+.cta-band .hero-section__icon:nth-child(15){left:85%;right:auto;top:74%}
+.cta-band .hero-section__icon:nth-child(16){left:94%;right:auto;top:84%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(1){left:5%;right:auto;top:9%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(2){left:13%;right:auto;top:16%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(3){left:21%;right:auto;top:7%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(4){left:29%;right:auto;top:15%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(5){left:37%;right:auto;top:8%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(6){left:45%;right:auto;top:16%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(7){left:52%;right:auto;top:6%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(8){left:59%;right:auto;top:12%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(9){left:66%;right:auto;top:5%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(10){left:72%;right:auto;top:13%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(11){left:50%;right:auto;top:28%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(12){left:5%;right:auto;top:88%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(13){left:14%;right:auto;top:82%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(14){left:23%;right:auto;top:90%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(15){left:32%;right:auto;top:83%}
+.cta-band--photo.cta-band .hero-section__icon:nth-child(16){left:40%;right:auto;top:90%}
+.photo-band--low .hero-section__icon:nth-child(1){left:20%;right:auto;top:6%}
+.photo-band--low .hero-section__icon:nth-child(2){left:27%;right:auto;top:14%}
+.photo-band--low .hero-section__icon:nth-child(3){left:34%;right:auto;top:24%}
+.photo-band--low .hero-section__icon:nth-child(4){left:22%;right:auto;top:29%}
+.photo-band--low .hero-section__icon:nth-child(5){left:29%;right:auto;top:38%}
+.photo-band--low .hero-section__icon:nth-child(6){left:58%;right:auto;top:5%}
+.photo-band--low .hero-section__icon:nth-child(7){left:64%;right:auto;top:14%}
+.photo-band--low .hero-section__icon:nth-child(8){left:59%;right:auto;top:25%}
+.photo-band--low .hero-section__icon:nth-child(9){left:65%;right:auto;top:34%}
+.photo-band--low .hero-section__icon:nth-child(10){left:80%;right:auto;top:22%}
+.photo-band--low .hero-section__icon:nth-child(11){left:90%;right:auto;top:28%}
+.photo-band--low .hero-section__icon:nth-child(12){left:5%;right:auto;top:58%}
+.photo-band--low .hero-section__icon:nth-child(13){left:12%;right:auto;top:70%}
+.photo-band--low .hero-section__icon:nth-child(14){left:7%;right:auto;top:80%}
+.photo-band--low .hero-section__icon:nth-child(15){left:86%;right:auto;top:66%}
+.photo-band--low .hero-section__icon:nth-child(16){left:93%;right:auto;top:77%}
+.ledger .hero-section__icon:nth-child(1){left:4%;right:auto;top:4%}
+.ledger .hero-section__icon:nth-child(2){left:12%;right:auto;top:8%}
+.ledger .hero-section__icon:nth-child(3){left:20%;right:auto;top:3%}
+.ledger .hero-section__icon:nth-child(4){left:28%;right:auto;top:9%}
+.ledger .hero-section__icon:nth-child(5){left:37%;right:auto;top:4%}
+.ledger .hero-section__icon:nth-child(6){left:46%;right:auto;top:8%}
+.ledger .hero-section__icon:nth-child(7){left:55%;right:auto;top:3%}
+.ledger .hero-section__icon:nth-child(8){left:63%;right:auto;top:9%}
+.ledger .hero-section__icon:nth-child(9){left:71%;right:auto;top:4%}
+.ledger .hero-section__icon:nth-child(10){left:80%;right:auto;top:8%}
+.ledger .hero-section__icon:nth-child(11){left:89%;right:auto;top:4%}
+.ledger .hero-section__icon:nth-child(12){left:95%;right:auto;top:9%}
+.ledger .hero-section__icon:nth-child(13){left:29%;right:auto;top:22%}
+.ledger .hero-section__icon:nth-child(14){left:32%;right:auto;top:37%}
+.ledger .hero-section__icon:nth-child(15){left:68%;right:auto;top:21%}
+.ledger .hero-section__icon:nth-child(16){left:70%;right:auto;top:36%}
+@media (max-width:991.98px){:is(.trust,.cta-band,.photo-band) .hero-section__icons{display:none}}
 @keyframes hero-icon{0%,100%{opacity:0;transform:scale(.92)}35%,65%{opacity:.16;transform:none}}
 @media (max-width:767.98px){.hero-section__icons{display:none}}
 @media (prefers-reduced-motion:reduce){.hero-section__icon{animation:none;opacity:.16}}
@@ -3019,7 +3085,8 @@ main>.choose-verited:has(>.mission+.cta-band){padding-bottom:0}
 main>.choose-verited>.mission+.cta-band{align-self:stretch;max-width:none;margin-inline:calc(var(--space-47) * -1)}
 @media (max-width:1199.98px){main>.choose-verited>.mission+.cta-band{margin-inline:calc(var(--gutter-page-mobile) * -1)}}
 /* a grey section next to a rounded band runs on under its corners */
-.choose-verited .first-banner{box-shadow:0 calc(var(--radius-band) * -1) 0 var(--color-surface-block)}
+.choose-verited .first-banner{position:relative;box-shadow:0 calc(var(--radius-band) * -1) 0 var(--color-surface-block),0 var(--radius-band) 0 var(--color-surface-block)}
+.choose-verited .first-banner::after{content:"";position:absolute;top:100%;left:0;right:0;height:var(--radius-band);border-radius:var(--radius-band) var(--radius-band) 0 0;background:var(--color-surface);pointer-events:none}   /* the white section below starts with rounded corners */
 .how-work:not(.how-work--plain){box-shadow:0 calc(var(--radius-band) * -1) 0 var(--color-surface-block),0 var(--radius-band) 0 var(--color-surface-block)}
 
 /* Perks: one tall photo beside one white panel: a lead benefit in display type, then short points with icon tiles */
