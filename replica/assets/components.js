@@ -783,7 +783,7 @@ PARTS['booking-summary']='<aside class="booking-summary" aria-labelledby="bookin
 ACTIVE['booking-summary']=function(el,_,t){
   var step=t.getAttribute('data-step'),one=BF_TUTORS[0],day='Thursday, November 26, 2026';
   var row=function(k,l,v){return '<div class="kv-list__row"><dt class="kv-list__label">'+l+'</dt><dd class="kv-list__value'+(v?'':' is-empty')+'" data-sum="'+k+'">'+(v||'Not chosen yet')+'</dd></div>';};
-  var on=step!=='request',req='<dl class="kv-list">'+row('who','For',on&&'Maya N.')+row('subject','Subject',on&&'Georgian')+row('level','Level',on&&'High School (9 - 12)')+row('start','Start',on&&'Thu, Nov 26, 2026')+(on?'':row('tutor','Tutor')+row('sessions','Sessions'))+'</dl>';
+  var on=step!=='request',req='<dl class="kv-list">'+row('who','For',on&&UI.avatar('Maya N.','avatar--sm','../assets/site/images/avatar-learner.webp')+'Maya N.')+row('subject','Subject',on&&'Georgian')+row('level','Level',on&&'High School (9 - 12)')+row('start','Start',on&&'Thu, Nov 26, 2026')+(on?'':row('tutor','Tutor')+row('sessions','Sessions'))+'</dl>';
   var total=function(n,l){return bfKv([[l,bfMoney(n),' kv-list__row--total']]);};
   el.insertAdjacentHTML('beforeend',step==='request'?req:step==='tutor'?
     req+'<div class="booking-summary__tutor" data-sum-tutor>'+UI.tutorRow(one)+'</div><div class="booking-summary__list" data-sum-list aria-live="polite"></div><div data-sum-total>'+total(0,'Total')+'</div>':
@@ -2277,8 +2277,8 @@ function dsResponsive(pages,cur){
     root.addEventListener('mcal-pick',function(e){render(e.detail);});
     grid.addEventListener('click',function(e){
       var s=e.target.closest('.slot-card[data-slot]');if(!s||s.disabled)return;
-      [].forEach.call(grid.querySelectorAll('.slot-card.is-selected'),function(x){x.classList.remove('is-selected');x.setAttribute('aria-pressed','false');x.querySelector('.slot-status-label').textContent='';});
-      s.classList.add('is-selected');s.setAttribute('aria-pressed','true');s.querySelector('.slot-status-label').textContent='Selected';
+      [].forEach.call(grid.querySelectorAll('.slot-card.is-selected'),function(x){x.classList.remove('is-selected');x.setAttribute('aria-pressed','false');});
+      s.classList.add('is-selected');s.setAttribute('aria-pressed','true');
       setSummary(pickedDay.replace(/^(\w{3})\w*, (\w{3})\w* (\d+),.*$/,'$1, $2 $3')+' · '+s.getAttribute('data-slot'));
     });
     if(btn)btn.addEventListener('click',function(){
@@ -3087,7 +3087,7 @@ function dsResponsive(pages,cur){
     var date=q('.date-field>input',flow),subjects=[],one=function(n){return q('input[name='+n+']:checked',flow);};
     var syncReq=function(){
       var w=one('who'),l=one('level');
-      sum('who',w&&w.value);sum('subject',subjects.join(', '));sum('level',l&&l.value);sum('start',UI.dateText(date.value));
+      sum('who',w&&w.value);if(w){var wi=q('img',w.closest('.bx-child')||flow.ownerDocument.createElement('i'));q('[data-sum="who"]',flow).insertAdjacentHTML('afterbegin',UI.avatar(w.value,'avatar--sm',wi?wi.getAttribute('src'):''));}sum('subject',subjects.join(', '));sum('level',l&&l.value);sum('start',UI.dateText(date.value));
       gate(!w?'Choose who the sessions are for':!subjects.length?'Choose a subject':!l?'Choose a level':!date.value?'Choose a start date':'');
     };
     flow.addEventListener('change',function(e){
@@ -3124,7 +3124,7 @@ function dsResponsive(pages,cur){
     var map=JSON.parse(cal.getAttribute('data-slots')),detail=q('.booking-flow__step',flow),list=q('.tutor-list',flow),sheet=q('#tutor-sheet');
     var keyOf=function(t){return dayEl.textContent+'|'+t;};
     var paint=function(){
-      qa('.slot-card',grid).forEach(function(c){var on=added.indexOf(keyOf(c.getAttribute('data-slot')))>=0;c.classList.toggle('is-selected',on);c.setAttribute('aria-pressed',on?'true':'false');q('.slot-status-label',c).innerHTML=on?BF.ico('check')+'Added':'';});
+      qa('.slot-card',grid).forEach(function(c){var on=added.indexOf(keyOf(c.getAttribute('data-slot')))>=0;c.classList.toggle('is-selected',on);c.setAttribute('aria-pressed',on?'true':'false');});
       var n=added.length,total=BF.money(n*tutor.price);
       q('[data-sum-list]',flow).innerHTML=n?'<p class="section-label">Sessions ('+n+')</p>'+added.map(function(k){var p=k.split('|');return UI.bookedSlot(p[0],p[1],k);}).join(''):'<p class="section-label">Sessions</p><p class="booking-summary__none">No time picked yet</p>';
       q('[data-sum-total] .kv-list__value',flow).textContent=total;

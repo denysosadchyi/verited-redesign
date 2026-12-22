@@ -4794,23 +4794,25 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
              > .status-banner__icon[--plain] (svg)
              + .status-banner__text > .status-banner__title (may hold a .pill) + .status-banner__body (p, or ul.status-banner__list)
              + .status-banner__actions (small .vbtn buttons)
-   Tones: default neutral · --brand (info) · --warning · --success · --danger. The banner fills with the tone tint (--pill-*-bg),
-          the icon sits on a white chip (--banner-chip-bg) in the tone colour (--pill-*-fg). No border on any variant.
+   Tones: default neutral · --brand (info) · --warning · --success · --danger. The banner is always white (--banner-bg); only the round
+          icon chip carries the tone: tint --pill-*-bg, glyph --pill-*-fg. On white it gets a hairline edge.
    Rhythm: one inset on all four sides (--banner-pad 16 / --banner-compact-pad 8), chip-to-text gap = the inset. The chip is a
            circle in every modifier; banner radius 24 (default), 12 (--outline, --compact). Chip, text column and actions are top-aligned rows of chip height, so a
            one-line banner centres its text and buttons on the chip (height = chip + 2 × inset: 72 / 48px) and a multi-line one
            keeps the chip at the top inset. Title and body share a 20px line box (--banner-line).
    Appearance: default = 24px radius: a standalone banner between dashboard blocks, spaced by --block-gap.
-               --outline = the same filled banner (no line), 12px radius for a banner inside a card.
+               --outline = the same white banner with a hairline, 12px radius for a banner inside a card.
    Layout: --compact = slim inline strip inside a card: 8px inset, 32px chip, 12px radius, title and body on one line (wrapping on phones).
            --flow = block margin (--banner-flow-gap) for a banner dropped into content with no gap parent (booking states).
-   Icon: white chip with a glyph. __icon--plain (brand mark, e.g. Google) gets the same white chip; its svg keeps its own fills.
+   Icon: tinted round chip with a glyph. __icon--plain (brand mark, e.g. Google) gets the same chip; its svg keeps its own fills.
    Actions sit on the right; ≤767 they move under the text, aligned with it. Tokens: --banner-* in tokens.css. */
-.status-banner{--banner-tone-bg:var(--pill-neutral-bg);--banner-tone-fg:var(--pill-neutral-fg);--banner-_icon:var(--banner-icon);--banner-_gap:var(--banner-gap);--banner-_pad:var(--banner-pad);--banner-_icon-radius:var(--banner-icon-radius);box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--banner-_gap);width:100%;margin:0;padding:var(--banner-_pad);border:0;border-radius:var(--banner-radius);background:var(--banner-tone-bg);color:var(--banner-title-fg)}
-.status-banner__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--banner-_icon);height:var(--banner-_icon);border-radius:var(--banner-_icon-radius);background:var(--banner-chip-bg);color:var(--banner-tone-fg)}
+.status-banner{--banner-tone-bg:var(--pill-neutral-bg);--banner-tone-fg:var(--pill-neutral-fg);--banner-_icon:var(--banner-icon);--banner-_gap:var(--banner-gap);--banner-_pad:var(--banner-pad);--banner-_icon-radius:var(--banner-icon-radius);box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--banner-_gap);width:100%;margin:0;padding:var(--banner-_pad);border:0;border-radius:var(--banner-radius);background:var(--banner-bg);color:var(--banner-title-fg)}
+/* on white (inside a card, a pop-up, a page header) a hairline marks the edge; on the grey page the white block is enough */
+.status-banner:is(.status-banner--outline,.status-banner--compact,.status-banner--inline,.status-banner--flow),:is(.block,.booking-flow,.bx-modal,.login-card,.chat-thread,.chat-messages) .status-banner{box-shadow:inset 0 0 0 var(--line-width) var(--block-divider)}
+.status-banner__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--banner-_icon);height:var(--banner-_icon);border-radius:var(--banner-_icon-radius);background:var(--banner-tone-bg);color:var(--banner-tone-fg)}
 .status-banner__icon svg{display:block;width:var(--banner-icon-glyph);height:var(--banner-icon-glyph)}
-/* --plain: a multi-colour mark (Google) on the same white chip; the svg keeps its own fills, no tone colour */
-.status-banner__icon--plain{background:var(--banner-chip-bg);color:inherit}
+/* --plain: a multi-colour mark (Google) on the same round chip; the svg keeps its own fills, no tone colour */
+.status-banner__icon--plain{background:var(--banner-tone-bg);color:inherit}
 .status-banner__text{display:flex;flex:1;flex-direction:column;justify-content:center;gap:var(--rhythm-tight);min-width:0;min-height:var(--banner-_icon)}
 .status-banner__title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related);margin:0;color:var(--banner-title-fg);font-size:var(--banner-title-size);font-weight:var(--weight-medium);line-height:var(--banner-line)}
 .status-banner__body{margin:0;color:var(--banner-body-fg);font-size:var(--banner-body-size);font-weight:var(--weight-regular);line-height:var(--banner-line)}
@@ -4828,9 +4830,9 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .status-banner--compact .status-banner__icon svg{width:var(--banner-compact-icon-glyph);height:var(--banner-compact-icon-glyph)}
 .status-banner--compact .status-banner__text{flex-direction:row;flex-wrap:wrap;align-content:center;align-items:baseline;justify-content:flex-start;column-gap:var(--rhythm-related);row-gap:var(--rhythm-tight)}
 .status-banner--compact .status-banner__title{font-size:var(--banner-compact-title-size)}
-/* --inline: light teal fill, 8/12px inset, 12px radius, one vertically centred row (mark, title over a small second line, action) at every width; for the
+/* --inline: 8/12px inset, 12px radius, one vertically centred row (mark, title over a small second line, action) at every width; for the
    right-hand slot of a page header (.page-head__actions: the calendar's Google Calendar sync) */
-.status-banner--inline{--banner-_icon:var(--banner-compact-icon);--banner-_gap:var(--banner-compact-gap);--banner-_pad:var(--rhythm-related) var(--rhythm-row);align-items:center;width:auto;min-width:0;border-radius:var(--radius-3xl);background:var(--color-brand-soft)}
+.status-banner--inline{--banner-_icon:var(--banner-compact-icon);--banner-_gap:var(--banner-compact-gap);--banner-_pad:var(--rhythm-related) var(--rhythm-row);align-items:center;width:auto;min-width:0;border-radius:var(--radius-3xl)}
 .status-banner--inline .status-banner__text{gap:0}
 .status-banner--inline .status-banner__title{font-size:var(--banner-compact-title-size)}
 .status-banner--inline .status-banner__body{font-size:var(--text-5xs);line-height:var(--line-ratio-140)}
@@ -4897,10 +4899,13 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .attendance__done svg{flex:none;width:var(--size-27);height:var(--size-27)}
 .attendance__done:focus{outline:0}
 .attendance:is(.attendance--confirmed,.attendance--declined) :is(.attendance__title,.attendance__text,.attendance__actions){display:none}
-.attendance--confirmed{background:var(--pill-success-bg)}
-.attendance--confirmed .attendance__done--confirmed{display:flex;color:var(--pill-success-fg)}
-.attendance--declined{background:var(--pill-danger-bg)}
-.attendance--declined .attendance__done--declined{display:flex;color:var(--pill-danger-fg)}
+.attendance:is(.attendance--confirmed,.attendance--declined){background:var(--banner-bg);box-shadow:inset 0 0 0 var(--line-width) var(--block-divider)}
+.attendance:is(.attendance--confirmed,.attendance--declined) .attendance__done{color:var(--color-text-heading)}
+.attendance__done svg{box-sizing:content-box;padding:var(--space-9);border-radius:50%}
+.attendance__done--confirmed svg{background:var(--pill-success-bg);color:var(--pill-success-fg)}
+.attendance__done--declined svg{background:var(--pill-danger-bg);color:var(--pill-danger-fg)}
+.attendance--confirmed .attendance__done--confirmed{display:flex}
+.attendance--declined .attendance__done--declined{display:flex}
 @media (max-width:767.98px){
   .attendance__actions>.vbtn.vbtn{display:flex;flex:1 1 100%;width:100%!important}
 }
@@ -6858,7 +6863,9 @@ div.error>svg{flex:none;width:var(--size-21);height:var(--size-21)}
 .booking-flow__title{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
 .booking-flow__desc{margin:var(--rhythm-tight) 0 0;color:var(--color-text-secondary);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-150)}
 .booking-flow__field{display:flex;flex-direction:column;gap:var(--rhythm-row);min-width:0}
-.booking-flow__field>.bx-choice,.booking-flow__row{margin-block:calc(var(--rhythm-row) * -1)}
+.booking-flow__field>.bx-choice--row,.booking-flow__row{margin-block:calc(var(--rhythm-row) * -1)}
+.booking-flow__field>.bx-choice:not(.bx-choice--row){gap:var(--rhythm-row)}   /* text options: one 12px step, first line level with the section title */
+.booking-flow__field>.bx-choice:not(.bx-choice--row)>.bx-choice__item{min-height:0;padding-block:0}
 .booking-flow__row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related) var(--rhythm-section)}
 .booking-flow__row:has(.bx-child){margin-block:0}
 .booking-flow__foot{position:sticky;bottom:0;z-index:var(--layer-2);display:flex;flex:none;align-items:center;gap:var(--rhythm-group);padding:var(--rhythm-group) var(--fab-clear) var(--rhythm-group) var(--block-pad-x);border-top:var(--border-width-1) solid var(--block-divider);border-radius:0 0 var(--block-radius) var(--block-radius);background:var(--block-surface)}
@@ -6904,7 +6911,8 @@ a.flow-steps__link:hover{color:var(--color-text-heading)}
 .kv-list__row--total :is(.kv-list__label,.kv-list__value){color:var(--color-text-heading);font-size:var(--text-2xl);font-weight:var(--weight-medium)}
 .kv-list__value>span:has(>.status-mark){display:inline-flex;align-items:center;gap:var(--kv-copy-gap)}
 .kv-list__value.is-empty{color:var(--color-text-secondary);font-weight:var(--weight-regular)}
-.kv-list__value:has(>.kv-list__edit){align-items:baseline}
+.kv-list__value:has(>.kv-list__edit):not(:has(>.avatar)){align-items:baseline}
+.kv-list__value:has(>.avatar){gap:var(--rhythm-related)}
 .kv-list__edit{flex:none;margin-left:var(--rhythm-related);color:var(--color-link);font-size:var(--text-4xs);font-weight:var(--weight-medium)}
 @media (min-width:768px){
   .booking-flow__body--tutor{display:grid;grid-template-columns:var(--size-95) minmax(0,1fr);grid-template-rows:1fr}
@@ -6978,10 +6986,8 @@ button.bx-person--pick{border:0;background:none;font-family:inherit;text-align:l
 .slot-duration:has(+.slot-status-label:not(:empty)){display:none}  /* the status takes the place of the duration, so the card keeps its height */
 .slot-status-label{display:flex;align-items:center;gap:var(--rhythm-tight);height:var(--size-21);font-size:var(--text-5xs);line-height:var(--size-21);white-space:nowrap}
 .slot-status-label:empty{display:none}
-.slot-status-label svg{width:var(--size-21);height:var(--size-21)}
 .slot-card.pointer:hover{border-color:var(--color-brand-strong)}
 .slot-card:focus-visible{outline:0;border-color:var(--color-brand-strong);box-shadow:var(--control-focus)}
 .slot-card.is-selected{border-color:var(--color-brand-strong);box-shadow:inset 0 0 0 var(--border-width-1) var(--color-brand-strong)}
-.slot-card.is-selected .slot-status-label{color:var(--color-brand-strong)}
 .slot-card.is-current{border-color:transparent;background:var(--color-surface-block);cursor:not-allowed}
 .slot-card.is-current .slot-time{color:var(--color-text-secondary)}

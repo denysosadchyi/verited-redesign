@@ -1246,10 +1246,10 @@
   --data-table-cols-tickets-tablet: max-content minmax(140px, 1fr) minmax(max-content, auto) auto;
 }
 
-/* === Banner (.status-banner) — components.css "Banner". The banner fills with the tone tint (--pill-*-bg), the icon sits
-   on a white chip in the tone colour (--pill-*-fg). No border on any variant. === */
+/* === Banner (.status-banner) — components.css "Banner". The banner is white; the round icon chip carries the tone
+   (tint --pill-*-bg, glyph --pill-*-fg). On white a hairline marks the edge. === */
 :root{
-  --banner-chip-bg: var(--color-surface);          /* white icon chip on the tinted banner */
+  --banner-bg: var(--color-surface);               /* every banner is white; the tone lives in the icon chip */
   --banner-title-fg: var(--color-text-heading);    /* ≥13.2:1 on every tint */
   --banner-body-fg: var(--color-text-body);        /* ink-700: ≥6.0:1 on every tint (ink-600 drops to 4.3 on danger/success) */
   /* Rhythm: one inset on all four sides (chip to left = chip to top = chip to bottom on a one-line banner, like a card header),
