@@ -6974,8 +6974,9 @@ button.bx-person--pick{border:0;background:none;font-family:inherit;text-align:l
 .slot-grid[hidden]{display:none}
 .slot-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--rhythm-tight);box-sizing:border-box;width:100%;min-height:var(--size-55);padding:var(--rhythm-row) var(--rhythm-related);border:var(--line-width) solid var(--color-border);border-radius:var(--radius-5xl);background:var(--color-surface);color:var(--color-text-secondary);text-align:center;transition:border-color var(--duration-3),box-shadow var(--duration-3);-webkit-user-select:none;user-select:none}
 .slot-time{color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-medium);line-height:var(--line-ratio-120);font-variant-numeric:tabular-nums;white-space:nowrap}
-.slot-duration{font-size:var(--text-4xs);line-height:var(--line-ratio-120)}
-.slot-status-label{display:flex;align-items:center;gap:var(--rhythm-tight);font-size:var(--text-5xs);line-height:var(--line-ratio-120)}
+.slot-duration{font-size:var(--text-5xs);line-height:var(--size-21)}
+.slot-duration:has(+.slot-status-label:not(:empty)){display:none}  /* the status takes the place of the duration, so the card keeps its height */
+.slot-status-label{display:flex;align-items:center;gap:var(--rhythm-tight);height:var(--size-21);font-size:var(--text-5xs);line-height:var(--size-21);white-space:nowrap}
 .slot-status-label:empty{display:none}
 .slot-status-label svg{width:var(--size-21);height:var(--size-21)}
 .slot-card.pointer:hover{border-color:var(--color-brand-strong)}
