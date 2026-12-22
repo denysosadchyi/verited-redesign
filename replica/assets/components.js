@@ -44,6 +44,8 @@ var BP={
    UI.photo(img,src,dropSrc)          avatar photo vs placeholder (svg / initials); dropSrc also drops src when cleared
    UI.iso(d) / UI.addDays(d,n)        YYYY-MM-DD key of a local date / a copy shifted by n days
    UI.dismiss({isOpen,inside,close,prevent})  click outside -> close(false); Escape -> close(true) (prevent: preventDefault)
+   UI.motion(name)                    a motion token (--motion-*, tokens.css): a time as a number of ms, anything else as text;
+                                      null when the person asks for reduced motion or the token is missing
    UI.tokPx(el,name,fb)               a length token (--x, tokens.css) as px, read from el's computed style; fb without CSS (tests) */
 var UI=(function(){
   var q=function(s,r){return (r||document).querySelector(s);};
@@ -58,6 +60,9 @@ var UI=(function(){
     iso:function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());},
     addDays:function(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;},
     tokPx:function(el,name,fb){var v=parseFloat(getComputedStyle(el||document.documentElement).getPropertyValue(name));return isNaN(v)?fb:v;},
+    motion:function(name){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return null;
+      var v=getComputedStyle(document.documentElement).getPropertyValue(name).trim(),n=/^([\d.]+)(m?s)$/.exec(v);
+      return n?n[1]*(n[2]==='s'?1000:1):v||null;},
     dismiss:function(o){
       document.addEventListener('click',function(e){if(o.isOpen()&&!o.inside(e.target))o.close(false);});
       document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o.isOpen()){if(o.prevent)e.preventDefault();o.close(true);}});}
@@ -1032,7 +1037,7 @@ if(EMBED)document.documentElement.classList.add('is-embed');
 var FT_RE=/\/public\/find-a-tutor\.html$/;
 function ftTarget(el){var u=el.getAttribute('data-go')||(el.tagName==='A'?el.getAttribute('href'):null);if(!u)return null;var abs=new URL(u,location.href);return FT_RE.test(abs.pathname)?abs:null;}
 var ftModal=null,ftOpener=null;
-function ftClose(){if(!ftModal||!ftModal.open)return;ftModal.classList.add('is-closing');setTimeout(function(){ftModal.classList.remove('is-closing');ftModal.close();},180);}
+function ftClose(){if(!ftModal||!ftModal.open)return;ftModal.close();}
 function ftOpen(abs,opener){
   if(!ftModal){
     ftModal=document.createElement('dialog');ftModal.className='page-modal';ftModal.setAttribute('aria-labelledby','page-modal-title');
@@ -3236,8 +3241,9 @@ function dsResponsive(pages,cur){
       panel.classList.toggle('vsel__panel--up',up);
       panel.style.setProperty('--vsel-width',px(w));panel.style.setProperty('--vsel-maxh',px(Math.min(cap,room)));
       panel.style.setProperty('--vsel-left',px(left));panel.style.setProperty('--vsel-top',px(up?r.top-GAP-hh:r.bottom+GAP));
-      /* a transformed ancestor (opening dialog) shifts fixed boxes: correct by the measured offset */
-      var b=panel.getBoundingClientRect(),dx=b.left-left,dy=b.top-(up?r.top-GAP-hh:r.bottom+GAP);
+      /* a transformed ancestor (opening dialog) shifts fixed boxes: correct by the measured offset. The panel itself is still
+         scaling in from its edge, so compare points the scale leaves in place (centre line, edge at the field) */
+      var b=panel.getBoundingClientRect(),dx=b.left+b.width/2-left-panel.offsetWidth/2,dy=up?b.bottom-(r.top-GAP):b.top-(r.bottom+GAP);
       if(Math.abs(dx)>1)panel.style.setProperty('--vsel-left',px(left-dx));
       if(Math.abs(dy)>1)panel.style.setProperty('--vsel-top',px((up?r.top-GAP-hh:r.bottom+GAP)-dy));
     }
@@ -3255,12 +3261,12 @@ function dsResponsive(pages,cur){
     function open(how){
       if(isOpen||sel.disabled)return;
       UI.qa('.vsel.is-open > .vsel__native:not([data-select-demo])').forEach(function(o){if(o!==sel&&o.vsel)o.vsel.close(false);});
-      build();isOpen=true;wrap.classList.add('is-open');trig.setAttribute('aria-expanded','true');
+      build();isOpen=true;panel.classList.remove('vsel__panel--static');wrap.classList.add('is-open');trig.setAttribute('aria-expanded','true');
       if(search){search.value=sel.getAttribute('data-select-demo-query')||'';}
       if(how!=='static'&&wrap.closest('.ds-frame'))how='static';/* specimen frames clip fixed boxes */
       if(how==='static'){mode='static';panel.classList.add('vsel__panel--static');panel.hidden=false;}
       else if(phone()){mode='sheet';var s=makeSheet();clearTimeout(sheetT);s.querySelector('.sb-sheet__panel').appendChild(panel);panel.hidden=false;s.hidden=false;void s.offsetWidth;s.classList.add('is-open');document.documentElement.classList.add('has-sb-sheet');}
-      else{mode='pop';panel.hidden=false;place();window.addEventListener('resize',reflow);window.addEventListener('scroll',reflow,true);}
+      else{mode='pop';clearTimeout(sheetT);if(sheet&&sheet.contains(panel)){wrap.insertBefore(panel,sheet);sheet.hidden=true;}panel.hidden=false;place();window.addEventListener('resize',reflow);window.addEventListener('scroll',reflow,true);}
       if(search)filter();
       setActive(search&&search.value?step(-1,1):cur(),true);
       if(how==='first')setActive(step(-1,1),true);else if(how==='last')setActive(step(rows.length,-1),true);
@@ -3270,10 +3276,10 @@ function dsResponsive(pages,cur){
       if(!isOpen)return;isOpen=false;
       wrap.classList.remove('is-open');trig.setAttribute('aria-expanded','false');trig.removeAttribute('aria-activedescendant');
       if(active>-1&&rows[active])rows[active].el.classList.remove('is-active');active=-1;
-      panel.hidden=true;panel.classList.remove('vsel__panel--static','vsel__panel--up');
+      if(mode!=='sheet')panel.hidden=true;/* it leaves from where it stands: --up and --static are reset on the next open */
       window.removeEventListener('resize',reflow);window.removeEventListener('scroll',reflow,true);
-      if(mode==='sheet'&&sheet){sheet.classList.remove('is-open');document.documentElement.classList.remove('has-sb-sheet');wrap.insertBefore(panel,sheet);
-        var p=sheet.querySelector('.sb-sheet__panel'),dur=parseFloat(getComputedStyle(p).transitionDuration)||0;sheetT=setTimeout(function(){sheet.hidden=true;},dur*1000);}
+      if(mode==='sheet'&&sheet){sheet.classList.remove('is-open');document.documentElement.classList.remove('has-sb-sheet');
+        var p=sheet.querySelector('.sb-sheet__panel'),dur=parseFloat(getComputedStyle(p).transitionDuration)||0;sheetT=setTimeout(function(){sheet.hidden=true;panel.hidden=true;wrap.insertBefore(panel,sheet);},dur*1000);}
       if(search&&search.value){search.value='';filter();}
       mode='';if(back)trig.focus();
     }
@@ -3524,4 +3530,32 @@ function dsResponsive(pages,cur){
     anchor=startDay();view=S.is('day')?'day':S.is('week')?'week':'month';tabs();render();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0);});else setTimeout(init,0);
 })();
+/* === Motion (components.css "Motion: micro-interactions") ===
+   Accordion: a click on .accordion-button opens / closes its own .accordion-collapse (the height is animated in CSS).
+   Tabs: when the active .auth-tab changes, the white thumb glides from the old tab to the new one. Its leading edge runs ahead and
+   the trailing edge springs after it, so the thumb stretches on the way. Decoration only: the tab has already switched.
+   html.has-motion: set after the first paint, so nothing pops in while a page loads. */
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.accordion-button');if(!b)return;
+    var item=b.closest('.accordion-item'),panel=item&&item.querySelector('.accordion-collapse');if(!panel)return;
+    var on=!panel.classList.contains('show');
+    panel.classList.toggle('show',on);b.classList.toggle('collapsed',!on);b.setAttribute('aria-expanded',on?'true':'false');});
 
+  var trackOf=function(t){return t.closest&&t.closest('.auth-tab')&&t.closest('.auth-tab').parentNode;};
+  function glide(e){
+    var track=trackOf(e.target);if(!track)return;
+    var was=UI.q('.auth-tab--active',track),dur=UI.motion('--motion-indicator');if(!was||!dur||!was.animate)return;
+    var from=was.getBoundingClientRect();
+    requestAnimationFrame(function(){
+      var now=UI.q('.auth-tab--active',track);if(!now||now===was)return;
+      var to=now.getBoundingClientRect(),right=to.left>from.left,lead=UI.motion('--motion-ease'),trail=UI.motion('--motion-spring');
+      var run=function(side,d,ease){var a={},b={};a[side]=d+'px';b[side]='0px';now.animate([a,b],{duration:dur,easing:ease,pseudoElement:'::before'});};
+      run('left',from.left-to.left,right?trail:lead);run('right',to.right-from.right,right?lead:trail);});
+  }
+  document.addEventListener('click',glide,true);
+  document.addEventListener('keydown',function(e){if(/^(Arrow|Home|End)/.test(e.key))glide(e);},true);
+
+  var ready=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('has-motion');});});};
+  if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
+})();
