@@ -1928,7 +1928,7 @@ main>.choose-verited:last-child>.cta-band:only-child{border-radius:0}
   .trust::before{display:none}
   .trust__media{position:absolute;inset:0;height:auto}
   .trust__photo{object-position:right center;-webkit-mask-image:none;mask-image:none}
-  .trust__media::after{display:block;content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 80% at 0% 100%,var(--color-stat-mint),transparent 70%),radial-gradient(50% 70% at 5% 0%,var(--color-stat-aqua),transparent 70%),linear-gradient(90deg,var(--palette-teal-950-a90) 0%,var(--color-trust-wall-a0) 52%);opacity:.9}
+  .trust__media::after{display:block;content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 80% at 0% 100%,var(--color-stat-mint),transparent 70%),radial-gradient(50% 70% at 5% 0%,var(--color-stat-aqua),transparent 70%),linear-gradient(90deg,var(--palette-teal-950-a90) 0%,var(--color-trust-wall-a0) 70%);opacity:.9}
   .trust__copy{position:relative;z-index:var(--layer-1);display:flex;flex-direction:column;justify-content:center;width:46%;height:100%;padding:var(--space-50) var(--space-37) var(--space-50) calc(var(--space-47) * 1.5)}
 }
 @media (min-width:992px) and (max-width:1199.98px){.trust__title{font-size:var(--text-21xl)}.trust__text{font-size:var(--text-base)}.trust__copy{width:44%;padding-top:var(--space-37);padding-bottom:var(--space-37);padding-left:var(--space-47)}}
@@ -2917,7 +2917,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 
 /* Ledger: what a price is made of. __sum = terms with big figures joined by operators, --total is the result;
    __never = one band of rows with "none" pills. Terms become rows on tablets and phones */
-.ledger .photo-band__img{object-position:50% 25%}
+.ledger .photo-band__img{object-position:50% 45%}
 /* the sum hangs half over the bottom edge of the photo: the band does not clip, its photo and shade round themselves */
 .ledger.photo-band.site-section{margin-bottom:var(--space-50);padding-bottom:0;overflow:visible}
 .ledger>.photo-band__img,.ledger.photo-band.site-section::before{border-radius:inherit}
