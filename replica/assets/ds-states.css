@@ -198,6 +198,9 @@ a.sb-sheet__profile.ds-focus{outline:0;border-radius:var(--radius-xl);box-shadow
 .dashboard-sidebar.sb--collapsed :is(.side-link,.btn-request,.sb-profile,.sb-collapse):is(.ds-hover,.ds-focus)>.sb-tip{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}}
 .bx-radio.ds-hover:not(:disabled){border-color:var(--color-brand)}
 .bx-radio.ds-focus{outline:0;box-shadow:var(--field-ring)}
+.bx-child.ds-hover>.bx-radio:not(:checked,:disabled)~.avatar{box-shadow:0 0 0 var(--space-3) var(--color-surface),0 0 0 var(--space-6) var(--color-border-strong)}
+.bx-child>.bx-radio.ds-focus~.avatar{box-shadow:0 0 0 var(--space-3) var(--color-surface),0 0 0 var(--space-6) var(--color-brand),0 0 0 var(--space-12) var(--color-brand-tint)}
+.bx-child.ds-active>.bx-radio:not(:disabled)~.avatar{transform:scale(var(--motion-scale-in))}
 .bx-modal__close.ds-hover{background:var(--bx-modal-close-hover-bg);color:var(--color-text-heading)}
 .bx-modal__close.ds-focus{outline:0;box-shadow:var(--control-focus)}
 .bx-upload.ds-hover .bx-upload__label{text-decoration:underline;text-underline-offset:var(--bx-upload-label-underline-offset)}

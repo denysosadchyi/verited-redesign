@@ -4225,7 +4225,8 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
    .bx-step     one step of a setup flow: __head (__title/__desc), body, __actions (Next).
    .bx-choice   plain radio group (fieldset): __legend + __item (native input.bx-radio + label). Circle + label only, no fills.
                 --row: options side by side, wrapping (auth role "Learner / Parent / Tutor", availability 30 / 60 min).
-   .bx-child    a person in the "Who is it for?" radios: avatar + __name
+   .bx-child    a person in the "Who is it for?" radios: large photo over __name. The photo is the control: ring + check when chosen,
+                the native radio stays for keyboard and screen readers
                 (radio + avatar + name), the shared .empty-state when none. [hidden] until "Select Children" is picked (components.js).
    .bx-modal    <dialog> opened by [data-bx-open="id"] (showModal): __form > __head(__title, __desc, __close), body, __foot.
                 Grey shell (--bx-modal-shell-bg): __head and __foot sit on it; __body (wrapped by components.js) is a white rounded card, no borders.
@@ -4258,8 +4259,19 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 .bx-radio:focus-visible{outline:0;box-shadow:var(--field-ring)}
 .bx-radio:disabled{cursor:not-allowed}
 
-.bx-child .avatar{flex:none}
-.bx-child__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx-choice__item.bx-child{position:relative;flex-direction:column;justify-content:flex-start;gap:var(--space-14);width:var(--size-61);min-height:0;font-size:var(--text-3xs);text-align:center}
+.bx-child>.bx-radio{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.bx-child>.avatar{--avatar-size:var(--size-55);transition:box-shadow var(--motion-popup-in) var(--motion-ease),transform var(--motion-indicator) var(--motion-spring-pop)}
+.bx-child>.avatar::after{content:"";position:absolute;right:calc(var(--space-9) * -1);bottom:calc(var(--space-9) * -1);box-sizing:border-box;width:var(--size-27);height:var(--size-27);border:var(--border-width-2) solid var(--color-surface);border-radius:50%;background:var(--color-brand-fill) var(--icon-check-white) center/60% no-repeat;opacity:0;transform:scale(var(--motion-scale-pop));transition:opacity var(--motion-control),transform var(--motion-pop) var(--motion-spring-pop)}
+.bx-child:hover>.bx-radio:not(:checked,:disabled)~.avatar{box-shadow:0 0 0 var(--space-3) var(--color-surface),0 0 0 var(--space-6) var(--color-border-strong)}
+.bx-child>.bx-radio:checked~.avatar{box-shadow:0 0 0 var(--space-3) var(--color-surface),0 0 0 var(--space-6) var(--color-brand)}
+.bx-child>.bx-radio:checked~.avatar::after{opacity:1;transform:none}
+.bx-child>.bx-radio:focus-visible~.avatar{box-shadow:0 0 0 var(--space-3) var(--color-surface),0 0 0 var(--space-6) var(--color-brand),0 0 0 var(--space-12) var(--color-brand-tint)}
+.bx-child:active>.bx-radio:not(:disabled)~.avatar{transform:scale(var(--motion-scale-in))}
+.bx-child>.bx-radio:checked~.bx-child__name{font-weight:var(--weight-medium)}
+.bx-choice--row:has(>.bx-child){column-gap:var(--rhythm-group);row-gap:var(--rhythm-group);margin-left:calc((var(--size-55) - var(--size-61)) / 2)}  /* the first photo starts on the column edge */
+@media (prefers-reduced-motion:reduce){.bx-child>.avatar,.bx-child>.avatar::after{transition:none}}
+.bx-child__name{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* modal */
 .bx-modal{box-sizing:border-box;width:min(var(--bx-modal-w),calc(100vw - var(--space-34)));max-width:none;max-height:calc(100dvh - var(--space-34) * 2);margin:auto;padding:0;border:0;border-radius:var(--bx-modal-radius);background:var(--bx-modal-shell-bg);color:var(--color-text-heading);box-shadow:var(--bx-modal-shadow);overflow:auto;overscroll-behavior:contain}
@@ -6844,6 +6856,7 @@ div.error>svg{flex:none;width:var(--size-21);height:var(--size-21)}
 .booking-flow__field{display:flex;flex-direction:column;gap:var(--rhythm-row);min-width:0}
 .booking-flow__field>.bx-choice,.booking-flow__row{margin-block:calc(var(--rhythm-row) * -1)}
 .booking-flow__row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related) var(--rhythm-section)}
+.booking-flow__row:has(.bx-child){margin-block:0}
 .booking-flow__foot{position:sticky;bottom:0;z-index:var(--layer-2);display:flex;flex:none;align-items:center;gap:var(--rhythm-group);padding:var(--rhythm-group) var(--fab-clear) var(--rhythm-group) var(--block-pad-x);border-top:var(--border-width-1) solid var(--block-divider);border-radius:0 0 var(--block-radius) var(--block-radius);background:var(--block-surface)}
 .booking-flow__foot>.vbtn{flex:none}
 .booking-flow__foot>.vbtn[hidden]{display:none}
@@ -6873,7 +6886,7 @@ a.flow-steps__link:hover{color:var(--color-text-heading)}
   .flow-steps__text{position:absolute;width:var(--size-1);height:var(--size-1);margin:calc(var(--space-1) * -1);overflow:hidden;clip:rect(0,0,0,0)}
   .booking-flow__foot{flex-wrap:wrap;gap:var(--rhythm-related);padding:var(--rhythm-row) var(--fab-clear) var(--rhythm-row) var(--block-pad-x)}
   .booking-flow__foot>.vbtn{flex:1 1 auto}
-  .booking-flow__field>.bx-choice--row{flex-direction:column}
+  .booking-flow__field>.bx-choice--row:not(:has(>.bx-child)){flex-direction:column}
   .booking-flow__body--tutor>.tutor-list{border-bottom:var(--border-width-1) solid var(--block-divider)}
   .booking-flow__hint{flex:1 0 100%;order:-1;margin:0;text-align:center}
   .booking-flow__hint:empty{display:none}
