@@ -72,8 +72,8 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .how-work .card.ds-hover{border-color:var(--color-brand-tint)!important}
 .how-work .card.ds-hover .img-box img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.how-work .card.ds-hover .img-box img{transform:none}}
-.page-modal__close.ds-hover{background:var(--color-border-muted)}
-.page-modal__close.ds-focus{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--space-3)}
+.page-modal__close.ds-hover{background:var(--color-surface-subtle);color:var(--color-text-heading)}
+.page-modal__close.ds-focus{outline:0;box-shadow:var(--control-focus)}
 .subject-tile.ds-hover{border-color:var(--cat-fg,var(--color-brand));transform:translateY(calc(var(--space-3) * -1))}
 .subject-tile.ds-focus{outline:var(--border-width-3) solid var(--color-brand)!important;outline-offset:var(--space-3)}
 .subject-tile.ds-hover .subject-tile__arrow{transform:translateX(var(--space-3));color:var(--cat-fg,var(--color-brand))}
