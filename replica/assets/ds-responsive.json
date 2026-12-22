@@ -10953,7 +10953,7 @@
       "to": "0",
       "cat": "size",
       "line": 2882,
-      "from": "12px 0 6px"
+      "from": "6px 0 4px"
      },
      {
       "sel": ".ledger__figure",
