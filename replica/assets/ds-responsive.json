@@ -1964,8 +1964,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024",
-    "≥1024 + (prefers-reduced-motion:reduce)"
+    "≥1024 + (prefers-reduced-motion:reduce)",
+    "≥1024"
    ]
   },
   "dashboard-topbar": {
@@ -2147,8 +2147,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767 + (prefers-reduced-motion:no-preference)",
     "≤767",
+    "≤767 + (prefers-reduced-motion:no-preference)",
     "≥768"
    ]
   },
@@ -2178,8 +2178,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767 + (prefers-reduced-motion:no-preference)",
     "≤767",
+    "≤767 + (prefers-reduced-motion:no-preference)",
     "≥768"
    ]
   },
@@ -2197,8 +2197,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767 + (prefers-reduced-motion:no-preference)",
     "≤767",
+    "≤767 + (prefers-reduced-motion:no-preference)",
     "≥768",
     "≥1024"
    ]
@@ -2539,8 +2539,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤339",
     "@container appt-list ≤339",
+    "≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
@@ -4170,7 +4170,7 @@
       "prop": "--avatar-size",
       "to": "64px",
       "cat": "size",
-      "line": 6440
+      "line": 6451
      }
     ]
    }
@@ -4651,14 +4651,14 @@
       "prop": "flex-wrap",
       "to": "wrap",
       "cat": "layout",
-      "line": 6360
+      "line": 6371
      },
      {
       "sel": ".booking-flow__foot",
       "prop": "gap",
       "to": "8px",
       "cat": "size",
-      "line": 6360,
+      "line": 6371,
       "from": "16px"
      },
      {
@@ -4666,7 +4666,7 @@
       "prop": "padding",
       "to": "12px calc(16px + 48px + 16px) 12px 24px",
       "cat": "size",
-      "line": 6360,
+      "line": 6371,
       "from": "16px calc(16px + 48px + 16px) 16px 24px"
      },
      {
@@ -4674,21 +4674,21 @@
       "prop": "flex",
       "to": "1 0 100%",
       "cat": "layout",
-      "line": 6364
+      "line": 6375
      },
      {
       "sel": ".booking-flow__hint",
       "prop": "order",
       "to": "-1",
       "cat": "layout",
-      "line": 6364
+      "line": 6375
      },
      {
       "sel": ".booking-flow__hint",
       "prop": "margin",
       "to": "0",
       "cat": "size",
-      "line": 6364,
+      "line": 6375,
       "from": "0 0 0 auto"
      },
      {
@@ -4696,7 +4696,7 @@
       "prop": "text-align",
       "to": "center",
       "cat": "layout",
-      "line": 6364,
+      "line": 6375,
       "from": "right"
      },
      {
@@ -4704,7 +4704,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6365
+      "line": 6376
      }
     ]
    },
@@ -4719,14 +4719,14 @@
       "prop": "display",
       "to": "grid",
       "cat": "layout",
-      "line": 6380
+      "line": 6391
      },
      {
       "sel": ".booking-flow__body--tutor",
       "prop": "grid-template-columns",
       "to": "273px minmax(0,1fr)",
       "cat": "layout",
-      "line": 6380,
+      "line": 6391,
       "summary": "grid 2 col"
      },
      {
@@ -4734,7 +4734,7 @@
       "prop": "grid-template-rows",
       "to": "1fr",
       "cat": "layout",
-      "line": 6380
+      "line": 6391
      }
     ]
    },
@@ -4749,7 +4749,7 @@
       "prop": "flex-direction",
       "to": "row",
       "cat": "layout",
-      "line": 6386,
+      "line": 6397,
       "from": "column"
      },
      {
@@ -4757,7 +4757,7 @@
       "prop": "grid-template-columns",
       "to": "273px minmax(0,1fr) 320px",
       "cat": "layout",
-      "line": 6387,
+      "line": 6398,
       "summary": "grid 3 col"
      },
      {
@@ -4765,7 +4765,7 @@
       "prop": "border-right",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 6389
+      "line": 6400
      }
     ]
    },
@@ -4780,14 +4780,14 @@
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 6393
+      "line": 6404
      },
      {
       "sel": ".booking-flow__head",
       "prop": "align-items",
       "to": "flex-start",
       "cat": "layout",
-      "line": 6393,
+      "line": 6404,
       "from": "center"
      },
      {
@@ -4795,7 +4795,7 @@
       "prop": "justify-content",
       "to": "flex-start",
       "cat": "layout",
-      "line": 6393,
+      "line": 6404,
       "from": "space-between"
      },
      {
@@ -4803,14 +4803,14 @@
       "prop": "display",
       "to": "grid",
       "cat": "layout",
-      "line": 6394
+      "line": 6405
      },
      {
       "sel": ".booking-flow__section",
       "prop": "grid-template-columns",
       "to": "180px minmax(0,1fr)",
       "cat": "layout",
-      "line": 6394,
+      "line": 6405,
       "summary": "grid 2 col"
      },
      {
@@ -4818,14 +4818,14 @@
       "prop": "align-items",
       "to": "start",
       "cat": "layout",
-      "line": 6394
+      "line": 6405
      },
      {
       "sel": ".booking-flow__section",
       "prop": "gap",
       "to": "24px",
       "cat": "size",
-      "line": 6394
+      "line": 6405
      }
     ]
    }
@@ -5257,28 +5257,28 @@
       "prop": "position",
       "to": "static",
       "cat": "layout",
-      "line": 6286
+      "line": 6297
      },
      {
       "sel": ".booking-step-label",
       "prop": "grid-area",
       "to": "1/3",
       "cat": "layout",
-      "line": 6286
+      "line": 6297
      },
      {
       "sel": ".booking-step-label",
       "prop": "text-align",
       "to": "right",
       "cat": "layout",
-      "line": 6286
+      "line": 6297
      },
      {
       "sel": ".booking-step-label",
       "prop": "font-size",
       "to": "12px",
       "cat": "size",
-      "line": 6286
+      "line": 6297
      }
     ]
    },
@@ -5500,63 +5500,63 @@
       "prop": "position",
       "to": "absolute",
       "cat": "layout",
-      "line": 6291
+      "line": 6302
      },
      {
       "sel": ".booking-stepper",
       "prop": "top",
       "to": "8px",
       "cat": "layout",
-      "line": 6291
+      "line": 6302
      },
      {
       "sel": ".booking-stepper",
       "prop": "left",
       "to": "8px",
       "cat": "layout",
-      "line": 6291
+      "line": 6302
      },
      {
       "sel": ".booking-stepper",
       "prop": "right",
       "to": "8px",
       "cat": "layout",
-      "line": 6291
+      "line": 6302
      },
      {
       "sel": ".booking-stepper",
       "prop": "width",
       "to": "auto",
       "cat": "size",
-      "line": 6291
+      "line": 6302
      },
      {
       "sel": ".booking-stepper",
       "prop": "--step-pad",
       "to": "16px",
       "cat": "size",
-      "line": 6291
+      "line": 6302
      },
      {
       "sel": ".booking-stepper",
       "prop": "margin",
       "to": "0",
       "cat": "size",
-      "line": 6291
+      "line": 6302
      },
      {
       "sel": ".booking-stepper",
       "prop": "padding-inline",
       "to": "24px",
       "cat": "size",
-      "line": 6291
+      "line": 6302
      },
      {
       "sel": ".booking-stepper",
       "prop": "border-radius",
       "to": "24px",
       "cat": "size",
-      "line": 6291
+      "line": 6302
      }
     ]
    }
@@ -5573,7 +5573,7 @@
       "prop": "grid-column",
       "to": "1/-1",
       "cat": "layout",
-      "line": 6381
+      "line": 6392
      }
     ]
    },
@@ -5588,49 +5588,49 @@
       "prop": "grid-column",
       "to": "auto",
       "cat": "layout",
-      "line": 6388
+      "line": 6399
      },
      {
       "sel": ".booking-summary",
       "prop": "position",
       "to": "sticky",
       "cat": "layout",
-      "line": 6390
+      "line": 6401
      },
      {
       "sel": ".booking-summary",
       "prop": "top",
       "to": "0px",
       "cat": "layout",
-      "line": 6390
+      "line": 6401
      },
      {
       "sel": ".booking-summary",
       "prop": "flex",
       "to": "none",
       "cat": "layout",
-      "line": 6390
+      "line": 6401
      },
      {
       "sel": ".booking-summary",
       "prop": "align-self",
       "to": "flex-start",
       "cat": "layout",
-      "line": 6390
+      "line": 6401
      },
      {
       "sel": ".booking-summary",
       "prop": "width",
       "to": "320px",
       "cat": "size",
-      "line": 6390
+      "line": 6401
      },
      {
       "sel": ".booking-summary",
       "prop": "border-top",
       "to": "0",
       "cat": "size",
-      "line": 6390,
+      "line": 6401,
       "from": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)"
      }
     ]
@@ -5848,7 +5848,7 @@
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 6362
+      "line": 6373
      }
     ]
    }
@@ -9866,7 +9866,7 @@
       "prop": "max-width",
       "to": "320px",
       "cat": "size",
-      "line": 6356
+      "line": 6367
      }
     ]
    }
@@ -10360,42 +10360,42 @@
       "prop": "position",
       "to": "absolute",
       "cat": "layout",
-      "line": 6359
+      "line": 6370
      },
      {
       "sel": ".flow-steps__text",
       "prop": "width",
       "to": "1px",
       "cat": "size",
-      "line": 6359
+      "line": 6370
      },
      {
       "sel": ".flow-steps__text",
       "prop": "height",
       "to": "1px",
       "cat": "size",
-      "line": 6359
+      "line": 6370
      },
      {
       "sel": ".flow-steps__text",
       "prop": "margin",
       "to": "calc(1px * -1)",
       "cat": "size",
-      "line": 6359
+      "line": 6370
      },
      {
       "sel": ".flow-steps__text",
       "prop": "overflow",
       "to": "hidden",
       "cat": "layout",
-      "line": 6359
+      "line": 6370
      },
      {
       "sel": ".flow-steps__text",
       "prop": "clip",
       "to": "rect(0,0,0,0)",
       "cat": "other",
-      "line": 6359
+      "line": 6370
      }
     ]
    },
@@ -10410,7 +10410,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6355
+      "line": 6366
      }
     ]
    },
@@ -10425,7 +10425,7 @@
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 6385,
+      "line": 6396,
       "from": "none"
      }
     ]
@@ -12612,7 +12612,7 @@
       "prop": "font-size",
       "to": "24px",
       "cat": "size",
-      "line": 6295,
+      "line": 6306,
       "from": "28px"
      }
     ]
@@ -12850,14 +12850,14 @@
       "prop": "position",
       "to": "relative",
       "cat": "layout",
-      "line": 6290
+      "line": 6301
      },
      {
       "sel": ".login-section:has(.booking-stepper)",
       "prop": "padding-top",
       "to": "calc(80px + 16px)",
       "cat": "size",
-      "line": 6290
+      "line": 6301
      }
     ]
    },
@@ -23934,7 +23934,7 @@
       "prop": "flex",
       "to": "1 0 100%",
       "cat": "layout",
-      "line": 6441
+      "line": 6452
      }
     ]
    }
@@ -23951,7 +23951,7 @@
       "prop": "border-bottom",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 6363
+      "line": 6374
      }
     ]
    },
@@ -23966,7 +23966,7 @@
       "prop": "border-right",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 6382
+      "line": 6393
      }
     ]
    }
@@ -24305,7 +24305,7 @@
       "prop": "flex",
       "to": "1 1 auto",
       "cat": "layout",
-      "line": 6361,
+      "line": 6372,
       "from": "none"
      }
     ]
