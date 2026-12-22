@@ -862,7 +862,6 @@
   --size-13: 0.5rem;
   --size-14: 8px;
   --size-15: 10px;
-  --size-16: 11px;
   --size-17: .75rem;
   --size-18: 0.75rem;
   --size-19: 12px;
@@ -885,7 +884,6 @@
   --size-36: 34px;
   --size-37: 35px;
   --size-38: 36px;
-  --size-40: 38px;
   --size-41: 40px;
   --size-42: 44px;
   --size-43: 46px;
@@ -909,14 +907,12 @@
   --size-64: 88px;
   --size-65: 95px;
   --size-66: 100px;
-  --size-67: 112px;
   --size-68: 117px;
   --size-69: 120px;
   --size-70: 125px;
   --size-71: 130px;
   --size-73: 140px;
   --size-74: 142px;
-  --size-75: 143px;
   --size-76: 144px;
   --size-77: 150px;
   --size-79: 10rem;
@@ -1002,6 +998,8 @@
   --motion-pop: .4s;                          /* one-shot pop: check, star, toast icon, badge */
   --motion-swing: .7s;                        /* bell swing when the notifications open */
   --motion-stagger: .03s;                     /* delay between neighbours in a list */
+  --motion-stagger-page: .07s;                /* the same when a whole page comes in */
+  --motion-enter: .7s;                        /* one element of a page coming in on load */
   --motion-ease: var(--ease-out-expo);        /* everything calm */
   --motion-ease-exit: ease-in;                /* leaving */
   --motion-ease-swing: ease-in-out;           /* the bell, there and back */
@@ -1830,9 +1828,6 @@
   --bs-link-hover-color-rgb: 134, 234, 244;
   --react-international-phone-text-color: #f8fafa;
   --react-international-phone-background-color: var(--field-bg);
-  --react-international-phone-dropdown-item-text-color: #f8fafa;
-  --react-international-phone-dropdown-item-background-color: var(--color-surface-raised);
-  --react-international-phone-selected-dropdown-item-background-color: var(--color-surface-raised-hover);
 
   /* text */
   --color-text-muted: #a0a9ab;

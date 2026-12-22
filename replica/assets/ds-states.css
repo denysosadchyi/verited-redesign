@@ -28,10 +28,6 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .nav-link.ds-focus{outline:0;box-shadow:var(--shadow-5)}
 .navbar-brand.ds-focus,.navbar-brand.ds-hover{color:var(--bs-navbar-brand-hover-color)}
 .navbar-nav .nav-link.ds-hover{color:var(--color-brand-strong)!important}
-.react-tel-input .flag-dropdown.ds-hover,.react-tel-input .flag-dropdown.ds-focus{cursor:pointer}
-.react-tel-input .selected-flag.ds-hover,.react-tel-input .selected-flag.ds-focus{background-color:var(--color-surface)}
-.react-international-phone-country-selector-button.ds-hover{background-color:var(--react-international-phone-country-selector-background-color-hover, whitesmoke)}
-.react-international-phone-country-selector-dropdown__list-item.ds-hover{background-color:var(--react-international-phone-selected-dropdown-item-background-color, var(--react-international-phone-selected-dropdown-item-background-color, whitesmoke));cursor:pointer}
 .react-international-phone-input-container .react-international-phone-input.ds-focus{outline:none}
 .calendar-nav-btn.ds-hover{border-color:var(--color-brand);color:var(--color-brand);background:var(--color-brand-wash)}
 .calendar-nav-btn.ds-hover{background:var(--color-brand-soft);border-color:var(--color-brand);color:var(--color-brand);box-shadow:var(--shadow-18)}
@@ -125,7 +121,6 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .auth-tab.auth-tab.auth-tab.ds-focus{outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-3)}
 .react-tel-input .tel-field.tel-field.ds-hover:not(.ds-focus){border-color:var(--field-border-hover)}
 .react-tel-input .tel-field.tel-field.ds-focus{border-color:var(--field-border-focus);box-shadow:var(--field-ring);outline:0}
-.react-tel-input .selected-flag.selected-flag.ds-hover,.react-tel-input .selected-flag.selected-flag.ds-focus{background:var(--color-surface-muted)}
 :is(.login-btn,.btn-confirm,.make-payment-btn,.btn-thomas:not(.thomas-bg),.sticky-cta__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button):is(*).ds-hover:not(:disabled,.is-disabled){background-color:var(--btn-primary-bg-hover)!important}
 :is(.login-btn,.btn-confirm,.make-payment-btn,.btn-thomas:not(.thomas-bg),.sticky-cta__btn,.hero-section button,.about-hero-section button,.learn-btn button,.book-btn button,.black-btn button):is(*).ds-active:not(:disabled,.is-disabled){background-color:var(--btn-primary-bg-active)!important;transform:scale(var(--motion-scale-press))}
 :is(.btn-social-login,.btn-thomas.thomas-bg,.ss-match-btn,.tutor-back-btn,.calendar-nav-btn,.custom-tutor.nav-link):is(*).ds-hover:not(:disabled,.is-disabled){border-color:var(--btn-secondary-border-hover)!important;background:var(--btn-secondary-bg)!important}
@@ -296,6 +291,7 @@ a.data-table__title.ds-focus{border-radius:var(--radius-sm);outline:var(--pill-f
 .mcal--field .mcal__day:not(.is-today) .mcal__date.ds-hover:not(:disabled,.ds-focus){box-shadow:none}
 .vsel__option.ds-hover{background:var(--vsel-option-bg-hover)}
 .vsel__search-input.ds-focus{background:var(--vsel-option-bg-hover)}
+.tel-country .vsel__trigger.vsel__trigger.vsel__trigger.ds-focus{outline:var(--border-width-2) solid var(--color-brand);outline-offset:calc(var(--space-3) * -1)}
 @media (prefers-reduced-motion:no-preference){:is(.consent-check.consent-check,.form-check-input[type=checkbox],.bx-radio).ds-active:not(:disabled){scale:var(--motion-scale-press-icon)}
 :is(.bx-modal__close,.page-modal__close,.sb-sheet__close,.chip__remove).ds-active{scale:var(--motion-scale-press-icon)}}
 @media (prefers-reduced-motion:no-preference) and (hover:hover){:is(.bx-modal__close,.page-modal__close,.sb-sheet__close).ds-hover svg{rotate:var(--motion-turn)}
@@ -310,6 +306,8 @@ a.data-table__open.ds-focus{outline:none}
 .data-table--duo .data-table__row.ds-hover:has(.data-table__open)::before{background:var(--color-surface-subtle)}
 .data-table--duo .data-table__row.ds-active:has(.data-table__open)::before{background:var(--color-surface-hover)}
 .data-table--duo .data-table__row.ds-hover:has(.data-table__open)::after{background:var(--color-text-heading)}
+.bx-choice__track>.bx-choice__item.ds-hover:not(:has(:checked)){background:var(--palette-neutral-1000-a4)}
+.bx-choice__track>.bx-choice__item:has(.ds-focus){outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-3)}
 .password-field__toggle.ds-hover{background:var(--color-surface-muted)}
 .password-field__toggle.ds-focus{outline:0;box-shadow:var(--control-focus)}
 a.flow-steps__link.ds-hover{color:var(--color-text-heading)}

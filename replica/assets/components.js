@@ -341,6 +341,9 @@ var EMPTY_ART=['absent','alerts','assessment','audit','bookings','calendar','can
 var EMPTY_ART_DIR=((document.currentScript||{}).src||'../assets/components.js').replace(/components\.js.*$/,'')+'site/images/empty/';
 var EMPTY_CAL='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160z"/></svg>';
 UI.emptyScenes=EMPTY_ART;
+/* Round country flag by ISO code (.flag-round) */
+var FLAG_DIR=EMPTY_ART_DIR.replace(/site\/images\/empty\/$/,'')+'ext/cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/';
+UI.flag=function(cc){return '<span class="flag-round" aria-hidden="true"><img src="'+FLAG_DIR+cc.toLowerCase().split('').map(function(x){return (0x1f1e6+x.charCodeAt(0)-97).toString(16);}).join('-')+'.svg" alt="" loading="lazy"></span>';};
 UI.emptyArt=function(scene){return '<img class="empty-art" src="'+EMPTY_ART_DIR+(EMPTY_ART.indexOf(scene)<0?'requests':scene)+'.webp" width="540" height="360" alt="" decoding="async">';};
 UI.empty=function(kind,o){
   o=o||{};var k=EMPTY[kind]||EMPTY.messages,tag=o.tag||'h3',txt=o.text==null?k[2]:o.text,cta=o.actions||o.cta==='none'?'':o.cta==null?(k[3]?k[3]+'='+k[4]:''):o.cta,i=cta.indexOf('=');
@@ -822,7 +825,7 @@ function signupSteps(nav,n){
 }
 ACTIVE['signup-steps']=function(el,_,t){signupSteps(el,+t.getAttribute('data-step')||1);};
 /* Sign-up step 2 card: <template data-part="signup-details" data-email data-go [data-name] [data-phone] [data-consent]> (the last three = filled screen) */
-PARTS['signup-details']='<article class="login-card"><span class="login-card__brand"><img src="../assets/site/images/verited-logo.svg" alt="VeritEd"></span><nav class="booking-stepper" aria-label="Sign-up steps"><div class="booking-step" data-step="account"><div class="booking-step-circle">1</div><span class="booking-step-label">Account</span></div><div class="booking-step" data-step="details"><div class="booking-step-circle">2</div><span class="booking-step-label">Your details</span></div><div class="booking-step" data-step="verify"><div class="booking-step-circle">3</div><span class="booking-step-label">Verification</span></div></nav><header class="login-card__head"><h1 class="login-card__title">Welcome to VeritEd</h1><p class="login-card__lead">Tell us who you are to finish the account for <strong></strong>.</p></header><div class="login-card__body"><div class="bx-field"><label class="bx-field__label" for="f-1-B22">Full name</label><input class="profile-input" type="text" required="" value="" id="f-1-B22" autocomplete="name"></div><div class="bx-field"><label class="bx-field__label" for="f-2-B28">Phone number</label><div class="react-tel-input"><input class="tel-field" placeholder="" type="tel" value="" id="f-2-B28" autocomplete="tel"><div class="flag-dropdown tel-field__flag"><div class="selected-flag" title="United States: + 1" tabindex="0" role="button" aria-haspopup="listbox"><div class="flag us"><div class="arrow"></div></div></div></div></div></div><div class="check-row check-row--muted"><input class="consent-check" id="smsConsentCheckbox" type="checkbox"><label for="smsConsentCheckbox">I agree to receive automated transactional text messages from VeritEd at the phone number provided — booking confirmations, session reminders, and updates about my sessions. Message frequency varies (typically 2–4 messages per booking). Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a class="link-legal" href="https://www.verited.com/terms-services">Terms</a> and <a class="link-legal" href="https://www.verited.com/privacy-policy">Privacy Policy</a>.</label></div><button class="vbtn vbtn--primary vbtn--lg vbtn--block" type="button" data-go="">Create an account</button></div><p class="login-card__foot">Already have an account? <a class="link-legal" href="../auth/login.html">Log in</a></p></article>';
+PARTS['signup-details']='<article class="login-card"><span class="login-card__brand"><img src="../assets/site/images/verited-logo.svg" alt="VeritEd"></span><nav class="booking-stepper" aria-label="Sign-up steps"><div class="booking-step" data-step="account"><div class="booking-step-circle">1</div><span class="booking-step-label">Account</span></div><div class="booking-step" data-step="details"><div class="booking-step-circle">2</div><span class="booking-step-label">Your details</span></div><div class="booking-step" data-step="verify"><div class="booking-step-circle">3</div><span class="booking-step-label">Verification</span></div></nav><header class="login-card__head"><h1 class="login-card__title">Welcome to VeritEd</h1><p class="login-card__lead">Tell us who you are to finish the account for <strong></strong>.</p></header><div class="login-card__body"><div class="bx-field"><label class="bx-field__label" for="f-1-B22">Full name</label><input class="profile-input" type="text" required="" value="" id="f-1-B22" autocomplete="name"></div><div class="bx-field"><label class="bx-field__label" for="f-2-B28">Phone number</label><div class="react-tel-input"><input class="tel-field" placeholder="" type="tel" value="" id="f-2-B28" autocomplete="tel"><div class="tel-country"></div></div></div><div class="check-row check-row--muted"><input class="consent-check" id="smsConsentCheckbox" type="checkbox"><label for="smsConsentCheckbox">I agree to receive automated transactional text messages from VeritEd at the phone number provided — booking confirmations, session reminders, and updates about my sessions. Message frequency varies (typically 2–4 messages per booking). Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a class="link-legal" href="https://www.verited.com/terms-services">Terms</a> and <a class="link-legal" href="https://www.verited.com/privacy-policy">Privacy Policy</a>.</label></div><button class="vbtn vbtn--primary vbtn--lg vbtn--block" type="button" data-go="">Create an account</button></div><p class="login-card__foot">Already have an account? <a class="link-legal" href="../auth/login.html">Log in</a></p></article>';
 ACTIVE['signup-details']=function(el,_,t){
   var A=function(n){return t.getAttribute('data-'+n)||'';},f=el.querySelectorAll('.bx-field input');
   signupSteps(el.querySelector('.booking-stepper'),2);
@@ -3482,6 +3485,7 @@ function dsResponsive(pages,cur){
              labelled by the <label for>; focusing the native select (label click, validation .focus()) moves focus to it.
    Panel     .vsel__panel > ul.vsel__list[role=listbox] > li.vsel__option[role=option] (+ .vsel__group optgroup labels, .vsel__empty).
              option[data-short="…"]: a shorter text for the closed trigger; the list always shows the full option text.
+             option[data-flag="us"]: a round flag before the text; select[data-flag-only]: the closed trigger shows just the flag.
              The empty-valued first option is the placeholder: shown muted in the trigger, not listed. Built on first open.
              More than 10 options (or [data-select-search]): .vsel__search filter at the top, "No results" when nothing matches.
              Placement: fixed under the field, as wide as it (min --vsel-panel-min-w), --up above it when only that side fits;
@@ -3534,7 +3538,10 @@ function dsResponsive(pages,cur){
     }
     function paint(){
       var o=sel.options[DI.get.call(sel)];
-      val.textContent=o?o.getAttribute('data-short')||o.text:'';val.classList.toggle('is-placeholder',!o||isPh(o));
+      var fl=o&&o.getAttribute('data-flag');
+      val.textContent=o&&!(fl&&sel.hasAttribute('data-flag-only'))?o.getAttribute('data-short')||o.text:'';
+      if(fl){val.insertAdjacentHTML('afterbegin',UI.flag(fl));if(sel.hasAttribute('data-flag-only'))trig.setAttribute('aria-label',sel.getAttribute('aria-label')+': '+o.text);}
+      val.classList.toggle('is-placeholder',!o||isPh(o));
       rows.forEach(function(r){var on=r.opt===o;r.el.setAttribute('aria-selected',on?'true':'false');});
     }
     function build(){
@@ -3567,7 +3574,7 @@ function dsResponsive(pages,cur){
         var li=document.createElement('li');li.className='vsel__option';li.id=id+'-o'+o.index;li.setAttribute('role','option');
         if(o.disabled||(g&&g.disabled))li.setAttribute('aria-disabled','true');
         li.innerHTML='<span class="vsel__option-text"></span><span class="vsel__check" aria-hidden="true">'+CHECK+'</span>';
-        li.firstChild.textContent=o.text;list.appendChild(li);rows.push({el:li,opt:o,dis:o.disabled||!!(g&&g.disabled)});
+        li.firstChild.textContent=o.text;if(o.getAttribute('data-flag'))li.insertAdjacentHTML('afterbegin',UI.flag(o.getAttribute('data-flag')));list.appendChild(li);rows.push({el:li,opt:o,dis:o.disabled||!!(g&&g.disabled)});
       });
       empty=document.createElement('li');empty.className='vsel__empty';empty.setAttribute('role','presentation');empty.textContent='No results';empty.hidden=true;list.appendChild(empty);
       paint();
@@ -3620,7 +3627,7 @@ function dsResponsive(pages,cur){
       sheet=document.createElement('div');sheet.className='sb-sheet vsel-sheet';sheet.hidden=true;
       sheet.innerHTML='<div class="sb-sheet__backdrop"></div><div class="sb-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="'+id+'-sheet-title"><div class="sb-sheet__grip" aria-hidden="true"></div>'
         +'<div class="sb-sheet__head"><h2 class="sb-sheet__title" id="'+id+'-sheet-title"></h2><button type="button" class="sb-sheet__close" aria-label="Close">'+XM+'</button></div></div>';
-      sheet.querySelector('.sb-sheet__title').textContent=lab?lab.textContent.replace(/\*/g,'').trim():(trig.getAttribute('aria-label')||'Choose an option');
+      sheet.querySelector('.sb-sheet__title').textContent=lab?lab.textContent.replace(/\*/g,'').trim():(sel.getAttribute('aria-label')||'Choose an option');
       sheet.querySelector('.sb-sheet__backdrop').addEventListener('click',function(){close(true);});
       sheet.querySelector('.sb-sheet__close').addEventListener('click',function(){close(true);});
       wrap.appendChild(sheet);return sheet;
@@ -3692,6 +3699,17 @@ function dsResponsive(pages,cur){
     attrs();paint();
     if(demo)open('static');
   }
+  /* Phone field: every empty .tel-country gets the country select (round flag, searchable list); a pick swaps the dial code in the field */
+  var COUNTRIES="af,Afghanistan,93|al,Albania,355|dz,Algeria,213|ad,Andorra,376|ao,Angola,244|ag,Antigua and Barbuda,1268|ar,Argentina,54|am,Armenia,374|aw,Aruba,297|au,Australia,61|at,Austria,43|az,Azerbaijan,994|bs,Bahamas,1242|bh,Bahrain,973|bd,Bangladesh,880|bb,Barbados,1246|by,Belarus,375|be,Belgium,32|bz,Belize,501|bj,Benin,229|bt,Bhutan,975|bo,Bolivia,591|ba,Bosnia and Herzegovina,387|bw,Botswana,267|br,Brazil,55|io,British Indian Ocean Territory,246|bn,Brunei,673|bg,Bulgaria,359|bf,Burkina Faso,226|bi,Burundi,257|kh,Cambodia,855|cm,Cameroon,237|ca,Canada,1|cv,Cape Verde,238|bq,Caribbean Netherlands,599|ky,Cayman Islands,1|cf,Central African Republic,236|td,Chad,235|cl,Chile,56|cn,China,86|co,Colombia,57|km,Comoros,269|cd,Congo,243|cg,Congo,242|cr,Costa Rica,506|ci,Côte d'Ivoire,225|hr,Croatia,385|cu,Cuba,53|cw,Curaçao,599|cy,Cyprus,357|cz,Czech Republic,420|dk,Denmark,45|dj,Djibouti,253|dm,Dominica,1767|do,Dominican Republic,1|ec,Ecuador,593|eg,Egypt,20|sv,El Salvador,503|gq,Equatorial Guinea,240|er,Eritrea,291|ee,Estonia,372|et,Ethiopia,251|fo,Faroe Islands,298|fj,Fiji,679|fi,Finland,358|fr,France,33|gf,French Guiana,594|pf,French Polynesia,689|ga,Gabon,241|gm,Gambia,220|ge,Georgia,995|de,Germany,49|gh,Ghana,233|gi,Gibraltar,350|gr,Greece,30|gl,Greenland,299|gd,Grenada,1473|gp,Guadeloupe,590|gu,Guam,1671|gt,Guatemala,502|gn,Guinea,224|gw,Guinea-Bissau,245|gy,Guyana,592|ht,Haiti,509|hn,Honduras,504|hk,Hong Kong,852|hu,Hungary,36|is,Iceland,354|in,India,91|id,Indonesia,62|ir,Iran,98|iq,Iraq,964|ie,Ireland,353|il,Israel,972|it,Italy,39|jm,Jamaica,1876|jp,Japan,81|jo,Jordan,962|kz,Kazakhstan,7|ke,Kenya,254|ki,Kiribati,686|xk,Kosovo,383|kw,Kuwait,965|kg,Kyrgyzstan,996|la,Laos,856|lv,Latvia,371|lb,Lebanon,961|ls,Lesotho,266|lr,Liberia,231|ly,Libya,218|li,Liechtenstein,423|lt,Lithuania,370|lu,Luxembourg,352|mo,Macau,853|mk,Macedonia,389|mg,Madagascar,261|mw,Malawi,265|my,Malaysia,60|mv,Maldives,960|ml,Mali,223|mt,Malta,356|mh,Marshall Islands,692|mq,Martinique,596|mr,Mauritania,222|mu,Mauritius,230|yt,Mayotte,262|mx,Mexico,52|fm,Micronesia,691|md,Moldova,373|mc,Monaco,377|mn,Mongolia,976|me,Montenegro,382|ma,Morocco,212|mz,Mozambique,258|mm,Myanmar,95|na,Namibia,264|nr,Nauru,674|np,Nepal,977|nl,Netherlands,31|nc,New Caledonia,687|nz,New Zealand,64|ni,Nicaragua,505|ne,Niger,227|ng,Nigeria,234|kp,North Korea,850|no,Norway,47|om,Oman,968|pk,Pakistan,92|pw,Palau,680|ps,Palestine,970|pa,Panama,507|pg,Papua New Guinea,675|py,Paraguay,595|pe,Peru,51|ph,Philippines,63|pl,Poland,48|pt,Portugal,351|pr,Puerto Rico,1|qa,Qatar,974|re,Réunion,262|ro,Romania,40|ru,Russia,7|rw,Rwanda,250|kn,Saint Kitts and Nevis,1869|lc,Saint Lucia,1758|pm,Saint Pierre & Miquelon,508|vc,Saint Vincent and the Grenadines,1784|ws,Samoa,685|sm,San Marino,378|st,São Tomé and Príncipe,239|sa,Saudi Arabia,966|sn,Senegal,221|rs,Serbia,381|sc,Seychelles,248|sl,Sierra Leone,232|sg,Singapore,65|sk,Slovakia,421|si,Slovenia,386|sb,Solomon Islands,677|so,Somalia,252|za,South Africa,27|kr,South Korea,82|ss,South Sudan,211|es,Spain,34|lk,Sri Lanka,94|sd,Sudan,249|sr,Suriname,597|sz,Swaziland,268|se,Sweden,46|ch,Switzerland,41|sy,Syria,963|tw,Taiwan,886|tj,Tajikistan,992|tz,Tanzania,255|th,Thailand,66|tl,Timor-Leste,670|tg,Togo,228|to,Tonga,676|tt,Trinidad and Tobago,1868|tn,Tunisia,216|tr,Turkey,90|tm,Turkmenistan,993|tv,Tuvalu,688|ug,Uganda,256|ua,Ukraine,380|ae,United Arab Emirates,971|gb,United Kingdom,44|us,United States,1|uy,Uruguay,598|uz,Uzbekistan,998|vu,Vanuatu,678|va,Vatican City,39|ve,Venezuela,58|vn,Vietnam,84|wf,Wallis & Futuna,681|ye,Yemen,967|zm,Zambia,260|zw,Zimbabwe,263";
+  UI.qa('.tel-country').forEach(function(host){
+    var input=host.parentNode.querySelector('input[type=tel]'),s=document.createElement('select'),was='1';
+    s.setAttribute('aria-label','Country code');s.setAttribute('data-flag-only','');
+    COUNTRIES.split('|').forEach(function(x){var p=x.split(','),o=new Option(p[1]+' +'+p[2],p[2],p[0]==='us',p[0]==='us');o.setAttribute('data-flag',p[0]);s.add(o);});
+    s.disabled=!!(input&&input.disabled);host.appendChild(s);
+    s.addEventListener('change',function(){
+      var v=input.value;input.value='+'+s.value+(v.indexOf('+'+was)===0?v.slice(was.length+1):' '+v.replace(/^\+/,''));was=s.value;
+    });
+  });
   UI.qa('select').forEach(upgrade);
   window.vselUpgrade=upgrade;
 })();
