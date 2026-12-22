@@ -2958,6 +2958,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .hero-section{z-index:var(--layer-1);overflow:hidden}
 /* home hero: faces stay clear at the top, the text stands at the bottom on the dark end of the shade */
 .hero-section.hero-section{justify-content:flex-end;min-height:var(--size-110);padding-bottom:var(--space-47);background-image:url(site/images/hero-online.webp);background-position:62% 0}
+.hero-section.hero-section .title-sm{padding-top:var(--space-17)}
 .hero-section.hero-section::before{background:radial-gradient(ellipse 46% 34% at 50% 100%,color-mix(in srgb,var(--palette-teal-650) 50%,transparent),color-mix(in srgb,var(--palette-teal-650) 18%,transparent) 50%,transparent),linear-gradient(to top,color-mix(in srgb,var(--palette-teal-850) 70%,var(--palette-neutral-1000)),color-mix(in srgb,var(--palette-teal-850) 55%,transparent) 40%,color-mix(in srgb,var(--palette-teal-850) 12%,transparent) 70%)}
 /* Subject icons behind the hero text: very faint, each fades in and out on its own clock (components.js swaps the icon between fades) */
 .hero-section__icons{position:absolute;inset:0;z-index:var(--layer-2);overflow:hidden;pointer-events:none;color:var(--color-surface)}
