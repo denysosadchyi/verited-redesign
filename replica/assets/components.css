@@ -2961,7 +2961,11 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .hero-section.hero-section::before{background:linear-gradient(to top,color-mix(in srgb,var(--palette-neutral-1000) 85%,transparent),color-mix(in srgb,var(--palette-neutral-1000) 55%,transparent) 45%,transparent 80%)}
 @media (max-width:767.98px){.hero-section.hero-section{padding-bottom:var(--space-37)}}
 .trust,.choose-verited .stat-band{border-radius:var(--radius-band)}
-main>.choose-verited:last-child>:is(.trust:last-child,.cta-band:only-child),.site-section--flush>.cta-band{border-radius:var(--radius-band) var(--radius-band) 0 0}
+main>.choose-verited:last-child>:is(.trust:last-child,.cta-band:only-child),main>.choose-verited>.mission+.cta-band,.site-section--flush>.cta-band{border-radius:var(--radius-band) var(--radius-band) 0 0}
+/* home closing band: edge to edge, straight onto the footer */
+main>.choose-verited:has(>.mission+.cta-band){padding-bottom:0}
+main>.choose-verited>.mission+.cta-band{align-self:stretch;max-width:none;margin-inline:calc(var(--space-47) * -1)}
+@media (max-width:1199.98px){main>.choose-verited>.mission+.cta-band{margin-inline:calc(var(--gutter-page-mobile) * -1)}}
 /* a grey section next to a rounded band runs on under its corners */
 .choose-verited .first-banner{box-shadow:0 calc(var(--radius-band) * -1) 0 var(--color-surface-block)}
 .how-work:not(.how-work--plain){box-shadow:0 calc(var(--radius-band) * -1) 0 var(--color-surface-block),0 var(--radius-band) 0 var(--color-surface-block)}
