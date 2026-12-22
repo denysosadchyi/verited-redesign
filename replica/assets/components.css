@@ -3067,7 +3067,24 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 :is(.ledger,.photo-band--cards) .hero-section__icon:nth-child(14){left:32%;right:auto;top:37%}
 :is(.ledger,.photo-band--cards) .hero-section__icon:nth-child(15){left:68%;right:auto;top:21%}
 :is(.ledger,.photo-band--cards) .hero-section__icon:nth-child(16){left:70%;right:auto;top:36%}
-@media (max-width:991.98px){:is(.trust,.cta-band,.photo-band) .hero-section__icons{display:none}}
+/* Photo scene: the icons fill the wall between the person and the card */
+.photo-scene .hero-section__icon:nth-child(1){left:38%;right:auto;top:8%}
+.photo-scene .hero-section__icon:nth-child(2){left:45%;right:auto;top:15%}
+.photo-scene .hero-section__icon:nth-child(3){left:52%;right:auto;top:7%}
+.photo-scene .hero-section__icon:nth-child(4){left:59%;right:auto;top:13%}
+.photo-scene .hero-section__icon:nth-child(5){left:40%;right:auto;top:26%}
+.photo-scene .hero-section__icon:nth-child(6){left:48%;right:auto;top:30%}
+.photo-scene .hero-section__icon:nth-child(7){left:56%;right:auto;top:25%}
+.photo-scene .hero-section__icon:nth-child(8){left:38%;right:auto;top:44%}
+.photo-scene .hero-section__icon:nth-child(9){left:45%;right:auto;top:49%}
+.photo-scene .hero-section__icon:nth-child(10){left:53%;right:auto;top:42%}
+.photo-scene .hero-section__icon:nth-child(11){left:60%;right:auto;top:38%}
+.photo-scene .hero-section__icon:nth-child(12){left:43%;right:auto;top:64%}
+.photo-scene .hero-section__icon:nth-child(13){left:51%;right:auto;top:60%}
+.photo-scene .hero-section__icon:nth-child(14){left:58%;right:auto;top:56%}
+.photo-scene .hero-section__icon:nth-child(15){left:46%;right:auto;top:80%}
+.photo-scene .hero-section__icon:nth-child(16){left:56%;right:auto;top:76%}
+@media (max-width:991.98px){:is(.trust,.cta-band,.photo-band,.photo-scene) .hero-section__icons{display:none}}
 @keyframes hero-icon{0%,100%{opacity:0;transform:scale(.92)}35%,65%{opacity:.16;transform:none}}
 @media (max-width:767.98px){.hero-section__icons{display:none}}
 @media (prefers-reduced-motion:reduce){.hero-section__icon{animation:none;opacity:.16}}
@@ -3143,7 +3160,7 @@ main>.choose-verited>.mission+.cta-band{align-self:stretch;max-width:none;margin
 /* Photo scene: one large edge-to-edge photo with a white card docked on its right half; under 992px the photo sits on top and the card continues it */
 .photo-scene{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;min-height:var(--size-110);margin-inline:calc(var(--gutter-page) * -1);padding:var(--space-50) var(--gutter-page);border-radius:var(--radius-band);background:var(--color-surface)}
 .photo-scene__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.photo-scene__card{position:relative;grid-column:2;display:flex;flex-direction:column;gap:var(--space-29);justify-self:end;align-self:center;width:100%;max-width:var(--size-106);min-width:0;padding:var(--space-34);border-radius:var(--radius-9xl);background:var(--color-surface)}
+.photo-scene__card{position:relative;z-index:var(--layer-3);grid-column:2;display:flex;flex-direction:column;gap:var(--space-29);justify-self:end;align-self:center;width:100%;max-width:var(--size-106);min-width:0;padding:var(--space-34);border-radius:var(--radius-9xl);background:var(--color-surface)}
 .photo-scene__card>.site-section__title.site-section__title{font-size:var(--text-13xl)}
 .photo-scene__card>.learn-btn button{height:var(--size-46);padding-inline:var(--space-29);font-size:var(--text-base)}
 @media (max-width:991.98px){
