@@ -2963,6 +2963,13 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .hero-section.hero-section::before{background:radial-gradient(ellipse 46% 34% at 50% 100%,color-mix(in srgb,var(--palette-teal-300) 26%,transparent),color-mix(in srgb,var(--palette-teal-300) 9%,transparent) 50%,transparent),linear-gradient(to top,color-mix(in srgb,var(--palette-teal-850) 70%,var(--palette-neutral-1000)),color-mix(in srgb,var(--palette-teal-850) 55%,transparent) 40%,color-mix(in srgb,var(--palette-teal-850) 12%,transparent) 70%)}
 /* Subject icons behind the hero text: very faint, each fades in and out on its own clock (components.js swaps the icon between fades) */
 .hero-section__icons{position:absolute;inset:0;z-index:var(--layer-2);overflow:hidden;pointer-events:none;color:var(--color-surface)}
+/* Fine film grain over every big photo or green banner (components.js adds it); it stays under the text, cards and forms */
+.hero-section__grain{position:absolute;inset:0;z-index:calc(var(--layer-1) * -1);border-radius:inherit;pointer-events:none;background:var(--grain);opacity:.28;mix-blend-mode:overlay}
+.hero-section>.hero-section__grain{z-index:auto}
+:is(.trust,.photo-scene)>.hero-section__grain{z-index:var(--layer-1)}
+.photo-band--cards>.hero-section__grain{bottom:auto;height:var(--size-110)}
+@media (max-width:991.98px){.photo-band--form>.hero-section__grain{bottom:auto;height:var(--size-103)}}
+@media (max-width:767.98px){.photo-band--cards>.hero-section__grain{height:var(--size-103)}}
 .hero-section__icon{position:absolute;width:var(--space-29);opacity:0;animation:hero-icon 8s ease-in-out infinite}
 .hero-section__icon svg{display:block;width:100%;height:auto}
 .hero-section__icon:nth-child(1){left:2.5%;top:44%;width:var(--space-29);animation-duration:7s;animation-delay:0s}
