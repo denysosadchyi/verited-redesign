@@ -6964,6 +6964,7 @@ button.bx-person--pick{border:0;background:none;font-family:inherit;text-align:l
 .slot-picker[hidden]{display:none}
 .slot-picker>.mcal{flex:1 1 var(--size-96);min-width:0}
 .slot-picker__times{display:flex;flex:1 1 var(--size-88);flex-direction:column;gap:var(--rhythm-group);min-width:0}
+.slot-picker__times .empty-state.empty-state{padding:var(--rhythm-section) var(--rhythm-group);border:var(--line-width) solid var(--mcal-line);border-radius:var(--mcal-day-radius)}   /* same frame as the calendar grid */
 .mcal--inset>.block__header.block__header.block__header:not(#block-header-wins){height:auto!important;min-height:0;margin:0 0 var(--rhythm-row)!important;padding:0!important}
 .mcal--inset>.block__header.block__header.block__header::after{content:none}
 /* day cells: a hairline grid, the whole cell is the button */

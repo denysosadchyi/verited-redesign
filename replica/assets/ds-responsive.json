@@ -2520,8 +2520,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "@container appt-list ≤339",
     "≤339",
+    "@container appt-list ≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
@@ -4150,7 +4150,7 @@
       "prop": "--avatar-size",
       "to": "64px",
       "cat": "size",
-      "line": 6429
+      "line": 6430
      }
     ]
    }
@@ -23945,7 +23945,7 @@
       "prop": "flex",
       "to": "1 0 100%",
       "cat": "layout",
-      "line": 6430
+      "line": 6431
      }
     ]
    }
