@@ -2832,7 +2832,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 /* Blob row: four short reasons side by side without cards: .blob-art, title, text. Subgrid keeps titles and texts level; two columns on phones */
 .blob-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-37) var(--space-29);margin:0;padding:0;list-style:none}
 .blob-row__item{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:var(--space-12);min-width:0;text-align:center}
-.blob-row__item>.blob-art{max-width:var(--size-103);margin:0 auto var(--space-12)}
+.blob-row__item>.blob-art{max-width:var(--size-80);margin:0 auto var(--space-12)}
 .blob-row__title{margin:0;color:var(--color-text-heading);font-size:var(--text-6xl);font-weight:var(--weight-bold);line-height:var(--line-ratio-125);text-wrap:balance}
 .blob-row__text{margin:0;color:var(--color-text-secondary);font-size:var(--text-base);line-height:var(--line-ratio-155);text-wrap:balance}
 @media (max-width:991.98px){.blob-row__title{font-size:var(--text-2xl)}.blob-row__text{font-size:var(--text-xs)}}
@@ -2957,7 +2957,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .hero-section,.photo-band.site-section{border-radius:0 0 var(--radius-band) var(--radius-band)}
 .hero-section{z-index:var(--layer-1);overflow:hidden}
 /* home hero: faces stay clear at the top, the text stands at the bottom on the dark end of the shade */
-.hero-section.hero-section{justify-content:flex-end;min-height:var(--size-110);padding-bottom:var(--space-47);background-image:url(site/images/value-2.webp);background-position:50% 0}
+.hero-section.hero-section{justify-content:flex-end;min-height:var(--size-110);padding-bottom:var(--space-47);background-image:url(site/images/hero-online.webp);background-position:50% 0}
 .hero-section.hero-section::before{background:linear-gradient(to top,color-mix(in srgb,var(--palette-neutral-1000) 85%,transparent),color-mix(in srgb,var(--palette-neutral-1000) 55%,transparent) 45%,transparent 80%)}
 @media (max-width:767.98px){.hero-section.hero-section{padding-bottom:var(--space-37)}}
 .trust,.choose-verited .stat-band{border-radius:var(--radius-band)}
