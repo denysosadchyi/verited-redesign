@@ -2915,11 +2915,14 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 
 /* Ledger: what a price is made of. __sum = terms with big figures joined by operators, --total is the result;
    __never = one band of rows with "none" pills. Terms become rows on tablets and phones */
-.ledger.site-section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:var(--size-110);gap:var(--space-29);padding-block:var(--size-51);overflow:hidden;isolation:isolate;background:var(--color-stat-base)}
+.ledger.site-section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:var(--size-110);gap:var(--size-51);padding-block:var(--size-51);overflow:hidden;isolation:isolate;background:var(--color-stat-base)}
 .ledger__photo{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .ledger.site-section::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--palette-neutral-1000) 50%,transparent)}
 .site-section.ledger>.site-section__head.site-section__head{align-self:center;align-items:center;margin:0;text-align:center}
 .ledger .site-section__head :is(.site-section__title,.site-section__text){color:var(--color-on-dark)}
+.ledger.site-section .site-section__title{font-size:var(--text-24xl)}
+/* clay picture over the top edge of a card: 40px above it, the rest in its padding */
+.ledger__clay{display:block;width:calc(var(--space-47) * 1.5);height:auto;margin:calc((var(--space-37) + var(--space-29)) * -1) 0 var(--space-12) calc(var(--space-12) * -1)}
 .ledger__sum{display:flex;justify-content:center;align-items:stretch}
 .ledger__term{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:var(--space-29) var(--space-34);border:var(--border-width-1) solid color-mix(in srgb,var(--color-on-dark) 16%,transparent);border-radius:var(--radius-9xl);background:color-mix(in srgb,var(--palette-neutral-1000) 60%,transparent);-webkit-backdrop-filter:blur(var(--space-21));backdrop-filter:blur(var(--space-21));text-align:left}
 .ledger__term :is(.ledger__figure,.ledger__name){color:var(--color-on-dark)}
@@ -2929,18 +2932,20 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .ledger__text{margin:var(--space-4) 0 0;color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:var(--line-ratio-150)}
 .ledger__op{z-index:1;display:grid;flex:none;place-items:center;align-self:center;width:var(--size-38);height:var(--size-38);margin:calc((var(--space-12) - var(--size-38)) / 2);border-radius:50%;background:var(--color-on-dark);color:var(--color-brand)}
 .ledger__op svg{display:block;width:var(--size-23);height:var(--size-23)}
-.ledger__never{display:grid;gap:var(--space-37);text-align:center}
-.ledger__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-29);margin:0;padding:0;list-style:none}
+.ledger__never{display:grid;gap:var(--space-29);text-align:center}
+.ledger__list{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-29) var(--space-47);margin:0;padding:0;list-style:none}
 .ledger__art{display:block;width:var(--size-77);height:auto}
 .ledger__row{display:flex;flex-direction:column;align-items:center}
 .ledger__label{margin-top:var(--space-17);color:var(--color-text-heading);font-size:var(--text-6xl);font-weight:var(--weight-semibold);line-height:var(--line-ratio-125)}
 .ledger__row .ledger__text{font-size:var(--text-base)}
 @media (max-width:767.98px){
+  .ledger.site-section .site-section__title{font-size:var(--text-21xl)}
+  .ledger__clay{margin-top:0}
   .ledger__sum{flex-direction:column;align-items:center}
   .ledger__term{padding:var(--space-25) var(--space-29)}
   .ledger__figure{font-size:var(--text-18xl)}
 }
-@media (max-width:575.98px){.ledger__list{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:575.98px){.ledger__list{flex-direction:column;align-items:center}}
 
 /* Perks: one tall photo beside one white panel: a lead benefit in display type, then short points with icon tiles */
 .perks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-29)}
