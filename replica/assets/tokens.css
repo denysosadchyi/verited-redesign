@@ -231,6 +231,7 @@
   --card-next-chip-w: var(--size-46);
   --card-next-chip-h: 52px;
   --avatar-radius: 30%;
+  --avatar-line: var(--palette-neutral-1000-a5); /* 5% black edge, so a white photo reads on white */
   --avatar-size-xs: var(--size-27);
   --avatar-size-sm: var(--size-30);
   --avatar-size-md: var(--size-35);
@@ -482,13 +483,14 @@
   --palette-teal-850: #005962;
   --control-h: var(--size-46);            /* 48px: default buttons and fields */
   --control-h-sm: var(--size-41);         /* 40px: compact (toolbars, filters, chips, footer) */
-  --control-font: var(--text-base);
+  --control-font: var(--text-base);        /* phones 16px (iOS does not zoom on focus); 14px from 768 up, see the end of the file */
   --control-font-sm: var(--text-3xs);
+  --choice-font: var(--text-3xs);         /* 14px: radio labels, same as pills, checkboxes and switches */
   --control-radius: var(--radius-21xl);   /* buttons are pills */
   --field-radius-ctl: var(--radius-3xl);  /* fields are 12px */
   /* Auth form (login, signup, OTP, tutor signup): every button and field in .login-card is one height, one type size */
   --auth-control-h: var(--control-h);           /* 48px: primary, Google, text, phone, password, OTP */
-  --auth-control-font: var(--control-font);     /* 16px */
+  --auth-control-font: var(--control-font);     /* 14px, phones 16px */
   --auth-field-radius: var(--field-radius-ctl); /* 12px: all auth fields incl. phone and OTP cells */
   --auth-btn-radius: var(--auth-field-radius);  /* 12px: primary and Google match the fields */
   /* Settings forms (.set-shell / .set-form): compact fields, one height with the md buttons beside them */
@@ -1350,6 +1352,7 @@
   --chat-meta-h: var(--size-27);                     /* line under a bubble: time + status icon */
   --chat-bubble-out: var(--btn-accent-bg);      /* own messages: white text stays readable */
   --mcal-picker-cell: 40px;                          /* one week row */
+  --mcal-inset-cell: 48px;                           /* .mcal--inset: one bordered day cell */
   --mcal-picker-date: 36px;                          /* round day button */
   --mcal-picker-mark: 4px;                           /* has-slots / on-leave dot under the number */
   --mcal-picker-mark-gap: 4px;                       /* dot to the bottom of the day button */
@@ -2047,6 +2050,7 @@
   --vsel-search-line: #596366;
   --mcal-cell-bg: var(--color-surface-raised);
   --mcal-picker-off-fg: #adb6b8;
+  --avatar-line: var(--palette-neutral-0-a8);
   --mcal-picker-range-bg: var(--color-surface-raised-hover);
   --mcal-picker-hover-line: #4aa3b0;
 }
@@ -2075,3 +2079,6 @@
 @media (max-width:1199.98px){
   :root{--gutter-page: var(--gutter-page-mobile)}
 }
+
+/* One text size for every field, select, radio and pill on desktop */
+@media (min-width:768px){:root{--control-font:var(--text-3xs)}}

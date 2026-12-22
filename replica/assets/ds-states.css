@@ -314,5 +314,6 @@ a.data-table__open.ds-focus{outline:none}
 .password-field__toggle.ds-focus{outline:0;box-shadow:var(--control-focus)}
 a.flow-steps__link.ds-hover{color:var(--color-text-heading)}
 .flow-steps__link.ds-focus{outline:0;box-shadow:var(--control-focus)}
+.mcal--inset .mcal__date.ds-focus{outline:var(--border-width-3) solid var(--color-brand);outline-offset:calc(var(--border-width-3) * -1);box-shadow:none}
 .slot-card.pointer.ds-hover{border-color:var(--color-brand-strong)}
 .slot-card.ds-focus{outline:0;border-color:var(--color-brand-strong);box-shadow:var(--control-focus)}
