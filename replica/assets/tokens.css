@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&display=swap");
 :root{
+  --gutter-page: var(--space-47); /* side inset of every public page on desktop, same as the home page */
   --gutter-page-mobile: var(--space-21); /* side inset of every public page on phones and tablets */
   --rhythm-section-tablet: var(--space-43); /* section top/bottom padding, 768-1023 */
   --rhythm-head-tablet: var(--space-37);    /* heading block to content, 768-1023 */
@@ -2037,4 +2038,9 @@
   --btn-disabled-bg: var(--color-surface-raised-hover);
   --btn-disabled-fg: #adb6b8;
   --color-border-strong: #9ca5a8;
+}
+
+/* public pages: the narrow side inset starts where the home page switches to it */
+@media (max-width:1199.98px){
+  :root{--gutter-page: var(--gutter-page-mobile)}
 }

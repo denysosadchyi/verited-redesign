@@ -336,9 +336,9 @@
    "min": null,
    "max": 1199,
    "queries": {
-    "@media (max-width:1199.98px)": 33
+    "@media (max-width:1199.98px)": 34
    },
-   "rules": 33,
+   "rules": 34,
    "roots": [
     "about-hero-section",
     "agreement",
@@ -1816,8 +1816,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024",
-    "≥1024 + (prefers-reduced-motion:reduce)"
+    "≥1024 + (prefers-reduced-motion:reduce)",
+    "≥1024"
    ]
   },
   "dashboard-topbar": {
@@ -2375,8 +2375,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "@container appt-list ≤339",
     "≤339",
+    "@container appt-list ≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
@@ -10868,10 +10868,10 @@
      {
       "sel": ".ledger__term",
       "prop": "padding",
-      "to": "20px 24px",
+      "to": "24px",
       "cat": "size",
       "line": 2886,
-      "from": "24px 32px"
+      "from": "40px 32px"
      },
      {
       "sel": ".ledger__figure",
@@ -14664,7 +14664,7 @@
       "to": "calc(80px + 16px) 16px 24px",
       "cat": "size",
       "line": 2431,
-      "from": "calc(80px + 32px) max(24px,calc((100% - 1320px)/2)) 24px"
+      "from": "calc(80px + 32px) 64px 24px"
      },
      {
       "sel": ".title-md",
@@ -17967,7 +17967,7 @@
       "to": "32px 16px",
       "cat": "size",
       "line": 2603,
-      "from": "80px max(24px,calc((100% - 1320px)/2))"
+      "from": "80px 64px"
      },
      {
       "sel": ".site-section--first",
@@ -18007,7 +18007,7 @@
       "to": "0",
       "cat": "size",
       "line": 2607,
-      "from": "max(24px,calc((100% - 1320px)/2))"
+      "from": "64px"
      },
      {
       "sel": ".site-section--split",
@@ -18030,7 +18030,7 @@
       "to": "16px minmax(0,1fr) 16px",
       "cat": "layout",
       "line": 2667,
-      "from": "minmax(24px,1fr) repeat(2,minmax(0,calc(1320px / 2))) minma…",
+      "from": "64px repeat(2,minmax(0,1fr)) 64px",
       "summary": "grid 3 col"
      },
      {
@@ -18053,7 +18053,7 @@
       "to": "24px 20px",
       "cat": "size",
       "line": 2670,
-      "from": "64px max(24px,calc(100% - 1320px / 2)) 64px 64px"
+      "from": "64px 64px 64px 64px"
      },
      {
       "sel": ".site-section__statement",
@@ -18156,7 +18156,7 @@
       "to": "24px minmax(0,1fr) 24px",
       "cat": "layout",
       "line": 2657,
-      "from": "minmax(24px,1fr) repeat(2,minmax(0,calc(1320px / 2))) minma…",
+      "from": "64px repeat(2,minmax(0,1fr)) 64px",
       "summary": "grid 3 col"
      },
      {
@@ -18274,7 +18274,7 @@
       "to": "40px",
       "cat": "size",
       "line": 2663,
-      "from": "64px max(24px,calc(100% - 1320px / 2)) 64px 64px"
+      "from": "64px 64px 64px 64px"
      },
      {
       "sel": ".site-section__panel",
@@ -21480,7 +21480,7 @@
       "to": "calc(80px + 24px) 16px 24px",
       "cat": "size",
       "line": 2510,
-      "from": "calc(120px + 24px) max(24px,calc((100% - 1320px)/2)) 32px"
+      "from": "calc(120px + 24px) 64px 32px"
      }
     ]
    },
