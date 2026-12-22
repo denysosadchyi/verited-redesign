@@ -1834,6 +1834,14 @@ html.has-page-modal{overflow:hidden}
 .mission__text{max-width:var(--mission-text-max-w-2)}
 .mission__sub{margin:0;max-width:var(--mission-sub-max-w);font-size:var(--text-13xl);font-weight:var(--weight-medium);line-height:var(--line-ratio-140);color:var(--color-text-secondary)}
 .mission__mark--sub{color:var(--color-text-heading)}
+/* The highlight fills with the scroll, line after line, and empties on the way back (browsers without scroll timelines fill it once) */
+@keyframes mission-fill{from{background-size:0% 40%}to{background-size:100% 40%}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .mission__text,.mission__sub{view-timeline:--mission-line block}
+    .mission__mark.mission__mark{transition:none;animation:mission-fill linear both;animation-timeline:--mission-line;animation-range:cover 18% cover 52%}
+  }
+}
 .mission.is-in .mission__mark--sub{transition-delay:var(--mission-mark-delay-2)}
 @media (max-width:767.98px){.mission__sub{font-size:var(--text-2xl)}}
 
