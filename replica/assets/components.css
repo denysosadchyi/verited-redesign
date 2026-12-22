@@ -2984,6 +2984,24 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .hero-section__icon:nth-child(18){right:25%;top:90%;width:var(--space-25);animation-duration:8s;animation-delay:-7s}
 .hero-section__icon:nth-child(19){right:31%;top:82%;width:var(--space-29);animation-duration:9s;animation-delay:-0.5s}
 .hero-section__icon:nth-child(20){right:37%;top:89%;width:var(--space-34);animation-duration:7s;animation-delay:-3.8s}
+/* Trust band: the same icons in the empty wall between the text and the person */
+.trust .hero-section__icon:nth-child(1){left:38%;right:auto;top:9%}
+.trust .hero-section__icon:nth-child(2){left:45%;right:auto;top:17%}
+.trust .hero-section__icon:nth-child(3){left:52%;right:auto;top:7%}
+.trust .hero-section__icon:nth-child(4){left:59%;right:auto;top:15%}
+.trust .hero-section__icon:nth-child(5){left:66%;right:auto;top:6%}
+.trust .hero-section__icon:nth-child(6){left:72%;right:auto;top:13%}
+.trust .hero-section__icon:nth-child(7){left:41%;right:auto;top:29%}
+.trust .hero-section__icon:nth-child(8){left:49%;right:auto;top:33%}
+.trust .hero-section__icon:nth-child(9){left:56%;right:auto;top:27%}
+.trust .hero-section__icon:nth-child(10){left:53%;right:auto;top:45%}
+.trust .hero-section__icon:nth-child(11){left:57%;right:auto;top:56%}
+.trust .hero-section__icon:nth-child(12){left:52%;right:auto;top:68%}
+.trust .hero-section__icon:nth-child(13){left:56%;right:auto;top:80%}
+.trust .hero-section__icon:nth-child(14){left:48%;right:auto;top:87%}
+.trust .hero-section__icon:nth-child(15){left:40%;right:auto;top:82%}
+.trust .hero-section__icon:nth-child(16){left:33%;right:auto;top:90%}
+@media (max-width:991.98px){.trust .hero-section__icons{display:none}}
 @keyframes hero-icon{0%,100%{opacity:0;transform:scale(.92)}35%,65%{opacity:.16;transform:none}}
 @media (max-width:767.98px){.hero-section__icons{display:none}}
 @media (prefers-reduced-motion:reduce){.hero-section__icon{animation:none;opacity:.16}}
