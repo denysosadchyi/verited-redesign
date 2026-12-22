@@ -1644,7 +1644,9 @@ document.querySelectorAll('.how-work--plain .swiper').forEach(function(sw){
   orig.forEach(function(s){s.classList.remove('swiper-slide-active','swiper-slide-next');});
   function append(list){list.forEach(function(s){var c=s.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a,button').forEach(function(x){x.tabIndex=-1;});wr.appendChild(c);});}
   sw.classList.add('is-marquee');
-  var guard=0;while(wr.scrollWidth<sw.clientWidth*1.05&&guard++<6)append(orig);
+  /* one set covers the whole screen, so the loop has no hole after a resize; same speed for a longer set */
+  var need=Math.max(sw.clientWidth,screen.width)*1.05,sets=1;while(wr.scrollWidth<need&&sets<8){append(orig);sets++;}
+  sw.style.setProperty('--marquee-dur','calc(var(--swiper-dur) * '+sets+')');
   append([].slice.call(wr.children));
 });
 /* CTA faces: rotate a pool of family photos so people keep joining */

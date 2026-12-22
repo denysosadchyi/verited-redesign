@@ -2016,7 +2016,7 @@ html.has-page-modal{overflow:hidden}
 .choose-verited .stat-band,.choose-verited .stat-band{margin-bottom:0}
 @media (max-width:767.98px){.choose-verited .stat-band{margin-bottom:0}}
 /* testimonial slides never wider than the visible track (375px clipped the rating) */
-.how-work--plain .testimonial-slide{width:min(var(--size-96),100%)!important}
+.how-work--plain .testimonial-slide{width:var(--size-96)!important}   /* no %: a % width inside the max-content track makes the track wider than its slides and leaves a hole in the loop */
 /* why cards: always one row of four from tablet up; a short fixed photo panel keeps the narrow cards compact */
 @media (min-width:768px) and (max-width:1199.98px){
   .choose-verited .first-banner .icon-box.icon-box--person{aspect-ratio:auto;height:var(--size-77);margin-bottom:var(--space-12)}

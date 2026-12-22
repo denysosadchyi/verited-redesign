@@ -1006,13 +1006,13 @@
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3451,
+   "line": 3453,
    "context": "select.value = … / selectedIndex = … from page scripts repaint the upgraded trigger"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3673,
+   "line": 3675,
    "context": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; compone…"
   }
  ],
@@ -1575,8 +1575,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024",
-    "≥1024 + (prefers-reduced-motion:reduce)"
+    "≥1024 + (prefers-reduced-motion:reduce)",
+    "≥1024"
    ]
   },
   "dashboard-topbar": {
@@ -11983,7 +11983,7 @@
       "to": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.htm…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3673,
+      "line": 3675,
       "js": true
      }
     ]
@@ -21070,7 +21070,7 @@
       "to": "Select: one listbox component for every form <select> (.vsel; components.css \"S…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3451,
+      "line": 3453,
       "js": true
      }
     ]

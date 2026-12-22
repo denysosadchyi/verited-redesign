@@ -84,7 +84,6 @@
    "token-drift|undef|--alerts-status-error",
    "token-drift|undef|--ash-colour",
    "token-drift|undef|--black",
-   "token-drift|undef|--marquee-dur",
    "token-drift|undef|--white",
    "token-drift|unused|--font-heading",
    "token-drift|unused|--layer-4",
