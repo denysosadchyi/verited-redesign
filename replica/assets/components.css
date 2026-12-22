@@ -2003,6 +2003,12 @@ main>.choose-verited:last-child>.cta-band:only-child{border-radius:0}
 .subject-showcase__grid{border:var(--border-width-1) solid var(--color-rule-soft);border-radius:var(--radius-7xl);overflow:hidden}
 /* Each cell is light grey fading to white at the bottom, with the same blurred reflex strip at the top as the testimonial bubbles */
 .subject-showcase__grid .subject-tile{position:relative;isolation:isolate;background:linear-gradient(var(--color-surface-block) 45%,var(--color-surface))}
+/* the strip runs almost to the edge; it steps back only at the rounded top corners of the grid (4, 2 or 1 column) */
+.subject-showcase__grid .subject-tile::before{left:var(--space-6);right:var(--space-6)}
+.subject-showcase__grid>li:first-child .subject-tile::before{left:var(--space-21)}
+@media (min-width:1200px){.subject-showcase__grid>li:nth-child(4) .subject-tile::before{right:var(--space-21)}}
+@media (min-width:768px) and (max-width:1199.98px){.subject-showcase__grid>li:nth-child(2) .subject-tile::before{right:var(--space-21)}}
+@media (max-width:767.98px){.subject-showcase__grid>li:first-child .subject-tile::before{right:var(--space-21)}}
 
 
 /* Adaptive pass: tablet + mobile */
