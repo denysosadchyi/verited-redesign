@@ -2001,8 +2001,8 @@ main>.choose-verited:last-child>.cta-band:only-child{border-radius:0}
 
 /* Subject showcase: outer frame back (inner dividers stay) */
 .subject-showcase__grid{border:var(--border-width-1) solid var(--color-rule-soft);border-radius:var(--radius-7xl);overflow:hidden}
-/* Each cell is flat light grey with the same blurred reflex strip at the top as the testimonial bubbles */
-.subject-showcase__grid .subject-tile{position:relative;isolation:isolate;background:var(--color-surface-block)}
+/* Each cell is light grey fading to white at the bottom, with the same blurred reflex strip at the top as the testimonial bubbles */
+.subject-showcase__grid .subject-tile{position:relative;isolation:isolate;background:linear-gradient(var(--color-surface-block) 45%,var(--color-surface))}
 
 
 /* Adaptive pass: tablet + mobile */
