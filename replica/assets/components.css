@@ -3656,6 +3656,7 @@ html.has-bx-modal{overflow:hidden}
 }
 /* .block--fill: the same full height for any other one-card page (classroom, transactions) */
 .block--fill{gap:var(--block-pad-y)}
+.block--fill>.tutors-card-list{margin-top:0}   /* the card inset and the gap already space it */
 .block--fill.block--fill>[hidden]{display:none!important}
 .dashboard-main>.bk-board>[data-bk-list],.bk-board .bx-panel:not([hidden]):has(>.empty-state--fill:not([hidden])){display:flex;flex:1 0 auto;flex-direction:column}
 .bk-board .bx-panel:has(>[data-state-gen]){padding:var(--block-pad-y) var(--block-pad-x)}
