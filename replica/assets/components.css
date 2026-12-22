@@ -6833,6 +6833,9 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 .login-card .booking-stepper .booking-step.active:last-child::after{grid-area:1/3;justify-self:end;font-size:var(--text-5xs)}
 .login-card .booking-stepper .booking-step-label{position:absolute;grid-area:1/1;font-size:var(--text-5xs);white-space:nowrap}
 .login-card .booking-stepper .booking-step:is(.active,.done:last-child)>.booking-step-label{position:static}
+@container stepper (max-width:399.98px){
+  .login-card .booking-stepper .booking-step:is(.active,.done:last-child)>.booking-step-label{position:absolute;opacity:0}
+}
 @container stepper (min-width:400px){
   .login-card .booking-stepper .booking-step.active+.booking-step>.booking-step-label{position:static;grid-area:1/3;text-align:right;opacity:1;color:var(--color-text-secondary);font-family:var(--font-text);font-size:var(--text-5xs);font-weight:var(--weight-regular);white-space:nowrap}
   .login-card .booking-stepper .booking-step.active+.booking-step>.booking-step-label::before{content:"Next: "}
