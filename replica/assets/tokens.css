@@ -581,8 +581,6 @@
   --help-fab-bg-hover: var(--btn-accent-bg-hover);
   --help-fab-shadow: var(--shadow-24);    /* soft teal elevation */
   --help-fab-shadow-hover: 0 var(--size-11) var(--size-23) var(--palette-teal-650-a25); /* deeper on hover (lift) */
-  --help-edge-w: var(--space-25);         /* 20px: the public Help button below 1200px is a slim tab on the right screen edge, about as wide as the page gutter */
-  --help-edge-icon: var(--space-19);
   --help-fab-lift: calc(var(--size-4) * -1); /* 2px up on hover */
   /* Phone safe areas */
   --safe-top: env(safe-area-inset-top, 0px);
