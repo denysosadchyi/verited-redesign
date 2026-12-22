@@ -5760,7 +5760,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .chat-history.chat-history{--block-pad-x:var(--rhythm-group);--block-pad-y:var(--rhythm-related)}
 .chat-list{margin:0 calc(var(--rhythm-related) * -1);padding:0;list-style:none}  /* the hover / active fill stands 8px from the card edge, 12px of air inside it */
 .chat-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"photo name time" "photo last badge";align-items:center;gap:var(--space-6) var(--space-17);padding:var(--space-17);border-radius:var(--radius-3xl);line-height:var(--line-ratio-130);color:var(--color-text-heading);text-decoration:none;cursor:pointer}
-.chat-list>li+li{margin-top:var(--space-6)}
+.chat-list>li+li::before{content:"";display:block;height:var(--line-width);margin:var(--space-6) var(--space-17);background:var(--block-divider)}  /* hairline between rows, inset to the avatar and the time */
 .chat-item:hover{background:var(--color-surface-muted)}
 .chat-item:focus-visible{outline:none;box-shadow:var(--control-focus)}
 .chat-item.is-active{background:var(--color-surface-block)}
