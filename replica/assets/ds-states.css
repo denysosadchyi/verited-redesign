@@ -100,11 +100,11 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 .subject-showcase__grid .subject-tile.ds-hover::after{opacity:1}}
 @media (max-width:767.98px){.ss-steps__back.ds-active{background:var(--color-surface-muted)}}
 @media (max-width:767.98px){.subject-tile.ds-hover .subject-tile__name{color:var(--color-text-heading)}}
-@media (max-width:991.98px){.web-header__burger.ds-hover span:nth-child(2){width:100%}
-.web-header__burger.ds-hover,.web-header__burger.ds-active{background:var(--color-brand-mist)}
+@media (max-width:991.98px){.web-header__burger.ds-hover,.web-header__burger.ds-active,.web-header .web-header__signin.ds-hover,.web-header .web-header__signin.ds-active{background:var(--color-brand-mist)}
 .web-header__burger.ds-focus,.web-header__signin.ds-focus{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
-.mnav__close.ds-focus,.mnav__link.ds-focus,.mnav__btn.ds-focus{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
-.mnav__link.ds-active{background:var(--color-brand-mist-strong)}
+.mnav__link.ds-focus,.mnav__btn.ds-focus{outline:var(--border-width-3) solid var(--color-brand);outline-offset:var(--space-3)}
+.mnav__link.ds-hover{border-color:var(--btn-secondary-border-hover)}
+.mnav__link.ds-active{background:var(--btn-secondary-bg-active)}
 .mnav__btn--primary.ds-hover{background-color:var(--btn-primary-bg-hover)}
 .mnav__btn--primary.ds-active{background-color:var(--btn-primary-bg-active)}}
 .login-card .login-input.ds-focus,.login-card .profile-input.ds-focus,.login-card .profile-input.ds-focus{border-color:var(--field-border-focus);box-shadow:var(--field-ring);outline:0}
@@ -297,8 +297,8 @@ a.data-table__title.ds-focus{border-radius:var(--radius-sm);outline:var(--pill-f
 .vsel__option.ds-hover{background:var(--vsel-option-bg-hover)}
 .vsel__search-input.ds-focus{background:var(--vsel-option-bg-hover)}
 @media (prefers-reduced-motion:no-preference){:is(.consent-check.consent-check,.form-check-input[type=checkbox],.bx-radio).ds-active:not(:disabled){scale:var(--motion-scale-press-icon)}
-:is(.bx-modal__close,.page-modal__close,.sb-sheet__close,.mnav__close,.chip__remove).ds-active{scale:var(--motion-scale-press-icon)}}
-@media (prefers-reduced-motion:no-preference) and (hover:hover){:is(.bx-modal__close,.page-modal__close,.sb-sheet__close,.mnav__close).ds-hover svg{rotate:var(--motion-turn)}
+:is(.bx-modal__close,.page-modal__close,.sb-sheet__close,.chip__remove).ds-active{scale:var(--motion-scale-press-icon)}}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){:is(.bx-modal__close,.page-modal__close,.sb-sheet__close).ds-hover svg{rotate:var(--motion-turn)}
 .vbtn.ds-hover:not(:disabled,.is-disabled,[aria-disabled=true])>svg{scale:var(--motion-scale-hover)}
 .learn-btn button.ds-hover .btn-icon{translate:var(--motion-distance-sm)}
 .ss-subject-chip.ds-hover .ss-subject-icon{scale:var(--motion-scale-hover);rotate:var(--motion-angle)}}

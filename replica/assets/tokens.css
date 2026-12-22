@@ -1513,6 +1513,8 @@
   --blob-art-dur: .6s;
   /* .mnav */
   --mnav-dur: .4s;
+  --mnav-dur-in: .7s;
+  --mnav-origin: var(--size-35);   /* centre of the burger: the menu opens from here */
   --mnav-link-w: 1.1em;
   --mnav-link-h: 1.1em;
   --mnav-btn-w: 1.1em;

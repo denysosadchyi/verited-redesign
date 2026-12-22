@@ -1580,7 +1580,7 @@ if(ssRoot){
 }
 var wh=document.querySelector('.web-header');
 if(wh){var stick=function(){wh.classList.toggle('is-stuck',window.scrollY>8);};stick();window.addEventListener('scroll',stick,{passive:true});}
-/* Phones and tablets (<992): burger, then the logo on the left; sign-in as an icon on the right.
+/* Phones and tablets (<992): burger on the left, logo in the centre, sign-in as an icon in a circle on the right.
    The burger opens a full-screen menu: the two header CTAs in the middle, Sign in / Sign Up at the bottom. */
 if(wh&&!EMBED&&!wh.querySelector('.web-header__burger')){(function(){
   var cf=wh.querySelector('.container-fluid');if(!cf)return;
@@ -1593,23 +1593,23 @@ if(wh&&!EMBED&&!wh.querySelector('.web-header__burger')){(function(){
   cf.insertBefore(burger,cf.firstChild);
   var ms=cf.querySelector(':scope > a.btn-ghost.d-lg-none');
   if(ms&&auth[0]){var ic=auth[0].querySelector('svg');ms.classList.add('web-header__signin');ms.setAttribute('aria-label','Sign in');ms.innerHTML=ic?ic.outerHTML:'Sign in';}
-  var brand=wh.querySelector('.navbar-brand');
-  var X='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M216 56v144a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h144a16 16 0 0 1 16 16" opacity=".2"/><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></g></svg>';
   var menu=document.createElement('div');menu.className='mnav';menu.id='mnav';
-  menu.setAttribute('role','dialog');menu.setAttribute('aria-modal','true');menu.setAttribute('aria-label','Menu');menu.setAttribute('aria-hidden','true');menu.inert=true;
-  menu.innerHTML='<div class="mnav__head"><button type="button" class="mnav__close" aria-label="Close menu">'+X+'</button><span class="mnav__brand">'+(brand?brand.innerHTML:'')+'</span></div><nav class="mnav__links" aria-label="Main"></nav><div class="mnav__auth"></div>';
+  menu.setAttribute('role','dialog');menu.setAttribute('aria-label','Menu');menu.setAttribute('aria-hidden','true');menu.inert=true;
+  menu.innerHTML='<nav class="mnav__links" aria-label="Main"></nav><div class="mnav__auth"></div>';
   links.forEach(function(a){var n=a.cloneNode(true);n.className='mnav__link';n.removeAttribute('role');n.removeAttribute('tabindex');menu.querySelector('.mnav__links').appendChild(n);});
   auth.forEach(function(a,i){var n=a.cloneNode(true);n.className='mnav__btn'+(i===auth.length-1?' mnav__btn--primary':'');menu.querySelector('.mnav__auth').appendChild(n);});
   document.body.appendChild(menu);
   var setOpen=function(open){
     menu.classList.toggle('is-open',open);menu.setAttribute('aria-hidden',open?'false':'true');menu.inert=!open;
     burger.setAttribute('aria-expanded',open?'true':'false');document.documentElement.classList.toggle('has-mnav',open);
-    (open?menu.querySelector('.mnav__close'):burger).focus();
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');burger.focus({preventScroll:true});
   };
-  burger.addEventListener('click',function(){setOpen(true);});
-  menu.querySelector('.mnav__close').addEventListener('click',function(){setOpen(false);});
+  burger.addEventListener('click',function(){setOpen(!menu.classList.contains('is-open'));});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('is-open'))setOpen(false);});
+  /* the page behind an open menu never scrolls (iOS ignores overflow:hidden); a menu taller than the screen still scrolls itself */
+  ['wheel','touchmove'].forEach(function(t){document.addEventListener(t,function(e){if(menu.classList.contains('is-open')&&e.cancelable&&!(menu.contains(e.target)&&menu.scrollHeight>menu.clientHeight))e.preventDefault();},{passive:false});});
   menu.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',function(e){if(menu.classList.contains('is-open')&&!menu.contains(e.target)&&!wh.contains(e.target))setOpen(false);});
   matchMedia(BP.lgUp).addEventListener('change',function(m){if(m.matches&&menu.classList.contains('is-open'))setOpen(false);});
 })();}
 })();
