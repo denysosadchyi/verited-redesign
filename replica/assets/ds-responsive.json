@@ -1816,8 +1816,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024 + (prefers-reduced-motion:reduce)",
-    "≥1024"
+    "≥1024",
+    "≥1024 + (prefers-reduced-motion:reduce)"
    ]
   },
   "dashboard-topbar": {
@@ -10862,10 +10862,10 @@
      {
       "sel": ".ledger__term",
       "prop": "padding",
-      "to": "16px",
+      "to": "20px 24px",
       "cat": "size",
       "line": 2878,
-      "from": "16px 20px"
+      "from": "24px 32px"
      },
      {
       "sel": ".ledger__figure",
