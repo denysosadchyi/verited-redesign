@@ -69,8 +69,15 @@
 ## Everything sits in a block
 
 - On app pages no design element sits on the page background: tabs, filters, counters, notes and buttons go inside a white block (`.block`, `.page-head`).
+- On a grey background a block is only white or a darker grey. No teal, cyan or other tinted panels on grey (small icon tiles inside a white card are fine). Tinted blocks stand only on white.
 - Tabs that switch the content of a card go in that card's header.
 - In a block header the status pill follows the title and the actions stand at the right edge. Nothing floats in the middle.
+
+## Public pages: style what exists
+
+- A redesign of a public page only styles the texts and sections it already has. Nothing invented is added: no product fragments, forms, chats, receipts, prices, progress steps, statuses or extra navigation.
+- All public pages share one hero, one section title scale, one card style and one closing band.
+- Photos show online lessons.
 
 ## Titles (no repeats)
 

@@ -1675,6 +1675,16 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});}).observe(v);
 })();
 
+/* Topic menu and question links: the menu marks the topic on screen; a link to a question (#id) opens it */
+(function(){
+  function openTarget(){var el=document.getElementById(location.hash.slice(1));if(el&&el.matches('.qa-list__item')){el.open=true;el.scrollIntoView();}}
+  openTarget();window.addEventListener('hashchange',openTarget);
+  var links=document.querySelectorAll('.topic-nav>.nav-item');if(!links.length||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){
+    if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});});},{rootMargin:'-30% 0px -60% 0px'});
+  links.forEach(function(a){var t=document.getElementById(a.hash.slice(1));if(t)io.observe(t);});
+})();
+
 /* Site-wide scroll reveal for sections below the fold. Blocks already on screen at load are left alone;
    classes are removed after the entrance so components keep their own transitions. */
 (function(){
@@ -2942,6 +2952,25 @@ function dsResponsive(pages,cur){
     S.on('submitting',function(){fillTicket();hold=true;submit(form);});
     S.on('submitted',function(){fillTicket();replay(function(){submit(form);});});
     S.on('tickets-empty',function(){if(body)body.innerHTML='';showList();});
+  });
+
+  /* ---------- contact: public form (.form-panel). Validation, Sending…, then the sent banner. states: invalid · submitting · submitted ---------- */
+  $$('form[data-set-form="contact"]').forEach(function(form){
+    if(form.closest('.ds-frame'))return;
+    var btn=$('[type=submit]',form),fields=$$('[data-set-field]',form);
+    var ok=function(x){return x.type==='email'?/^\S+@\S+\.\S+$/.test(x.value.trim()):!!x.value.trim();};
+    fields.forEach(function(x){['input','change'].forEach(function(ev){x.addEventListener(ev,function(){if(ok(x))err(form,x.getAttribute('data-set-field'),false);});});});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();if(form._busy)return;unsuccess(form);
+      var bad=fields.filter(function(x){return err(form,x.getAttribute('data-set-field'),!ok(x));});
+      if(bad.length){bad[0].focus();return;}
+      form._busy=true;busy(btn,true,'Sending…');
+      later(function(){form._busy=false;busy(btn,false);form.reset();success(form,'contact');$('[data-set-success]',form).scrollIntoView({block:'center'});});
+    });
+    var fill=function(){var v={first:'Maria',last:'Gonzalez',email:'maria@example.com',category:'parent',message:'I am looking for a math tutor for my son.'};fields.forEach(function(x){set(x,v[x.getAttribute('data-set-field')]);});};
+    S.on('invalid',function(){submit(form);});
+    S.on('submitting',function(){fill();hold=true;submit(form);});
+    S.on('submitted',function(){fill();replay(function(){submit(form);});});
   });
 
   /* ---------- notifications popover on notifications.html ---------- */

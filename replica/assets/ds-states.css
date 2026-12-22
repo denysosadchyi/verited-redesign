@@ -137,11 +137,11 @@ input.ds-focus,button.ds-focus{outline:none!important;box-shadow:none!important}
 :is(a.link-legal,.consent-label a,.check-row label a,a.register-text-color,.visible-range a).ds-hover{color:var(--color-brand-deep)!important}
 .crumbs__link.ds-hover{color:var(--crumbs-link-hover);text-decoration:underline;text-underline-offset:var(--space-4)}
 .block__header--tools .page-head__tools :is(.input-search,.input-range).ds-hover:not(.ds-focus,[aria-expanded="true"]):is(*):is(*):is(*):is(*){background:var(--filter-bg-hover)}
-.spec-list__text a.ds-hover{color:var(--color-brand)}
 .qa-list__q.ds-hover{color:var(--color-brand-strong)}
 .qa-list__q.ds-focus{outline:0;box-shadow:var(--control-focus)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){li.ds-hover>.blob-art img{transform:translateY(calc(var(--space-9) * -1))}
 li.ds-hover>.blob-art::before{border-radius:var(--blob-art-shape-hover);transform:rotate(calc(var(--blob-tilt) * -1))}}
+.check-steps__text a.ds-hover{color:var(--color-brand)}
 .sub-footer__link.ds-hover{color:var(--color-on-dark)}
 .sub-footer__link.ds-focus{outline:var(--border-width-2) solid var(--color-on-dark);outline-offset:var(--space-6)}
 .noti.noti.ds-hover{border:0;background:var(--color-surface-block);color:var(--color-text-heading)}

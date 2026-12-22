@@ -39,7 +39,6 @@
   --color-brand-fill-strong: var(--color-brand-strong);
   --color-on-cat: var(--color-on-dark);              /* glyph on a subject category colour */
   --container-max: 1320px;
-  --form-lead-max-w: 800px;             /* a page that is one form: the title + form column */
   --color-on-dark: var(--palette-neutral-0);
   --color-stat-base: #04454d; /* stat band mesh */
   --color-stat-mint: rgba(45, 190, 150, 0.85);
@@ -1170,6 +1169,7 @@
 /* === Settings: account shell, switch, toast, notifications === */
 :root{
   --set-side-w: var(--size-93);
+  --topic-sticky-top: calc(var(--size-55) + var(--space-37)); /* sticky topic menu and anchor targets: clear of the floating site header */
   --switch-w: var(--size-41);
   --switch-h: var(--size-30);
   --switch-thumb: var(--size-27);
