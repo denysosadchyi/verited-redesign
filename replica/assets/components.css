@@ -2683,7 +2683,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .site-section--flush>.cta-band--photo{align-items:flex-start;justify-content:center;min-height:var(--size-110);padding-inline:var(--gutter-page) 55%;text-align:left}
 .cta-band--photo .book-btn,.photo-band .book-btn{--btn-accent-bg:var(--palette-neutral-0);--btn-primary-fg:var(--palette-teal-850);--btn-primary-bg-hover:var(--palette-teal-100);--btn-primary-bg-active:var(--palette-teal-100)}
 .cta-band.cta-band--photo::before{inset:0;background:linear-gradient(to right,color-mix(in srgb,var(--palette-teal-850) 94%,transparent) 25%,transparent 75%);filter:none;animation:none;z-index:calc(var(--layer-1) * -1)}
-.cta-band__photo{position:absolute;inset:0;z-index:calc(var(--layer-2) * -1);display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.cta-band__photo{position:absolute;inset:0;z-index:calc(var(--layer-2) * -1);display:block;width:100%;height:100%;object-fit:cover;object-position:100% 25%}
 @media (max-width:767.98px){
   .site-section--flush>.cta-band--photo{justify-content:flex-end;padding-inline:var(--gutter-page)}
   .cta-band.cta-band--photo::before{background:linear-gradient(to top,color-mix(in srgb,var(--palette-teal-850) 94%,transparent) 35%,transparent 80%)}
@@ -3143,28 +3143,24 @@ main>.choose-verited>.mission+.cta-band{align-self:stretch;max-width:none;margin
   .step-list__title{font-size:var(--text-6xl)}
 }
 
-/* Photo scene: one large rounded photo with a white card docked on its right half; under 992px the photo sits on top and the card continues it */
-.photo-scene{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;padding:var(--space-37);border-radius:var(--radius-13xl);background:var(--color-surface)}
+/* Photo scene: one large edge-to-edge photo with a white card docked on its right half; under 992px the photo sits on top and the card continues it */
+.photo-scene{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;margin-inline:calc(var(--gutter-page) * -1);padding:var(--space-50) var(--gutter-page);border-radius:var(--radius-band);background:var(--color-surface)}
 .photo-scene__photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .photo-scene__card{position:relative;grid-column:2;display:flex;flex-direction:column;gap:var(--space-34);min-width:0;padding:var(--space-34);border-radius:var(--radius-9xl);background:var(--color-surface)}
 @media (max-width:991.98px){
-  .photo-scene{grid-template-columns:minmax(0,1fr);padding:0;border-radius:var(--radius-9xl)}
+  .photo-scene{grid-template-columns:minmax(0,1fr);padding:0}
   .photo-scene__photo{position:static;height:auto;aspect-ratio:2/1}
-  .photo-scene__card{grid-column:1;border-radius:0}
+  .photo-scene__card{grid-column:1;padding-inline:var(--gutter-page);border-radius:0}
 }
 @media (max-width:767.98px){
   .photo-scene__photo{aspect-ratio:3/2;object-position:20% 20%}
-  .photo-scene__card{gap:var(--space-29);padding:var(--space-29) var(--space-21)}
+  .photo-scene{margin-inline:calc(var(--gutter-page-mobile) * -1)}
+  .photo-scene__card{gap:var(--space-29);padding:var(--space-29) var(--gutter-page-mobile)}
 }
 
-/* Check steps: a checklist being filled in: large icon tile, title, one line and a round mark on the right.
-   --done = filled tile and check; --current = brand ring; no modifier = empty ring. The mark is decoration */
+/* Check steps: a plain list of requirements: large icon tile, title, one line */
 .check-steps{display:grid;gap:var(--space-29);margin:0;padding:0;list-style:none}
-.check-steps__item{display:grid;grid-template-columns:auto minmax(0,1fr) var(--size-30);column-gap:var(--space-21);align-items:start}
-.check-steps__item::after{content:"";box-sizing:border-box;width:var(--size-30);height:var(--size-30);border:var(--border-width-2) solid var(--color-border);border-radius:50%}
-.check-steps__item--done::after{border:0;background:var(--color-brand-strong) var(--icon-check-white) center/62% no-repeat}
-.check-steps__item--current::after{border-color:var(--color-brand)}
-.check-steps__item--done>.icon-tile{background:var(--color-brand-fill);color:var(--color-on-dark)}
+.check-steps__item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--space-21);align-items:start}
 .check-steps__body{min-width:0}
 .check-steps__title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-6) var(--space-12);margin:0 0 var(--space-6);color:var(--color-text-heading);font-size:var(--text-6xl);font-weight:var(--weight-bold);line-height:var(--line-ratio-125)}
 .check-steps__text{margin:0;color:var(--color-text-secondary);font-size:var(--text-base);line-height:var(--line-ratio-150)}
