@@ -5207,6 +5207,13 @@
      },
      {
       "sel": ".booking-step-label",
+      "prop": "text-align",
+      "to": "right",
+      "cat": "layout",
+      "line": 6285
+     },
+     {
+      "sel": ".booking-step-label",
       "prop": "opacity",
       "to": "1",
       "cat": "other",
