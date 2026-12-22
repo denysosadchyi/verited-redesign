@@ -797,6 +797,7 @@
   --radius-13xl: 32px;
   --radius-14xl: 47px;
   --radius-15xl: 48px;
+  --radius-band: var(--radius-15xl); /* full-width photo and colour bands on public pages */
   --radius-16xl: 50px;
   --radius-17xl: 60px;
   --radius-18xl: 99px;
