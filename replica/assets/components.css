@@ -6813,9 +6813,10 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 .bx-choice__track>.bx-choice__item:has(:checked){background:var(--segmented-thumb);font-weight:var(--weight-medium);box-shadow:var(--segmented-thumb-shadow)}
 .bx-choice__track>.bx-choice__item:has(:focus-visible){outline:var(--border-width-2) solid var(--color-brand);outline-offset:var(--space-3)}
 .bx-choice--segment[aria-invalid="true"]>.bx-choice__track{box-shadow:inset 0 0 0 var(--border-width-1) var(--color-danger)}
-/* Stepper in the sign-up card: one compact line and a thin bar, white, split from the form by a line.
-   Desktop: it is the header of the white block, edge to edge */
-.login-card .booking-stepper{box-sizing:border-box;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--space-12);padding:0 0 var(--space-21);border-bottom:var(--line-width) solid var(--block-divider)}
+/* Stepper in the sign-up card: one compact line and a thin bar on a grey panel.
+   Desktop: it is the header of the white block, 8px from its top and sides, corners concentric with it */
+.login-card .booking-stepper{box-sizing:border-box;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--space-12);padding:var(--space-14) var(--space-17) var(--space-17);border-radius:var(--radius-3xl);background:var(--color-surface-block)}
+.login-card .booking-stepper::before{background:var(--color-border-strong)}
 .login-card .booking-stepper::before,.login-card .booking-stepper::after{height:var(--size-7);margin-top:var(--space-12)}
 .login-card .booking-stepper .booking-step:is(.active,.done:last-child)::before{grid-area:1/1;font-size:var(--text-4xs)}
 .login-card .booking-stepper .booking-step.active:last-child::after{grid-area:1/3;font-size:var(--text-4xs)}
@@ -6826,7 +6827,7 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 }
 @media (min-width:992px){
   main:has(>.flex-1>.side-section) .login-section:has(.booking-stepper){position:relative;padding-top:calc(var(--size-61) + var(--space-21))!important}
-  main:has(>.flex-1>.side-section) .login-card .booking-stepper{position:absolute;top:0;left:0;right:0;width:auto;padding:var(--space-25) var(--space-34) var(--space-21)}
+  main:has(>.flex-1>.side-section) .login-card .booking-stepper{position:absolute;top:var(--space-12);left:var(--space-12);right:var(--space-12);width:auto;padding:var(--space-21) var(--space-29) var(--space-25);border-radius:var(--radius-9xl)}
 }
 .login-card .set-otp .otp-input.otp-input{flex:1 1 0;width:auto;min-width:0}
 .login-card .otp-input.otp-input.is-filled:not(:focus):not([aria-invalid=true]){border-color:var(--field-border);background:var(--field-bg)}
