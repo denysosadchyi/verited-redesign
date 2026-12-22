@@ -2353,8 +2353,14 @@ a.register-text-color,a.link-legal,.consent-label a,.check-row label a{text-deco
 /* Auth, desktop: the white block is the whole right column inset 32px from the top, bottom and side,
    same height on every auth page; the form (and its fine print) sits centred inside it */
 @media (min-width:992px){
-  main:has(>.flex-1>.side-section) .login-section{box-sizing:border-box;width:auto!important;height:calc(100vh - var(--space-34) * 2)!important;margin:var(--space-34) var(--space-34) var(--space-34) 0;padding:var(--space-47) var(--space-47)!important;border-radius:var(--radius-13xl);background:var(--color-surface)!important;justify-content:safe center;overflow-y:auto}
-  main:has(>.flex-1>.side-section) .login-card.login-card{max-width:var(--size-107);margin:0 auto;padding:0;border-radius:0;background:transparent}
+  main:has(>.flex-1>.side-section) .login-section{box-sizing:border-box;width:auto!important;height:calc(100vh - var(--space-34) * 2)!important;margin:var(--space-34) var(--space-34) var(--space-34) 0;--auth-control-h:var(--size-42);padding:var(--space-34) var(--space-47)!important;border-radius:var(--radius-13xl);background:var(--color-surface)!important;justify-content:safe center;overflow-y:auto}
+  main:has(>.flex-1>.side-section) .login-card.login-card{max-width:var(--size-107);margin:0 auto;padding:0;gap:var(--rhythm-group);border-radius:0;background:transparent}
+  /* compact rows: the whole form fits the white block without a scroll of its own */
+  main:has(>.flex-1>.side-section) .login-card__body{gap:var(--rhythm-row)}
+  main:has(>.flex-1>.side-section) .login-card .bx-choice--row>.bx-choice__item{min-height:var(--size-35)}
+}
+@media (min-width:992px) and (max-height:760px){
+  main:has(>.flex-1>.side-section) .login-section{height:calc(100vh - var(--space-21) * 2)!important;margin:var(--space-21) var(--space-21) var(--space-21) 0;padding-block:var(--space-21)!important}
 }
 
 /* Segmented control (iOS style): one shared grey track, the selected segment is a raised white thumb */
