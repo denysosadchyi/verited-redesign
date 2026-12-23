@@ -243,6 +243,7 @@
   --org-logo-h-sm: var(--avatar-size-sm);
   --org-logo-h-md: var(--avatar-size-md);
   --org-logo-h-lg: var(--avatar-size-lg);
+  --org-logo-h-xl: 72px;                    /* alone above the title of an invitation card */
   --org-logo-radius: var(--radius-xs);
   --appt-next-mesh: var(--mesh-glance-layers);
   --appt-next-mesh-base: var(--mesh-glance-base);

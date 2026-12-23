@@ -2308,6 +2308,7 @@ main:has(>.flex-1>.side-section) .login-section{background:transparent!important
 @media (min-width:992px){main:has(>.flex-1>.side-section) .login-card__brand{display:none}
   /* the organization's logo still shows, alone: the green side carries only the VeritEd wordmark */
   main:has(>.flex-1>.side-section) .login-card__brand--org{display:flex}
+  main:has(>.flex-1>.side-section) .login-card__brand--org>.org-logo{--org-logo-h:var(--org-logo-h-xl)}
   main:has(>.flex-1>.side-section) .login-card__brand--org>img{display:none}}
 /* SMS consent fine print: 11px */
 .consent-label.consent-label{font-size:var(--text-6xs)!important}
@@ -6839,6 +6840,7 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 .login-card__brand{align-self:center;line-height:0}
 .login-card__brand>img{width:auto;height:var(--size-35)}
 .login-card__brand--org{display:flex;align-items:center;justify-content:center;gap:var(--rhythm-group)}
+.login-card__brand--org>.org-logo{--org-logo-h:var(--org-logo-h-lg)}
 .login-card__brand--org>img{padding-right:var(--rhythm-group);border-right:var(--line-width) solid var(--color-border)}
 .login-card__head{display:flex;flex-direction:column;gap:var(--rhythm-related)}
 .login-card__title{margin:0;color:var(--color-text-heading);font-size:var(--text-18xl);font-weight:var(--weight-semibold);line-height:var(--line-ratio-115);letter-spacing:var(--tracking-display)}
