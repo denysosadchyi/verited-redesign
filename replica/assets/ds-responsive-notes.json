@@ -38,15 +38,7 @@
     "≥768": {"size": "Calendar cards (.block.mcal) lose their bottom padding"}
    }
   },
-  "highlight-card": {"bps": {"≤767": {"size": "Radius 24 → 14, height 461 → 320, padding 0 → 14"}}},
   "step-card": {"bps": {"≤767": {"size": "Radius 24 → 14, height 461 → 320, padding 0 → 14"}}},
-  "pricing-card": {
-   "bps": {
-    "≤767": {"layout": "Image and text stack into one centred column, text first", "size": "Min height 300 → 250, radius 32 → 16, padding 24 → 16, title 32 → 24"},
-    "≤479": {"size": "Min height 250 → 200, radius 16 → 12"},
-    "≥768": {"layout": "Two columns side by side, text left-aligned"}
-   }
-  },
   "footer": {
    "roots": ["site-footer"],
    "bps": {
@@ -166,12 +158,6 @@
    "bps": {
     "≤767": {"layout": "Full-width list; opening a thread replaces the list", "size": "Width 380 → 100%, side padding 44 → 20"},
     "768–1023": {"size": "Width 380 → 100%"}
-   }
-  },
-  "messages-empty-state": {
-   "bps": {
-    "≤767": {"layout": "Full screen; the thread replaces the list when one is open", "size": "Radius → 0, side padding 15"},
-    "≥768": {"layout": "List and thread side by side", "hides": "The thread's back button"}
    }
   }
  }

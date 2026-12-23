@@ -374,7 +374,7 @@ def ds_components(known_roots, notes):
             for t in re.findall(r'data-part="([\w-]+)"', p.group(1)):
                 doc.append(t)
         # root element of every frame: the first non-ds class chain down to a real element
-        for fr in re.finditer(r'<div class="ds-frame[^"]*">\s*(?:<div class="ds-ctx[^"]*">\s*)*<([a-z][\w-]*)\b([^>]*)>', body):
+        for fr in re.finditer(r'<div class="ds-frame[^"]*"[^>]*>\s*(?:<(?:div|ul|section|main)[^>]* class="[^"]*ds-(?:ctx|in)[^"]*"[^>]*>\s*|<(?:div|ul|section|main) class="[^"]*ds-(?:ctx|in)[^"]*"[^>]*>\s*)*<([a-z][\w-]*)\b([^>]*)>', body):
             cm = re.search(r'\sclass="([^"]*)"', fr.group(2))
             if cm:
                 for cl in cm.group(1).split():
@@ -526,7 +526,7 @@ def main():
     known = set(roots)
     comps = ds_components(known, notes)
     for slug, c in comps.items():
-        c['rows'] = sorted({lab for r in c['roots'] for lab in roots[r]}, key=lambda l: bps[l]['sort'])
+        c['rows'] = sorted({lab for r in c['roots'] for lab in roots[r]}, key=lambda l: (bps[l]['sort'], len(l), l))
 
     def clean_rows(d):
         return [{k: v for k, v in row.items() if k != 'sort'} for row in sorted(d.values(), key=lambda x: x['sort'])]

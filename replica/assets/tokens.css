@@ -1428,15 +1428,8 @@
   --base-code-fs: 1em;
   --base-code-fs-2: .875em;
   /* .form-control */
-  --form-control-h: 1.5em;
   /* .form-check */
-  --form-check-pad-l: 1.5em;
-  --form-check-ml: 1.5em;
   /* .form-check-input */
-  --form-check-input-w: 1em;
-  --form-check-input-h: 1em;
-  --form-check-input-mt: .25em;
-  --form-check-input-radius: .25em;
   /* .dropdown-toggle */
   --dropdown-toggle-ml: .255em;
   --dropdown-toggle-valign: .255em;
@@ -1449,7 +1442,6 @@
   --btn-icon-w: 1.15em;
   --btn-icon-h: 1.15em;
   /* .appt-section-label */
-  --appt-section-label-ls: .06em;
   /* .otp-input */
   --otp-input-m: .5em;
   --otp-input-fs: 1.2em;
@@ -1536,7 +1528,6 @@
   --price-hero-section-max-w: 60ch;
   /* .pricing-feature-card */
   /* .value-code */
-  --value-code-max-w: 60ch;
   /* .sb-sheet */
   --sb-sheet-icon-w: 1em;
   --sb-sheet-icon-h: 1em;
@@ -1567,25 +1558,10 @@
   --device-laptop-ratio: 1836 / 1091;                 /* whole device, width / height: the device-laptop.webp picture (the drawn frame is close to it) */
   --device-laptop-max-w: 720px;
   --device-laptop-fit-w: calc(100cqh * var(--device-laptop-ratio)); /* widest that still fits the height of a size container */
-  --device-laptop-lid-w: 86%;                          /* lid, of the base width */
-  --device-laptop-bezel: 1.6%;                         /* side + bottom bezel, of the device width */
-  --device-laptop-bezel-top: 2.4%;                     /* top bezel holds the camera */
-  --device-laptop-lid-radius: var(--radius-4xl) var(--radius-4xl) var(--radius-xs) var(--radius-xs);
   --device-laptop-screen-radius: var(--radius-xs) var(--radius-xs) 0 0;
   --device-laptop-lid-bg: linear-gradient(180deg, var(--ink-900), var(--ink-950));
   --device-laptop-rim: var(--palette-neutral-200-f);   /* thin aluminium edge around the black bezel */
-  --device-laptop-camera: var(--ink-700);
-  --device-laptop-camera-size: 0.7%;
-  --device-laptop-camera-y: 0.58;                      /* camera centre in the top bezel: margin % reads the lid width (86% of the device), so 0.5 / 0.86 */
-  --device-laptop-base-ratio: 100 / 3.2;               /* slim base: about 3% of the device width tall */
-  --device-laptop-base-radius: 0 0 12% 12% / 0 0 100% 100%;
-  --device-laptop-base-bg: linear-gradient(180deg, var(--ink-800) 0 14%, var(--palette-neutral-50-e) 14% 34%, var(--palette-neutral-200-f) 70%, var(--palette-neutral-400) 100%);
-  --device-laptop-notch-w: 14%;
-  --device-laptop-notch-h: 42%;
-  --device-laptop-notch-radius: 0 0 40% 40% / 0 0 100% 100%;
-  --device-laptop-notch-bg: linear-gradient(180deg, var(--palette-neutral-400), var(--palette-neutral-200-f));
   --device-laptop-shadow-color: var(--color-stat-deep);
-  --device-laptop-shadow: 0 1px 2px color-mix(in srgb, var(--device-laptop-shadow-color) 18%, transparent), 0 4px 8px color-mix(in srgb, var(--device-laptop-shadow-color) 16%, transparent), 0 12px 24px color-mix(in srgb, var(--device-laptop-shadow-color) 18%, transparent), 0 24px 48px color-mix(in srgb, var(--device-laptop-shadow-color) 22%, transparent), 0 48px 96px color-mix(in srgb, var(--device-laptop-shadow-color) 26%, transparent);
   --device-laptop-ground: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--device-laptop-shadow-color) 55%, transparent), transparent 70%);
   --device-laptop-ground-ratio: 100 / 6;               /* contact shadow under the base: 6% of the device width tall */
   /* .device-laptop--image: device-laptop.webp (1836 x 1091, transparent, black 16:10 screen; carries its own contact shadow) */
@@ -1764,7 +1740,6 @@
   --mark-strip-on: color-mix(in srgb, var(--meter-on) 45%, var(--color-surface)); /* done: quiet, exceptions keep the full tone */
   --mark-strip-risk-rest: color-mix(in srgb, var(--meter-risk) 35%, var(--color-surface)); /* missed half of a partial mark */
   --mark-strip-rest-line: var(--line-width) solid var(--color-border-strong); /* hollow: still to come */
-  --mark-strip-off-line: var(--border-width-2) dashed var(--color-text-muted); /* cancelled / not counted */
   --score-track-min: 180px;                         /* cell floor in the strip: 3 across in a full column, stacked on phones */
   --doc-sheet-max-w: 880px;                         /* one printed page column */
   --doc-sheet-pad: var(--space-34);
@@ -1962,8 +1937,6 @@
 
   /* device artwork keeps its dark body */
   --device-laptop-lid-bg: linear-gradient(180deg, #1d282b, #101a1c);
-  --device-laptop-camera: #445255;
-  --device-laptop-base-bg: linear-gradient(180deg, #303d40 0 14%, var(--palette-neutral-50-e) 14% 34%, var(--palette-neutral-200-f) 70%, var(--palette-neutral-400) 100%);
 
   /* shadows */
   --shadow-modal-color: #000000;

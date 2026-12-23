@@ -42,10 +42,10 @@
 
 ## Design system follows the components (gate)
 
-- `.claude/hooks/sync-ds.py` runs after every Write/Edit/Bash.
-  - `components.css` changed: `build-ds-states.py` regenerates the forced states.
-  - Any page or component changed: nothing runs automatically. `build-ds-specimens.mjs` uses Playwright, which is banned, so the hook no longer calls it (since 2026-12-01).
-  - Always: `build-ds-nav.py` adds one nav link per component.
+- `.claude/hooks/sync-ds.py` runs after every Write/Edit/Bash and returns at once. `components.css` changed: `build-ds-states.py`. Always: `build-ds-nav.py`.
+- In the background, after 20 s without edits, `build-ds-specimens.mjs` (Playwright, allowed for the design system only) refreshes the specimens of the changed pages, or all of them when `components.css` or `components.js` changed. One run at a time, never commits.
+- A specimen names its source in `data-ds-src="page.html?state=x >> selector"`; `data-ds-keep` marks a hand-written one.
+- A component gone from its page keeps its old specimen and the hook names it: re-point or delete it by hand. Log: `~/.cache/verited-ds-sync/log`.
 - An edit asked for on an instance goes into the component. The design system then picks it up by itself.
 
 ## Empty states (one component)
