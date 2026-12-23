@@ -2977,7 +2977,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .ledger__row .ledger__text{font-size:var(--text-5xs)}
 .site-section.site-section--display .ledger__never .site-section__title{font-size:var(--text-13xl)}
 /* beside the frame the title breaks in two lines: "What you / never pay for" */
-@media (min-width:992px){.site-section.site-section--display .ledger__never .site-section__title{max-width:calc(var(--size-61) * 2)}}
+@media (min-width:992px){.site-section.site-section--display .ledger__never .site-section__title{max-width:calc(var(--size-61) * 2);text-align:right}}
 @media (max-width:767.98px){
   .photo-band.site-section .site-section__title{font-size:var(--text-21xl)}
   .ledger.photo-band.site-section{margin-bottom:var(--rhythm-section-mobile)}
