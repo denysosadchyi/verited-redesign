@@ -190,7 +190,7 @@ a.sb-sheet__profile.ds-focus{outline:0;border-radius:var(--radius-xl);box-shadow
 @media (min-width:1024px){.sb-collapse.ds-hover,.sb-collapse.ds-focus{color:var(--color-brand-strong)}
 .sb-collapse.ds-focus{outline:0;box-shadow:var(--control-focus)}
 .dashboard-sidebar.sb--collapsed .side-link.side-link.ds-hover{justify-content:center;width:var(--control-h-sm);margin:0 auto!important;padding:0 calc((var(--control-h-sm) - var(--size-27)) / 2)}
-.dashboard-sidebar.sb--collapsed :is(.side-link,.btn-request,.sb-profile,.sb-collapse):is(.ds-hover,.ds-focus)>.sb-tip{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}}
+.dashboard-sidebar.sb--collapsed :is(.side-link,.btn-request,.sb-profile,.sb-collapse,.program-switch:not(:has(.is-open))):is(.ds-hover,.ds-focus)>.sb-tip{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}}
 .bx-radio.ds-hover:not(:disabled){border-color:var(--color-brand)}
 .bx-radio.ds-focus{outline:0;box-shadow:var(--field-ring)}
 .bx-child.ds-hover>.bx-radio:not(:checked,:disabled)~.avatar{box-shadow:0 0 0 var(--space-3) var(--color-surface),0 0 0 var(--space-6) var(--color-border-strong)}

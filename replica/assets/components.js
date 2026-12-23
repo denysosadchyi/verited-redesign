@@ -171,7 +171,11 @@ var ACTIVE={}
       a.classList.toggle('active-link',on);a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');});};
 })();
 /* === Institution workspace shell (institution/*): the ops sidebar and top bar cut down to what a school district may see.
-   Home is program.html. No alerts bell or messages: those pages do not exist here. Account settings: data-settings, taken over from the ops sidebar.
+    Home is program.html. No alerts bell or messages: those pages do not exist here. Account settings: data-settings, taken over from the ops sidebar.
+   Sidebar: program switcher (.program-switch, also in the app bar below 1024) · Overview · Students · Reports · Approvals · Team; the CTA is "Import roster".
+   The four sections are states of the one page program.html. <template data-part="dash-sidebar-inst" data-active="Overview"
+   data-active-states="Students: students enrolled | Reports: reports final"> = another item is current in these ?state= views.
+   INST_COUNTS: the counters (.auth-tab__count.side-link__count) by ?state=; 0 = no counter.
    <template data-part="dash-topbar-inst" data-as="James C." data-as-role="School Admin" data-as-states="school-admin"> === */
 (function(){
   var sbH=PARTS['dash-sidebar-ops'],tbH=PARTS['dash-topbar-ops'];if(!sbH||!tbH)return;
@@ -180,16 +184,22 @@ var ACTIVE={}
   function drop(root,sel){[].forEach.call(root.querySelectorAll(sel),function(n){n.remove();});}
   var sb=dom(sbH),ul=sb.querySelector('.small-screen-links'),by={};
   [].slice.call(ul.children).forEach(function(li){var t=li.querySelector('.link-text');if(t)by[t.textContent.trim()]=li;});
-  function item(from,label,href){
+  function item(from,label,href,tab){
     var li=by[from].cloneNode(true),a=li.querySelector('.side-link');
     li.className='';li.removeAttribute('data-sb-more-only');
     a.classList.remove('active-link','active');a.removeAttribute('aria-current');a.setAttribute('href',href);
-    li.querySelector('.link-text').textContent=label;return li;}
-  var items=[item('Programs','Programs','program.html'),item('Users & roles','Team','team.html')];
+    li.querySelector('.link-text').textContent=label;li.setAttribute('data-sb-tab',tab||'');return li;}
+  var items=[item('Dashboard','Overview','program.html'),item('Tutors','Students','program.html?state=students'),item('Reports','Reports','program.html?state=reports'),
+    item('Audit log','Approvals','program.html?state=approvals'),item('Users & roles','Team','team.html','wide')]; /* four tabs + More on phones: Team lives in the More sheet */
   ul.innerHTML='';items.forEach(function(li){ul.appendChild(li);});
   var cta=sb.querySelector('.btn-request');
   if(cta){cta.setAttribute('data-go','roster-upload.html');cta.title='Import roster';var cl=cta.querySelector('.btn-request__label');if(cl)cl.textContent='Import roster';}
   drop(sb,'.sb-bell');home(sb);
+  /* Program switcher: the institution's programs in the shared Select; a School Admin has one program */
+  var closed=window.ssState.is('closed'),SWITCH='<div class="program-switch"><span class="program-switch__icon" aria-hidden="true">'+by.Programs.querySelector('.link-icon').innerHTML+'</span>'
+    +'<select class="profile-input" aria-label="Program"><option data-sub="'+(closed?'Closed Dec 20, 2026':'Oct 6 – Dec 17, 2026')+'" selected>Grade 8 Math Intervention</option>'
+    +(window.ssState.is('school-admin')?'':'<option>After-school Reading Lab</option>')+'</select></div>';
+  sb.querySelector('.sb-top').insertAdjacentHTML('afterend',SWITCH);
   PARTS['dash-sidebar-inst']=sb.innerHTML;
   var tb=dom(tbH),img=tb.querySelector('.mentor-image img');
   drop(tb,'.notify-alert');home(tb);
@@ -199,8 +209,17 @@ var ACTIVE={}
     if(c&&c.children[1]&&role)c.children[1].textContent=role;
     if(i){i.alt=name;if(src)i.setAttribute('src',src);}}
   who(tb,'Maria G.','District Admin');
+  tb.querySelector('.verit-logo').insertAdjacentHTML('afterend',SWITCH);
   PARTS['dash-topbar-inst']=tb.innerHTML;
-  ACTIVE['dash-sidebar-inst']=function(el,label){ACTIVE['dash-sidebar-ops'](el,label||'Programs');};
+  function has(){return [].some.call(arguments,window.ssState.is);}
+  var INST_COUNTS={Students:function(){return has('empty')?0:has('school-admin')?22:has('enrolled')?42:41;},
+    Approvals:function(){return has('approvals-none','school-admin','closed','empty')?0:1;}};
+  ACTIVE['dash-sidebar-inst']=function(el,label,t){
+    (t.getAttribute('data-active-states')||'').split('|').forEach(function(r){var i=r.indexOf(':');if(i>0&&has.apply(null,r.slice(i+1).trim().split(/\s+/)))label=r.slice(0,i).trim();});
+    [].forEach.call(el.querySelectorAll('.side-link'),function(a){var k=a.querySelector('.link-text').textContent.trim(),n=INST_COUNTS[k]?INST_COUNTS[k]():0;
+      if(k==='Approvals')a.querySelector('.link-icon').innerHTML='<svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+BLOCK_ICONS.approval+'</svg>';
+      if(n)a.insertAdjacentHTML('beforeend','<span class="auth-tab__count side-link__count">'+n+'</span>');});
+    ACTIVE['dash-sidebar-ops'](el,label||'Overview');};
   ACTIVE['dash-topbar-inst']=function(el,_,t){
     var as=t.getAttribute('data-as'),st=t.getAttribute('data-as-states');
     if(!as||(st&&!st.split(/\s+/).some(window.ssState.is)))return;
@@ -377,6 +396,7 @@ var EMPTY={
   'tutor-active':['bookings','No upcoming sessions','New bookings appear here. Open more hours so families can book you.','Edit availability','availability.html'],
   completed:['completed','No completed sessions','Finished sessions and their ratings appear here.'],
   cancelled:['cancelled','No cancelled sessions','Cancelled sessions appear here with the reason.'],
+  approvals:['completed','Nothing to approve','Tutors proposed for your students appear here for your approval.'],
   absent:['absent','No missed sessions','Sessions that someone did not join appear here.'],
   subjects:['subjects','No subjects yet','Pick from the list. You can add as many as you need.'],
   search:['search','No subjects found','Nothing matches “<span data-empty-q></span>”. Try a broader word, like Math or Writing.'],
@@ -1223,6 +1243,8 @@ function accountMenu(prof,settings,extra,noHelp){
 /* App shell navigation.
    Phones (<768): the sidebar is the bottom tab bar: 4 primary items (Dashboard, Messages, My Bookings, Book Session; tutor: Availability instead of Book Session) + More.
    Tablets (768-1023): the same tab bar and app bar, plus Calendar, Transactions, Classroom (li.sb-tab--wide); More keeps the profile and Account Settings.
+   li[data-sb-tab] sets it per item instead of by label: "" = on the bar, "wide" = on tablets only (institution sidebar).
+   A counter in the link (.side-link__count) joins its accessible name, the rail tooltip and the More sheet.
    More opens a bottom sheet (dialog) listing the profile row and every sidebar item; closes on backdrop, Esc, close button and item tap.
    Phone app bar: bell gets the blinking dot + label, the avatar opens the account menu (or the More sheet when it has no link).
    ≥1024: the sidebar collapses to an icon rail (toggle above the profile row); state in localStorage; default rail at 1024-1279 (room for the sticky Appointments column), expanded ≥1280. */
@@ -1247,11 +1269,12 @@ function accountMenu(prof,settings,extra,noHelp){
     var live=!sb.classList.contains('ds-static'),items=[],current=null;
     [].forEach.call(ul.children,function(li){var a=li.querySelector('.side-link');if(!a)return;
       var lt=a.querySelector('.link-text'),label=(lt||a).textContent.trim();
-      var it={label:label,href:a.getAttribute('href')||'#',svg:a.querySelector('.link-icon svg'),active:a.classList.contains('active-link'),moreOnly:li.hasAttribute('data-sb-more-only')};
+      var it={label:label,href:a.getAttribute('href')||'#',svg:a.querySelector('.link-icon svg'),active:a.classList.contains('active-link'),moreOnly:li.hasAttribute('data-sb-more-only'),count:a.querySelector('.side-link__count')};
+      var own=li.getAttribute('data-sb-tab');it.wide=own==null?WIDE.indexOf(label)>-1:own==='wide';it.tab=own==null?PRIMARY.indexOf(label)>-1:own==='';
       items.push(it);if(it.active)current=it;
-      a.setAttribute('aria-label',label);tip(a,label);
-      if(WIDE.indexOf(label)>-1)li.classList.add('sb-tab','sb-tab--wide');
-      if(PRIMARY.indexOf(label)>-1&&!it.moreOnly)li.classList.add('sb-tab');
+      var full=it.count?label+', '+it.count.textContent:label;a.setAttribute('aria-label',full);tip(a,full);
+      if(it.wide)li.classList.add('sb-tab','sb-tab--wide');
+      if(it.tab&&!it.moreOnly)li.classList.add('sb-tab');
       if(li.classList.contains('sb-tab')&&SHORT[label]&&lt){lt.setAttribute('data-short',SHORT[label]);a.title=label;}
     });
     /* data-settings="href" on the sidebar (ops, institution): settings pages without a sidebar item. The page is listed in the More sheet and the account menu only. */
@@ -1260,10 +1283,11 @@ function accountMenu(prof,settings,extra,noHelp){
       var si={label:'Account Settings',href:own,svg:os.firstChild,active:/\/settings-[\w-]+(\.html)?$/.test(location.pathname),moreOnly:true};
       items.push(si);if(si.active)current=si;}
     var li=document.createElement('li');li.className='sb-tab sb-tab--more';
-    li.innerHTML='<button type="button" class="side-link sb-more'+(current&&(PRIMARY.indexOf(current.label)<0||current.moreOnly)?' is-current':'')+'" aria-haspopup="dialog" aria-expanded="false" aria-label="More"><span class="d-md-flex"><span class="small-position"><span class="link-icon">'+ICON_MORE+'</span></span><span class="link-text">More</span></span></button>';
+    li.innerHTML='<button type="button" class="side-link sb-more'+(current&&(!current.tab||current.moreOnly)?' is-current':'')+'" aria-haspopup="dialog" aria-expanded="false" aria-label="More"><span class="d-md-flex"><span class="small-position"><span class="link-icon">'+ICON_MORE+'</span></span><span class="link-text">More</span></span></button>';
     ul.appendChild(li);
     var req=sb.querySelector('.btn-request'),prof=sb.querySelector('.sb-profile');
     if(req){var rl=req.querySelector('.btn-request__label'),rt=(rl||req).textContent.trim();req.setAttribute('aria-label',rt);tip(req,rt);}
+    tip(sb.querySelector('.program-switch'),'Program');
     if(prof){var pn=prof.querySelector('.sb-profile__name');tip(prof,pn?pn.textContent.trim():'');}
     if(!live)return;
     /* ≥1024: collapse to an icon rail */
@@ -1296,7 +1320,7 @@ function accountMenu(prof,settings,extra,noHelp){
       if(it.active)a.setAttribute('aria-current','page');
       var ic=document.createElement('span');ic.className='sb-sheet__icon';if(it.svg)ic.appendChild(it.svg.cloneNode(true));
       var lb=document.createElement('span');lb.className='sb-sheet__label';lb.textContent=it.label;
-      a.appendChild(ic);a.appendChild(lb);l.appendChild(a);list.appendChild(l);});
+      a.appendChild(ic);a.appendChild(lb);if(it.count)a.appendChild(it.count.cloneNode(true));l.appendChild(a);list.appendChild(l);});
     panel.insertAdjacentHTML('beforeend',themeRow());
     document.body.appendChild(sheet);
     var more=li.querySelector('.sb-more'),openers=[more],opener=null,timer=0;more.setAttribute('aria-controls','sb-sheet');
@@ -1320,7 +1344,7 @@ function accountMenu(prof,settings,extra,noHelp){
        with the sidebar items the tab bar does not show on top */
     if(prof){
       var set=items.filter(function(it){return it.label==='Account Settings';})[0];
-      var acct=accountMenu(prof,set?set.href:'',items.filter(function(it){return it!==set&&PRIMARY.indexOf(it.label)<0&&WIDE.indexOf(it.label)<0;}),!!own);
+      var acct=accountMenu(prof,set?set.href:'',items.filter(function(it){return it!==set&&!it.tab&&!it.wide;}),!!own);
       if(dd){
         var tab=window.matchMedia(BP.tablet);
         var acctAria=function(){acct.close(false);
@@ -3704,6 +3728,7 @@ function dsResponsive(pages,cur){
    Trigger   button.vsel__trigger[role=combobox] with the select's own classes (so it is the same field: height, border, error, disabled),
              labelled by the <label for>; focusing the native select (label click, validation .focus()) moves focus to it.
    Panel     .vsel__panel > ul.vsel__list[role=listbox] > li.vsel__option[role=option] (+ .vsel__group optgroup labels, .vsel__empty).
+             option[data-sub="…"]: a second, smaller line under the option text, in the list and in the closed field (.vsel__sub).
              option[data-short="…"]: a shorter text for the closed trigger; the list always shows the full option text.
              option[data-flag="us"]: a round flag before the text; select[data-flag-only]: the closed trigger shows just the flag.
              The empty-valued first option is the placeholder: shown muted in the trigger, not listed. Built on first open.
@@ -3748,6 +3773,7 @@ function dsResponsive(pages,cur){
     else if(sel.getAttribute('aria-label'))trig.setAttribute('aria-label',sel.getAttribute('aria-label'));
     var panel=null,list=null,search=null,empty=null,sheet=null,rows=[],active=-1,isOpen=false,mode='',buf='',bufT=0,sheetT=0;
     var opts=function(){return [].slice.call(sel.options);};
+    function addSub(el,o){var t=o&&o.getAttribute('data-sub');if(!t)return;var n=document.createElement('span');n.className='vsel__sub';n.textContent=t;el.appendChild(n);}
     var isPh=function(o){return o.index===0&&o.value==='';};
     var items=function(){return opts().filter(function(o){return !isPh(o)&&!o.hidden;});};
     function attrs(){
@@ -3759,7 +3785,7 @@ function dsResponsive(pages,cur){
     function paint(){
       var o=sel.options[DI.get.call(sel)];
       var fl=o&&o.getAttribute('data-flag');
-      val.textContent=o&&!(fl&&sel.hasAttribute('data-flag-only'))?o.getAttribute('data-short')||o.text:'';
+      val.textContent=o&&!(fl&&sel.hasAttribute('data-flag-only'))?o.getAttribute('data-short')||o.text:'';addSub(val,o);
       if(fl){val.insertAdjacentHTML('afterbegin',UI.flag(fl));if(sel.hasAttribute('data-flag-only'))trig.setAttribute('aria-label',sel.getAttribute('aria-label')+': '+o.text);}
       val.classList.toggle('is-placeholder',!o||isPh(o));
       rows.forEach(function(r){var on=r.opt===o;r.el.setAttribute('aria-selected',on?'true':'false');});
@@ -3794,7 +3820,7 @@ function dsResponsive(pages,cur){
         var li=document.createElement('li');li.className='vsel__option';li.id=id+'-o'+o.index;li.setAttribute('role','option');
         if(o.disabled||(g&&g.disabled))li.setAttribute('aria-disabled','true');
         li.innerHTML='<span class="vsel__option-text"></span><span class="vsel__check" aria-hidden="true">'+CHECK+'</span>';
-        li.firstChild.textContent=o.text;if(o.getAttribute('data-flag'))li.insertAdjacentHTML('afterbegin',UI.flag(o.getAttribute('data-flag')));list.appendChild(li);rows.push({el:li,opt:o,dis:o.disabled||!!(g&&g.disabled)});
+        li.firstChild.textContent=o.text;addSub(li.firstChild,o);if(o.getAttribute('data-flag'))li.insertAdjacentHTML('afterbegin',UI.flag(o.getAttribute('data-flag')));list.appendChild(li);rows.push({el:li,opt:o,dis:o.disabled||!!(g&&g.disabled)});
       });
       empty=document.createElement('li');empty.className='vsel__empty';empty.setAttribute('role','presentation');empty.textContent='No results';empty.hidden=true;list.appendChild(empty);
       paint();
