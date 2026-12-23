@@ -4935,7 +4935,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
    .time-range          start – end time fields (__sep) + remove icon button; __error inline message.
    .pop-anchor > .pop-panel  small popover (role=dialog) under its opener: __title, __list of .check-row, __foot actions.
    .check-row           plain native checkbox + long label (--muted: fine print).
-   .chip-list > .chip   removable chips (dates) with __remove.  .date-set  date picker list: .field-row + .section-label + .chip-list + __none.
+   .chip-list > .chip   short values (names, dates): equal side padding; with __remove the button sits at the right edge.  .date-set  date picker list: .field-row + .section-label + .chip-list + __none.
    .field-row           fields + one button on a row, bottoms aligned.   .action-stack  column of form controls + full-width button.
    .action-bar          __note text left (several notes in one __notes), action button right (wraps).
    .scholar-rewards-stats--stack  stats one per row (icon + label left, value right) at every width (narrow aside).
@@ -5007,7 +5007,8 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .check-row--muted{color:var(--color-text-secondary);font-size:var(--text-6xs)}
 .check-row .consent-check:disabled+label{color:var(--color-text-muted);cursor:not-allowed}
 .chip-list{display:flex;flex-wrap:wrap;gap:var(--rhythm-related);margin:0;padding:0;list-style:none}
-.chip{display:inline-flex;align-items:center;gap:var(--space-3);height:var(--size-30);padding:0 var(--space-3) 0 var(--space-12);border-radius:var(--size-30);background:var(--color-surface-block);color:var(--color-text-heading);font-size:var(--text-4xs);font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:var(--space-3);height:var(--size-30);padding:0 var(--space-12);border-radius:var(--size-30);background:var(--color-surface-block);color:var(--color-text-heading);font-size:var(--text-4xs);font-variant-numeric:tabular-nums}
+.chip:has(>.chip__remove){padding-right:var(--space-3)}
 .chip__remove{display:inline-flex;align-items:center;justify-content:center;width:var(--size-23);height:var(--size-23);padding:0;border:0;border-radius:50%;background:transparent;color:var(--color-text-secondary);cursor:pointer}
 .chip__remove:hover{background:var(--color-surface);color:var(--color-text-heading)}
 .chip__remove:focus-visible{outline:0;box-shadow:var(--control-focus)}
@@ -5348,8 +5349,8 @@ label.pick-row__main{cursor:pointer}
    .choice-detail           follow-up fields under a choice, indented to the option text. --reveal: shown only while the .bx-choice
                             fieldset right before it has its .bx-radio--reveal option checked (CSS :has, no script). After a --row choice in a
                             .set-form__full it stands beside the choice from 768px and its place is kept
-   .drop-zone               file drop target: __icon, __title, __hint, __actions; --error rejected file (also while the
-                            .status-banner--danger right after it is shown, e.g. a ?state=error screen)
+   .drop-zone               compact file drop target: __icon, __title + __hint (one group, 4px), __actions; --error rejected file (also while the
+                            .status-banner--danger right after it is shown, e.g. a ?state=error screen). A .block-section after it is its helper: see "block-section" below
    .data-table--stack       generic phone layout (<480 of table width): primary cell + status cell on the first line, every other cell
                             below on its own line, muted; 480–719 hides __cell--wide. Column templates: --subprocessors (Service · Purpose ·
                             Student data · Stored), --mapping (CSV column + sample · VeritEd field select · Status; 40px controls) */
@@ -5367,7 +5368,7 @@ label.pick-row__main{cursor:pointer}
 .wizard--blocks .section-label{margin-bottom:var(--rhythm-related)}
 .wizard--blocks .kv-list+.section-label{margin-top:var(--rhythm-section)}
 .wizard--blocks .bx-choice>.set-hint+.check-grid{margin-top:var(--rhythm-tight)}
-.wizard--blocks .drop-zone+.status-banner{margin-top:var(--rhythm-group)}
+.drop-zone+.status-banner{margin-top:var(--rhythm-group)}
 .bx-choice--row+.choice-detail{margin-top:var(--rhythm-related);padding-left:0}
 .wizard--blocks .choice-detail:last-child{margin-bottom:0}
 
@@ -5420,12 +5421,12 @@ label.pick-row__main{cursor:pointer}
   .set-form__full:has(>.bx-choice--row+.choice-detail--reveal)>.bx-choice:not(:has(.bx-radio--reveal:checked))+.choice-detail--reveal{display:flex;visibility:hidden}
 }
 
-.drop-zone{display:flex;flex-direction:column;align-items:center;gap:var(--rhythm-row);padding:var(--drop-zone-pad);border:var(--drop-zone-line);border-radius:var(--drop-zone-radius);background:var(--drop-zone-bg);text-align:center;transition:border-color var(--duration-3),background-color var(--duration-3)}
-.drop-zone__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--drop-zone-icon);height:var(--drop-zone-icon);border-radius:50%;background:var(--color-surface);color:var(--color-brand)}
+.drop-zone{display:flex;flex-direction:column;align-items:center;gap:var(--rhythm-tight);padding:var(--drop-zone-pad);border:var(--drop-zone-line);border-radius:var(--drop-zone-radius);background:var(--drop-zone-bg);text-align:center;transition:border-color var(--duration-3),background-color var(--duration-3)}
+.drop-zone__icon{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-bottom:var(--rhythm-related);width:var(--drop-zone-icon);height:var(--drop-zone-icon);border-radius:50%;background:var(--color-surface);color:var(--color-brand)}
 .drop-zone__icon svg{width:var(--drop-zone-glyph);height:var(--drop-zone-glyph)}
 .drop-zone__title{margin:0;color:var(--color-text-heading);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
-.drop-zone__hint{max-width:var(--drop-zone-text-max-w);margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-150)}
-.drop-zone__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rhythm-related);margin-top:var(--rhythm-tight)}
+.drop-zone__hint{max-width:var(--drop-zone-text-max-w);margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-150);text-wrap:balance}
+.drop-zone__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rhythm-related);margin-top:var(--rhythm-row)}
 .drop-zone--error,.drop-zone:has(+.status-banner--danger:not([hidden])){border-color:var(--color-danger)}
 .drop-zone--error .drop-zone__icon,.drop-zone:has(+.status-banner--danger:not([hidden])) .drop-zone__icon{color:var(--color-danger)}
 @media (prefers-reduced-motion:reduce){.drop-zone{transition:none}}
@@ -6763,7 +6764,11 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .block-section__note{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
 .block-section>.block-intro{margin-bottom:var(--rhythm-group)}
 .block-section>.tutors-card-list.tutors-card-list{margin-top:0}
-.block__body>.block-section~:is(.doc-sheet,.status-banner){margin-top:var(--rhythm-section)}
+.block__body>.block-section:not([hidden])~:is(.doc-sheet,.status-banner){margin-top:var(--rhythm-section)}
+/* after a drop area: one section step, no line; the first part is its helper, so its title is smaller than the drop area title and the chips stay close */
+.drop-zone:not([hidden])~.block-section{margin-top:var(--block-section-gap)}
+.drop-zone:not([hidden])+.block-section>.block-section__head>.block-section__title{font-size:var(--text-3xs)}
+.block-section__head:has(+.chip-list){align-items:baseline;margin-bottom:var(--rhythm-row)}
 .chip-list:not([hidden])+.tutors-card-list.tutors-card-list{margin-top:var(--rhythm-group)}   /* active filters above their list */
 .block-intro+:is(.tutors-card-list.tutors-card-list,.kv-list,.scholar-rewards-stats,.status-banner){margin-top:var(--rhythm-group)}
 .meter-stack+.kv-list:not(.kv-list--grid){margin-top:var(--rhythm-group)}

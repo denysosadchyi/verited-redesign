@@ -1709,13 +1709,13 @@
   --wizard-max-w: 880px;                            /* one setup flow column: stepper + step panels */
   --check-grid-min: 220px;                          /* checkbox option column floor */
   --check-locked-opacity: .6;                       /* always-on (required) checkbox */
-  --drop-zone-pad: var(--space-34);
+  --drop-zone-pad: var(--rhythm-section) var(--rhythm-group); /* 24px above and below, 16px sides */
   --drop-zone-line: var(--line-width) dashed var(--color-border-strong);
   --drop-zone-radius: var(--stat-radius);
   --drop-zone-bg: var(--color-surface-muted);
-  --drop-zone-icon: var(--size-46);
+  --drop-zone-icon: var(--size-41);                 /* 40px */
   --drop-zone-glyph: var(--size-27);
-  --drop-zone-text-max-w: 420px;
+  --drop-zone-text-max-w: 600px;                    /* the hint keeps one line where there is room */
   --data-table-cols-subprocessors: minmax(150px, 1.2fr) minmax(140px, 1.4fr) minmax(max-content, auto) minmax(max-content, auto);
   --data-table-cols-mapping: minmax(160px, 1fr) minmax(200px, 1.3fr) minmax(max-content, auto);
 }
