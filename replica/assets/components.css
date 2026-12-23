@@ -2522,7 +2522,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 /* .block__header--tools: header without a title or icon: tabs left, filters right; inset = the page head above, so the tabs start under its title.
    Everything in the row is one family: 32px, pill, grey fill. The fields have no outline until hover / focus, so the tabs lead */
 .block__header--tools.block__header--tools.block__header--tools.block__header--tools:not(#block-header-wins){height:auto!important;min-height:0!important;padding:var(--page-head-pad-y) var(--page-head-pad-x)!important}
-.block__header--tools>.auth-tabs--sm.auth-tabs--sm.auth-tabs--sm:first-child{margin-left:0}
+.block__header--tools>.auth-tabs--sm.auth-tabs--sm.auth-tabs--sm:first-child{order:0;margin-left:0}
 .block__header--tools>.page-head__tools{flex:0 1 auto;gap:var(--rhythm-related);min-width:0;margin-left:auto}
 .block__header--tools>.page-head__tools>.page-search{flex:0 1 var(--filter-search-w);width:var(--filter-search-w);min-width:0}
 .block__header--tools .page-head__tools :is(.input-search,.input-range):is(*):is(*):is(*):is(*){height:var(--seg-h-sm)!important;padding-left:calc(var(--space-17) + var(--rhythm-group) + var(--rhythm-related));border-radius:var(--segmented-radius)!important;font-size:var(--seg-font-size-sm)!important}
@@ -3967,7 +3967,7 @@ img.avatar{display:block}
 .scholar-rewards-stat.scholar-rewards-stat>span:not(.stat__icon){grid-area:label;align-self:center;margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--size-23)}
 .scholar-rewards-stat.scholar-rewards-stat>strong{grid-area:value;align-self:start;margin:0!important;color:var(--stat-value-color);font-size:var(--stat-value-size);line-height:var(--stat-value-lh);letter-spacing:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scholar-rewards-stat.scholar-rewards-credit>strong{color:var(--stat-value-spendable)}
-.scholar-rewards-stat__of{margin-left:var(--space-9);color:var(--color-text-secondary);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-100)}
+.scholar-rewards-stat .scholar-rewards-stat__of{display:inline;margin-left:var(--space-9);color:var(--color-text-secondary);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-100)}
 /* progress sits 16px under the group: label 8px above its bar */
 .scholar-rewards-progress-row.scholar-rewards-progress-row{margin-top:var(--rhythm-group)}
 .scholar-rewards-progress-label.scholar-rewards-progress-label{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--rhythm-related);margin-bottom:var(--rhythm-related);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--size-23)}
@@ -6771,6 +6771,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .data-table--duo .data-table__row{position:relative;display:grid;grid-column:1/-1;grid-template-columns:subgrid;isolation:isolate}
 .data-table--duo .data-table__row[hidden]{display:none}
 .data-table--duo .data-table__cell{white-space:normal}
+.data-table.data-table--duo .data-table__cell--num{justify-content:flex-start;text-align:left}   /* figures start under their heading */
 .data-table--duo :is(.data-table__title,.data-table__subtitle){overflow:visible;overflow-wrap:anywhere;white-space:normal}
 .data-table--duo .data-table__head .data-table__cell{white-space:nowrap}
 /* the last row keeps its full height, so its wash and chevron stay centred; the inset under it is pulled back into the card edge */

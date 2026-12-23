@@ -240,7 +240,8 @@ ACTIVE['dash-sidebar']=function(el,label,t){
    data-sub="District · Los Angeles County, CA": one line about the entity, on the title's line (.page-head__sub; wraps under it when narrow).
    A state that shows one entity is its own page: give it its own template (data-title = the entity, data-crumbs = its list) with
    data-state-show="…" hidden, and data-state-hide="…" on the list's template; these attributes move to the header.
-   Element children of the template move to the right-hand actions slot (.page-head__actions); a child <template data-part="…">
+   A .pill child of the template is the entity's status: it follows the title on its line.
+   Other element children of the template move to the right-hand actions slot (.page-head__actions); a child <template data-part="…">
    puts that part's markup there (calendar.html: gcal-sync). data-tools="part part" does the same for search / filter parts and
    runs their setup with the page-head template's own attributes (messages: chat-search; my-bookings: booking-search date-range). */
 PARTS['page-head']='<header class="page-head"><div class="page-head__main"><h1 class="page-head__title"></h1></div></header>';
@@ -287,10 +288,12 @@ ACTIVE['page-head']=function(el,_,t){
   var nav=crumbsNav(trail,home);nav.classList.add('page-head__crumbs');h.parentNode.appendChild(nav);
   h.textContent=title;
   var sub=t.getAttribute('data-sub');
-  if(sub){var hd=document.createElement('div'),sp=document.createElement('p');hd.className='page-head__heading';sp.className='page-head__sub';sp.textContent=sub;
-    h.parentNode.insertBefore(hd,h);hd.appendChild(h);hd.appendChild(sp);}
+  var acts=[].slice.call(t.content.children),pills=acts.filter(function(k){return k.classList.contains('pill');});
+  acts=acts.filter(function(k){return pills.indexOf(k)<0;});
+  if(sub||pills.length){var hd=document.createElement('div');hd.className='page-head__heading';h.parentNode.insertBefore(hd,h);hd.appendChild(h);
+    pills.forEach(function(k){hd.appendChild(document.importNode(k,true));});
+    if(sub){var sp=document.createElement('p');sp.className='page-head__sub';sp.textContent=sub;hd.appendChild(sp);}}
   ['data-state-show','data-state-hide','hidden'].forEach(function(a){if(t.hasAttribute(a))el.setAttribute(a,t.getAttribute(a));});
-  var acts=[].slice.call(t.content.children);
   if(acts.length){var a=document.createElement('div');a.className='page-head__actions';acts.forEach(function(k){
     var p=k.tagName==='TEMPLATE'&&PARTS[k.getAttribute('data-part')];
     if(p){var b=document.createElement('div');b.innerHTML=p;while(b.firstChild)a.appendChild(b.firstChild);}
