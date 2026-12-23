@@ -164,7 +164,7 @@ var ACTIVE={}
   var cta=sb.querySelector('.btn-request');
   if(cta){cta.setAttribute('data-go','program-new.html');cta.title='New Program';var cl=cta.querySelector('.btn-request__label');if(cl)cl.textContent='New Program';}
   PARTS['dash-sidebar-ops']=sb.outerHTML;
-  PARTS['dash-topbar-ops']=tbH.replace('>Maya N.<','>Dana W.<').replace('>Learner<','>Program Manager<').replace('alt="dummy.verit"','alt="Dana W."');
+  PARTS['dash-topbar-ops']=tbH.replace('>Maya N.<','>Dana W.<').replace('>Learner<','>Program Manager<').replace(/src="[^"]*dummy\.verit\.png" alt="dummy\.verit"/,'src="../assets/site/images/people/w-blonde.webp" alt="Dana W."');
   ACTIVE['dash-sidebar-ops']=function(el,label){label=label||'Dashboard';
     [].forEach.call(el.querySelectorAll('.side-link'),function(a){var t=a.querySelector('.link-text'),on=!!t&&t.textContent.trim()===label;
       a.classList.toggle('active-link',on);a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');});};

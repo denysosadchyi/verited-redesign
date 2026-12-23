@@ -3830,10 +3830,11 @@ img.avatar{display:block}
 /* card edge rule: the head row's top edge is its label (no band above it) and the last row has no inset below it,
    so in a card body the visible gap above the head and below the last row is the card inset alone (--block-pad-y) */
 .data-table__head .data-table__cell{border-bottom-width:var(--line-width)!important;min-height:0;padding-bottom:var(--data-table-head-gap);color:var(--data-table-head-color);font-size:var(--data-table-head-size);font-weight:var(--weight-regular);line-height:var(--data-table-head-lh);letter-spacing:var(--data-table-head-tracking);text-transform:none}
-.data-table__body .data-table__row:last-child>.data-table__cell{border-bottom:0}
+/* "last" = the last visible row: a filter may hide the ones after it */
+.data-table__body .data-table__row:not(:has(~:not([hidden])))>.data-table__cell{border-bottom:0}
 /* last row (full and compact columns): keep the 12px inset above, drop the one below; content stays centred in the 40px avatar band */
 @container data-table (min-width:480px){
-  .data-table__body .data-table__row:last-child>.data-table__cell{min-height:calc(var(--data-table-row-h) - var(--data-table-row-inset));padding-top:var(--data-table-row-inset)}
+  .data-table__body .data-table__row:not(:has(~:not([hidden])))>.data-table__cell{min-height:calc(var(--data-table-row-h) - var(--data-table-row-inset));padding-top:var(--data-table-row-inset)}
 }
 .data-table__cell--primary{gap:var(--rhythm-row)}
 .data-table__cell--primary>.avatar{flex:none}
@@ -3855,7 +3856,7 @@ img.avatar{display:block}
   .data-table__body{display:block}
   /* phone row: avatar | name (one line) / subjects / rating · sessions | round icon action; all top-aligned, 16px row inset */
   .data-table__row{display:grid;grid-template-columns:var(--avatar-size-lg) auto auto minmax(0,1fr) var(--size-41);grid-template-rows:auto auto auto;column-gap:var(--rhythm-row);row-gap:0;align-items:start;padding:var(--rhythm-group) 0;border-bottom:var(--line-width) solid var(--data-table-divider)}
-  .data-table__body .data-table__row:last-child{border-bottom:0;padding-bottom:0}
+  .data-table__body .data-table__row:not(:has(~:not([hidden]))){border-bottom:0;padding-bottom:0}
   /* the block header already gives 24px; the first row's 16px inset on top of it left a 40px hole under the divider */
   .data-table__body .data-table__row:first-child{padding-top:0}
   .data-table__cell{display:block;min-height:0;padding:0;border-bottom:0}
@@ -4400,7 +4401,7 @@ html.has-bx-modal{overflow:hidden}
 .empty-state--sm>.empty-state__title{font-size:var(--text-base)}
 .empty-state__text{max-width:var(--empty-text-w);margin:var(--rhythm-tight) 0 0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-145)}
 .empty-state>:is(.vbtn,.empty-state__actions){margin-top:var(--empty-gap)}
-.empty-state__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rhythm-tight)}
+.empty-state__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rhythm-related)}
 .empty-art{display:block;flex:none;width:var(--empty-art-w);max-width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
 .empty-state--sm>.empty-art{width:var(--empty-art-w-sm)}
 /* My Bookings: the one card of the page reaches the bottom of the screen on every tab, empty or filled; the empty state stands in its centre */
@@ -5044,8 +5045,8 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
   .scholar-rewards-stats--4>.scholar-rewards-stat+.scholar-rewards-stat.scholar-rewards-stat:nth-child(even){border-top:0!important;border-left:var(--border-width-1) solid var(--stat-divider)!important}
   .scholar-rewards-stats--4>.scholar-rewards-stat+.scholar-rewards-stat.scholar-rewards-stat:nth-child(n+3){border-top:var(--border-width-1) solid var(--stat-divider)!important}
   .scholar-rewards-stats--4>.scholar-rewards-stat+.scholar-rewards-stat.scholar-rewards-stat:nth-child(odd){border-left:0!important}
-  /* two narrow columns: the value takes its own row under the label */
-  .scholar-rewards-stats--4>.scholar-rewards-stat.scholar-rewards-stat.scholar-rewards-stat{grid-template-columns:var(--stat-chip) minmax(0,1fr);grid-template-areas:"icon label" "value value";align-content:start}
+  /* two narrow columns: the value takes its own row under the label, at the bottom, so two values stay on one line when a label wraps */
+  .scholar-rewards-stats--4>.scholar-rewards-stat.scholar-rewards-stat.scholar-rewards-stat{grid-template-columns:var(--stat-chip) minmax(0,1fr);grid-template-areas:"icon label" "value value";align-content:space-between}
 }
 .data-table__cell--status .pill{flex:none}
 .data-table__cell--when{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-3);color:var(--color-text-heading);font-variant-numeric:tabular-nums}
@@ -5149,8 +5150,10 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .alert-row__main{display:flex;flex:1;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
 .alert-row__title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related);margin:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
 .alert-row__desc{margin:0;color:var(--color-text-body);font-size:var(--text-3xs);line-height:var(--line-ratio-130)}
-.alert-row__meta{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) var(--rhythm-related);margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
-.alert-row__meta>:has(~:not([hidden]))::after{content:"·";margin-left:var(--rhythm-related)}
+.alert-row__meta{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) 0;margin:0 0 0 calc(var(--pick-row-dot-w) * -1);clip-path:inset(0 0 0 var(--pick-row-dot-w));color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+/* the dot before an item is clipped at the start of a line, as in .pick-row__meta */
+.alert-row__meta>*{position:relative;padding-left:var(--pick-row-dot-w)}
+.alert-row__meta>*::before{content:"·";position:absolute;left:0;width:var(--pick-row-dot-w);text-align:center}
 .alert-row__action{display:flex;flex:none;align-items:center}
 @container alert-list (max-width:559.98px){
   .alert-row{flex-wrap:wrap}
@@ -5191,7 +5194,6 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 @container alert-list (min-width:840px){
   .alert-queue .alert-row{grid-template:"icon main meta age action"/auto minmax(0,1fr) var(--alert-queue-where-w) var(--alert-queue-age-w) var(--alert-queue-action-w)}
   .alert-queue .alert-row__meta{flex-flow:column nowrap}
-  .alert-queue .alert-row__meta>*::after{content:none}
   .alert-queue .alert-row__meta>:first-child{color:var(--color-text-body)}
 }
 
@@ -5313,6 +5315,8 @@ label.pick-row__main{cursor:pointer}
 @media (max-width:575.98px){
   .pick-row{flex-wrap:wrap}
   .pick-row__side{flex:1 1 100%;justify-content:flex-start}
+  .pick-list:not(.pick-list--columns)>.pick-row>.avatar{align-self:flex-start}
+  .pick-list:not(.pick-list--columns)>.pick-row>.avatar:first-child~.pick-row__side:not(:has(>.status-mark:only-child)){padding-left:calc(var(--avatar-size-md) + var(--rhythm-row))}   /* under the text, not under the photo */
   .pick-row__side:has(>.status-mark:only-child){flex:none}
 }
 .pick-list--columns{--pick-row-select-w:var(--pick-list-select-w);--vsel-panel-min-w:var(--pick-list-panel-w)}
@@ -5642,8 +5646,9 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
 .doc-sheet__head:has(>.org-logo)>:not(.org-logo){grid-column:2}
 .doc-sheet__eyebrow{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
 .doc-sheet__title{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-semibold);line-height:var(--line-ratio-130)}
-.doc-sheet__meta{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) var(--rhythm-related);margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
-.doc-sheet__meta>:has(~:not([hidden]))::after{content:"·";margin-left:var(--rhythm-related)}
+.doc-sheet__meta{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) 0;margin:0 0 0 calc(var(--pick-row-dot-w) * -1);clip-path:inset(0 0 0 var(--pick-row-dot-w));color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+.doc-sheet__meta>*{position:relative;padding-left:var(--pick-row-dot-w)}
+.doc-sheet__meta>*::before{content:"·";position:absolute;left:0;width:var(--pick-row-dot-w);text-align:center}
 .doc-sheet__section{display:flex;flex-direction:column;gap:var(--rhythm-row);min-width:0}
 .doc-sheet__heading{display:flex;align-items:center;gap:var(--rhythm-related);min-width:0;margin:0;color:var(--color-text-heading);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
 .doc-sheet__heading>.block__icon{width:var(--health-card-chip);height:var(--health-card-chip);border-radius:var(--radius-lg)}
@@ -6788,7 +6793,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 /* filter row: compact selects side by side, the count right after them, one optional action at the right edge */
 /* 32px, the height of the segmented control beside them (--control-h-sm is the 40px toolbar step), with 14px text */
 .list-filter.list-filter{--control-h:var(--btn-h-sm);--control-font:var(--control-font-sm);gap:var(--rhythm-related)}
-.list-filter>.vsel{flex:0 1 var(--list-filter-w);width:auto}
+.list-filter>.vsel{flex:0 1 auto;width:auto;min-width:var(--list-filter-w);max-width:100%}   /* as wide as its longest option: nothing is cut */
 .list-filter>.list-filter__count{margin-left:var(--rhythm-tight)}
 /* search field (part "list-search") in the row: the height and text size of the selects beside it */
 .list-filter>.page-search{flex:0 1 var(--filter-search-w);width:auto}
@@ -6805,7 +6810,6 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 /* one filter in a tools header: segments left, the select at the right edge; two full rows on phones */
 .block__header--tools:has(>.list-filter)>.auth-tabs--sm{flex:0 1 auto;width:auto;min-width:0}
 .block__header--tools>.list-filter{flex:0 0 auto;max-width:100%;margin-left:auto}
-.block__header--tools>.list-filter>.vsel{flex:0 1 auto;min-width:var(--list-filter-w)}   /* as wide as its longest option: nothing is cut, no gap at the right edge */
 .list-filter>.list-filter__label{flex:none;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}   /* visible name of a select whose value does not say what it is */
 @media (max-width:767.98px){
   .block__header--tools.block__header--tools.block__header--tools.block__header--tools:has(>.list-filter):not(#block-header-wins){flex-wrap:wrap}
@@ -6814,7 +6818,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 /* what explains a table (footnote, legend) stands clear of its last row */
 .tutors-card-list+:is(.set-hint,.mark-legend),.set-hint+.bx-step__actions{margin-top:var(--rhythm-group)}
 @media (max-width:767.98px){
-  .list-filter>.vsel{flex:1 1 40%}
+  .list-filter>.vsel{flex:1 1 40%;min-width:0}
   .list-filter>.page-search{flex:1 1 100%}
   .list-filter>.list-filter__count{flex:1 1 100%;margin-left:0}
   .list-filter .vsel__trigger.vsel__trigger.vsel__trigger{padding-right:calc(var(--vsel-chevron-inset) + var(--vsel-chevron));padding-left:var(--rhythm-row)}
@@ -6848,8 +6852,10 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .data-table--duo :is(.data-table__title,.data-table__subtitle){overflow:visible;overflow-wrap:anywhere;white-space:normal}
 .data-table--duo .data-table__head .data-table__cell{white-space:nowrap}
 /* the last row keeps its full height, so its wash and chevron stay centred; the inset under it is pulled back into the card edge */
-.data-table--duo .data-table__body .data-table__row:last-child{margin-bottom:calc(var(--duo-inset) * -1)}
-.data-table--duo .data-table__body .data-table__row:last-child>.data-table__cell{min-height:var(--data-table-row-h);padding-top:0}
+.data-table--duo .data-table__body .data-table__row:not(:has(~:not([hidden]))){margin-bottom:calc(var(--duo-inset) * -1)}
+@container data-table (min-width:640px){
+  .data-table--duo .data-table__body .data-table__row:not(:has(~:not([hidden])))>.data-table__cell{min-height:var(--data-table-row-h);padding-top:0}
+}
 /* status over its second line, both on one text edge */
 .data-table--duo .data-table__cell--status{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-3)}
 .data-table.data-table--duo .data-table__cell--status>.pill{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium)}
@@ -6878,9 +6884,10 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
   .data-table--duo .data-table__body{display:block}
   .data-table--duo .data-table__body .data-table__row:not([hidden]){display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rhythm-tight) var(--rhythm-row);padding-block:var(--rhythm-row);border-bottom:var(--line-width) solid var(--data-table-divider)}
   .data-table--duo .data-table__body .data-table__row:first-child{margin-top:calc(var(--rhythm-row) * -1)}
-  .data-table--duo .data-table__body .data-table__row:last-child{margin-bottom:calc(var(--rhythm-row) * -1);border-bottom:0}
+  .data-table--duo .data-table__body .data-table__row:not(:has(~:not([hidden]))){margin-bottom:calc(var(--rhythm-row) * -1);border-bottom:0}
   .data-table--duo .data-table__body .data-table__row>.data-table__cell{order:2;display:block;min-height:0;margin:0;padding:0;border-bottom:0;color:var(--color-text-secondary);font-size:var(--text-4xs)}
   .data-table--duo .data-table__body .data-table__row>.data-table__cell:first-child{order:0;display:flex;flex:1 1 48%;align-items:flex-start;gap:var(--rhythm-related)}
+  .data-table--duo .data-table__body .data-table__row:has(>.data-table__cell:last-child .data-table__mark)>.data-table__cell:first-child{flex-basis:40%}   /* the marker makes the last cell wider: keep both on the top line */
   .data-table--duo .data-table__body .data-table__row>.data-table__cell:last-child{order:1;display:flex;flex:none;flex-direction:column;align-items:flex-end;text-align:right}
   .data-table--duo .data-table__body .data-table__row>.data-table__cell:nth-child(2){flex:1 1 40%}
   .data-table--duo .data-table__name{min-height:0;padding:0;flex-direction:column;align-items:flex-start;gap:var(--space-3);white-space:normal}
@@ -6893,6 +6900,9 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
   .data-table--duo .data-table__cell:not(:first-child,:last-child) :is(.data-table__title,.data-table__subtitle){display:inline;color:inherit;font-size:inherit;font-weight:var(--weight-regular)}
   .data-table--duo .data-table__cell:not(:first-child,:last-child) .data-table__subtitle::before{content:" · "}
   .data-table--duo .data-table__cell:not(:first-child)>.avatar,.data-table--duo .data-table__cell:not(:first-child)>.avatar+.data-table__name>.data-table__subtitle{display:none}
+  /* a lone dash says nothing without its column heading; its hidden text stays for screen readers */
+  .data-table--duo .data-table__cell:not(:first-child,:last-child)>.visually-hidden+[aria-hidden]:last-child,
+  .data-table--duo .data-table__cell:not(:first-child,:last-child)>span>.visually-hidden+[aria-hidden]:last-child{display:none}
   /* figures: left with the rest of the line, units back, no dot or stacking context of the plain table */
   .data-table--duo .data-table__cell--num:not(:last-child){text-align:left}
   .data-table--duo .data-table__unit{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}
@@ -6904,6 +6914,7 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 @container data-table (min-width:480px){
   .data-table.data-table--records.data-table--matrix{grid-template-columns:var(--data-table-col-first) repeat(var(--data-table-cols-n,4),var(--data-table-col-even))}
   .data-table--matrix .data-table__head .data-table__cell{align-items:flex-end;white-space:normal}
+  .data-table--matrix .data-table__subtitle>.pill{margin-left:var(--rhythm-tight);vertical-align:middle}
   .data-table--matrix .data-table__subtitle{overflow:visible;white-space:normal}   /* the "Planned" pill wraps under the scope instead of being cut */
 }
 /* ==== end Cards that hold everything ==== */
@@ -7059,6 +7070,13 @@ a.flow-steps__link:hover{color:var(--color-text-heading)}
 .booking-summary__none{margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-140)}
 .kv-list__row--total :is(.kv-list__label,.kv-list__value){color:var(--color-text-heading);font-size:var(--text-2xl);font-weight:var(--weight-medium)}
 .kv-list__value>span:has(>.status-mark){display:inline-flex;align-items:center;gap:var(--kv-copy-gap)}
+@media (max-width:767.98px){
+  /* mark + text: the label wraps first, and the mark stays beside its first word */
+  .kv-list:not(.kv-list--grid)>.kv-list__row:has(.status-mark)>.kv-list__label{flex:1 1 0;min-width:0}
+  .kv-list:not(.kv-list--grid)>.kv-list__row>.kv-list__value:has(.status-mark){display:block;flex:0 0 auto;max-width:65%}
+  .kv-list:not(.kv-list--grid)>.kv-list__row>.kv-list__value>span:not([hidden]):has(>.status-mark){display:inline}
+  .kv-list:not(.kv-list--grid)>.kv-list__row>.kv-list__value .status-mark{margin-right:var(--kv-copy-gap);vertical-align:text-bottom}
+}
 .kv-list__value.is-empty{color:var(--color-text-secondary);font-weight:var(--weight-regular)}
 .kv-list__value:has(>.kv-list__edit):not(:has(>.avatar)){align-items:baseline}
 .kv-list__value:has(>.avatar){gap:var(--rhythm-related)}
