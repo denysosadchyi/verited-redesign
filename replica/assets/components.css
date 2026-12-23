@@ -2948,7 +2948,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 @media (max-width:575.98px){.photo-band--form>.form-panel{padding:var(--space-34) var(--space-25)}.photo-band--form .form-panel__fields.form-panel__fields:has(>.form-panel__lead){grid-template-columns:minmax(0,1fr)}}
 
 /* Ledger: what a price is made of. __sum = terms with big figures joined by operators, --total is the result;
-   __never = one band of rows with "none" pills. Terms become rows on tablets and phones */
+   __never = title on the left, one frame with the three "not charged" items on the right (under the title below 992). Terms become rows on tablets and phones */
 .ledger .photo-band__img{object-position:50% 45%}
 /* the sum hangs half over the bottom edge of the photo: the band does not clip, its photo and shade round themselves */
 .ledger.photo-band.site-section{margin-bottom:var(--space-50);padding-bottom:0;overflow:visible}
@@ -2966,14 +2966,14 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .ledger__text{margin:var(--space-4) 0 0;color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:var(--line-ratio-150)}
 .ledger__op{z-index:1;display:grid;flex:none;place-items:center;place-self:center;width:var(--size-38);height:var(--size-38);margin:calc((var(--space-12) - var(--size-38)) / 2);border-radius:50%;background:var(--color-on-dark);color:var(--color-brand)}
 .ledger__op svg{display:block;width:var(--size-23);height:var(--size-23)}
-.ledger__never{display:grid;gap:var(--space-43);text-align:center}
-.ledger__list{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-37) var(--space-51);margin:0;padding:0;list-style:none}
-.ledger__pic{position:relative;display:block;margin-bottom:var(--space-21)}
+.ledger__never{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:var(--space-43)}
+.ledger__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-21);margin:0;padding:var(--space-29);border:var(--border-width-1) solid var(--color-border);border-radius:var(--radius-9xl);list-style:none}
+.ledger__pic{position:relative;display:block}
 .ledger__art{display:block;width:var(--size-51);height:auto}
 /* "not charged" sign on the top right corner of the picture */
 .ledger__ban{position:absolute;top:calc(var(--space-12) / -2);right:calc(var(--space-12) / -2);width:var(--space-21);height:var(--space-21);border-radius:50%;background:var(--color-surface);color:var(--color-danger)}
-.ledger__row{display:flex;flex-direction:column;align-items:center}
-.ledger__label{margin-top:var(--space-17);color:var(--color-text-heading);font-size:var(--text-lg);font-weight:var(--weight-semibold);line-height:var(--line-ratio-125)}
+.ledger__row{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.ledger__label{margin-top:var(--space-12);color:var(--color-text-heading);font-size:var(--text-lg);font-weight:var(--weight-semibold);line-height:var(--line-ratio-125)}
 .ledger__row .ledger__text{font-size:var(--text-5xs)}
 .site-section.site-section--display .ledger__never .site-section__title{font-size:var(--text-13xl)}
 @media (max-width:767.98px){
@@ -2993,7 +2993,14 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
   .ledger.photo-band>.ledger__sum{grid-area:3/1}
   .ledger.photo-band>.hero-section__grain{inset:auto;position:relative;grid-area:1/1/3/2;margin-inline:calc(var(--gutter-page-mobile) * -1)}
 }
-@media (max-width:575.98px){.ledger__list{flex-direction:column;align-items:center}}
+@media (max-width:991.98px){.ledger__never{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:575.98px){
+  .ledger__list{grid-template-columns:minmax(0,1fr);padding:var(--space-21)}
+  .ledger__row{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--space-21);text-align:left}
+  .ledger__pic{grid-row:span 2}
+  .ledger__row>.ledger__label{align-self:end;margin-top:0}
+  .ledger__row>.ledger__text{align-self:start}
+}
 /* Full-width bands of public pages: one corner radius. Openers round the bottom, closers the top, bands in the middle all four */
 @media (max-width:767.98px){main{--radius-band:var(--radius-9xl)}}
 .hero-section,.photo-band.site-section{border-radius:0 0 var(--radius-band) var(--radius-band)}
@@ -3403,9 +3410,6 @@ main>.choose-verited>.mission+.cta-band{align-self:stretch;max-width:none;margin
   .ledger__clay{margin-bottom:var(--space-12)}
   .ledger__figure{margin-bottom:var(--space-12)}
   .ledger__never{gap:var(--rhythm-head-mobile)}
-  .ledger__list{gap:var(--space-29)}
-  .ledger__pic{margin-bottom:var(--space-6)}
-  .ledger__label{margin-top:var(--space-6)}
   .perks{gap:var(--space-17)}
   .perks__panel{gap:var(--space-25)}
   .perks__list{gap:var(--space-21);padding-top:var(--space-25)}
