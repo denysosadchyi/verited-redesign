@@ -2961,10 +2961,10 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 /* clay picture over the top edge of a card: 40px above it, the rest in its padding */
 .ledger__clay{display:block;width:calc(var(--space-47) * 1.5);height:auto;margin:calc(var(--space-37) * -2) 0 var(--space-25)}
 .ledger__sum{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-self:center;width:max-content;max-width:100%;align-items:stretch}
-.ledger__term{display:flex;flex-direction:column;align-items:center;min-width:0;padding:var(--space-37) var(--space-34);border-radius:var(--radius-9xl);background:var(--mesh-glance-arcs) right bottom/var(--appt-next-arcs-size) no-repeat,var(--mesh-glance-layers),var(--mesh-glance-base);text-shadow:var(--appt-next-text-shadow);text-align:center}
-.ledger__term :is(.ledger__figure,.ledger__name){color:var(--color-on-dark)}
+.ledger__term{display:flex;flex-direction:column;align-items:center;min-width:0;padding:var(--space-37) var(--space-34);border-radius:var(--radius-9xl);background:var(--color-surface-block);text-align:center}
+.ledger__term :is(.ledger__figure,.ledger__name){color:var(--color-text-heading)}
 .ledger__figure{margin:0 0 var(--space-21);font-size:var(--text-22xl);font-weight:var(--weight-bold);line-height:var(--line-ratio-100);letter-spacing:var(--tracking-display);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ledger__figure small{color:color-mix(in srgb,var(--color-on-dark) 90%,transparent);font-size:var(--text-base);font-weight:var(--weight-medium);letter-spacing:0}
+.ledger__figure small{color:var(--color-text-secondary);font-size:var(--text-base);font-weight:var(--weight-medium);letter-spacing:0}
 .ledger__name{margin:0;font-size:var(--text-3xs);font-weight:var(--weight-bold);line-height:var(--line-ratio-125)}
 .ledger__text{margin:var(--space-4) 0 0;color:var(--color-text-secondary);font-size:var(--text-5xs);line-height:var(--line-ratio-150)}
 .ledger__op{z-index:1;display:grid;flex:none;place-items:center;place-self:center;width:var(--size-38);height:var(--size-38);margin:calc((var(--space-12) - var(--size-38)) / 2);border-radius:50%;background:var(--color-on-dark);color:var(--color-brand)}
