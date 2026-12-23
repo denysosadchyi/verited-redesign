@@ -474,7 +474,7 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
         '<div class="bx-field"><label class="bx-field__label" for="pf-email">Email address</label><input class="profile-input" id="pf-email" type="email" value="'+r.email+'" readonly aria-describedby="pf-email-hint" data-set-email-current><p class="set-hint" id="pf-email-hint">Change it in <a class="register-text-color" href="settings-security.html">Security</a></p></div>'+
         '<div class="bx-field"><label class="bx-field__label" for="pf-tz">Time zone</label>'+TZ+'</div>'+
         '<label class="switch switch--row set-form__full set-form__line">'+tile('messages')+'<span class="switch__text"><span class="switch__label">Text messages</span><span class="switch__hint">Automated texts from VeritEd about '+r.about+'. Message and data rates may apply. Reply STOP to opt out.</span></span><input class="switch__input" type="checkbox" role="switch" id="pf-sms" checked></label>'+
-        '<div class="set-form__actions set-form__line"><span class="set-form__status" data-set-status aria-live="polite"></span><button type="submit" class="vbtn vbtn--primary vbtn--md">Save changes</button></div></form>')+(role==='parent'?KIDS:'');},
+        '<div class="set-form__actions set-form__line"><span class="set-form__status" data-set-status aria-live="polite"></span><button type="submit" class="vbtn vbtn--primary vbtn--md">Save changes</button></div></form>')+(role==='parent'?KIDS:role==='learner'?SCHOOL_CARD():'');},
     Security:function(r){return card('Login details','security','<div>'+fold('email','email','Email address',r.email,'<form class="set-form" data-set-form="email" novalidate><div class="set-form set-form__full" data-step="1"><div class="status-banner status-banner--outline status-banner--compact status-banner--success set-form__full" data-set-success="email" role="status" hidden><span class="status-banner__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><div class="status-banner__text"><p class="status-banner__body" data-set-success-text></p></div></div><input type="hidden" value="EMAIL" data-set-email-current><div class="bx-field set-form__full"><label class="bx-field__label" for="se-email">New email address</label><input class="profile-input" id="se-email" type="email" autocomplete="email" placeholder="name@example.com" data-set-field="email" aria-describedby="se-email-err"><div class="error" id="se-email-err" data-set-error="email" hidden>Please enter a valid email address</div></div><div class="set-form__actions"><button type="submit" class="vbtn vbtn--primary vbtn--md">Send code</button></div></div><div class="set-form set-form__full" data-step="2" hidden><p class="set-intro set-form__full">We sent a 6-digit code to <strong data-set-email-out></strong>.</p><div class="bx-field set-form__full"><span class="bx-field__label" id="se-otp-label">Verification code</span><div class="set-otp" role="group" aria-labelledby="se-otp-label"><input class="otp-input" autocomplete="one-time-code" aria-label="OTP character 1" type="text" inputmode="numeric" value=""><input class="otp-input" autocomplete="one-time-code" aria-label="OTP character 2" type="text" inputmode="numeric" value=""><input class="otp-input" autocomplete="one-time-code" aria-label="OTP character 3" type="text" inputmode="numeric" value=""><input class="otp-input" autocomplete="one-time-code" aria-label="OTP character 4" type="text" inputmode="numeric" value=""><input class="otp-input" autocomplete="one-time-code" aria-label="OTP character 5" type="text" inputmode="numeric" value=""><input class="otp-input" autocomplete="one-time-code" aria-label="OTP character 6" type="text" inputmode="numeric" value=""></div><div class="error" data-set-error="otp" hidden>Please enter the 6-digit code</div><div class="error" data-set-error="otp-wrong" hidden>That code is incorrect. Check your email and try again</div><div class="error" data-set-error="otp-expired" hidden>This code has expired. Request a new one</div></div><div class="set-form__actions"><button type="button" class="vbtn vbtn--ghost vbtn--md" data-set-back>Change email</button><button type="button" class="vbtn vbtn--secondary vbtn--md" data-set-resend>Resend code</button><button type="submit" class="vbtn vbtn--primary vbtn--md">Verify email</button></div></div></form>'.replace('EMAIL',r.email))+fold('password','password','Password','Last changed Oct 12, 2026','<form class="set-form" data-set-form="password" novalidate><div class="status-banner status-banner--outline status-banner--compact status-banner--success set-form__full" data-set-success="password" role="status" hidden><span class="status-banner__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><div class="status-banner__text"><p class="status-banner__body" data-set-success-text>Password updated. Use your new password the next time you log in.</p></div></div><div class="bx-field set-form__full"><label class="bx-field__label" for="sp-old">Current password</label><input class="profile-input" id="sp-old" type="password" autocomplete="current-password" data-set-field="old" aria-describedby="sp-old-err sp-old-wrong"><div class="error" id="sp-old-err" data-set-error="old" hidden>Please enter your current password</div><div class="error" id="sp-old-wrong" data-set-error="old-wrong" hidden>Your current password is incorrect</div></div><div class="bx-field"><label class="bx-field__label" for="sp-new">New password</label><input class="profile-input" id="sp-new" type="password" autocomplete="new-password" data-set-field="new" aria-describedby="sp-new-hint sp-new-err"><p class="set-hint" id="sp-new-hint">At least 8 characters, one capital letter and one number</p><div class="error" id="sp-new-err" data-set-error="new" hidden>Your new password does not meet the rules above</div></div><div class="bx-field"><label class="bx-field__label" for="sp-confirm">Confirm password</label><input class="profile-input" id="sp-confirm" type="password" autocomplete="new-password" data-set-field="confirm" aria-describedby="sp-confirm-err"><div class="error" id="sp-confirm-err" data-set-error="confirm" hidden>Passwords do not match</div></div><div class="set-form__actions"><button type="submit" class="vbtn vbtn--primary vbtn--md">Update Password</button></div></form>')+'</div>')+
       '\n<section class="block" aria-label="Delete account"><div class="block__body"><div class="set-row">'+tile('delete')+'<span class="set-row__text"><span class="set-row__label">Delete account</span><span class="set-row__value">Removes your account and all its data. This cannot be undone.</span></span><button type="button" class="vbtn vbtn--ghost vbtn--sm bk-danger" data-bx-open="account-del-modal">Delete</button></div></div></section>\n';},
     Notifications:function(r){return card('Where we reach you','notifications','<div class="switch-list">'+[[1,'alerts','In the app','Even when you are not active in VeritEd'],[1,'email','By email',r.email]].map(sw).join('')+'</div>')+
@@ -974,6 +974,31 @@ ACTIVE['mcal']=function(el,_,t){
   };
   ACTIVE['modal-discharge-student']=function(el,_,t){wire(el,t,['discharge']);};
 })();
+/* === School tutoring for a private family (learner and parent pages) ===
+   UI.schoolPill      the "School" pill of a session the school booked. Set data-school="school name" on a calendar chip (.cal-event) or
+                      data-bk-school="school name" on a My Bookings row (li[data-bk]): the pill is added in every view, the detail modal says
+                      who manages the schedule, and price, Cancel, Reschedule, Rate, Book again and Chat are left out. Join stays the same.
+   data-today-STATE   on <template data-part="mcal">: another "today" while ?state=STATE is on.
+   SCHOOL_CARD()      learner profile, "School tutoring" card: ?state=school-code (form) | school-code-error | school-connected. */
+UI.schoolPill='<span class="pill pill--sm pill--neutral">School</span>';
+ACTIVE['mcal']=(function(base){return function(el,a,t){
+  window.ssState.list.forEach(function(n){var v=t.getAttribute('data-today-'+n);if(v)t.setAttribute('data-today',v);});
+  base(el,a,t);
+  [].forEach.call(el.querySelectorAll('.cal-event[data-school]'),function(c){c.insertAdjacentHTML('beforeend',UI.schoolPill);});
+};})(ACTIVE['mcal']);
+function SCHOOL_CARD(){
+  var bad=window.ssState.is('school-code-error');
+  var kv=function(k,v){return '<div class="kv-list__row"><dt class="kv-list__label">'+k+'</dt><dd class="kv-list__value">'+v+'</dd></div>';};
+  return '\n<section class="block" data-state-show="school-code school-code-error school-connected" hidden><div class="block__header"><h2 class="block__title" data-block-icon="classroom">School tutoring</h2></div><div class="block__body">'+
+    '<div data-state-hide="school-connected"><p class="set-intro">If your school gives you tutoring on VeritEd, enter its code to see those sessions here. Your school can\'t see your private tutoring.</p>'+
+    '<form class="set-form" data-go="settings-profile.html?state=school-connected" novalidate>'+
+    '<div class="bx-field"><label class="bx-field__label" for="sc-code">School code</label><input class="profile-input" id="sc-code" type="text" autocomplete="off"'+(bad?' value="LMS-2025"':'')+' data-invalid-on="school-code-error" aria-describedby="sc-code-hint sc-code-err"><p class="set-hint" id="sc-code-hint">Your school gives you this code</p><div class="error" id="sc-code-err" role="alert" data-state-show="school-code-error" hidden>This code is wrong or has expired. Ask your school for a new one.</div></div>'+
+    '<div class="bx-field"><label class="bx-field__label" for="sc-id">Student ID</label><input class="profile-input" id="sc-id" type="text" autocomplete="off"'+(bad?' value="S-1001"':'')+' aria-describedby="sc-id-hint"><p class="set-hint" id="sc-id-hint">Your ID at school, so we match the right student</p></div>'+
+    '<div class="set-form__actions set-form__line"><button type="submit" class="vbtn vbtn--primary vbtn--md">Connect school</button></div></form></div>'+
+    '<div data-state-show="school-connected" hidden><p class="set-intro">Your school sessions show in your calendar and bookings. Your school can\'t see your private tutoring.</p><dl class="kv-list">'+
+    kv('School','Lincoln Middle School')+kv('Program','Grade 8 Math Intervention')+kv('Student ID','S-1001')+kv('Connected','Oct 6, 2026')+'</dl></div></div></section>';
+}
+/* === /School tutoring === */
 ACTIVE['dash-topbar']=function(el,_,t){if(t.hasAttribute('data-menu-open'))el.setAttribute('data-menu-open','');};
 /* === Institution access: invite === (used by ops/organizations.html, ops/users.html)
    1. data-as-role="Super Admin" on template dash-topbar-ops, next to data-as: also changes the role label and takes the person's photo.
@@ -2159,9 +2184,11 @@ function dsResponsive(pages,cur){
     return '<div class="status-banner status-banner--compact'+(tone?' status-banner--'+tone:'')+'" role="status"><span class="status-banner__icon" aria-hidden="true">'+bkSvg(h[1])+'</span><div class="status-banner__text"><p class="status-banner__title">'+esc(h[2])+'</p></div>'+(d.bkStatus==='live'?'<div class="status-banner__actions">'+bkJoin('Join class')+'</div>':'')+'</div>';}
   function bkHintHtml(d,tag){var h=bkHint(d);return '<'+tag+' class="bx-join'+(h[0]?' bx-join--'+h[0]:'')+'">'+bkSvg(h[1])+'<span>'+esc(h[2])+'</span></'+tag+'>';}
   function bkJoin(t){return '<a class="vbtn vbtn--primary vbtn--sm vbtn--live" href="classroom.html?state=live">'+LIVE_ICON+t+'</a>';}
+  var bkSchoolLine=bkRole==='learner'?'Your school manages this schedule':'The school manages this schedule';   /* rows with data-bk-school */
   function bkRowActions(d){
     var s=d.bkStatus;
     if(s==='live')return bkJoin('Join').replace('vbtn--primary','vbtn--on-dark');   /* white button on the mesh card */
+    if(d.bkSchool)return '';
     if(s==='upcoming'&&bkTutor)return '';   /* tutor: Chat / attendance live in the detail modal; Cancel / Reschedule are family actions */
     if(s==='upcoming')return '<button type="button" class="vbtn vbtn--ghost vbtn--sm bk-danger" data-bx-open="cancel-session">'+bkSvg('x-circle')+'Cancel</button><a class="vbtn vbtn--secondary vbtn--sm" href="../booking/reschedule.html">'+bkSvg('clock-clockwise')+'Reschedule</a>';
     if(s==='completed'&&!d.bkRating)return '<button type="button" class="vbtn vbtn--secondary vbtn--sm" data-bx-open="rate-tutor">'+bkSvg('star')+'Rate tutor</button>';
@@ -2172,9 +2199,10 @@ function dsResponsive(pages,cur){
   function bkRowHint(d){var s=d.bkStatus,m=parseFloat(d.bkEndsIn);
     if(s==='live'&&m>0)return '<p class="bx-join bx-join--live">'+bkSvg('clock')+'<span>Ends in '+bkDur(m)+'</span></p>';
     if(s==='live'||s==='ended'||(s==='completed'&&!d.bkRating&&bkTutor)||((s==='absent'||s==='cancelled')&&!d.bkNote))return '';
+    if(d.bkSchool&&(s==='upcoming'||s==='completed'))return '<p class="bx-join">'+bkSvg(s==='completed'?'check':'calendar-blank')+'<span>'+(s==='completed'?'Attended':bkSchoolLine)+'</span></p>';
     if(s==='completed'&&!d.bkRating)return '<p class="bx-join">'+bkSvg('star')+'<span>Not rated yet</span></p>';
     return bkHintHtml(d,'p');}
-  function bkRenderRow(r){var f=r.querySelector('[data-bk-foot]');if(!f)return;r.classList.toggle('appt--next',r.dataset.bkStatus==='live');var a=bkRowActions(r.dataset)||'<button type="button" class="vbtn vbtn--secondary vbtn--sm" data-bk-open aria-haspopup="dialog">'+bkSvg('file-text')+'Details</button>';   /* every card has a footer with a button: equal heights */
+  function bkRenderRow(r){var f=r.querySelector('[data-bk-foot]'),tu=r.querySelector('.appt__tutor');if(!f)return;if(r.dataset.bkSchool&&tu&&!tu.querySelector('.pill'))tu.insertAdjacentHTML('beforeend',UI.schoolPill);r.classList.toggle('appt--next',r.dataset.bkStatus==='live');var a=bkRowActions(r.dataset)||'<button type="button" class="vbtn vbtn--secondary vbtn--sm" data-bk-open aria-haspopup="dialog">'+bkSvg('file-text')+'Details</button>';   /* every card has a footer with a button: equal heights */
     f.innerHTML=bkRowHint(r.dataset)+(a?'<div class="bx-actions">'+a+'</div>':'');}
   /* shared .kv-list row (components.css "Key / value list"): icon = BKP key (16px muted glyph before the label); note = muted tail on
      the same line ("Mon, Nov 23 · 4:00 PM · 60 min"); copy = value gets a .kv-list__copy button (.kv-list__row--copy);
@@ -2187,7 +2215,7 @@ function dsResponsive(pages,cur){
     var d=r.dataset,s=d.bkStatus,av=r.querySelector('.avatar'),pill=r.querySelector('.pill'),h='';
     var avH=av?av.outerHTML.replace(/\bavatar--(xs|sm|md|lg)\b/,'avatar--xl'):'';
     var sub=bkTutor?d.bkSubject+(d.bkGrade?' · '+d.bkGrade:''):d.bkSubject+' · '+(d.bkFor?'For '+d.bkFor:'For you');
-    h+='<div class="bx-modal__head"><div class="session-detail__head">'+avH+'<div class="session-detail__who"><h2 class="session-detail__name" id="bk-title" tabindex="-1"><span>Session with '+esc(d.bkPerson)+'</span></h2><p class="session-detail__sub">'+(pill?pill.outerHTML:'')+'<span>'+esc(sub)+'</span></p></div></div>'+BK_CLOSE+'</div>';
+    h+='<div class="bx-modal__head"><div class="session-detail__head">'+avH+'<div class="session-detail__who"><h2 class="session-detail__name" id="bk-title" tabindex="-1"><span>Session with '+esc(d.bkPerson)+'</span></h2><p class="session-detail__sub">'+(pill?pill.outerHTML:'')+(d.bkSchool?UI.schoolPill:'')+'<span>'+esc(sub)+'</span></p></div></div>'+BK_CLOSE+'</div>';
     /* status notes first, as a compact banner; completed + rated: the rating section already says it, so no banner */
     if(s!=='completed'&&d.bkAttend!=='declined')h+=bkBannerHtml(d);   /* completed: the pill and the rating section say it */
     if(bkTutor&&d.bkAttend){
@@ -2197,25 +2225,27 @@ function dsResponsive(pages,cur){
         '<p class="attendance__done attendance__done--declined" tabindex="-1" role="status">'+bkSvg('x')+'You marked yourself unable to attend. The session is cancelled and the family has been refunded.</p></section>';
     }
     /* chat sits right of the date; when it is the only action of the booking it stays in the footer */
-    var rate=s==='completed'&&!d.bkRating&&!bkTutor,side=s==='live'||(!bkTutor&&s!=='pending'),
+    var rate=s==='completed'&&!d.bkRating&&!bkTutor,side=!d.bkSchool&&(s==='live'||(!bkTutor&&s!=='pending')),
       chat=function(c){return '<a class="vbtn vbtn--secondary '+c+'" href="'+(bkTutor?'messages.html':'messages.html?state=thread')+'">'+bkSvg('chat-circle')+'Chat with '+(bkTutor?'family':'tutor')+'</a>';},f=chat('vbtn--md');
     /* when: the date chip of the row, date and time; person and subject are in the head already */
     var w=String(d.bkDate||'').match(/^(\w+),\s*(\w+)\s+(\d+)/)||['','','',''];
     h+='<div class="bk-when">'+(w[3]?'<div class="date-chip" aria-hidden="true"><span class="date-chip__dow">'+w[1].slice(0,3)+'</span><span class="date-chip__day">'+w[3]+'</span></div>':'')+'<div class="bk-when__text"><p class="bk-when__date">'+esc(d.bkDate)+'</p><p class="bk-when__time">'+esc(d.bkTime+' · '+d.bkLength)+'</p></div>'+(side?chat('vbtn--sm'):'')+'</div>';
     h+='<dl class="kv-list">';
+    if(d.bkSchool)h+=kvRow('student','School',d.bkSchool)+kvRow('calendar-blank','Schedule',bkRole==='learner'?'Managed by your school':'Managed by the school')+(s==='completed'?kvRow('check','Attendance','Attended'):'');
     if(bkTutor&&d.bkFor)h+=kvRow('user','Booked for',d.bkFor);
     if(d.bkPrice)h+=kvRow(bkTutor?'wallet':'receipt',bkTutor?'Your earnings':'Price',d.bkPrice,bkTutor?d.bkPriceNote:'');
     if(d.bk)h+=kvRow('hash','Session ID',d.bk,'','session ID');
     h+='</dl>';h=h.replace('<dl class="kv-list"></dl>','');
     var files=(d.bkMaterials||'').split('|').filter(Boolean);
-    h+='<section class="bx-modal__section" aria-labelledby="bk-mat"><h3 class="section-label" id="bk-mat">Study materials</h3>'+(files.length?'<ul class="file-list">'+files.map(bkFile).join('')+'</ul>':'<p class="bx-modal__empty">'+bkSvg('file')+'<span>'+esc(d.bkMaterialsEmpty||'No study materials shared yet')+'</span></p>')+'</section>';
-    if(s==='completed'){
+    if(!d.bkSchool)h+='<section class="bx-modal__section" aria-labelledby="bk-mat"><h3 class="section-label" id="bk-mat">Study materials</h3>'+(files.length?'<ul class="file-list">'+files.map(bkFile).join('')+'</ul>':'<p class="bx-modal__empty">'+bkSvg('file')+'<span>'+esc(d.bkMaterialsEmpty||'No study materials shared yet')+'</span></p>')+'</section>';
+    if(s==='completed'&&!d.bkSchool){
       var n=+d.bkRating||0,stars='';for(var i=1;i<=5;i++)stars+='<span class="rating-display__star'+(i<=n?' is-on':'')+'">'+bkSvg('star')+'</span>';
       var rl=bkTutor?'Student rating':'Your rating';
       /* one .kv-list row (label left, stars or "Not rated yet" right, like the facts above) + the quote under its 1px line */
       h+=n?'<div class="rating-display"><dl class="kv-list">'+kvRow('star-regular',rl,'','','','<span class="rating-display__row"><span class="rating-display__stars" role="img" aria-label="'+n+' of 5 stars">'+stars+'</span><span class="rating-display__text">'+n+' of 5</span></span>')+'</dl>'+(d.bkReview?'<blockquote class="rating-display__quote">'+bkSvg('quotes')+'<p>'+esc(d.bkReview)+'</p></blockquote>':'')+'</div>'
           :'<div class="rating-display"><dl class="kv-list">'+kvRow('star-regular',rl,'Not rated yet')+'</dl></div>';
     }
+    if(d.bkSchool)f='';
     if(side)f=s==='live'?''   /* Join is in the banner */
       :s==='upcoming'?'<button type="button" class="vbtn vbtn--ghost vbtn--md bk-danger" data-bx-open="cancel-session">Cancel booking</button><a class="vbtn vbtn--primary vbtn--md" href="../booking/reschedule.html">Reschedule</a>'
       :rate?'<button type="button" class="vbtn vbtn--primary vbtn--md" data-bx-open="rate-tutor">Rate session</button>'
@@ -2248,7 +2278,7 @@ function dsResponsive(pages,cur){
       var r=document.createElement('li'),x=r.dataset;
       x.bkStatus=s;x.bkDate=BK_WD[dt.getDay()]+', '+BK_MO[dt.getMonth()]+' '+dt.getDate();x.bkTime=(hh%12||12)+':'+(mm<10?'0':'')+mm+' '+(hh>=12?'PM':'AM');
       x.bkLength=Math.max(b-a,15)+' min';x.bkPerson=d.who||'';x.bkSubject=d.subject||'';
-      if(d.for)x.bkFor=d.for;if(d.price)x.bkPrice=d.price;if(d.id)x.bk=d.id;
+      if(d.for)x.bkFor=d.for;if(d.price)x.bkPrice=d.price;if(d.id)x.bk=d.id;if(d.school)x.bkSchool=d.school;
       if(s==='upcoming'&&d.date===bkCal.getAttribute('data-today'))x.bkOpensIn=String(a-30-bkMins(bkCal.getAttribute('data-now')||'16:20'));
       r.innerHTML=UI.avatar(d.who,'avatar--sm')+'<span class="pill pill--sm pill--brand"></span>';
       bkPill(r,s);
@@ -3962,13 +3992,13 @@ function dsResponsive(pages,cur){
     b.style.setProperty('--start',String(s-H0*60));b.style.setProperty('--dur',String(e-s));
     b.style.setProperty('--lane',String(x.lane));b.style.setProperty('--lanes',String(x.n));
     var subj=c.getAttribute('data-subject')||'',who=c.getAttribute('data-who')||'',rg=range(x.s,x.e);
-    var ic=icon(c.getAttribute('data-cat'),'mcal-time__icon'),sj='<span class="mcal-time__subj"></span>',day=view==='day';
-    b.innerHTML=day?'<span class="mcal-time__tile">'+ic+'</span><span class="mcal-time__body"><span class="mcal-time__title">'+sj+(live?'<span class="pill pill--sm pill--success">Live now</span>':'')+'</span><span class="mcal-time__meta"></span></span>'
-      :ic+'<span class="mcal-time__body">'+sj+'<span class="mcal-time__meta"></span><span class="mcal-time__who"></span></span>';
+    var ic=icon(c.getAttribute('data-cat'),'mcal-time__icon'),sj='<span class="mcal-time__subj"></span>',day=view==='day',sc=c.hasAttribute('data-school')?UI.schoolPill:'';
+    b.innerHTML=day?'<span class="mcal-time__tile">'+ic+'</span><span class="mcal-time__body"><span class="mcal-time__title">'+sj+(live?'<span class="pill pill--sm pill--success">Live now</span>':'')+sc+'</span><span class="mcal-time__meta"></span></span>'
+      :ic+'<span class="mcal-time__body">'+sj+sc+'<span class="mcal-time__meta"></span><span class="mcal-time__who"></span></span>';
     b.querySelector('.mcal-time__subj').textContent=subj||who;
     b.querySelector('.mcal-time__meta').textContent=day?rg+(who?' · with '+who:''):rg;
     if(!day)b.querySelector('.mcal-time__who').textContent=subj?who:'';
-    b.setAttribute('aria-label',[subj,who,rg].filter(Boolean).join(', ')+(live?', live now':done?', completed':''));
+    b.setAttribute('aria-label',[subj,sc?'school session':'',who,rg].filter(Boolean).join(', ')+(live?', live now':done?', completed':''));
     if(view==='day'){var act=document.createElement('span');act.className='mcal-time__act vbtn vbtn--sm '+(live?'vbtn--primary':'vbtn--secondary');
       act.setAttribute('aria-hidden','true');act.textContent=live?'Join':'View details';b.appendChild(act);}
     return b;}

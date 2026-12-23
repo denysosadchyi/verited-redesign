@@ -79,10 +79,10 @@
    "min": null,
    "max": 767,
    "queries": {
-    "@media (max-width:767.98px)": 471,
+    "@media (max-width:767.98px)": 472,
     "components.js (max-width:767.98px)": 3
    },
-   "rules": 471,
+   "rules": 472,
    "roots": [
     "about-hero-section",
     "acivity-text",
@@ -164,6 +164,7 @@
     "page-search",
     "perks",
     "pick-row",
+    "pill",
     "price-hero-section",
     "product-shot",
     "profile-input",
@@ -301,13 +302,14 @@
    "min": null,
    "max": 1023,
    "queries": {
-    "@media (max-width:1023.98px)": 55
+    "@media (max-width:1023.98px)": 57
    },
-   "rules": 55,
+   "rules": 57,
    "roots": [
     "appointment-bar",
     "btn-request",
     "bx-toast",
+    "cal-event",
     "credential-wraper",
     "dashboard-main",
     "dashboard-sidebar",
@@ -318,6 +320,7 @@
     "login-user",
     "main-all-wraper",
     "mcal",
+    "mcal-time",
     "noti",
     "noti-icon",
     "notify-alert",
@@ -415,8 +418,7 @@
    },
    "rules": 1,
    "roots": [
-    "auth-tabs",
-    "html"
+    "auth-tabs"
    ]
   },
   {
@@ -520,7 +522,6 @@
     "chat-history-recommended",
     "dashboard-main",
     "header-container",
-    "html",
     "main-all-wraper",
     "ss-right"
    ]
@@ -588,7 +589,6 @@
     "flow-steps",
     "funnel",
     "how-work",
-    "html",
     "main-all-wraper",
     "mcal",
     "mcal-time",
@@ -1081,61 +1081,61 @@
   {
    "query": "@media (min-width:768px)",
    "label": "≥768",
-   "line": 719,
+   "line": 755,
    "context": "Anchors dialog.bx-modal--popover to the button that opened it. Sizes come from the --bx-p…"
   },
   {
    "query": "@media (max-width:1279.98px)",
    "label": "≤1279",
-   "line": 1076,
+   "line": 1216,
    "context": "toggle sits at the bottom, just above the profile row; the rail swaps the wordmark for th…"
   },
   {
    "query": "@media (min-width:768px) and (max-width:1023.98px)",
    "label": "768–1023",
-   "line": 1122,
+   "line": 1262,
    "context": "Account menu: the profile row opens it at ≥1024; on tablets (768-1023, no More tab) the a…"
   },
   {
    "query": "@media (min-width:768px)",
    "label": "≥768",
-   "line": 1132,
+   "line": 1272,
    "context": "Account menu: the profile row opens it at ≥1024; on tablets (768-1023, no More tab) the a…"
   },
   {
    "query": "@media (min-width:768px) and (max-width:1023.98px)",
    "label": "768–1023",
-   "line": 1135,
+   "line": 1275,
    "context": "parent/menu.html, <template data-part=\"dash-topbar\" data-menu-open>: the page is the open…"
   },
   {
    "query": "@media (max-width:639.98px)",
    "label": "≤639",
-   "line": 1276,
+   "line": 1416,
    "context": "JS-computed inline styles that the live site sets differently on phones (e.g. swiper slid…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 1548,
+   "line": 1688,
    "context": "Phones: the picker runs as 3 steps (category -> subjects of that category -> review & mat…"
   },
   {
    "query": "@media (min-width:992px)",
    "label": "≥992",
-   "line": 1616,
+   "line": 1756,
    "context": "the page behind an open menu never scrolls (iOS ignores overflow:hidden); a menu taller t…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3512,
+   "line": 3657,
    "context": "select.value = … / selectedIndex = … from page scripts repaint the upgraded trigger"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3749,
+   "line": 3894,
    "context": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; compone…"
   }
  ],
@@ -2339,6 +2339,7 @@
    ],
    "specimens": 1,
    "rows": [
+    "≤767",
     "≤1199"
    ]
   },
@@ -2552,8 +2553,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "@container appt-list ≤339",
     "≤339",
+    "@container appt-list ≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
@@ -2605,6 +2606,7 @@
    ],
    "specimens": 1,
    "rows": [
+    "≤767",
     "≤991",
     "≤1199"
    ]
@@ -2616,6 +2618,7 @@
    ],
    "specimens": 1,
    "rows": [
+    "≤767",
     "≤1199"
    ]
   },
@@ -2894,6 +2897,12 @@
    "specimens": 1,
    "rows": []
   },
+  "role-summary": {
+   "name": "Role summary",
+   "roots": [],
+   "specimens": 1,
+   "rows": []
+  },
   "note-list": {
    "name": "Note list",
    "roots": [],
@@ -2935,6 +2944,7 @@
    ],
    "specimens": 1,
    "rows": [
+    "≤767",
     "≤1199"
    ]
   },
@@ -6144,6 +6154,21 @@
       "line": 5776
      }
     ]
+   },
+   {
+    "bp": "≤1023",
+    "queries": [
+     "@media (max-width:1023.98px)"
+    ],
+    "changes": [
+     {
+      "sel": ":is(.cal-event__icon,.mcal-time__icon)",
+      "prop": "display",
+      "to": "none",
+      "cat": "hides",
+      "line": 6502
+     }
+    ]
    }
   ],
   "cal-more": [
@@ -7220,7 +7245,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1276,
+      "line": 1416,
       "js": true
      }
     ]
@@ -7237,7 +7262,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1548,
+      "line": 1688,
       "js": true
      }
     ]
@@ -7254,7 +7279,7 @@
       "to": "Notifications popover (components.css \".bx-modal--popover\", .notif-*): one dial…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 719,
+      "line": 755,
       "js": true
      }
     ]
@@ -7271,7 +7296,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1616,
+      "line": 1756,
       "js": true
      }
     ]
@@ -11492,68 +11517,6 @@
     ]
    }
   ],
-  "html": [
-   {
-    "bp": "≤1279",
-    "queries": [
-     "components.js"
-    ],
-    "changes": [
-     {
-      "sel": "components.js",
-      "prop": "matchMedia",
-      "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
-      "cat": "layout",
-      "file": "assets/components.js",
-      "line": 1076,
-      "js": true
-     }
-    ]
-   },
-   {
-    "bp": "768–1023",
-    "queries": [
-     "components.js"
-    ],
-    "changes": [
-     {
-      "sel": "components.js",
-      "prop": "matchMedia",
-      "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
-      "cat": "layout",
-      "file": "assets/components.js",
-      "line": 1122,
-      "js": true
-     },
-     {
-      "sel": "components.js",
-      "prop": "matchMedia",
-      "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
-      "cat": "layout",
-      "file": "assets/components.js",
-      "line": 1135,
-      "js": true
-     }
-    ]
-   },
-   {
-    "bp": "≥768",
-    "queries": [
-     "components.js"
-    ],
-    "changes": [
-     {
-      "sel": "components.js",
-      "prop": "matchMedia",
-      "to": "Calendar card: <template data-part=\"mcal\"> (parent / learner / tutor calendar.h…",
-      "cat": "layout",
-      "file": "assets/components.js",
-      "line": 1132,
-      "js": true
-     }
-    ]
-   }
-  ],
   "icon-tile": [
    {
     "bp": "≤767",
@@ -13672,7 +13635,7 @@
       "to": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.htm…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3749,
+      "line": 3894,
       "js": true
      }
     ]
@@ -13877,6 +13840,30 @@
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
       "line": 5788
+     }
+    ]
+   },
+   {
+    "bp": "≤1023",
+    "queries": [
+     "@media (max-width:1023.98px)"
+    ],
+    "changes": [
+     {
+      "sel": ".mcal-time__ev[data-school]",
+      "prop": "grid-template-columns",
+      "to": "minmax(0,1fr) auto",
+      "cat": "layout",
+      "line": 6502,
+      "from": "auto minmax(0,1fr) auto",
+      "summary": "grid 3 → 2 col"
+     },
+     {
+      "sel": ":is(.cal-event__icon,.mcal-time__icon)",
+      "prop": "display",
+      "to": "none",
+      "cat": "hides",
+      "line": 6502
      }
     ]
    },
@@ -15930,6 +15917,21 @@
    }
   ],
   "pill": [
+   {
+    "bp": "≤767",
+    "queries": [
+     "@media (max-width:767.98px)"
+    ],
+    "changes": [
+     {
+      "sel": ".pill",
+      "prop": "display",
+      "to": "none",
+      "cat": "hides",
+      "line": 6503
+     }
+    ]
+   },
    {
     "bp": "≤1199",
     "queries": [
@@ -24744,7 +24746,7 @@
       "to": "Select: one listbox component for every form <select> (.vsel; components.css \"S…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3512,
+      "line": 3657,
       "js": true
      }
     ]
@@ -25433,6 +25435,7 @@
   "check-grid",
   "drop-zone",
   "permission-list",
+  "role-summary",
   "note-list",
   "group-grid-stacked",
   "timeline",

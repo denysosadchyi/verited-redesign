@@ -7042,3 +7042,14 @@ button.bx-person--pick{border:0;background:none;font-family:inherit;text-align:l
 .slot-card.is-current .slot-time{color:var(--color-text-secondary)}
 /* === Institution access: invite (ops/organizations.html): the note under the contact list === */
 .pick-list+.set-hint{margin-top:var(--rhythm-group)}
+
+/* ----- School sessions (learner / parent) -----
+   The "School" pill (.pill--sm.pill--neutral, added by components.js from data-bk-school / data-school): after the tutor's name on a
+   booking card, and at the end of a calendar chip or week block, one step smaller and white on the subject colour. */
+.appt__tutor>.pill{margin-left:var(--space-9);vertical-align:middle}
+.mcal .cal-event>.pill{height:calc(var(--cal-event-h) - var(--space-9));margin-left:auto;padding:0 var(--space-6);background:var(--color-surface);font-size:var(--text-6xs)}
+.mcal--week .mcal-time__body>.pill{height:calc(var(--cal-event-h) - var(--space-9));padding:0 var(--space-6);background:var(--color-surface);font-size:var(--text-6xs)}
+.mcal--week .mcal-time__ev[data-school]{grid-template-columns:auto minmax(0,1fr) auto}
+.mcal--day .mcal-time__title>.pill--neutral{background:var(--color-surface)}
+@media (max-width:1023.98px){.mcal--week .mcal-time__ev[data-school]{grid-template-columns:minmax(0,1fr) auto}.mcal :is(.mcal__events .cal-event,.mcal-time__ev)[data-school]>:is(.cal-event__icon,.mcal-time__icon){display:none}}   /* narrow columns: the pill takes the icon's place */
+@media (max-width:767.98px){.mcal .mcal__events .cal-event>.pill{display:none}}   /* month cells show dots; the day list under them has the pill */
