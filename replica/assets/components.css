@@ -2766,6 +2766,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .answer-card__a{margin:0;color:var(--color-text-body);font-size:var(--text-2xl);line-height:var(--line-ratio-150)}
 .answer-card__shot.answer-card__shot{display:flex;flex-direction:column;gap:var(--space-25);margin-top:var(--space-17);padding:var(--space-29);border-radius:var(--radius-5xl) var(--radius-5xl) 0 0;background:var(--color-surface-block)}
 .topic-layout{display:grid;grid-template-columns:var(--set-side-w) minmax(0,1fr);gap:var(--space-29) var(--space-43);align-items:start}
+.topic-layout:not(:has(>.topic-nav)){grid-template-columns:minmax(0,1fr)}   /* no topic list: one full-width column */
 .topic-layout__main{display:flex;flex-direction:column;gap:var(--space-47);min-width:0}
 .topic-nav{position:sticky;top:var(--topic-sticky-top);display:flex;flex-direction:column;gap:var(--nav-list-gap);padding:var(--space-17);border-radius:var(--radius-9xl);background:var(--color-surface-block)}
 .topic{display:flex;flex-direction:column;gap:var(--space-29);min-width:0}
