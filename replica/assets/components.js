@@ -129,14 +129,14 @@ var ACTIVE={}
   PARTS['dash-sidebar-tutor']=sb.outerHTML;
   PARTS['dash-topbar-tutor']=tbH.replace('>Maya N.<','>Akeem R.<').replace('>Learner<','>Tutor<')
     .replace(/src="[^"]*dummy\.verit\.png" alt="dummy\.verit"/,'src="../assets/site/uploads/file-1779217111032.jpg" alt="Akeem R."');
-  PARTS['dash-topbar-tutor-inst']=PARTS['dash-topbar-tutor'].replace('>Akeem R.<','>Michael R.<').replace('alt="Akeem R."','alt="Michael R."'); // institutional tutor pages: sample tutor of Assignment #1047
+  PARTS['dash-topbar-tutor-inst']=PARTS['dash-topbar-tutor'].replace('>Akeem R.<','>Michael R.<').replace(/src="[^"]*" alt="Akeem R\."/,'src="'+UI.person('Michael R.')+'" alt="Michael R."'); // institutional tutor pages: sample tutor of Assignment #1047
   /* data-as="Sarah K." on a top bar template: another sample person is signed in; data-as-states="a b" limits it to those ?state= names,
-     data-as-photo="none" drops the sample tutor photo. The sidebar profile row reads the same name. */
+     the photo is the one of that person (UI.person); data-as-photo="none" drops it. The sidebar profile row reads the same name. */
   ACTIVE['dash-topbar-tutor']=ACTIVE['dash-topbar-tutor-inst']=ACTIVE['dash-topbar-ops']=function(el,_,t){
     var as=t.getAttribute('data-as'),st=t.getAttribute('data-as-states');if(!as||(st&&!st.split(/\s+/).some(window.ssState.is)))return;
     var cred=el.querySelector('.credential-wraper'),img=el.querySelector('.mentor-image img');
     if(cred&&cred.children[0])cred.children[0].textContent=as;
-    if(img){img.alt=as;if(t.getAttribute('data-as-photo')==='none')img.setAttribute('src','../assets/site/images/dummy.verit.png');}};
+    if(img){var src=t.getAttribute('data-as-photo')==='none'?'../assets/site/images/dummy.verit.png':UI.person(as);img.alt=as;if(src)img.setAttribute('src',src);}};
   ACTIVE['dash-sidebar-tutor']=function(el,label){label=label||'Dashboard';
     [].forEach.call(el.querySelectorAll('.side-link'),function(a){var t=a.querySelector('.link-text'),on=!!t&&t.textContent.trim()===label;
       a.classList.toggle('active-link',on);a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');});};
@@ -1364,7 +1364,11 @@ if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new Muta
     var tabs=UI.qa('[role=tab][data-tab]',box),panels=UI.qa('[data-tab-panel]',box);if(!tabs.length)return;
     function show(name,focus){var hit=tabs.filter(function(t){return t.getAttribute('data-tab')===name;})[0];if(!hit)return false;
       tabs.forEach(function(t){var o=t===hit;t.classList.toggle('auth-tab--active',o);t.setAttribute('aria-selected',o?'true':'false');t.setAttribute('tabindex',o?'0':'-1');});
-      panels.forEach(function(p){p.hidden=p.getAttribute('data-tab-panel')!==name;});if(focus)hit.focus();return true;}
+      panels.forEach(function(p){p.hidden=p.getAttribute('data-tab-panel')!==name;});if(focus)hit.focus();
+      inView();return true;}
+    function inView(){var t=tabs.filter(function(t){return t.getAttribute('aria-selected')==='true';})[0],L=t&&t.parentNode;if(!L||L.scrollWidth<=L.clientWidth)return;   /* narrow screens: the open tab is in view */
+      var a=t.getBoundingClientRect(),b=L.getBoundingClientRect();L.scrollLeft+=a.left+a.width/2-b.left-b.width/2;}
+    window.addEventListener('load',inView);   /* again once the states and the fonts are settled */
     tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t.getAttribute('data-tab'));});
       t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
         show(tabs[(i+d+tabs.length)%tabs.length].getAttribute('data-tab'),true);});});

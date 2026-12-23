@@ -2307,7 +2307,7 @@ main:has(>.flex-1>.side-section) .login-section{background:transparent!important
 /* the green side already carries the wordmark: no second logo inside the white card (phones keep it, the side is hidden there) */
 @media (min-width:992px){main:has(>.flex-1>.side-section) .login-card__brand{display:none}
   /* the organization's logo still shows, alone: the green side carries only the VeritEd wordmark */
-  main:has(>.flex-1>.side-section) .login-card__brand--org{display:flex}
+  main:has(>.flex-1>.side-section) .login-card__brand--org{display:flex;align-self:flex-start}   /* on the left edge of the title */
   main:has(>.flex-1>.side-section) .login-card__brand--org>.org-logo{--org-logo-h:var(--org-logo-h-xl)}
   main:has(>.flex-1>.side-section) .login-card__brand--org>img{display:none}}
 /* SMS consent fine print: 11px */
@@ -2556,6 +2556,8 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
   .page-head{flex-wrap:wrap}
   /* several buttons: a row of their own that wraps, never past the edge */
   .page-head__actions{flex:0 1 auto;flex-wrap:wrap;min-width:0}
+  /* name and breadcrumbs keep a readable width beside a photo or logo; a wide button drops under them */
+  .page-head__logo+.page-head__main{flex-basis:var(--page-head-main-phone)}
   .page-head__actions:has(>.status-banner){flex:1 1 100%}
   .page-head__actions>.status-banner{flex:1 1 auto}
   /* the filter takes what the button leaves; both wrap when even that is too narrow */
@@ -3827,6 +3829,7 @@ img.avatar{display:block}
 .data-table__cell{display:flex;align-items:center;min-width:0;font-family:inherit;min-height:var(--data-table-row-h);padding:0 0 0 var(--data-table-gap);border:0;border-bottom:var(--line-width) solid var(--data-table-divider);color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-130);text-align:left;white-space:nowrap}
 .data-table__cell:first-child{padding-left:0}
 /* base reset zeroes th bottom borders with !important; the header divider wins it back */
+/* first / last row = the first / last one shown: rows hidden by a ?state= do not count */
 /* card edge rule: the head row's top edge is its label (no band above it) and the last row has no inset below it,
    so in a card body the visible gap above the head and below the last row is the card inset alone (--block-pad-y) */
 .data-table__head .data-table__cell{border-bottom-width:var(--line-width)!important;min-height:0;padding-bottom:var(--data-table-head-gap);color:var(--data-table-head-color);font-size:var(--data-table-head-size);font-weight:var(--weight-regular);line-height:var(--data-table-head-lh);letter-spacing:var(--data-table-head-tracking);text-transform:none}
@@ -3858,7 +3861,7 @@ img.avatar{display:block}
   .data-table__row{display:grid;grid-template-columns:var(--avatar-size-lg) auto auto minmax(0,1fr) var(--size-41);grid-template-rows:auto auto auto;column-gap:var(--rhythm-row);row-gap:0;align-items:start;padding:var(--rhythm-group) 0;border-bottom:var(--line-width) solid var(--data-table-divider)}
   .data-table__body .data-table__row:not(:has(~:not([hidden]))){border-bottom:0;padding-bottom:0}
   /* the block header already gives 24px; the first row's 16px inset on top of it left a 40px hole under the divider */
-  .data-table__body .data-table__row:first-child{padding-top:0}
+  .data-table__body .data-table__row:not(:not([hidden])~*){padding-top:0}
   .data-table__cell{display:block;min-height:0;padding:0;border-bottom:0}
   .data-table__cell--primary{display:contents}
   .data-table__cell--primary>.avatar{grid-column:1;grid-row:1/span 3;align-self:start}
@@ -3889,7 +3892,7 @@ img.avatar{display:block}
   .appointment-bar>.d-flex:first-child .appoint-text,
   .history-heading,
   .side-link.active-link .link-text,
-  .scholar-rewards-stat strong,.card-box.fs-30,
+  .scholar-rewards-stat strong,.scholar-rewards-stat strong>[data-state-show],.scholar-rewards-stat strong>[data-state-hide],.card-box.fs-30,
   .calendar-text,.cal-event__time,.mcal__agenda-num,.mcal__empty-title,.mcal__agenda-title,
   button,.btn,[role=button],[class*="btn-"],
   button *,.btn *,[role=button] *,[class*="btn-"] *
@@ -5137,8 +5140,8 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 
 .alert-list{container:alert-list/inline-size;display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
 .alert-row{display:flex;align-items:center;gap:var(--rhythm-row);padding:var(--alert-row-pad-y) 0;border-bottom:var(--alert-row-line)}
-.alert-row:first-child{padding-top:0}
-.alert-row:last-child{padding-bottom:0;border-bottom:0}
+.alert-row:not(:not([hidden])~*){padding-top:0}
+.alert-row:not(:has(~:not([hidden]))){padding-bottom:0;border-bottom:0}
 .alert-row[hidden]{display:none}
 .alert-row:is(.alert-row--high,.alert-row--medium,.alert-row--low)::before{content:"";flex:none;align-self:flex-start;width:var(--alert-icon);height:var(--alert-icon);background:currentColor;-webkit-mask:var(--alert-glyph) center/contain no-repeat;mask:var(--alert-glyph) center/contain no-repeat}
 .alert-row--high{--alert-glyph:var(--state-glyph-bad)}
@@ -5286,6 +5289,7 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .group-card__sub{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
 .group-card__members{display:flex;flex-wrap:wrap;gap:var(--rhythm-related) var(--rhythm-row);margin:0;padding:0;list-style:none}
 .group-card__member{display:inline-flex;align-items:center;gap:var(--rhythm-tight);min-width:0;color:var(--color-text-heading);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+.group-card>.kv-list:not(:last-child){margin-bottom:var(--rhythm-tight)}   /* 16px to the buttons */
 .group-card__foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-related);margin-top:auto}
 .group-card__note{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
 .group-grid:has(>.group-card--compact){--group-card-min:var(--group-card-min-compact)}
@@ -6103,7 +6107,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .bx-field{gap:var(--rhythm-related)}
 .bx-choice__legend{margin-bottom:var(--rhythm-related)}
 legend.bx-field__label{margin-bottom:var(--rhythm-related)}
-.field-grid .bx-choice__legend{color:var(--color-text-heading);font-size:var(--text-4xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-140)}
+:is(.field-grid,.set-form) .bx-choice__legend{color:var(--color-text-heading);font-size:var(--text-4xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-140)}
 .field-row .bx-field{flex:0 1 var(--size-91)}
 /* data tables (≥480 columns): numbers right-aligned in their column with tabular figures */
 .data-table__cell--num{font-variant-numeric:tabular-nums}
@@ -6805,6 +6809,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .list-filter>.vbtn+.vbtn{margin-left:0}
 /* the gap belongs to the row itself, so it stays when the next element is hidden */
 .list-filter.list-filter:not(:last-child){margin-bottom:var(--rhythm-group)}
+.page-head__actions>.list-filter.list-filter:not(:last-child){margin-bottom:0}   /* in a page header the button stands beside it, on one centre line */
 .list-filter+*{margin-top:0!important}
 .set-form+.list-filter.list-filter{margin-top:var(--rhythm-section)}
 .list-filter>.auth-tabs--sm>.auth-tab.auth-tab.auth-tab{flex:1 0 auto;white-space:nowrap}
@@ -6855,9 +6860,11 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .data-table--duo :is(.data-table__title,.data-table__subtitle){overflow:visible;overflow-wrap:anywhere;white-space:normal}
 .data-table--duo .data-table__head .data-table__cell{white-space:nowrap}
 /* the last row keeps its full height, so its wash and chevron stay centred; the inset under it is pulled back into the card edge */
-.data-table--duo .data-table__body .data-table__row:not(:has(~:not([hidden]))){margin-bottom:calc(var(--duo-inset) * -1)}
 @container data-table (min-width:640px){
+  .data-table--duo .data-table__body .data-table__row:not(:has(~:not([hidden]))){margin-bottom:calc(var(--duo-inset) * -1)}
   .data-table--duo .data-table__body .data-table__row:not(:has(~:not([hidden])))>.data-table__cell{min-height:var(--data-table-row-h);padding-top:0}
+  /* the last cell runs under the chevron, so the line of the row reaches the card edge */
+  .data-table--duo .data-table__row:has(.data-table__open)>.data-table__cell:last-child{margin-right:calc((var(--data-table-duo-chevron) + var(--rhythm-related)) * -1);padding-right:calc(var(--data-table-duo-chevron) + var(--rhythm-related))}
 }
 /* status over its second line, both on one text edge */
 .data-table--duo .data-table__cell--status{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-3)}
@@ -6881,17 +6888,13 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 .data-table--duo .data-table__row:hover:has(.data-table__open)::before{background:var(--color-surface-subtle)}
 .data-table--duo .data-table__row:active:has(.data-table__open)::before{background:var(--color-surface-hover)}
 .data-table--duo .data-table__row:hover:has(.data-table__open)::after{background:var(--color-text-heading)}
-/* the line between rows also runs under the chevron */
-@container data-table (min-width:640px){
-  .data-table--duo .data-table__row:has(.data-table__open)>.data-table__cell:last-child{margin-right:calc((var(--data-table-duo-chevron) + var(--rhythm-related)) * -1);padding-right:calc(var(--data-table-duo-chevron) + var(--rhythm-related))}
-}
 /* narrow: main fact and the last column on top, the two middle facts in one line under them */
 @container data-table (max-width:639.98px){
   .data-table.data-table--duo{display:block}
   .data-table--duo .data-table__head{display:none}
   .data-table--duo .data-table__body{display:block}
   .data-table--duo .data-table__body .data-table__row:not([hidden]){display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--rhythm-tight) var(--rhythm-row);padding-block:var(--rhythm-row);border-bottom:var(--line-width) solid var(--data-table-divider)}
-  .data-table--duo .data-table__body .data-table__row:first-child{margin-top:calc(var(--rhythm-row) * -1)}
+  .data-table--duo .data-table__body .data-table__row:not(:not([hidden])~*){margin-top:calc(var(--rhythm-row) * -1)}
   .data-table--duo .data-table__body .data-table__row:not(:has(~:not([hidden]))){margin-bottom:calc(var(--rhythm-row) * -1);border-bottom:0}
   .data-table--duo .data-table__body .data-table__row>.data-table__cell{order:2;display:block;min-height:0;margin:0;padding:0;border-bottom:0;color:var(--color-text-secondary);font-size:var(--text-4xs)}
   .data-table--duo .data-table__body .data-table__row>.data-table__cell:first-child{order:0;display:flex;flex:1 1 48%;align-items:flex-start;gap:var(--rhythm-related)}
@@ -6946,6 +6949,7 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 .login-card__lead{margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-155)}
 .login-card__lead>strong{color:var(--color-text-heading);font-weight:var(--weight-medium);overflow-wrap:anywhere}
 .login-card__body{display:flex;flex-direction:column;gap:var(--rhythm-group)}
+.login-card__body>.kv-list:not(:last-child){margin-bottom:var(--rhythm-related)}   /* facts of the invitation, then the form */
 .login-card__body[hidden],.login-card__lead[hidden],.login-card div.error[hidden]{display:none}
 .login-card__row{display:flex;align-items:center;justify-content:space-between;gap:var(--rhythm-group);font-size:var(--text-3xs)}
 .login-card__or{display:flex;align-items:center;gap:var(--rhythm-row);color:var(--color-text-muted);font-size:var(--text-5xs)}
