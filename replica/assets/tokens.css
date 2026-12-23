@@ -1750,10 +1750,15 @@
 }
 /* -- ops: student & reports -- components.css "Institutional (ops)": mark strip, score track, doc sheet, note facts */
 :root{
-  --mark-strip-cell: var(--size-46);                /* 48px column floor per item (tile + date) */
-  --mark-strip-tile-h: var(--size-23);              /* 16px status tile */
-  --mark-strip-radius: var(--radius-xs);
-  --mark-strip-off-line: var(--line-width) dashed var(--color-border-strong); /* cancelled / not counted */
+  --mark-strip-tall: var(--size-23);                /* 16px: exceptions stand taller than the 8px --meter-h bar */
+  --mark-strip-max: var(--size-55);                 /* 64px cap, so a few marks do not stretch into long bars */
+  --mark-strip-label-h: var(--size-23);             /* 16px line of the month above and the day below */
+  --mark-strip-key-w: var(--rhythm-row);            /* 12px legend swatch, same shapes as the marks */
+  --mark-strip-radius: calc(var(--meter-h) / 4);
+  --mark-strip-on: color-mix(in srgb, var(--meter-on) 45%, var(--color-surface)); /* done: quiet, exceptions keep the full tone */
+  --mark-strip-risk-rest: color-mix(in srgb, var(--meter-risk) 35%, var(--color-surface)); /* missed half of a partial mark */
+  --mark-strip-rest-line: var(--line-width) solid var(--color-border-strong); /* hollow: still to come */
+  --mark-strip-off-line: var(--border-width-2) dashed var(--color-text-muted); /* cancelled / not counted */
   --score-track-min: 180px;                         /* cell floor in the strip: 3 across in a full column, stacked on phones */
   --doc-sheet-max-w: 880px;                         /* one printed page column */
   --doc-sheet-pad: var(--space-34);
