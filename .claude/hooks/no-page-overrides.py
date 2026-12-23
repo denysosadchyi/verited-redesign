@@ -20,11 +20,13 @@ Blocked:
 
 Modes:
   PreToolUse  Write|Edit|MultiEdit -> checks the file as it would be after the edit, exit 2 blocks.
-  PostToolUse Bash                 -> scans the whole replica tree, exit 2 reports violations.
+  PostToolUse Bash                 -> checks every replica file changed since it was last clean, exit 2 reports violations.
+  --scan                           -> always a full scan, no cache.
 """
 import json, os, re, sys, glob
 
 ROOT = "/home/hp/verited/replica"
+CACHE = os.path.expanduser("~/.cache/verited/no-page-overrides.json")
 SHELL_PAGES = {"app.html", "nav.html"}
 CSS_ALLOWED = {"tokens.css", "components.css", "design-system.css", "ds-states.css"}
 PAGE_CSS = {"tokens.css", "components.css"}
@@ -110,14 +112,51 @@ def check_file(path, text):
     return []
 
 
-def scan_tree():
-    errs = []
+def signature(path):
+    st = os.stat(path)
+    return [st.st_mtime_ns, st.st_ctime_ns, st.st_size, st.st_ino]
+
+
+def load_cache():
+    """Files found clean by this exact version of the script: {path: signature}."""
+    try:
+        data = json.load(open(CACHE, encoding="utf-8"))
+        if data["script"] == signature(os.path.abspath(__file__)):
+            return dict(data["clean"])
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return {}
+
+
+def save_cache(clean):
+    tmp = f"{CACHE}.{os.getpid()}"
+    try:
+        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump({"script": signature(os.path.abspath(__file__)), "clean": clean}, fh)
+        os.replace(tmp, CACHE)
+    except OSError:
+        pass
+
+
+def scan_tree(use_cache=False):
+    """Full scan; with use_cache, files unchanged since they were last found clean are skipped.
+    Files with violations are never cached, so they are reported every time."""
+    errs, old, clean = [], load_cache() if use_cache else {}, {}
     for f in sorted(glob.glob(ROOT + "/**/*", recursive=True)):
         if os.path.isfile(f) and f.endswith((".html", ".css", ".js")):
             try:
-                errs += check_file(f, open(f, encoding="utf-8", errors="replace").read())
+                sig = signature(f)
+                if old.get(f) != sig:
+                    found = check_file(f, open(f, encoding="utf-8", errors="replace").read())
+                    errs += found
+                    if found:
+                        continue
+                clean[f] = sig
             except OSError:
                 pass
+    if use_cache and clean != old:
+        save_cache(clean)
     return errs
 
 
@@ -160,7 +199,7 @@ def main():
         if errs:
             report(errs, True)
     elif tool == "Bash":
-        errs = scan_tree()
+        errs = scan_tree(use_cache=True)
         if errs:
             report(errs, False)
     sys.exit(0)
