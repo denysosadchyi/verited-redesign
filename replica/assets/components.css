@@ -5501,8 +5501,9 @@ label.pick-row__main{cursor:pointer}
    .meter-stack__seg--rest / __swatch--rest  the part still to come (track colour), e.g. sessions not yet held in a dosage bar.
    .permission-list    what a role may see or do: __item--allowed (check chip) or __item--denied (cross chip, muted text). __mark is the
                        aria-hidden chip; each item starts with a .visually-hidden "Allowed:" / "Not allowed:" for screen readers.
-   .note-list          dated notes, newest first: __item = __head (.avatar + __author + __meta + optional .pill) + __text. __item--previous
-                       (written by someone else, e.g. the previous tutor after a reassignment) gets the muted rail. */
+   .note-list          dated notes, newest first: __item = __head (.avatar--lg, __author + optional .pill, __meta under the name) +
+                       optional __facts + __text, all on the text edge of the name. Entries are split by a line. A note by someone else
+                       (the previous tutor after a reassignment) says so in the pill. */
 .group-grid--stack{grid-template-columns:minmax(0,1fr)}
 .meter-stack__seg--rest,.meter-stack__swatch--rest{background:var(--meter-track)}
 .permission-list{display:flex;flex-direction:column;gap:var(--rhythm-related);margin:0;padding:0;list-style:none}
@@ -5513,12 +5514,14 @@ label.pick-row__main{cursor:pointer}
 .permission-list__item--denied{color:var(--color-text-secondary)}
 .permission-list__item--denied .permission-list__mark{background:var(--pill-danger-bg);color:var(--pill-danger-fg)}
 .permission-list__item--denied .permission-list__mark::before{content:"\2715"}
-.note-list{display:flex;flex-direction:column;gap:var(--rhythm-row);margin:0;padding:0;list-style:none}
-.note-list__item{display:flex;flex-direction:column;gap:var(--rhythm-related);min-width:0;padding-left:var(--note-list-inset);border-left:var(--note-list-rail) solid var(--note-list-rail-color)}
-.note-list__item--previous{border-left-color:var(--note-list-rail-muted)}
-.note-list__head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-tight) var(--rhythm-related);min-width:0}
-.note-list__author{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
-.note-list__meta{color:var(--color-text-secondary);font-size:var(--text-4xs);font-variant-numeric:tabular-nums}
+.note-list{container:note-list/inline-size;display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.note-list__item{display:flex;flex-direction:column;gap:var(--rhythm-row);min-width:0}
+.note-list__item:not([hidden])~.note-list__item{margin-top:var(--note-list-pad-y);padding-top:var(--note-list-pad-y);border-top:var(--note-list-line)}
+.note-list__head{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:var(--space-3) var(--rhythm-related);min-width:0}
+.note-list__head>.avatar{grid-row:1/span 2;margin-right:calc(var(--rhythm-row) - var(--rhythm-related))}
+.note-list__author{grid-column:2;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.note-list__head>.pill{grid-row:1;grid-column:3;justify-self:start}
+.note-list__meta{grid-row:2;grid-column:2/-1;color:var(--color-text-secondary);font-size:var(--text-4xs);font-variant-numeric:tabular-nums;line-height:var(--line-ratio-130)}
 .note-list__text{margin:0;color:var(--color-text-body);font-size:var(--text-3xs);line-height:var(--line-ratio-150)}
 
 /* -- ops: tutors & organizations --
@@ -5573,12 +5576,14 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
                   (__tile + __date; put the status in a .visually-hidden span) · __legend > __key (__swatch--* + label + __count).
                   Tones follow .meter-stack: on = done, risk = partly done, below = missed, off = cancelled / not counted (dashed),
                   rest = still to come.
-   .score-track   ordered measurement points (baseline → interim → post, or any before / during / after): __step--done/--pending/
-                  --missing = __head (__label + optional change .pill) · __value (+ __unit) · __meta. A top rail marks the status.
+   .score-track   ordered measurement points (baseline → interim → post, or any before / during / after): __step/--pending/
+                  --missing = __head (__label + optional status .pill) · __value (+ __unit) · __meta. One neutral strip like
+                  .scholar-rewards-stats (--stat-*), cells split by lines; done is the default, pending / missing mute the value.
    .doc-sheet     a document preview inside a block (reports, letters, exports): __head (optional .org-logo--lg of the organization at
                   the left, then __eyebrow, __title, __meta items joined by a
                   dot) · __section (__heading[data-block-icon] gets the shared icon tile + any component) · __text · __foot (muted).
-   .note-list__facts  label / value pairs in a note (dl > __fact > dt + dd), e.g. skill, engagement, next focus in a session record. */
+   .note-list__facts  label above value in a note (dl > __fact > dt + dd), e.g. skill, engagement, next focus in a session record.
+                      Fixed columns (2, or 4 in a wide list), so a fact stands at the same place in every note. */
 .mark-strip{display:flex;flex-direction:column;gap:var(--rhythm-group);min-width:0}
 .mark-strip__items{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--mark-strip-cell),1fr));gap:var(--rhythm-row) var(--rhythm-related);margin:0;padding:0;list-style:none}
 .mark-strip__item{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
@@ -5595,16 +5600,18 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
 .mark-strip__item--rest .mark-strip__tile,.mark-strip__swatch--rest{background:var(--meter-track)}
 .mark-strip__item--rest .mark-strip__date{color:var(--color-text-muted)}
 
-.score-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--score-track-min)),1fr));gap:var(--rhythm-row);margin:0;padding:0;list-style:none}
-.score-track__step{display:flex;flex-direction:column;gap:var(--rhythm-related);min-width:0;padding:var(--score-track-pad);border:var(--score-track-line);border-radius:var(--score-track-radius);background:var(--color-surface);box-shadow:inset 0 var(--score-track-rail) 0 var(--score-track-pending)}
-.score-track__step--done{box-shadow:inset 0 var(--score-track-rail) 0 var(--score-track-done)}
-.score-track__step--missing{box-shadow:inset 0 var(--score-track-rail) 0 var(--score-track-missing)}
-.score-track__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--rhythm-tight) var(--rhythm-related);min-width:0}
-.score-track__label{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+/* flex, so a wrapped last cell fills its row; each cell draws the line on its left and top, the strip clips the outer ones */
+.score-track{display:flex;flex-wrap:wrap;margin:0;padding:0;border:var(--border-width-1) solid var(--stat-divider);border-radius:var(--stat-radius);list-style:none;overflow:hidden}
+.score-track__step{display:flex;flex:1 1 var(--score-track-min);flex-direction:column;gap:var(--rhythm-related);box-sizing:border-box;min-width:0;padding:var(--stat-pad);box-shadow:calc(var(--border-width-1) * -1) 0 0 var(--stat-divider),0 calc(var(--border-width-1) * -1) 0 var(--stat-divider)}
+.score-track__head{display:flex;align-items:center;justify-content:space-between;gap:var(--rhythm-related);min-width:0}
+.score-track__label{min-width:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
 .score-track__value{display:flex;align-items:baseline;gap:var(--rhythm-tight);margin:0;color:var(--stat-value-color);font-size:var(--stat-value-size);font-weight:var(--weight-semibold);line-height:var(--stat-value-lh);font-variant-numeric:tabular-nums}
 .score-track__step--pending .score-track__value,.score-track__step--missing .score-track__value{color:var(--color-text-secondary)}
 .score-track__unit{color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-130)}
 .score-track__meta{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-150)}
+@media (max-width:767.98px){
+  .score-track__step{flex-basis:100%;padding:var(--rhythm-row) var(--stat-pad)}
+}
 
 .doc-sheet{display:flex;flex-direction:column;gap:var(--rhythm-section);box-sizing:border-box;width:100%;max-width:var(--doc-sheet-max-w);margin:0 auto;padding:var(--doc-sheet-pad);border:var(--doc-sheet-line);border-radius:var(--doc-sheet-radius);background:var(--doc-sheet-bg);box-shadow:var(--doc-sheet-shadow)}
 .doc-sheet__head{display:flex;flex-direction:column;gap:var(--rhythm-related);padding-bottom:var(--rhythm-group);border-bottom:var(--doc-sheet-line)}
@@ -5625,10 +5632,19 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
   .doc-sheet{padding:var(--doc-sheet-pad-sm);box-shadow:none}
 }
 
-.note-list__facts{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) var(--rhythm-group);margin:0}
-.note-list__fact{display:flex;gap:var(--rhythm-tight);min-width:0;font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
-.note-list__fact>dt{color:var(--color-text-secondary);font-weight:var(--weight-regular)}
-.note-list__fact>dd{margin:0;color:var(--color-text-heading)}
+.note-list__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rhythm-row) var(--rhythm-group);margin:0}
+.note-list__fact{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
+.note-list__fact>dt{color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-130)}
+.note-list__fact>dd{display:flex;align-items:center;min-width:0;margin:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130);overflow-wrap:anywhere}
+/* a status is one of the values: same size, weight and line as its neighbours */
+.note-list .note-list__fact.note-list__fact>dd>.pill{color:inherit;font-size:inherit;font-weight:inherit}
+/* from 480px facts and text start under the name; four facts in a row from 640px */
+@container note-list (min-width:480px){
+  .note-list__item>:is(.note-list__facts,.note-list__text){padding-left:var(--note-list-indent)}
+}
+@container note-list (min-width:640px){
+  .note-list__facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 
 /* a row title that opens the record (roster → student): same look as .data-table__title, brand on hover, focus ring */
 a.data-table__title{text-decoration:none}
