@@ -6724,6 +6724,10 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .list-filter.list-filter{--control-h:var(--btn-h-sm);--control-font:var(--control-font-sm);gap:var(--rhythm-related)}
 .list-filter>.vsel{flex:0 1 var(--list-filter-w);width:auto}
 .list-filter>.list-filter__count{margin-left:var(--rhythm-tight)}
+/* search field (part "list-search") in the row: the height and text size of the selects beside it */
+.list-filter>.page-search{flex:0 1 var(--filter-search-w);width:auto}
+.list-filter>.page-search>.input-search:is(*):is(*){height:var(--control-h)!important;padding-left:calc(var(--space-17) + var(--rhythm-group) + var(--rhythm-related));font-size:var(--control-font)!important}
+.list-filter>.page-search>.search-image svg{width:var(--rhythm-group);height:var(--rhythm-group)}
 .list-filter>.list-filter__count:first-child{margin-left:0}   /* a lone note shares the left edge of the list */
 .list-filter>.vbtn{flex:none;margin-left:auto}
 .list-filter>.vbtn+.vbtn{margin-left:0}
@@ -6734,7 +6738,9 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .list-filter>.auth-tabs--sm>.auth-tab.auth-tab.auth-tab{flex:1 0 auto;white-space:nowrap}
 /* one filter in a tools header: segments left, the select at the right edge; two full rows on phones */
 .block__header--tools:has(>.list-filter)>.auth-tabs--sm{flex:0 1 auto;width:auto;min-width:0}
-.block__header--tools>.list-filter{flex:0 0 var(--list-filter-w);margin-left:auto}
+.block__header--tools>.list-filter{flex:0 0 auto;max-width:100%;margin-left:auto}
+.block__header--tools>.list-filter>.vsel{flex:0 1 auto;min-width:var(--list-filter-w)}   /* as wide as its longest option: nothing is cut, no gap at the right edge */
+.list-filter>.list-filter__label{flex:none;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}   /* visible name of a select whose value does not say what it is */
 @media (max-width:767.98px){
   .block__header--tools.block__header--tools.block__header--tools.block__header--tools:has(>.list-filter):not(#block-header-wins){flex-wrap:wrap}
   .block__header--tools:has(>.list-filter)>:is(.auth-tabs--sm,.list-filter){flex:1 1 100%}
@@ -6743,6 +6749,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .tutors-card-list+:is(.set-hint,.mark-legend),.set-hint+.bx-step__actions{margin-top:var(--rhythm-group)}
 @media (max-width:767.98px){
   .list-filter>.vsel{flex:1 1 40%}
+  .list-filter>.page-search{flex:1 1 100%}
   .list-filter>.list-filter__count{flex:1 1 100%;margin-left:0}
   .list-filter .vsel__trigger.vsel__trigger.vsel__trigger{padding-right:calc(var(--vsel-chevron-inset) + var(--vsel-chevron));padding-left:var(--rhythm-row)}
 }

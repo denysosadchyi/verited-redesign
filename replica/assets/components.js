@@ -237,6 +237,7 @@ ACTIVE['dash-sidebar']=function(el,label,t){
    parents only, never the current page (the title above names it). hrefs are written for a page in the role folder, like the sidebar; data-home
    (pages outside it, e.g. data-home="../parent/" on booking/) resolves them via relHref().
    data-logo="…/orgs/abc-unified.svg": the logo of an organization, left of the title (.page-head__logo, an .org-logo--lg).
+   data-avatar="…/people/g-headphones.webp": the photo of a person, in the same place (.avatar--lg). Every page about one person has it.
    data-sub="District · Los Angeles County, CA": one line about the entity, on the title's line (.page-head__sub; wraps under it when narrow).
    A state that shows one entity is its own page: give it its own template (data-title = the entity, data-crumbs = its list) with
    data-state-show="…" hidden, and data-state-hide="…" on the list's template; these attributes move to the header.
@@ -282,6 +283,8 @@ ACTIVE['page-head']=function(el,_,t){
   if(t.hasAttribute('data-join'))el.classList.add('page-head--join');
   var logo=t.getAttribute('data-logo');
   if(logo){var lg=document.createElement('span');lg.className='org-logo org-logo--lg page-head__logo';lg.setAttribute('aria-hidden','true');lg.innerHTML='<img src="'+logo+'" alt="">';el.insertBefore(lg,el.firstChild);}
+  var photo=t.getAttribute('data-avatar');
+  if(photo){var av=document.createElement('span');av.className='avatar avatar--lg page-head__logo';av.setAttribute('aria-hidden','true');av.innerHTML='<img src="'+photo+'" alt="">';el.insertBefore(av,el.firstChild);}
   var home=t.getAttribute('data-home'),title=t.getAttribute('data-title')||'',h=el.querySelector('.page-head__title');
   var trail=[['Home',/\/institution\//.test(location.pathname)?'program.html':'dashboard.html']].concat((t.getAttribute('data-crumbs')||'').split('|').filter(function(c){return c.trim();}).map(function(c){
     var i=c.indexOf('=');return i<0?[c.trim(),'']:[c.slice(0,i).trim(),c.slice(i+1).trim()];}));
@@ -600,6 +603,9 @@ BLOCK_ICONS['users']='<g fill="currentColor"><path d="M168 100a60 60 0 1 1-60-60
   function search(label){return '<div class="page-search search-input position-relative"><input type="text" class="input-search" placeholder="Search by name" aria-label="'+label+'"><div class="search-image">'+GLASS+'</div></div>';}
   PARTS['chat-search']=search('Search conversations');
   PARTS['booking-search']=search('Search bookings by name');
+  /* the same search field in a .list-filter row: <template data-part="list-search" data-label="Search students" data-placeholder="Search by name or ID"></template> */
+  PARTS['list-search']=search('Search');
+  ACTIVE['list-search']=function(el,_,t){var i=el.querySelector('input'),l=t.getAttribute('data-label'),p=t.getAttribute('data-placeholder');if(l)i.setAttribute('aria-label',l);if(p)i.placeholder=p;};
   ACTIVE['chat-search']=function(el,_,t){if(t.getAttribute('data-role')==='ops')el.setAttribute('data-state-hide','empty');else{el.setAttribute('data-state-show','list unread '+THREAD+' program program-empty');el.hidden=true;}};
   PARTS['chat']=html(CHAT.parent);
   ACTIVE['chat']=function(el,_,t){var alt=(t.getAttribute('data-alt-states')||'').split(/\s+/).some(window.ssState.is),r=CHAT[t.getAttribute(alt?'data-alt-role':'data-role')];if(r&&r!==CHAT.parent)el.innerHTML=html(r).replace(/^<section[^>]*>|<\/section>$/g,'');};
@@ -2414,6 +2420,13 @@ function dsResponsive(pages,cur){
 
   /* My Bookings tabs */
   var tabs=[].slice.call(document.querySelectorAll('[data-bx-filter]'));
+  /* the number after each tab label = the rows of that status shown now (no number while loading or on error) */
+  var bkBox=document.querySelector('[data-bk-list]');
+  var bkCount=function(){tabs.forEach(function(b){var p=bkBox.querySelector('[data-bx-panel="'+b.getAttribute('data-bx-filter')+'"]');if(!p)return;
+    var n=b.querySelector('.auth-tab__count');if(!n){n=document.createElement('span');n.className='auth-tab__count';b.appendChild(n);}
+    var v=String([].filter.call(p.querySelectorAll('[data-bk]'),function(r){return !r.hidden&&!r.parentNode.hidden;}).length),off=!!p.querySelector(':scope>[data-state-gen]');
+    if(n.textContent!==v)n.textContent=v;if(n.hidden!==off)n.hidden=off;});};
+  if(bkBox){bkCount();new MutationObserver(bkCount).observe(bkBox,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});}
   tabs.forEach(function(b){b.addEventListener('click',function(){
     var k=b.getAttribute('data-bx-filter');
     tabs.forEach(function(x){var on=x===b;x.classList.toggle('auth-tab--active',on);x.setAttribute('aria-pressed',on?'true':'false');});

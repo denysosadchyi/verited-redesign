@@ -79,10 +79,10 @@
    "min": null,
    "max": 767,
    "queries": {
-    "@media (max-width:767.98px)": 472,
+    "@media (max-width:767.98px)": 473,
     "components.js (max-width:767.98px)": 3
    },
-   "rules": 472,
+   "rules": 473,
    "roots": [
     "about-hero-section",
     "acivity-text",
@@ -1082,61 +1082,61 @@
   {
    "query": "@media (min-width:768px)",
    "label": "≥768",
-   "line": 768,
+   "line": 771,
    "context": "Anchors dialog.bx-modal--popover to the button that opened it. Sizes come from the --bx-p…"
   },
   {
    "query": "@media (max-width:1279.98px)",
    "label": "≤1279",
-   "line": 1229,
+   "line": 1232,
    "context": "toggle sits at the bottom, just above the profile row; the rail swaps the wordmark for th…"
   },
   {
    "query": "@media (min-width:768px) and (max-width:1023.98px)",
    "label": "768–1023",
-   "line": 1275,
+   "line": 1278,
    "context": "Account menu: the profile row opens it at ≥1024; on tablets (768-1023, no More tab) the a…"
   },
   {
    "query": "@media (min-width:768px)",
    "label": "≥768",
-   "line": 1285,
+   "line": 1288,
    "context": "Account menu: the profile row opens it at ≥1024; on tablets (768-1023, no More tab) the a…"
   },
   {
    "query": "@media (min-width:768px) and (max-width:1023.98px)",
    "label": "768–1023",
-   "line": 1288,
+   "line": 1291,
    "context": "parent/menu.html, <template data-part=\"dash-topbar\" data-menu-open>: the page is the open…"
   },
   {
    "query": "@media (max-width:639.98px)",
    "label": "≤639",
-   "line": 1429,
+   "line": 1432,
    "context": "JS-computed inline styles that the live site sets differently on phones (e.g. swiper slid…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 1701,
+   "line": 1704,
    "context": "Phones: the picker runs as 3 steps (category -> subjects of that category -> review & mat…"
   },
   {
    "query": "@media (min-width:992px)",
    "label": "≥992",
-   "line": 1769,
+   "line": 1772,
    "context": "the page behind an open menu never scrolls (iOS ignores overflow:hidden); a menu taller t…"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3670,
+   "line": 3680,
    "context": "select.value = … / selectedIndex = … from page scripts repaint the upgraded trigger"
   },
   {
    "query": "@media (max-width:767.98px)",
    "label": "≤767",
-   "line": 3907,
+   "line": 3917,
    "context": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; compone…"
   }
  ],
@@ -1972,8 +1972,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024 + (prefers-reduced-motion:reduce)",
-    "≥1024"
+    "≥1024",
+    "≥1024 + (prefers-reduced-motion:reduce)"
    ]
   },
   "dashboard-topbar": {
@@ -2554,8 +2554,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤339",
     "@container appt-list ≤339",
+    "≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
@@ -4097,7 +4097,7 @@
       "prop": "flex",
       "to": "1 1 100%",
       "cat": "layout",
-      "line": 6199
+      "line": 6205
      }
     ]
    },
@@ -4189,7 +4189,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6281
+      "line": 6288
      }
     ]
    },
@@ -4204,7 +4204,7 @@
       "prop": "--avatar-size",
       "to": "64px",
       "cat": "size",
-      "line": 6500
+      "line": 6507
      }
     ]
    }
@@ -4583,7 +4583,7 @@
       "prop": "flex-wrap",
       "to": "wrap",
       "cat": "layout",
-      "line": 6198
+      "line": 6204
      }
     ]
    },
@@ -4685,14 +4685,14 @@
       "prop": "flex-wrap",
       "to": "wrap",
       "cat": "layout",
-      "line": 6420
+      "line": 6427
      },
      {
       "sel": ".booking-flow__foot",
       "prop": "gap",
       "to": "8px",
       "cat": "size",
-      "line": 6420,
+      "line": 6427,
       "from": "16px"
      },
      {
@@ -4700,7 +4700,7 @@
       "prop": "padding",
       "to": "12px calc(16px + 48px + 16px) 12px 24px",
       "cat": "size",
-      "line": 6420,
+      "line": 6427,
       "from": "16px calc(16px + 48px + 16px) 16px 24px"
      },
      {
@@ -4708,21 +4708,21 @@
       "prop": "flex",
       "to": "1 0 100%",
       "cat": "layout",
-      "line": 6424
+      "line": 6431
      },
      {
       "sel": ".booking-flow__hint",
       "prop": "order",
       "to": "-1",
       "cat": "layout",
-      "line": 6424
+      "line": 6431
      },
      {
       "sel": ".booking-flow__hint",
       "prop": "margin",
       "to": "0",
       "cat": "size",
-      "line": 6424,
+      "line": 6431,
       "from": "0 0 0 auto"
      },
      {
@@ -4730,7 +4730,7 @@
       "prop": "text-align",
       "to": "center",
       "cat": "layout",
-      "line": 6424,
+      "line": 6431,
       "from": "right"
      },
      {
@@ -4738,7 +4738,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6425
+      "line": 6432
      }
     ]
    },
@@ -4753,14 +4753,14 @@
       "prop": "display",
       "to": "grid",
       "cat": "layout",
-      "line": 6440
+      "line": 6447
      },
      {
       "sel": ".booking-flow__body--tutor",
       "prop": "grid-template-columns",
       "to": "273px minmax(0,1fr)",
       "cat": "layout",
-      "line": 6440,
+      "line": 6447,
       "summary": "grid 2 col"
      },
      {
@@ -4768,7 +4768,7 @@
       "prop": "grid-template-rows",
       "to": "1fr",
       "cat": "layout",
-      "line": 6440
+      "line": 6447
      }
     ]
    },
@@ -4783,7 +4783,7 @@
       "prop": "flex-direction",
       "to": "row",
       "cat": "layout",
-      "line": 6446,
+      "line": 6453,
       "from": "column"
      },
      {
@@ -4791,7 +4791,7 @@
       "prop": "grid-template-columns",
       "to": "273px minmax(0,1fr) 320px",
       "cat": "layout",
-      "line": 6447,
+      "line": 6454,
       "summary": "grid 3 col"
      },
      {
@@ -4799,7 +4799,7 @@
       "prop": "border-right",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 6449
+      "line": 6456
      }
     ]
    },
@@ -4814,14 +4814,14 @@
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 6453
+      "line": 6460
      },
      {
       "sel": ".booking-flow__head",
       "prop": "align-items",
       "to": "flex-start",
       "cat": "layout",
-      "line": 6453,
+      "line": 6460,
       "from": "center"
      },
      {
@@ -4829,7 +4829,7 @@
       "prop": "justify-content",
       "to": "flex-start",
       "cat": "layout",
-      "line": 6453,
+      "line": 6460,
       "from": "space-between"
      },
      {
@@ -4837,14 +4837,14 @@
       "prop": "display",
       "to": "grid",
       "cat": "layout",
-      "line": 6454
+      "line": 6461
      },
      {
       "sel": ".booking-flow__section",
       "prop": "grid-template-columns",
       "to": "180px minmax(0,1fr)",
       "cat": "layout",
-      "line": 6454,
+      "line": 6461,
       "summary": "grid 2 col"
      },
      {
@@ -4852,14 +4852,14 @@
       "prop": "align-items",
       "to": "start",
       "cat": "layout",
-      "line": 6454
+      "line": 6461
      },
      {
       "sel": ".booking-flow__section",
       "prop": "gap",
       "to": "24px",
       "cat": "size",
-      "line": 6454
+      "line": 6461
      }
     ]
    }
@@ -5206,7 +5206,7 @@
       "prop": "position",
       "to": "absolute",
       "cat": "layout",
-      "line": 6343,
+      "line": 6350,
       "from": "static"
      },
      {
@@ -5214,7 +5214,7 @@
       "prop": "opacity",
       "to": "0",
       "cat": "hides",
-      "line": 6343
+      "line": 6350
      }
     ]
    },
@@ -5306,28 +5306,28 @@
       "prop": "position",
       "to": "static",
       "cat": "layout",
-      "line": 6346
+      "line": 6353
      },
      {
       "sel": ".booking-step-label",
       "prop": "grid-area",
       "to": "1/3",
       "cat": "layout",
-      "line": 6346
+      "line": 6353
      },
      {
       "sel": ".booking-step-label",
       "prop": "text-align",
       "to": "right",
       "cat": "layout",
-      "line": 6346
+      "line": 6353
      },
      {
       "sel": ".booking-step-label",
       "prop": "font-size",
       "to": "12px",
       "cat": "size",
-      "line": 6346
+      "line": 6353
      }
     ]
    },
@@ -5549,56 +5549,56 @@
       "prop": "position",
       "to": "absolute",
       "cat": "layout",
-      "line": 6351
+      "line": 6358
      },
      {
       "sel": ".booking-stepper",
       "prop": "top",
       "to": "8px",
       "cat": "layout",
-      "line": 6351
+      "line": 6358
      },
      {
       "sel": ".booking-stepper",
       "prop": "left",
       "to": "8px",
       "cat": "layout",
-      "line": 6351
+      "line": 6358
      },
      {
       "sel": ".booking-stepper",
       "prop": "right",
       "to": "8px",
       "cat": "layout",
-      "line": 6351
+      "line": 6358
      },
      {
       "sel": ".booking-stepper",
       "prop": "width",
       "to": "auto",
       "cat": "size",
-      "line": 6351
+      "line": 6358
      },
      {
       "sel": ".booking-stepper",
       "prop": "margin",
       "to": "0",
       "cat": "size",
-      "line": 6351
+      "line": 6358
      },
      {
       "sel": ".booking-stepper",
       "prop": "padding-inline",
       "to": "24px",
       "cat": "size",
-      "line": 6351
+      "line": 6358
      },
      {
       "sel": ".booking-stepper",
       "prop": "border-radius",
       "to": "24px",
       "cat": "size",
-      "line": 6351
+      "line": 6358
      }
     ]
    }
@@ -5615,7 +5615,7 @@
       "prop": "grid-column",
       "to": "1/-1",
       "cat": "layout",
-      "line": 6441
+      "line": 6448
      }
     ]
    },
@@ -5630,49 +5630,49 @@
       "prop": "grid-column",
       "to": "auto",
       "cat": "layout",
-      "line": 6448
+      "line": 6455
      },
      {
       "sel": ".booking-summary",
       "prop": "position",
       "to": "sticky",
       "cat": "layout",
-      "line": 6450
+      "line": 6457
      },
      {
       "sel": ".booking-summary",
       "prop": "top",
       "to": "0px",
       "cat": "layout",
-      "line": 6450
+      "line": 6457
      },
      {
       "sel": ".booking-summary",
       "prop": "flex",
       "to": "none",
       "cat": "layout",
-      "line": 6450
+      "line": 6457
      },
      {
       "sel": ".booking-summary",
       "prop": "align-self",
       "to": "flex-start",
       "cat": "layout",
-      "line": 6450
+      "line": 6457
      },
      {
       "sel": ".booking-summary",
       "prop": "width",
       "to": "320px",
       "cat": "size",
-      "line": 6450
+      "line": 6457
      },
      {
       "sel": ".booking-summary",
       "prop": "border-top",
       "to": "0",
       "cat": "size",
-      "line": 6450,
+      "line": 6457,
       "from": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)"
      }
     ]
@@ -5890,7 +5890,7 @@
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 6422
+      "line": 6429
      }
     ]
    }
@@ -6177,7 +6177,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6526
+      "line": 6533
      }
     ]
    }
@@ -7256,7 +7256,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1429,
+      "line": 1432,
       "js": true
      }
     ]
@@ -7273,7 +7273,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1701,
+      "line": 1704,
       "js": true
      }
     ]
@@ -7290,7 +7290,7 @@
       "to": "Notifications popover (components.css \".bx-modal--popover\", .notif-*): one dial…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 768,
+      "line": 771,
       "js": true
      }
     ]
@@ -7307,7 +7307,7 @@
       "to": "Institutional (ops): design mockups only (components.css \"Institutional (ops)\")",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 1769,
+      "line": 1772,
       "js": true
      }
     ]
@@ -9258,77 +9258,77 @@
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 6262
+      "line": 6269
      },
      {
       "sel": ".data-table__head",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6263
+      "line": 6270
      },
      {
       "sel": ".data-table__body",
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 6264
+      "line": 6271
      },
      {
       "sel": ".data-table__row:not([hidden])",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 6265
+      "line": 6272
      },
      {
       "sel": ".data-table__row:not([hidden])",
       "prop": "flex-wrap",
       "to": "wrap",
       "cat": "layout",
-      "line": 6265
+      "line": 6272
      },
      {
       "sel": ".data-table__row:not([hidden])",
       "prop": "align-items",
       "to": "flex-start",
       "cat": "layout",
-      "line": 6265
+      "line": 6272
      },
      {
       "sel": ".data-table__row:not([hidden])",
       "prop": "gap",
       "to": "4px 12px",
       "cat": "size",
-      "line": 6265
+      "line": 6272
      },
      {
       "sel": ".data-table__row:not([hidden])",
       "prop": "padding-block",
       "to": "12px",
       "cat": "size",
-      "line": 6265
+      "line": 6272
      },
      {
       "sel": ".data-table__row:not([hidden])",
       "prop": "border-bottom",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 6265
+      "line": 6272
      },
      {
       "sel": ".data-table__row:first-child",
       "prop": "margin-top",
       "to": "calc(12px * -1)",
       "cat": "size",
-      "line": 6266
+      "line": 6273
      },
      {
       "sel": ".data-table__row:last-child",
       "prop": "margin-bottom",
       "to": "calc(12px * -1)",
       "cat": "size",
-      "line": 6267,
+      "line": 6274,
       "from": "calc(var(--duo-inset) * -1)"
      },
      {
@@ -9336,350 +9336,350 @@
       "prop": "border-bottom",
       "to": "0",
       "cat": "size",
-      "line": 6267
+      "line": 6274
      },
      {
       "sel": ".data-table__cell",
       "prop": "order",
       "to": "2",
       "cat": "layout",
-      "line": 6268
+      "line": 6275
      },
      {
       "sel": ".data-table__cell",
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 6268
+      "line": 6275
      },
      {
       "sel": ".data-table__cell",
       "prop": "min-height",
       "to": "0",
       "cat": "size",
-      "line": 6268
+      "line": 6275
      },
      {
       "sel": ".data-table__cell",
       "prop": "margin",
       "to": "0",
       "cat": "size",
-      "line": 6268
+      "line": 6275
      },
      {
       "sel": ".data-table__cell",
       "prop": "padding",
       "to": "0",
       "cat": "size",
-      "line": 6268
+      "line": 6275
      },
      {
       "sel": ".data-table__cell",
       "prop": "border-bottom",
       "to": "0",
       "cat": "size",
-      "line": 6268
+      "line": 6275
      },
      {
       "sel": ".data-table__cell",
       "prop": "color",
       "to": "#5b696b",
       "cat": "other",
-      "line": 6268
+      "line": 6275
      },
      {
       "sel": ".data-table__cell",
       "prop": "font-size",
       "to": "13px",
       "cat": "size",
-      "line": 6268
+      "line": 6275
      },
      {
       "sel": ".data-table__cell:first-child",
       "prop": "order",
       "to": "0",
       "cat": "layout",
-      "line": 6269
+      "line": 6276
      },
      {
       "sel": ".data-table__cell:first-child",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 6269
+      "line": 6276
      },
      {
       "sel": ".data-table__cell:first-child",
       "prop": "flex",
       "to": "1 1 48%",
       "cat": "layout",
-      "line": 6269
+      "line": 6276
      },
      {
       "sel": ".data-table__cell:first-child",
       "prop": "align-items",
       "to": "flex-start",
       "cat": "layout",
-      "line": 6269
+      "line": 6276
      },
      {
       "sel": ".data-table__cell:first-child",
       "prop": "gap",
       "to": "8px",
       "cat": "size",
-      "line": 6269
+      "line": 6276
      },
      {
       "sel": ".data-table__cell:last-child",
       "prop": "order",
       "to": "1",
       "cat": "layout",
-      "line": 6270
+      "line": 6277
      },
      {
       "sel": ".data-table__cell:last-child",
       "prop": "display",
       "to": "flex",
       "cat": "layout",
-      "line": 6270
+      "line": 6277
      },
      {
       "sel": ".data-table__cell:last-child",
       "prop": "flex",
       "to": "none",
       "cat": "layout",
-      "line": 6270
+      "line": 6277
      },
      {
       "sel": ".data-table__cell:last-child",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 6270
+      "line": 6277
      },
      {
       "sel": ".data-table__cell:last-child",
       "prop": "align-items",
       "to": "flex-end",
       "cat": "layout",
-      "line": 6270
+      "line": 6277
      },
      {
       "sel": ".data-table__cell:last-child",
       "prop": "text-align",
       "to": "right",
       "cat": "layout",
-      "line": 6270
+      "line": 6277
      },
      {
       "sel": ".data-table__cell:nth-child(2)",
       "prop": "flex",
       "to": "1 1 40%",
       "cat": "layout",
-      "line": 6271
+      "line": 6278
      },
      {
       "sel": ".data-table__name",
       "prop": "min-height",
       "to": "0",
       "cat": "size",
-      "line": 6272
+      "line": 6279
      },
      {
       "sel": ".data-table__name",
       "prop": "padding",
       "to": "0",
       "cat": "size",
-      "line": 6272
+      "line": 6279
      },
      {
       "sel": ".data-table__name",
       "prop": "flex-direction",
       "to": "column",
       "cat": "layout",
-      "line": 6272
+      "line": 6279
      },
      {
       "sel": ".data-table__name",
       "prop": "align-items",
       "to": "flex-start",
       "cat": "layout",
-      "line": 6272
+      "line": 6279
      },
      {
       "sel": ".data-table__name",
       "prop": "gap",
       "to": "2px",
       "cat": "size",
-      "line": 6272
+      "line": 6279
      },
      {
       "sel": ".data-table__name",
       "prop": "white-space",
       "to": "normal",
       "cat": "layout",
-      "line": 6272
+      "line": 6279
      },
      {
       "sel": ".data-table__title",
       "prop": "max-width",
       "to": "none",
       "cat": "size",
-      "line": 6273
+      "line": 6280
      },
      {
       "sel": ".data-table__subtitle",
       "prop": "padding-left",
       "to": "0",
       "cat": "size",
-      "line": 6274
+      "line": 6281
      },
      {
       "sel": ".data-table__subtitle",
       "prop": "font-size",
       "to": "12px",
       "cat": "size",
-      "line": 6274
+      "line": 6281
      },
      {
       "sel": ".data-table__name",
       "prop": "align-items",
       "to": "flex-end",
       "cat": "layout",
-      "line": 6276
+      "line": 6283
      },
      {
       "sel": ".data-table__name",
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 6277
+      "line": 6284
      },
      {
       "sel": ":is(.data-table__title,.data-table__subtitle)",
       "prop": "display",
       "to": "inline",
       "cat": "layout",
-      "line": 6279
+      "line": 6286
      },
      {
       "sel": ":is(.data-table__title,.data-table__subtitle)",
       "prop": "color",
       "to": "inherit",
       "cat": "other",
-      "line": 6279
+      "line": 6286
      },
      {
       "sel": ":is(.data-table__title,.data-table__subtitle)",
       "prop": "font-size",
       "to": "inherit",
       "cat": "size",
-      "line": 6279
+      "line": 6286
      },
      {
       "sel": ":is(.data-table__title,.data-table__subtitle)",
       "prop": "font-weight",
       "to": "400",
       "cat": "size",
-      "line": 6279
+      "line": 6286
      },
      {
       "sel": ".data-table__subtitle::before",
       "prop": "content",
       "to": "\" · \"",
       "cat": "other",
-      "line": 6280
+      "line": 6287
      },
      {
       "sel": ".avatar +1",
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6281
+      "line": 6288
      },
      {
       "sel": ".data-table__cell--num:not(:last-child)",
       "prop": "text-align",
       "to": "left",
       "cat": "layout",
-      "line": 6282
+      "line": 6289
      },
      {
       "sel": ".data-table__unit",
       "prop": "position",
       "to": "static",
       "cat": "layout",
-      "line": 6284
+      "line": 6291
      },
      {
       "sel": ".data-table__unit",
       "prop": "width",
       "to": "auto",
       "cat": "size",
-      "line": 6284
+      "line": 6291
      },
      {
       "sel": ".data-table__unit",
       "prop": "height",
       "to": "auto",
       "cat": "size",
-      "line": 6284
+      "line": 6291
      },
      {
       "sel": ".data-table__unit",
       "prop": "margin",
       "to": "0",
       "cat": "size",
-      "line": 6284
+      "line": 6291
      },
      {
       "sel": ".data-table__unit",
       "prop": "overflow",
       "to": "visible",
       "cat": "layout",
-      "line": 6284
+      "line": 6291
      },
      {
       "sel": ".data-table__unit",
       "prop": "clip",
       "to": "auto",
       "cat": "other",
-      "line": 6284
+      "line": 6291
      },
      {
       "sel": ".data-table__cell--num",
       "prop": "position",
       "to": "static",
       "cat": "layout",
-      "line": 6285
+      "line": 6292
      },
      {
       "sel": ".data-table__cell--num::before",
       "prop": "content",
       "to": "none",
       "cat": "other",
-      "line": 6286
+      "line": 6293
      },
      {
       "sel": ".data-table__mark",
       "prop": "display",
       "to": "inline-block",
       "cat": "layout",
-      "line": 6287
+      "line": 6294
      },
      {
       "sel": ".data-table__mark",
       "prop": "margin-left",
       "to": "4px",
       "cat": "size",
-      "line": 6287
+      "line": 6294
      },
      {
       "sel": ".data-table__mark",
       "prop": "vertical-align",
       "to": "text-bottom",
       "cat": "layout",
-      "line": 6287
+      "line": 6294
      }
     ]
    },
@@ -9876,7 +9876,7 @@
       "prop": "grid-template-columns",
       "to": "minmax(160px, 1.6fr) repeat(4,minmax(min-content, 1fr))",
       "cat": "layout",
-      "line": 6291,
+      "line": 6298,
       "summary": "grid 2 col"
      },
      {
@@ -9884,28 +9884,28 @@
       "prop": "align-items",
       "to": "flex-end",
       "cat": "layout",
-      "line": 6292
+      "line": 6299
      },
      {
       "sel": ".data-table__cell",
       "prop": "white-space",
       "to": "normal",
       "cat": "layout",
-      "line": 6292
+      "line": 6299
      },
      {
       "sel": ".data-table__subtitle",
       "prop": "overflow",
       "to": "visible",
       "cat": "layout",
-      "line": 6293
+      "line": 6300
      },
      {
       "sel": ".data-table__subtitle",
       "prop": "white-space",
       "to": "normal",
       "cat": "layout",
-      "line": 6293
+      "line": 6300
      }
     ]
    }
@@ -9922,7 +9922,7 @@
       "prop": "max-width",
       "to": "320px",
       "cat": "size",
-      "line": 6416
+      "line": 6423
      }
     ]
    }
@@ -10416,42 +10416,42 @@
       "prop": "position",
       "to": "absolute",
       "cat": "layout",
-      "line": 6419
+      "line": 6426
      },
      {
       "sel": ".flow-steps__text",
       "prop": "width",
       "to": "1px",
       "cat": "size",
-      "line": 6419
+      "line": 6426
      },
      {
       "sel": ".flow-steps__text",
       "prop": "height",
       "to": "1px",
       "cat": "size",
-      "line": 6419
+      "line": 6426
      },
      {
       "sel": ".flow-steps__text",
       "prop": "margin",
       "to": "calc(1px * -1)",
       "cat": "size",
-      "line": 6419
+      "line": 6426
      },
      {
       "sel": ".flow-steps__text",
       "prop": "overflow",
       "to": "hidden",
       "cat": "layout",
-      "line": 6419
+      "line": 6426
      },
      {
       "sel": ".flow-steps__text",
       "prop": "clip",
       "to": "rect(0,0,0,0)",
       "cat": "other",
-      "line": 6419
+      "line": 6426
      }
     ]
    },
@@ -10466,7 +10466,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6415
+      "line": 6422
      }
     ]
    },
@@ -10481,7 +10481,7 @@
       "prop": "display",
       "to": "block",
       "cat": "layout",
-      "line": 6445,
+      "line": 6452,
       "from": "none"
      }
     ]
@@ -12575,14 +12575,14 @@
       "prop": "flex",
       "to": "1 1 100%",
       "cat": "layout",
-      "line": 6199
+      "line": 6205
      },
      {
       "sel": ".list-filter__count",
       "prop": "flex",
       "to": "1 1 100%",
       "cat": "layout",
-      "line": 6205
+      "line": 6212
      }
     ]
    }
@@ -12623,7 +12623,7 @@
       "prop": "font-size",
       "to": "24px",
       "cat": "size",
-      "line": 6355,
+      "line": 6362,
       "from": "28px"
      }
     ]
@@ -12919,14 +12919,14 @@
       "prop": "position",
       "to": "relative",
       "cat": "layout",
-      "line": 6350
+      "line": 6357
      },
      {
       "sel": ".login-section:has(.booking-stepper)",
       "prop": "padding-top",
       "to": "calc(80px + 16px)",
       "cat": "size",
-      "line": 6350
+      "line": 6357
      }
     ]
    },
@@ -13659,7 +13659,7 @@
       "to": "Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.htm…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3907,
+      "line": 3917,
       "js": true
      }
     ]
@@ -13878,7 +13878,7 @@
       "prop": "grid-template-columns",
       "to": "minmax(0,1fr) auto",
       "cat": "layout",
-      "line": 6526,
+      "line": 6533,
       "from": "auto minmax(0,1fr) auto",
       "summary": "grid 3 → 2 col"
      },
@@ -13887,7 +13887,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6526
+      "line": 6533
      }
     ]
    },
@@ -15422,6 +15422,14 @@
       "to": "1 1 0",
       "cat": "layout",
       "line": 5397
+     },
+     {
+      "sel": ".page-search",
+      "prop": "flex",
+      "to": "1 1 100%",
+      "cat": "layout",
+      "line": 6211,
+      "from": "0 1 220px"
      }
     ]
    }
@@ -15969,7 +15977,7 @@
       "prop": "display",
       "to": "none",
       "cat": "hides",
-      "line": 6527
+      "line": 6534
      }
     ]
    },
@@ -24093,7 +24101,7 @@
       "prop": "flex",
       "to": "1 0 100%",
       "cat": "layout",
-      "line": 6501
+      "line": 6508
      }
     ]
    }
@@ -24110,7 +24118,7 @@
       "prop": "border-bottom",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 6423
+      "line": 6430
      }
     ]
    },
@@ -24125,7 +24133,7 @@
       "prop": "border-right",
       "to": "1px solid color-mix(in srgb, #e0e0e0 80%, #ffffff)",
       "cat": "size",
-      "line": 6442
+      "line": 6449
      }
     ]
    }
@@ -24464,7 +24472,7 @@
       "prop": "flex",
       "to": "1 1 auto",
       "cat": "layout",
-      "line": 6421,
+      "line": 6428,
       "from": "none"
      }
     ]
@@ -24764,7 +24772,7 @@
       "prop": "flex",
       "to": "1 1 40%",
       "cat": "layout",
-      "line": 6204,
+      "line": 6210,
       "from": "0 1 180px"
      },
      {
@@ -24772,14 +24780,14 @@
       "prop": "padding-right",
       "to": "calc(14px + 20px)",
       "cat": "size",
-      "line": 6206
+      "line": 6213
      },
      {
       "sel": ".vsel__trigger.vsel__trigger.vsel__trigger",
       "prop": "padding-left",
       "to": "12px",
       "cat": "size",
-      "line": 6206
+      "line": 6213
      },
      {
       "sel": "components.js",
@@ -24787,7 +24795,7 @@
       "to": "Select: one listbox component for every form <select> (.vsel; components.css \"S…",
       "cat": "layout",
       "file": "assets/components.js",
-      "line": 3670,
+      "line": 3680,
       "js": true
      }
     ]
