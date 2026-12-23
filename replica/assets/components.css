@@ -2517,8 +2517,9 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
    tabs or filters, never a second title */
 .page-head--join{position:relative;margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
 .page-head--join::after{content:"";position:absolute;right:0;bottom:0;left:0;border-top:var(--border-width-1) solid var(--block-divider)}
-.page-head--join+:is(section,.mcal){margin-top:0!important}
-:is(.page-head--join+section>.dashboard-main>.block,.page-head--join+.mcal):is(*):is(*){border-top-left-radius:0!important;border-top-right-radius:0!important}
+/* a page with several heads (list + detail states): a hidden joined head does not square the card while a plain head is shown */
+.page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+:is(section,.mcal){margin-top:0!important}
+:is(.page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+section>.dashboard-main>.block,.page-head--join+.mcal):is(*):is(*){border-top-left-radius:0!important;border-top-right-radius:0!important}
 /* .block__header--tools: header without a title or icon: tabs left, filters right; inset = the page head above, so the tabs start under its title.
    Everything in the row is one family: 32px, pill, grey fill. The fields have no outline until hover / focus, so the tabs lead */
 .block__header--tools.block__header--tools.block__header--tools.block__header--tools:not(#block-header-wins){height:auto!important;min-height:0!important;padding:var(--page-head-pad-y) var(--page-head-pad-x)!important}
@@ -6739,6 +6740,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .block-section>.block-intro{margin-bottom:var(--rhythm-group)}
 .block-section>.tutors-card-list.tutors-card-list{margin-top:0}
 .block__body>.block-section~:is(.doc-sheet,.status-banner){margin-top:var(--rhythm-section)}
+.chip-list:not([hidden])+.tutors-card-list.tutors-card-list{margin-top:var(--rhythm-group)}   /* active filters above their list */
 .block-intro+:is(.tutors-card-list.tutors-card-list,.kv-list){margin-top:var(--rhythm-group)}
 .meter-stack+.kv-list:not(.kv-list--grid){margin-top:var(--rhythm-group)}
 /* stacked bar with its legend in one line under it */
