@@ -1701,7 +1701,7 @@
   --pick-row-dot-w: var(--rhythm-group);            /* 16px slot of the dot before a meta item */
   --pick-list-select-w: 300px;                      /* stacked row of a column list: focus and time fit in the closed select */
   --pick-list-side-min: 240px;                      /* column list: select + button at the right end */
-  --pick-list-side: 380px;
+  --pick-list-side: 420px;
   --pick-list-panel-w: min(480px, calc(100vw - 32px)); /* its open select list: long option texts */
 }
 

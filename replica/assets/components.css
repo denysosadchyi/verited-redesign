@@ -4399,7 +4399,7 @@ html.has-bx-modal{overflow:hidden}
 .empty-state.is-loading{align-items:stretch;justify-content:flex-start}
 .empty-state__title{margin:var(--empty-gap) 0 0;color:var(--color-text-heading);font-size:var(--text-2xl);font-weight:var(--weight-semibold);line-height:var(--line-ratio-130)}
 .empty-state--sm>.empty-state__title{font-size:var(--text-base)}
-.empty-state__text{max-width:var(--empty-text-w);margin:var(--rhythm-tight) 0 0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-145)}
+.empty-state__text{max-width:var(--empty-text-w);text-wrap:balance;margin:var(--rhythm-tight) 0 0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-145)}
 .empty-state>:is(.vbtn,.empty-state__actions){margin-top:var(--empty-gap)}
 .empty-state__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--rhythm-related)}
 .empty-art{display:block;flex:none;width:var(--empty-art-w);max-width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
@@ -5299,8 +5299,9 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 
 .pick-list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
 .pick-row{display:flex;align-items:center;gap:var(--rhythm-row);min-width:0;padding:var(--pick-row-pad-y) 0;border-bottom:var(--pick-row-line)}
-.pick-row:first-child{padding-top:0}
-.pick-row:last-child{padding-bottom:0;border-bottom:0}
+/* first and last of the rows shown: page states hide the others */
+.pick-row:nth-child(1 of :not([hidden])){padding-top:0}
+.pick-row:nth-last-child(1 of :not([hidden])){padding-bottom:0;border-bottom:0}
 .pick-row[hidden]{display:none}
 .pick-row>.consent-check{margin:0}
 .pick-row__main{display:flex;flex:1;flex-direction:column;gap:var(--space-3);min-width:0;margin:0;cursor:default}
@@ -5325,13 +5326,13 @@ label.pick-row__main{cursor:pointer}
 .pick-list__head+.pick-row{padding-top:0}
 @media (max-width:767.98px){
   .pick-list--columns>.pick-row{flex-wrap:wrap}
-  .pick-list--columns .pick-row__side{flex:1 1 100%;flex-wrap:nowrap}
+  .pick-list--columns .pick-row__side{flex:1 1 100%;flex-wrap:nowrap;min-width:0}
   .pick-list--columns .pick-row__side>.vsel{min-width:0}
 }
 @media (min-width:1200px){
   .pick-list--columns{--pick-row-select-w:0;display:grid;grid-template-columns:auto minmax(max-content,1fr) repeat(var(--pick-list-facts,4),minmax(max-content,1fr)) minmax(var(--pick-list-side-min),var(--pick-list-side));column-gap:var(--rhythm-group)}
   .pick-list--facts-2{--pick-list-facts:2}
-  .pick-list--columns>:is(.pick-list__head,.pick-row:not([hidden])){display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center}
+  .pick-list--columns>:is(.pick-list__head,.pick-row:not([hidden])){display:grid;grid-column:1/-1;grid-template-columns:subgrid;column-gap:var(--rhythm-group);align-items:center}
   .pick-list--columns>.pick-list__head{padding-bottom:var(--rhythm-related);border-bottom:var(--pick-row-line);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
   .pick-list__head>:first-child{grid-column:1/span 2}
   .pick-list--columns>.pick-list__head+.pick-row{padding-top:var(--pick-row-pad-y)}
@@ -6786,7 +6787,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .block-section__head:has(+.chip-list){align-items:baseline;margin-bottom:var(--rhythm-row)}
 .chip-list:not([hidden])+.tutors-card-list.tutors-card-list{margin-top:var(--rhythm-group)}   /* active filters above their list */
 .block-intro+:is(.tutors-card-list.tutors-card-list,.kv-list,.scholar-rewards-stats,.status-banner){margin-top:var(--rhythm-group)}
-.meter-stack+.kv-list:not(.kv-list--grid){margin-top:var(--rhythm-group)}
+.meter-stack+:is(.kv-list:not(.kv-list--grid),.pick-list){margin-top:var(--rhythm-group)}
 /* stacked bar with its legend in one line under it */
 .meter-stack--row>.meter-stack__legend{flex-flow:row wrap;gap:var(--rhythm-related) var(--rhythm-section)}
 .meter-stack--row .meter-stack__pct{margin-left:0}
@@ -6827,7 +6828,9 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .kv-list--grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--kv-grid-min),1fr));gap:var(--rhythm-group) var(--rhythm-section)}
 .kv-list--grid>.kv-list__row.kv-list__row{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--rhythm-tight);padding:0;border-top:0}
 .kv-list--grid .kv-list__label{font-size:var(--text-4xs)}
-.kv-list--grid .kv-list__value{justify-content:flex-start;text-align:left}
+.kv-list--grid .kv-list__value{justify-content:flex-start;text-align:left;text-wrap:balance}
+.kv-list--grid .kv-list__value:has(>.pill){flex-wrap:wrap}   /* a narrow column: the pill goes under the name, the name stays whole */
+.kv-list--grid .kv-list__value>.avatar{margin-block:calc((var(--kv-size) * var(--line-ratio-130) - var(--avatar-size-sm)) / 2)}   /* the photo does not push its line below the other values */
 /* a page notice lives in the card it is about, never on the page background */
 :is(.block-section,.block__body)>:is(.kv-list--grid,.scholar-rewards-stats,.status-banner,.booking-stepper):has(~:not([hidden])){margin-bottom:var(--rhythm-section)}
 /* people, facts and health cards under each other: one section step */
@@ -6860,6 +6863,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .data-table--duo .data-table__cell--status{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-3)}
 .data-table.data-table--duo .data-table__cell--status>.pill{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium)}
 .data-table--duo .data-table__cell--status>.data-table__subtitle{padding-left:calc(var(--state-icon) + var(--rhythm-tight))}
+.data-table--duo .data-table__cell:has(>.avatar){gap:var(--rhythm-row)}   /* a person in any column, as in the first one */
 /* marker after the main fact: only for what needs attention */
 .data-table__mark{flex:none;width:var(--state-icon);height:var(--state-icon);background:var(--pill-warning-fg);-webkit-mask:var(--state-glyph-warn) center/contain no-repeat;mask:var(--state-glyph-warn) center/contain no-repeat}
 .data-table__mark--danger{background:var(--pill-danger-fg);-webkit-mask-image:var(--state-glyph-bad);mask-image:var(--state-glyph-bad)}
@@ -6877,6 +6881,10 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 .data-table--duo .data-table__row:hover:has(.data-table__open)::before{background:var(--color-surface-subtle)}
 .data-table--duo .data-table__row:active:has(.data-table__open)::before{background:var(--color-surface-hover)}
 .data-table--duo .data-table__row:hover:has(.data-table__open)::after{background:var(--color-text-heading)}
+/* the line between rows also runs under the chevron */
+@container data-table (min-width:640px){
+  .data-table--duo .data-table__row:has(.data-table__open)>.data-table__cell:last-child{margin-right:calc((var(--data-table-duo-chevron) + var(--rhythm-related)) * -1);padding-right:calc(var(--data-table-duo-chevron) + var(--rhythm-related))}
+}
 /* narrow: main fact and the last column on top, the two middle facts in one line under them */
 @container data-table (max-width:639.98px){
   .data-table.data-table--duo{display:block}
@@ -6889,7 +6897,10 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
   .data-table--duo .data-table__body .data-table__row>.data-table__cell:first-child{order:0;display:flex;flex:1 1 48%;align-items:flex-start;gap:var(--rhythm-related)}
   .data-table--duo .data-table__body .data-table__row:has(>.data-table__cell:last-child .data-table__mark)>.data-table__cell:first-child{flex-basis:40%}   /* the marker makes the last cell wider: keep both on the top line */
   .data-table--duo .data-table__body .data-table__row>.data-table__cell:last-child{order:1;display:flex;flex:none;flex-direction:column;align-items:flex-end;text-align:right}
+  .data-table--duo .data-table__body .data-table__row:last-child>.data-table__cell{min-height:0}
   .data-table--duo .data-table__body .data-table__row>.data-table__cell:nth-child(2){flex:1 1 40%}
+  /* nothing to press in the action column: the main fact takes the whole first line, the rest reads as in the other rows */
+  .data-table--duo .data-table__body .data-table__row:has(>.data-table__cell--action>.visually-hidden:not([hidden])):not(:has(>.data-table__cell--action>:not(.visually-hidden,[hidden])))>.data-table__cell:first-child{flex-basis:calc(100% - var(--rhythm-row))}
   .data-table--duo .data-table__name{min-height:0;padding:0;flex-direction:column;align-items:flex-start;gap:var(--space-3);white-space:normal}
   .data-table--duo .data-table__title{max-width:none}
   .data-table--duo .data-table__subtitle{padding-left:0;font-size:var(--data-table-sub-size)}
