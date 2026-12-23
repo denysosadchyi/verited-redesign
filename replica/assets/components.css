@@ -2631,7 +2631,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
    ====================================================================== */
 .site-section{padding:var(--space-50) var(--gutter-page);background:var(--color-surface)}
 .site-section--muted{background:var(--color-surface-block)}
-.site-section--muted :is(.agreement__row,.topic-nav,.topic__icon,.perks__panel,.form-panel,.qa-list--panel,.contact-card--bar){background:var(--color-surface)}
+.site-section--muted :is(.agreement__row,.topic-nav,.perks__panel,.form-panel,.qa-list--panel,.contact-card--bar){background:var(--color-surface)}
 .site-section:not(.site-section--muted) .perks__panel .block__icon{background:var(--color-surface)}
 .site-section--first{padding-top:var(--space-21)}
 .site-section:not(.site-section--muted)+.site-section:not(.site-section--muted,.site-section--display){padding-top:0}
@@ -2755,7 +2755,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
    .lead-split      in a public page head: copy left, the page's own visual right; one column below 992.
    .answer-card     one question answered in full on a tint, a product receipt (__shot) stands on its bottom edge.
    .topic-layout    .topic-nav (rows are .nav-item) stays in view beside __main; a row of links on tablets, a list on phones.
-   .topic           __head = __icon tile + .site-section__title, then its .qa-list--panel.
+   .topic           __head = .site-section__title, then its .qa-list--panel.
    .qa-list--panel  a frame without a fill; __body puts the answer beside __shot, a product fragment on a tint (stacked below 1200).
    .contact-card--bar  text left, button right, as wide as its column, no picture.
    ====================================================================== */
@@ -2773,8 +2773,6 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 :is(.topic,.qa-list__item,.answer-card,.contact-card)[id]{scroll-margin-top:var(--topic-sticky-top)}
 .topic__head{display:flex;align-items:center;gap:var(--space-21)}
 .topic-nav>.nav-item:is([aria-current=page],[aria-current=location]){background:var(--color-surface)}
-.topic__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--size-51);height:var(--size-51);box-sizing:border-box;border:var(--border-width-1) solid var(--color-border);border-radius:var(--radius-5xl);color:var(--color-brand-strong)}
-.topic__icon svg{display:block;width:var(--size-33);height:var(--size-33)}
 .qa-list--panel{padding:var(--space-12) var(--space-21);border:var(--border-width-1) solid var(--color-border);border-radius:var(--radius-9xl)}
 .qa-list--panel>.qa-list__item:last-child{border-bottom:0}
 .qa-list--panel>.qa-list__item>.qa-list__q{padding:var(--space-25) var(--space-21);border-radius:var(--radius-5xl);font-size:var(--text-6xl);cursor:pointer}
@@ -2808,7 +2806,6 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
   .topic-nav>.nav-item{flex:none;justify-content:flex-start}
   .topic{gap:var(--space-21)}
   .topic__head{gap:var(--space-17)}
-  .topic__icon{width:var(--size-46);height:var(--size-46)}
   .qa-list--panel{padding:var(--space-9) var(--space-9)}
   .qa-list--panel>.qa-list__item>.qa-list__q{padding:var(--space-21) var(--space-14);font-size:var(--text-2xl)}
   .qa-list--panel .qa-list__q::after{width:var(--size-35);height:var(--size-35)}
