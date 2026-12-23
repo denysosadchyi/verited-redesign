@@ -5024,6 +5024,8 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .scholar-rewards-stats--stack>.scholar-rewards-stat.scholar-rewards-stat{grid-row:auto;grid-template-columns:var(--stat-chip) minmax(0,1fr) auto;grid-template-rows:none;grid-template-areas:"icon label value";padding:var(--rhythm-row) var(--stat-pad)!important}
 .scholar-rewards-stats--stack>.scholar-rewards-stat+.scholar-rewards-stat.scholar-rewards-stat{border-left:0!important;border-top:var(--border-width-1) solid var(--stat-divider)!important}
 .scholar-rewards-stats--stack .scholar-rewards-stat.scholar-rewards-stat>strong{align-self:center}
+/* --2: two counters side by side, stacked below 768px like the default */
+@media (min-width:768px){.scholar-rewards-stats--2.scholar-rewards-stats--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* --4: four counters in a row, 2 x 2 below 768px */
 .scholar-rewards-stats--4.scholar-rewards-stats--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:767.98px){
@@ -5438,6 +5440,7 @@ label.pick-row__main{cursor:pointer}
   .data-table--stack .data-table__row{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;row-gap:var(--rhythm-tight)}
   .data-table--stack .data-table__cell{grid-column:1/-1;grid-row:auto;margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs)}
   .data-table--stack .data-table__cell--primary{display:block;grid-column:1;grid-row:1;color:var(--color-text-heading)}
+  .data-table--stack .data-table__cell--primary:has(>.avatar){display:flex;gap:var(--rhythm-related)}
   .data-table--stack .data-table__name{flex-direction:column;align-items:flex-start;min-height:0;padding:0;white-space:normal}
   .data-table--stack .data-table__title{max-width:none}
   .data-table--stack .data-table__cell--status{grid-column:2;grid-row:1;justify-self:end}
@@ -6741,7 +6744,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .block-section>.tutors-card-list.tutors-card-list{margin-top:0}
 .block__body>.block-section~:is(.doc-sheet,.status-banner){margin-top:var(--rhythm-section)}
 .chip-list:not([hidden])+.tutors-card-list.tutors-card-list{margin-top:var(--rhythm-group)}   /* active filters above their list */
-.block-intro+:is(.tutors-card-list.tutors-card-list,.kv-list){margin-top:var(--rhythm-group)}
+.block-intro+:is(.tutors-card-list.tutors-card-list,.kv-list,.scholar-rewards-stats,.status-banner){margin-top:var(--rhythm-group)}
 .meter-stack+.kv-list:not(.kv-list--grid){margin-top:var(--rhythm-group)}
 /* stacked bar with its legend in one line under it */
 .meter-stack--row>.meter-stack__legend{flex-flow:row wrap;gap:var(--rhythm-related) var(--rhythm-section)}
