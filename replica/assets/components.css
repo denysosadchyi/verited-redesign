@@ -4182,7 +4182,7 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){.sb-sheet__backdrop,.sb-sheet__panel{transition:none}}
 
 /* ==========================================================================
-   Program switcher (.program-switch, institution workspace): the shared Select (.vsel) with a small "Program" label (.program-switch__label, ≥1024) and the program name on one line (long names end in "…", the menu has them in full).
+   Program switcher (.program-switch, institution workspace): the shared Select (.vsel) with a small "Program" label (.program-switch__label, ≥1024) and the program name on one line (long names end in "…"; hover or focus shows them in full in .sb-tip).
    ≥1024: under the sidebar logo; in the rail only .program-switch__icon in a 40px square, the menu opens beside its left edge.
    <1024: in the app bar between the logo and the avatar, one line; phones open the menu as the bottom sheet.
    .side-link__count: counter of a sidebar item (.auth-tab__count look) at the right edge; on the tab bar it stands beside the icon; hidden in the rail (the tooltip carries it).
@@ -4258,9 +4258,14 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
   .dashboard-sidebar.sb--collapsed .sb-profile.sb-profile{justify-content:center;padding-left:0;padding-right:0}
   .dashboard-sidebar.sb--collapsed :is(.sb-profile__text,.sb-profile__more){display:none}
   /* tooltips: dark label to the right of the hovered / focused item, rail only */
-  .dashboard-sidebar.sb--collapsed .sb-tip{position:absolute;top:50%;left:calc(100% + (var(--sidebar-w-rail) - var(--control-h-sm)) / 2 + var(--sidebar-tip-gap));z-index:var(--sidebar-tip-layer);display:block;padding:var(--space-9) var(--space-12);border-radius:var(--radius-lg);background:var(--sidebar-tip-bg);color:var(--sidebar-tip-fg);font-size:var(--text-5xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-120);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translate(calc(var(--space-6) * -1),-50%);transition:opacity var(--duration-3) ease-out,transform var(--duration-3) ease-out,visibility 0s linear var(--duration-3)}
+  :is(.dashboard-sidebar.sb--collapsed,.dashboard-sidebar .program-switch) .sb-tip{position:absolute;top:50%;left:calc(100% + (var(--sidebar-w-rail) - var(--control-h-sm)) / 2 + var(--sidebar-tip-gap));z-index:var(--sidebar-tip-layer);display:block;padding:var(--space-9) var(--space-12);border-radius:var(--radius-lg);background:var(--sidebar-tip-bg);color:var(--sidebar-tip-fg);font-size:var(--text-5xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-120);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translate(calc(var(--space-6) * -1),-50%);transition:opacity var(--duration-3) ease-out,transform var(--duration-3) ease-out,visibility 0s linear var(--duration-3)}
   .dashboard-sidebar.sb--collapsed :is(.side-link,.btn-request,.sb-profile,.sb-collapse,.program-switch:not(:has(.is-open))):is(:hover,:focus-visible)>.sb-tip{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}
   .dashboard-sidebar.sb--collapsed .sb-profile.sb-profile[aria-expanded="true"]>.sb-tip{display:none}
+  /* open sidebar: a program name that is cut shows in full above the switcher, with a corner pointing at it */
+  .dashboard-sidebar:not(.sb--collapsed) .program-switch>.sb-tip{top:auto;bottom:calc(var(--control-h-sm) + var(--space-12));left:0;box-sizing:border-box;max-width:100%;white-space:normal;transform:translate(0,var(--space-6))}
+  .dashboard-sidebar:not(.sb--collapsed) .program-switch>.sb-tip::after{content:"";position:absolute;top:calc(100% - var(--space-6));left:var(--nav-item-pad-x);width:var(--space-12);height:var(--space-12);background:var(--sidebar-tip-bg);transform:rotate(45deg)}
+  .dashboard-sidebar:not(.sb--collapsed) .program-switch.is-cut:not(:has(.is-open)):is(:hover,:has(:focus-visible))>.sb-tip{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .dashboard-sidebar:not(.sb--collapsed) .program-switch.is-cut:not(:has(.is-open)):is(:hover,:has(:focus-visible))>.program-switch__label{visibility:hidden}
   .dashboard-sidebar.sb--collapsed .sb-profile>.sb-tip{top:calc(50% + var(--space-6));left:calc(100% + var(--sidebar-tip-gap))}
   .dashboard-sidebar.sb--collapsed .sb-collapse>.sb-tip{left:calc(100% + (var(--sidebar-w-rail) - var(--size-35)) / 2 + var(--sidebar-tip-gap))}
 }
@@ -4354,16 +4359,31 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 .bx-modal__foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-12)}
 .bx-modal__foot>.vbtn:first-child{margin-right:auto}   /* the way out (Cancel, Close) is always at the left edge, the action at the right */
 html.has-bx-modal{overflow:hidden}
+/* a tall modal keeps its title and buttons in view: the head sticks to the top, the foot to the bottom, the body runs under them */
+.bx-modal__form:has(>.bx-modal__body)>:is(.bx-modal__head,.bx-modal__foot){position:sticky;z-index:var(--layer-3)}
+.bx-modal__form:has(>.bx-modal__body)>.bx-modal__head{top:0;border-radius:var(--bx-modal-radius) var(--bx-modal-radius) 0 0}
+.bx-modal__form:has(>.bx-modal__body)>.bx-modal__foot{bottom:0;border-radius:0 0 var(--bx-modal-radius) var(--bx-modal-radius)}
+/* tablet and desktop: the dialog is the whole screen and scrolls like a page (scrollbar at the screen edge, the bottom runs off
+   the screen); the panel look is on the form. The spacers centre a short modal and are the gap around a tall one.
+   .ds-open = the inline specimen in the design system, which stays a plain panel. */
+@media (min-width:768px){
+  dialog.bx-modal:not(.bx-modal--drawer,.bx-modal--popover,.ds-open){width:100%;height:100dvh;max-height:none;margin:0;border-radius:0;background:none;box-shadow:none;scroll-padding-block:var(--size-66)}
+  dialog.bx-modal[open]:not(.bx-modal--drawer,.bx-modal--popover,.ds-open){display:flex;flex-direction:column}
+  dialog.bx-modal:not(.bx-modal--drawer,.bx-modal--popover,.ds-open)::before,dialog.bx-modal:not(.bx-modal--drawer,.bx-modal--popover,.ds-open)::after{content:"";flex:1 0 var(--space-34)}
+  dialog.bx-modal:not(.bx-modal--drawer,.bx-modal--popover,.ds-open)>.bx-modal__form{box-sizing:border-box;flex:none;width:min(var(--bx-modal-w),calc(100% - var(--space-34)));margin-inline:auto;border-radius:var(--bx-modal-radius);background:var(--bx-modal-shell-bg);box-shadow:var(--bx-modal-shadow)}
+}
 @media (max-width:767.98px){
   .bx-modal{width:100%;max-height:calc(100dvh - var(--space-34));margin:auto 0 0;border-radius:var(--bx-modal-radius) var(--bx-modal-radius) 0 0;box-shadow:var(--bx-modal-shadow-sheet)}
   .bx-modal__form{--bx-modal-inset:var(--bx-modal-pad-phone);--bx-modal-inset-end:calc(var(--bx-modal-pad-phone) + var(--safe-bottom))}
   .bx-modal__foot>.vbtn{flex:1}
+  .bx-modal .bx-modal__form.bx-modal__form>.bx-modal__foot.bx-modal__foot{border-radius:0}
 }
 
 /* fields inside steps and modals */
 .bx-field{display:flex;flex-direction:column;gap:var(--space-9);min-width:0}
 .bx-field__label{margin:0;color:var(--color-text-heading);font-size:var(--text-4xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-140)}
 .bx-field .profile-input{width:100%}
+.bx-modal textarea.profile-input.profile-input.profile-input{min-height:calc(var(--field-height) + var(--space-21))}   /* a note in a modal: two lines, the person can drag it taller */
 .bx-field div.error{margin-top:0}
 .bx-field div.error[hidden]{display:none}
 .bx-upload{display:inline-flex;align-items:center;gap:var(--space-17);align-self:flex-start;margin:0;padding:0;border:0;border-radius:var(--radius-xl);background:none;color:var(--color-link);font-size:var(--text-3xs);font-weight:var(--weight-medium);cursor:pointer}
@@ -5582,6 +5602,8 @@ label.pick-row__main{cursor:pointer}
 .permission-list__item--denied{color:var(--color-text-secondary)}
 .permission-list__item--denied .permission-list__mark{background:var(--pill-danger-bg);color:var(--pill-danger-fg)}
 .permission-list__item--denied .permission-list__mark::before{content:"\2715"}
+.bx-modal .permission-list{--permission-mark:var(--size-21);--permission-mark-glyph:var(--size-15);gap:var(--space-9)}   /* in a modal the list is a side note: smaller and tighter */
+.bx-modal .permission-list__item{align-items:flex-start;font-size:var(--text-5xs)}
 .note-list{container:note-list/inline-size;display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
 .note-list__item{display:flex;flex-direction:column;gap:var(--rhythm-row);min-width:0}
 .note-list__item:not([hidden])~.note-list__item{margin-top:var(--note-list-pad-y);padding-top:var(--note-list-pad-y);border-top:var(--note-list-line)}
@@ -5652,10 +5674,10 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
                   the left, then __eyebrow, __title, __meta items joined by a
                   dot) · __section (__heading[data-block-icon] gets the shared icon tile + any component) · __text · __foot (muted).
    .note-list--facts  session records: each note has four facts. First child: li.note-list__cols[aria-hidden] with the five column labels
-                      (Session + the facts), shown once from 720px of list width. __item = __head (.avatar--md, __title = date, __meta =
-                      "Session 16 · tutor") · dl.__facts > __fact > dt + dd · __text, one quiet line under the values.
-                      __fact--lead = the facts to read first (skill, progress). Every fact keeps its dt: visible under 720px, for screen
-                      readers only when the column labels are shown. */
+                      (Session + the facts), shown once from 720px of list width. __item = __head (no photo; __title = date, __meta =
+                      "Session 16 · tutor") · dl.__facts > __fact > dt + dd · __text. The first fact is the skill, __fact--lead: the only
+                      medium weight in the row; the note stands right under it, in the same column. Every fact keeps its dt: beside the
+                      value under 720px, for screen readers only when the column labels are shown. */
 .mark-strip{display:flex;flex-direction:column;gap:var(--rhythm-group);min-width:0}
 .mark-strip__items{display:flex;align-items:flex-start;gap:var(--meter-gap);margin:0;padding:0;list-style:none}
 .mark-strip__item{position:relative;display:grid;flex:1 1 0;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--mark-strip-label-h) var(--mark-strip-tall);row-gap:var(--rhythm-tight);min-width:0;max-width:var(--mark-strip-max)}
@@ -5708,35 +5730,35 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
   .doc-sheet{padding:var(--doc-sheet-pad-sm);box-shadow:none}
 }
 
-.note-list--facts{--note-list-pad-y:var(--rhythm-row);--note-list-indent:var(--note-list-indent-md)}
-.note-list--facts>.note-list__item{gap:var(--rhythm-related)}
+.note-list--facts{--note-list-pad-y:var(--rhythm-row)}
+/* under 480px: session line, then label / value rows; the note follows the skill in the value column */
+.note-list--facts>.note-list__item{display:grid;grid-template-columns:var(--note-list-label-w) minmax(0,1fr);align-items:start;gap:var(--rhythm-tight) var(--rhythm-group)}
+.note-list--facts .note-list__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-3) var(--rhythm-related);grid-column:1/-1;margin-bottom:var(--rhythm-tight)}
+.note-list--facts .note-list__title{font-weight:var(--weight-regular)}
 .note-list--facts .note-list__meta{font-size:var(--data-table-sub-size)}
-.note-list--facts .note-list__text{color:var(--color-text-secondary);font-size:var(--text-4xs)}
+.note-list--facts .note-list__text{order:1;grid-column:-2/-1;color:var(--color-text-secondary);font-size:var(--data-table-sub-size);line-height:var(--line-ratio-140)}
 .note-list__cols{display:none}
-.note-list__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rhythm-related) var(--rhythm-group);margin:0}
-.note-list__fact{position:relative;min-width:0}
-.note-list__fact>dt{color:var(--color-text-secondary);font-size:var(--data-table-sub-size);font-weight:var(--weight-regular);line-height:var(--line-ratio-130)}
-.note-list__fact>dd{display:flex;align-items:center;min-width:0;margin:0;color:var(--color-text-body);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-130);overflow-wrap:anywhere}
+.note-list__facts,.note-list__fact{display:contents}
+.note-list__fact:not(:first-child)>*{order:2}
+.note-list__fact>dt{grid-column:-3/-2;color:var(--color-text-secondary);font-size:var(--data-table-sub-size);font-weight:var(--weight-regular);line-height:calc(var(--text-3xs) * var(--line-ratio-130))}
+.note-list__fact>dd{display:flex;align-items:center;grid-column:-2/-1;min-width:0;margin:0;color:var(--color-text-body);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-130);overflow-wrap:anywhere}
 .note-list__fact--lead>dd{color:var(--color-text-heading);font-weight:var(--weight-medium)}
 /* a status is one of the values: same size, weight and line as its neighbours */
 .note-list .note-list__fact.note-list__fact>dd>.pill{color:inherit;font-size:inherit;font-weight:inherit}
-/* from 480px the note and the facts start under the title */
-@container note-list (min-width:480px){
-  .note-list__item>:is(.note-list__facts,.note-list__text){padding-left:var(--note-list-indent)}
-}
-/* 480-719: two facts per line, each label beside its value */
+/* 480-719: the session stands in its own column, left of the label / value rows */
 @container note-list (min-width:480px) and (max-width:719.98px){
-  .note-list__facts{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--rhythm-tight) var(--rhythm-row)}
-  .note-list__fact{display:contents}
+  .note-list--facts>.note-list__item{grid-template-columns:minmax(0,1fr) var(--note-list-label-w) minmax(0,2fr)}
+  .note-list--facts .note-list__head{flex-direction:column;grid-row:1/span 5;grid-column:1;margin-bottom:0}
 }
-/* from 720px: one row of columns under a single line of labels; the note runs under the values, level with the title's second line */
+/* from 720px: one row of columns under a single line of labels; the note stays in the skill column, the values keep to the first line */
 @container note-list (min-width:720px){
   .note-list--facts>:is(.note-list__cols,.note-list__item){display:grid;grid-template-columns:var(--note-list-cols);gap:var(--space-3) var(--rhythm-group);align-items:start}
   .note-list--facts>.note-list__cols{padding-bottom:var(--data-table-head-gap);border-bottom:var(--note-list-line);color:var(--data-table-head-color);font-size:var(--data-table-head-size);line-height:var(--data-table-head-lh);letter-spacing:var(--data-table-head-tracking)}
   .note-list__cols+.note-list__item{padding-top:var(--note-list-pad-y)}
-  .note-list--facts .note-list__head{grid-row:1/span 2}
-  .note-list--facts .note-list__facts{grid-column:2/-1;grid-template-columns:subgrid;padding-left:0}
-  .note-list--facts .note-list__text{grid-column:2/-1;padding-left:0}
+  .note-list--facts .note-list__head{flex-direction:column;grid-row:1/span 2;grid-column:1;margin-bottom:0}
+  .note-list--facts .note-list__text{grid-row:2;grid-column:2}
+  .note-list__fact{position:relative;display:block;grid-row:1/span 2;min-width:0}
+  .note-list__fact:first-child{grid-row:1;grid-column:2}
   .note-list__fact>dt{position:absolute;width:var(--size-1);height:var(--size-1);margin:calc(var(--space-1) * -1);overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 }
 
@@ -5998,7 +6020,7 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .rec-player__btn svg{width:var(--size-27);height:var(--size-27)}
 .rec-player__time{flex:none;font-size:var(--text-4xs);font-variant-numeric:tabular-nums}
 .rec-player__track{flex:1;min-width:0;height:var(--space-6);border-radius:var(--radius-5xs);background:var(--color-on-dark-muted)}
-@media (min-width:768px){.bx-modal--wide{width:min(var(--size-113),calc(100vw - var(--space-34)))}}
+@media (min-width:768px){.bx-modal--wide{--bx-modal-w:var(--size-113)}}
 /* Classroom stage (template data-part="class-stage"): one session, one scene per page state, fills the card. Top line (status pill, time),
    photo + name + one action in the centre, facts along the bottom.
    __scene--mesh   before and live: the dashboard "next" card surface (mesh, arcs, sheen: rules at .appt--next); --live adds the rings
@@ -6888,6 +6910,20 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .kv-list--grid>.kv-list__row.kv-list__row{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--rhythm-tight);padding:0;border-top:0}
 .kv-list--grid .kv-list__label{font-size:var(--text-4xs)}
 .kv-list--grid .kv-list__value{justify-content:flex-start;text-align:left;text-wrap:balance}
+/* --media: every fact leads with a picture: a photo, the logo of an organization or an icon tile (dd.kv-list__media, data-kv-icon="key of BLOCK_ICONS").
+   Next to it: label, value and an optional small line (dd.kv-list__sub). Two columns on phones, three on tablets, one row on desktop. */
+.kv-list--grid.kv-list--media{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rhythm-group) var(--rhythm-row)}
+.kv-list--media>.kv-list__row.kv-list__row{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:start;gap:var(--space-3) var(--rhythm-row)}
+.kv-list--media>.kv-list__row[hidden]{display:none}
+.kv-list--media .kv-list__media{grid-area:1/1/span 3;display:flex;margin:0}
+.kv-list--media .kv-list__media[hidden]{display:none}
+.kv-list--media .kv-list__media>.block__icon{width:var(--avatar-size-md);height:var(--avatar-size-md)}
+.kv-list--media :is(.kv-list__label,.kv-list__value,.kv-list__sub){grid-column:2}
+.kv-list--media .kv-list__label{font-size:var(--data-table-sub-size)}
+.kv-list__sub{margin:0;color:var(--color-text-secondary);font-size:var(--data-table-sub-size);line-height:var(--line-ratio-130)}
+.kv-list__sub:not(:has(>:not([hidden]))):has(>[hidden]){display:none}
+@media (min-width:768px){.kv-list--grid.kv-list--media{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--rhythm-section)}}
+@media (min-width:1280px){.kv-list--grid.kv-list--media{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto}}
 .kv-list--grid .kv-list__value:has(>.pill){flex-wrap:wrap}   /* a narrow column: the pill goes under the name, the name stays whole */
 .kv-list--grid .kv-list__value>.avatar{margin-block:calc((var(--kv-size) * var(--line-ratio-130) - var(--avatar-size-sm)) / 2)}   /* the photo does not push its line below the other values */
 /* .approval-card (on .block-section): a person waiting for a decision. Large photo (.avatar--2xl) · __head (__name, __meta) · __actions at the right edge · __facts (.kv-list--grid) under the name.

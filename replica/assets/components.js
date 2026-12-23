@@ -1287,7 +1287,11 @@ function accountMenu(prof,settings,extra,noHelp){
     ul.appendChild(li);
     var req=sb.querySelector('.btn-request'),prof=sb.querySelector('.sb-profile');
     if(req){var rl=req.querySelector('.btn-request__label'),rt=(rl||req).textContent.trim();req.setAttribute('aria-label',rt);tip(req,rt);}
-    tip(sb.querySelector('.program-switch'),'Program');
+    /* program switcher: the tooltip is the full program name; in the open sidebar it shows only while the name is cut (.is-cut) */
+    var sw=sb.querySelector('.program-switch'),swSel=sw&&sw.querySelector('select');
+    if(swSel){var swName=function(){return swSel.options[swSel.selectedIndex].text;};tip(sw,swName());
+      var swCut=function(){var v=sw.querySelector('.vsel__value');sw.querySelector(':scope>.sb-tip').textContent=swName();sw.classList.toggle('is-cut',!!v&&v.scrollWidth>v.clientWidth);};
+      ['mouseenter','focusin','change'].forEach(function(e){sw.addEventListener(e,swCut);});}
     if(prof){var pn=prof.querySelector('.sb-profile__name');tip(prof,pn?pn.textContent.trim():'');}
     if(!live)return;
     /* ≥1024: collapse to an icon rail */
@@ -1400,7 +1404,9 @@ function blockIcons(){BLOCK_TITLES.forEach(function(r){document.querySelectorAll
     if(!own||!BLOCK_ICONS[own]){k=mapped||'info';
       console.warn('[block icon] card header "'+name+'" has '+(own?'unknown data-block-icon="'+own+'"':'no data-block-icon')+'; defaulted to "'+k+'". Add data-block-icon="'+k+'" to its .block__title.');}
     else if(mapped&&mapped!==own)console.warn('[block icon] card header "'+name+'" uses data-block-icon="'+own+'" but BLOCK_TITLE_ICONS maps it to "'+mapped+'" (same title = same icon).');
-    t.insertBefore(blockIconEl(k),t.firstChild);});}
+    t.insertBefore(blockIconEl(k),t.firstChild);});
+  /* icon tile of a fact: <dd class="kv-list__media" data-kv-icon="key"> */
+  document.querySelectorAll('[data-kv-icon]:empty').forEach(function(m){m.appendChild(blockIconEl(m.getAttribute('data-kv-icon')));});}
 blockIcons();
 /* headers rendered later (date popover, state switches) get their icon too */
 if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new MutationObserver(function(){if(blockIconsQ)return;blockIconsQ=1;
@@ -2385,7 +2391,7 @@ function dsResponsive(pages,cur){
     document.documentElement.classList.add('has-bx-modal');
     d.showModal();
     if(d._bxPlace)d._bxPlace();
-    var f=d.querySelector('[autofocus],input:not([type=hidden]):not(.bx-stars__input):not([type=file]),textarea,.bx-stars__input');if(f)f.focus();
+    var f=d.querySelector('[autofocus],input:not([type=hidden]):not(.bx-stars__input):not([type=file]),textarea,.bx-stars__input');if(f)f.focus({preventScroll:true});d.scrollTop=0; /* a tall modal opens at its title */
   }
   function closeModal(d){if(d&&d.open)d.close();}
   [].forEach.call(document.querySelectorAll('.bx-modal__form'),bxWrapBody);
