@@ -193,7 +193,7 @@ var ACTIVE={}
     item('Audit log','Approvals','program.html?state=approvals'),item('Users & roles','Team','team.html','wide')]; /* four tabs + More on phones: Team lives in the More sheet */
   ul.innerHTML='';items.forEach(function(li){ul.appendChild(li);});
   var cta=sb.querySelector('.btn-request');
-  if(cta){cta.setAttribute('data-go','roster-upload.html');cta.title='Import roster';var cl=cta.querySelector('.btn-request__label');if(cl)cl.textContent='Import roster';}
+  if(cta){cta.setAttribute('data-go','roster-upload.html');cta.title='Import roster';var cl=cta.querySelector('.btn-request__label');if(cl)cl.textContent='Import roster';if(window.ssState.is('closed'))cta.remove();} /* a closed program takes no roster */
   drop(sb,'.sb-bell');home(sb);
   /* Program switcher: the institution's programs in the shared Select; a School Admin has one program */
   var closed=window.ssState.is('closed'),SWITCH='<div class="program-switch"><span class="program-switch__icon" aria-hidden="true">'+by.Programs.querySelector('.link-icon').innerHTML+'</span>'
@@ -212,7 +212,7 @@ var ACTIVE={}
   tb.querySelector('.verit-logo').insertAdjacentHTML('afterend',SWITCH);
   PARTS['dash-topbar-inst']=tb.innerHTML;
   function has(){return [].some.call(arguments,window.ssState.is);}
-  var INST_COUNTS={Students:function(){return has('empty')?0:has('school-admin')?22:has('enrolled')?42:41;},
+  var INST_COUNTS={Students:function(){return has('empty')?0:has('school-admin')?22:has('enrolled')?41:40;},
     Approvals:function(){return has('approvals-none','school-admin','closed','empty')?0:1;}};
   ACTIVE['dash-sidebar-inst']=function(el,label,t){
     (t.getAttribute('data-active-states')||'').split('|').forEach(function(r){var i=r.indexOf(':');if(i>0&&has.apply(null,r.slice(i+1).trim().split(/\s+/)))label=r.slice(0,i).trim();});

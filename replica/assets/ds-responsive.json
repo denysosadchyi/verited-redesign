@@ -2042,8 +2042,8 @@
    "rows": [
     "≤767",
     "≤1023",
-    "≥1024",
-    "≥1024 + (prefers-reduced-motion:reduce)"
+    "≥1024 + (prefers-reduced-motion:reduce)",
+    "≥1024"
    ]
   },
   "program-switcher": {
@@ -2243,8 +2243,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767",
     "≤767 + (prefers-reduced-motion:no-preference)",
+    "≤767",
     "≥768"
    ]
   },
@@ -2274,8 +2274,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767",
     "≤767 + (prefers-reduced-motion:no-preference)",
+    "≤767",
     "≥768"
    ]
   },
@@ -2293,8 +2293,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤767",
     "≤767 + (prefers-reduced-motion:no-preference)",
+    "≤767",
     "≥768",
     "≥1024"
    ]
@@ -2644,8 +2644,8 @@
    ],
    "specimens": 1,
    "rows": [
-    "≤339",
     "@container appt-list ≤339",
+    "≤339",
     "@container appt-list ≤479",
     "≤767"
    ]
