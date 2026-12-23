@@ -204,6 +204,13 @@ var ACTIVE={}
     var as=t.getAttribute('data-as'),st=t.getAttribute('data-as-states');
     if(!as||(st&&!st.split(/\s+/).some(window.ssState.is)))return;
     who(el,as,t.getAttribute('data-as-role'));};
+  /* The School Admin view (?state=school-admin) stays on while moving between the institution pages. */
+  if(window.ssState.is('school-admin'))document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href],[data-go]');if(!a)return;
+    var k=a.hasAttribute('data-go')?'data-go':'href',v=a.getAttribute(k);
+    if(!/^([\w-]+\.html)?(\?|$)/.test(v)||!v||/school-admin/.test(v))return;
+    a.setAttribute(k,/[?&]state=/.test(v)?v.replace(/([?&]state=[^&#]*)/,'$1,school-admin'):v+(v.indexOf('?')>-1?'&':'?')+'state=school-admin');
+  },true);
 })();
 /* === Parent / learner sidebar: ONE part for every app page ===
    <template data-part="dash-sidebar" data-active="My Bookings"> marks the current item by its label (no attribute = Dashboard, "none" = no item).
@@ -229,6 +236,7 @@ ACTIVE['dash-sidebar']=function(el,label,t){
    breadcrumbs (crumbsNav(), the .crumbs component). Crumbs: Home (dashboard.html) / each "Label=href" of data-crumbs ("|"-separated): the
    parents only, never the current page (the title above names it). hrefs are written for a page in the role folder, like the sidebar; data-home
    (pages outside it, e.g. data-home="../parent/" on booking/) resolves them via relHref().
+   data-logo="…/orgs/abc-unified.svg": the logo of an organization, left of the title (.page-head__logo, an .avatar--lg).
    data-sub="District · Los Angeles County, CA": one line about the entity, on the title's line (.page-head__sub; wraps under it when narrow).
    A state that shows one entity is its own page: give it its own template (data-title = the entity, data-crumbs = its list) with
    data-state-show="…" hidden, and data-state-hide="…" on the list's template; these attributes move to the header.
@@ -271,6 +279,8 @@ function toolsEl(t){
 }
 ACTIVE['page-head']=function(el,_,t){
   if(t.hasAttribute('data-join'))el.classList.add('page-head--join');
+  var logo=t.getAttribute('data-logo');
+  if(logo){var lg=document.createElement('span');lg.className='avatar avatar--lg page-head__logo';lg.setAttribute('aria-hidden','true');lg.innerHTML='<img src="'+logo+'" alt="">';el.insertBefore(lg,el.firstChild);}
   var home=t.getAttribute('data-home'),title=t.getAttribute('data-title')||'',h=el.querySelector('.page-head__title');
   var trail=[['Home',/\/institution\//.test(location.pathname)?'program.html':'dashboard.html']].concat((t.getAttribute('data-crumbs')||'').split('|').filter(function(c){return c.trim();}).map(function(c){
     var i=c.indexOf('=');return i<0?[c.trim(),'']:[c.slice(0,i).trim(),c.slice(i+1).trim()];}));
