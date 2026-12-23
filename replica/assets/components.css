@@ -5506,7 +5506,7 @@ label.pick-row__main{cursor:pointer}
    .permission-list    what a role may see or do: __item--allowed (check chip) or __item--denied (cross chip, muted text). __mark is the
                        aria-hidden chip; each item starts with a .visually-hidden "Allowed:" / "Not allowed:" for screen readers.
    .note-list          dated notes, newest first: __item = __head (.avatar--lg, __author + optional .pill, __meta under the name) +
-                       optional __facts + __text, all on the text edge of the name. Entries are split by a line. A note by someone else
+                       __text on the text edge of the name. With facts: --facts, see "ops: student & reports". Entries are split by a line. A note by someone else
                        (the previous tutor after a reassignment) says so in the pill. */
 .group-grid--stack{grid-template-columns:minmax(0,1fr)}
 .meter-stack__seg--rest,.meter-stack__swatch--rest{background:var(--meter-track)}
@@ -5523,7 +5523,7 @@ label.pick-row__main{cursor:pointer}
 .note-list__item:not([hidden])~.note-list__item{margin-top:var(--note-list-pad-y);padding-top:var(--note-list-pad-y);border-top:var(--note-list-line)}
 .note-list__head{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:var(--space-3) var(--rhythm-related);min-width:0}
 .note-list__head>.avatar{grid-row:1/span 2;margin-right:calc(var(--rhythm-row) - var(--rhythm-related))}
-.note-list__author{grid-column:2;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.note-list__author,.note-list__title{grid-column:2;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
 .note-list__head>.pill{grid-row:1;grid-column:3;justify-self:start}
 .note-list__meta{grid-row:2;grid-column:2/-1;color:var(--color-text-secondary);font-size:var(--text-4xs);font-variant-numeric:tabular-nums;line-height:var(--line-ratio-130)}
 .note-list__text{margin:0;color:var(--color-text-body);font-size:var(--text-3xs);line-height:var(--line-ratio-150)}
@@ -5587,8 +5587,11 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
    .doc-sheet     a document preview inside a block (reports, letters, exports): __head (optional .org-logo--lg of the organization at
                   the left, then __eyebrow, __title, __meta items joined by a
                   dot) · __section (__heading[data-block-icon] gets the shared icon tile + any component) · __text · __foot (muted).
-   .note-list__facts  label above value in a note (dl > __fact > dt + dd), e.g. skill, engagement, next focus in a session record.
-                      Fixed columns (2, or 4 in a wide list), so a fact stands at the same place in every note. */
+   .note-list--facts  session records: each note has four facts. First child: li.note-list__cols[aria-hidden] with the five column labels
+                      (Session + the facts), shown once from 720px of list width. __item = __head (.avatar--md, __title = date, __meta =
+                      "Session 16 · tutor") · dl.__facts > __fact > dt + dd · __text, one quiet line under the values.
+                      __fact--lead = the facts to read first (skill, progress). Every fact keeps its dt: visible under 720px, for screen
+                      readers only when the column labels are shown. */
 .mark-strip{display:flex;flex-direction:column;gap:var(--rhythm-group);min-width:0}
 .mark-strip__items{display:flex;align-items:flex-start;gap:var(--meter-gap);margin:0;padding:0;list-style:none}
 .mark-strip__item{position:relative;display:grid;flex:1 1 0;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--mark-strip-label-h) var(--mark-strip-tall);row-gap:var(--rhythm-tight);min-width:0;max-width:var(--mark-strip-max)}
@@ -5640,18 +5643,36 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
   .doc-sheet{padding:var(--doc-sheet-pad-sm);box-shadow:none}
 }
 
-.note-list__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rhythm-row) var(--rhythm-group);margin:0}
-.note-list__fact{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
-.note-list__fact>dt{color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-130)}
-.note-list__fact>dd{display:flex;align-items:center;min-width:0;margin:0;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130);overflow-wrap:anywhere}
+.note-list--facts{--note-list-pad-y:var(--rhythm-row);--note-list-indent:var(--note-list-indent-md)}
+.note-list--facts>.note-list__item{gap:var(--rhythm-related)}
+.note-list--facts .note-list__meta{font-size:var(--data-table-sub-size)}
+.note-list--facts .note-list__text{color:var(--color-text-secondary);font-size:var(--text-4xs)}
+.note-list__cols{display:none}
+.note-list__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rhythm-related) var(--rhythm-group);margin:0}
+.note-list__fact{position:relative;min-width:0}
+.note-list__fact>dt{color:var(--color-text-secondary);font-size:var(--data-table-sub-size);font-weight:var(--weight-regular);line-height:var(--line-ratio-130)}
+.note-list__fact>dd{display:flex;align-items:center;min-width:0;margin:0;color:var(--color-text-body);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-130);overflow-wrap:anywhere}
+.note-list__fact--lead>dd{color:var(--color-text-heading);font-weight:var(--weight-medium)}
 /* a status is one of the values: same size, weight and line as its neighbours */
 .note-list .note-list__fact.note-list__fact>dd>.pill{color:inherit;font-size:inherit;font-weight:inherit}
-/* from 480px facts and text start under the name; four facts in a row from 640px */
+/* from 480px the note and the facts start under the title */
 @container note-list (min-width:480px){
   .note-list__item>:is(.note-list__facts,.note-list__text){padding-left:var(--note-list-indent)}
 }
-@container note-list (min-width:640px){
-  .note-list__facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* 480-719: two facts per line, each label beside its value */
+@container note-list (min-width:480px) and (max-width:719.98px){
+  .note-list__facts{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--rhythm-tight) var(--rhythm-row)}
+  .note-list__fact{display:contents}
+}
+/* from 720px: one row of columns under a single line of labels; the note runs under the values, level with the title's second line */
+@container note-list (min-width:720px){
+  .note-list--facts>:is(.note-list__cols,.note-list__item){display:grid;grid-template-columns:var(--note-list-cols);gap:var(--space-3) var(--rhythm-group);align-items:start}
+  .note-list--facts>.note-list__cols{padding-bottom:var(--data-table-head-gap);border-bottom:var(--note-list-line);color:var(--data-table-head-color);font-size:var(--data-table-head-size);line-height:var(--data-table-head-lh);letter-spacing:var(--data-table-head-tracking)}
+  .note-list__cols+.note-list__item{padding-top:var(--note-list-pad-y)}
+  .note-list--facts .note-list__head{grid-row:1/span 2}
+  .note-list--facts .note-list__facts{grid-column:2/-1;grid-template-columns:subgrid;padding-left:0}
+  .note-list--facts .note-list__text{grid-column:2/-1;padding-left:0}
+  .note-list__fact>dt{position:absolute;width:var(--size-1);height:var(--size-1);margin:calc(var(--space-1) * -1);overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 }
 
 /* a row title that opens the record (roster → student): same look as .data-table__title, brand on hover, focus ring */

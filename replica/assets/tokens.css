@@ -1747,6 +1747,8 @@
   --note-list-pad-y: var(--alert-row-pad-y);        /* 16px above and below the line between two notes */
   --note-list-line: var(--alert-row-line);
   --note-list-indent: calc(var(--avatar-size-lg) + var(--rhythm-row)); /* text edge of the name, after the photo */
+  --note-list-indent-md: calc(var(--avatar-size-md) + var(--rhythm-row)); /* the same edge in a list with facts (smaller photo) */
+  --note-list-cols: minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.2fr); /* session, skill, progress, engagement, next focus */
 }
 /* -- ops: student & reports -- components.css "Institutional (ops)": mark strip, score track, doc sheet, note facts */
 :root{
