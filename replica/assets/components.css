@@ -2520,6 +2520,9 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 /* a page with several heads (list + detail states): a hidden joined head does not square the card while a plain head is shown */
 .page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+:is(section,.mcal){margin-top:0!important}
 :is(.page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+section>.dashboard-main>.block,.page-head--join+.mcal):is(*):is(*){border-top-left-radius:0!important;border-top-right-radius:0!important}
+/* joined page, no titled card header: a table that comes first stands --page-head-join-gap under the line, a filter row 16px (= the header insets) */
+.page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+section>.dashboard-main>.block:not(:has(>.block__header:not(.block__header--tools))) :is(.block__body>.tutors-card-list,.dashboard-main>.block>.tutors-card-list):not(:not([hidden])~*){margin-top:calc(var(--page-head-join-gap) - var(--block-pad-y))!important}
+.page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+section>.dashboard-main>.block:not(:has(>.block__header:not(.block__header--tools))) :is(.block__body>.list-filter,.dashboard-main>.block>.list-filter):not(:not([hidden])~*){margin-top:calc(var(--rhythm-group) - var(--block-pad-y))!important}
 /* .block__header--tools: header without a title or icon: tabs left, filters right; inset = the page head above, so the tabs start under its title.
    Everything in the row is one family: 32px, pill, grey fill. The fields have no outline until hover / focus, so the tabs lead */
 .block__header--tools.block__header--tools.block__header--tools.block__header--tools:not(#block-header-wins){height:auto!important;min-height:0!important;padding:var(--page-head-pad-y) var(--page-head-pad-x)!important}
@@ -2539,6 +2542,9 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .page-head__heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--rhythm-row);min-width:0}
 .page-head__sub{min-width:0;margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
 .page-head__actions{display:flex;flex:none;align-items:center;gap:var(--space-12)}
+/* filters of a one-card page beside its action: the button's 40px height, each as wide as its longest option */
+.page-head__actions>.list-filter.list-filter{--control-h:var(--btn-h-md);flex-wrap:nowrap;min-width:0;margin-bottom:0}
+.page-head__actions>.list-filter>.vsel.vsel{flex:0 1 auto;min-width:var(--list-filter-w)}
 /* an --inline banner in the slot (Google Calendar sync): the text may wrap instead of squeezing the title; full row on phones */
 .page-head__actions:has(>.status-banner){flex:0 1 auto;min-width:0}
 /* a page head on top of <main>: main stacks it over the page; full-height pages (messages, classroom) fill what is left */
@@ -2546,12 +2552,16 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .main-all-wraper:has(>.page-head)>.h-100{flex:1 0 auto;height:auto!important}
 .main-all-wraper.main-all-wraper:has(>.page-head)>section:has(.chat-messages){flex:1 1 0;min-height:0;height:auto!important}
 @media (max-width:767.98px){
-  :root{--page-head-space:var(--page-head-space-phone)}
+  :root{--page-head-space:var(--page-head-space-phone);--page-head-join-gap:var(--rhythm-group)}
   .page-head{flex-wrap:wrap}
   /* several buttons: a row of their own that wraps, never past the edge */
   .page-head__actions{flex:0 1 auto;flex-wrap:wrap;min-width:0}
   .page-head__actions:has(>.status-banner){flex:1 1 100%}
   .page-head__actions>.status-banner{flex:1 1 auto}
+  /* the filter takes what the button leaves; both wrap when even that is too narrow */
+  .page-head__actions:has(>.list-filter:not([hidden])){flex:1 1 100%}
+  .page-head__actions>.list-filter.list-filter{flex:1 1 calc(var(--list-filter-w) * 2 / 3)}
+  .page-head__actions>.list-filter>.vsel.vsel{flex:1 1 0;min-width:0}
   .page-head__title{font-size:var(--page-head-title-phone)}
 }
 

@@ -242,7 +242,9 @@ ACTIVE['dash-sidebar']=function(el,label,t){
    A state that shows one entity is its own page: give it its own template (data-title = the entity, data-crumbs = its list) with
    data-state-show="…" hidden, and data-state-hide="…" on the list's template; these attributes move to the header.
    A .pill child of the template is the entity's status: it follows the title on its line.
-   Other element children of the template move to the right-hand actions slot (.page-head__actions); a child <template data-part="…">
+   Other element children of the template move to the right-hand actions slot (.page-head__actions). One or two filters of a one-card page
+   without tabs or a counter go there too, before the button: <div class="list-filter"><select>…</div> (data-state-hide on it where the list
+   is empty or loading); no .block__header--tools row for them alone. A child <template data-part="…">
    puts that part's markup there (calendar.html: gcal-sync). data-tools="part part" does the same for search / filter parts and
    runs their setup with the page-head template's own attributes (messages: chat-search; my-bookings: booking-search date-range). */
 PARTS['page-head']='<header class="page-head"><div class="page-head__main"><h1 class="page-head__title"></h1></div></header>';

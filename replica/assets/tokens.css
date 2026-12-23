@@ -104,6 +104,7 @@
   --page-head-gap: var(--rhythm-tight);          /* 4px title to breadcrumbs (tight rhythm) */
   --page-head-space: var(--shell-gap);           /* to the content below = gap between cards (8; 4 on phones, set in components.css) */
   --page-head-space-phone: var(--dash-gutter-phone);
+  --page-head-join-gap: var(--rhythm-row);       /* 12px: joined page, the line above the table to its column labels (16 on phones, set in components.css) */
   --page-head-title: var(--text-11xl);           /* 22px H1 */
   --page-head-title-phone: var(--text-6xl);      /* 20px ≤767 */
   --page-head-title-weight: var(--weight-medium);/* 500 */

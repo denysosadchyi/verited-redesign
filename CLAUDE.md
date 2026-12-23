@@ -88,7 +88,7 @@
 - In a step form the stepper names the step. The content never opens with a block that repeats the step name; it starts with the first real card (keep the step name as a visually hidden heading).
 - Breadcrumbs hold only the parents ("Home › Programs"). The current page is the title above them.
 - A page with one card: the card joins the page header (`data-join` on the `page-head` template), split by a line only, no gap and no second title.
-  - Its header row, if there is one, holds only tabs (left) and filters (right), without an icon: `block__header--tools`.
+  - Its header row, if there is one, holds only tabs (left) and filters (right), without an icon: `block__header--tools`. One or two filters with no tabs or counter get no row: they stand in the page header, left of its button.
   - `.block--fill` makes that card reach the bottom of the screen without page scroll.
 - Counters in a row use `.scholar-rewards-stats` (neutral strip with an icon per label). No large coloured numbers or labels.
 
