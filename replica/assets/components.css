@@ -4182,8 +4182,8 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){.sb-sheet__backdrop,.sb-sheet__panel{transition:none}}
 
 /* ==========================================================================
-   Program switcher (.program-switch, institution workspace): the shared Select (.vsel) with a small "Program" label (.program-switch__label, ≥1024) and the program name; a closed program adds option[data-sub="Closed"].
-   ≥1024: under the sidebar logo, the name wraps; in the rail only .program-switch__icon in a 40px square, the menu opens beside its left edge.
+   Program switcher (.program-switch, institution workspace): the shared Select (.vsel) with a small "Program" label (.program-switch__label, ≥1024) and the program name on one line (long names end in "…", the menu has them in full).
+   ≥1024: under the sidebar logo; in the rail only .program-switch__icon in a 40px square, the menu opens beside its left edge.
    <1024: in the app bar between the logo and the avatar, one line; phones open the menu as the bottom sheet.
    .side-link__count: counter of a sidebar item (.auth-tab__count look) at the right edge; on the tab bar it stands beside the icon; hidden in the rail (the tooltip carries it).
    ========================================================================== */
@@ -4194,15 +4194,13 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 @media (max-width:1023.98px){
   .program-switch{--control-h:var(--app-bar-btn);flex:0 1 auto;margin-right:auto;margin-left:var(--space-6)}
   .program-switch .vsel__trigger.vsel__trigger.vsel__trigger{padding-left:var(--space-14)}
-  .program-switch .vsel__value>.vsel__sub{display:none}
   .dashboard-sidebar .side-link__count{position:absolute;top:calc(var(--space-6) * -1);left:calc(50% + var(--space-17));margin:0}
   .dashboard-sidebar .sb-tab .side-link:has(>.side-link__count){position:relative}
 }
 @media (min-width:1024px){
   .dashboard-sidebar .program-switch{flex:none;margin-top:var(--space-21)}
   .dashboard-sidebar .program-switch+.side-links.side-links{margin-top:var(--space-17)!important}
-  .program-switch .vsel__trigger.vsel__trigger.vsel__trigger{height:auto!important;min-height:var(--control-h-sm);padding:var(--space-12) calc(var(--vsel-chevron-inset) + var(--vsel-chevron) + var(--space-6)) var(--space-12) var(--nav-item-pad-x)}
-  .program-switch .vsel__value{white-space:normal}
+  .program-switch .vsel__trigger.vsel__trigger.vsel__trigger{height:var(--control-h-sm)!important;padding:0 calc(var(--vsel-chevron-inset) + var(--vsel-chevron)) 0 var(--nav-item-pad-x)}
   .dashboard-sidebar:not(.sb--collapsed) .program-switch .program-switch__label{display:block;margin-bottom:var(--space-6);padding-left:var(--nav-item-pad-x);color:var(--color-text-muted);font-size:var(--data-table-sub-size)}
   .side-link>.side-link__count{flex:none;margin-left:auto}
   .dashboard-sidebar.sb--collapsed .side-link__count{display:none}

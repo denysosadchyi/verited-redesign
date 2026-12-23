@@ -196,8 +196,8 @@ var ACTIVE={}
   if(cta){cta.setAttribute('data-go','roster-upload.html');cta.title='Import roster';var cl=cta.querySelector('.btn-request__label');if(cl)cl.textContent='Import roster';if(window.ssState.is('closed'))cta.remove();} /* a closed program takes no roster */
   drop(sb,'.sb-bell');home(sb);
   /* Program switcher: the institution's programs in the shared Select; a School Admin has one program */
-  var closed=window.ssState.is('closed'),SWITCH='<div class="program-switch"><span class="program-switch__icon" aria-hidden="true">'+by.Programs.querySelector('.link-icon').innerHTML+'</span><span class="program-switch__label" aria-hidden="true">Program</span>'
-    +'<select class="profile-input" aria-label="Program"><option'+(closed?' data-sub="Closed"':'')+' selected>Grade 8 Math Intervention</option>'
+  var SWITCH='<div class="program-switch"><span class="program-switch__icon" aria-hidden="true">'+by.Programs.querySelector('.link-icon').innerHTML+'</span><span class="program-switch__label" aria-hidden="true">Program</span>'
+    +'<select class="profile-input" aria-label="Program"><option selected>Grade 8 Math Intervention</option>'
     +(window.ssState.is('school-admin')?'':'<option>After-school Reading Lab</option>')+'</select></div>';
   sb.querySelector('.sb-top').insertAdjacentHTML('afterend',SWITCH);
   PARTS['dash-sidebar-inst']=sb.innerHTML;
