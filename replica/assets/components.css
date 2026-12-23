@@ -2333,6 +2333,12 @@ a.register-text-color,a.link-legal,.consent-label a,.check-row label a{text-deco
   main:has(>.flex-1>.side-section) .login-section{height:calc(100vh - var(--space-21) * 2)!important;margin:var(--space-21) var(--space-21) var(--space-21) 0;padding-block:var(--space-21)!important}
 }
 
+/* Auth, tablet and phone: the white block fills the screen, inset 16px (8px on phones); the form keeps its width, centred inside */
+@media (max-width:991.98px){
+  .login-section{box-sizing:border-box}
+  .login-card.login-card{flex:1 0 auto;justify-content:center;max-width:none;margin:0;padding-inline:max(var(--space-21),calc((100% - var(--size-109)) / 2))!important}
+}
+
 /* Segmented control (iOS style): one shared grey track, the selected segment is a raised white thumb */
 div:has(>.auth-tab){display:flex;gap:0!important;width:100%;padding:var(--segmented-pad);border-radius:var(--segmented-radius);background:var(--segmented-track)}
 .auth-tab.auth-tab.auth-tab{flex:1 1 0;padding:var(--space-9) var(--space-17);border:0;border-radius:var(--segmented-radius);background:transparent;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-140);box-shadow:none;transition:background-color var(--duration-5),box-shadow var(--duration-5)}
