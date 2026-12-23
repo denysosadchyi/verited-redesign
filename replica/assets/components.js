@@ -412,7 +412,7 @@ var EMPTY={
   'no-access':['no-access','You don’t have access','Ask the Program Manager to open it for you.']};
 /* Scenes: soft 3D clay renders, 540 x 360 transparent WebP in site/images/empty/<scene>.webp, found next to this script so the path
    works from any page. Keys = data-scene in the design system gallery. */
-var EMPTY_ART=['absent','alerts','assessment','audit','bookings','calendar','cancelled','children','classroom','completed','health','hours','messages','no-access','notifications','organization','payouts','pick-chat','pick-date','rating','recording-off','reports','requests','search','students','subjects','tickets','transactions','tutors'];
+var EMPTY_ART=['absent','alerts','assessment','audit','bookings','calendar','cancelled','children','classroom','completed','health','hours','messages','no-access','notifications','organization','paid','payouts','pick-chat','pick-date','rating','recording-off','reports','requests','search','students','subjects','tickets','transactions','tutors'];
 var EMPTY_ART_DIR=((document.currentScript||{}).src||'../assets/components.js').replace(/components\.js.*$/,'')+'site/images/empty/';
 var EMPTY_CAL='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160z"/></svg>';
 UI.emptyScenes=EMPTY_ART;
@@ -3270,8 +3270,8 @@ function dsResponsive(pages,cur){
     if(action){var a=document.createElement('div');a.className='status-banner__actions';a.appendChild(actionBtn(action));b.appendChild(a);}
     return b;
   }
-  function stateBox(kind,title,text,actions){
-    var b=el('<div class="bx-state bx-state--'+kind+'" role="'+(kind==='error'?'alert':'status')+'"><span class="bx-state__icon" aria-hidden="true">'+(kind==='error'?WARN:OK)+'</span><h2 class="bx-state__title" tabindex="-1"></h2><p class="bx-state__text"></p><div class="bx-state__actions"></div></div>');
+  function stateBox(kind,title,text,actions,art){   /* art: a scene of EMPTY_ART instead of the round icon */
+    var b=el('<div class="bx-state bx-state--'+kind+'" role="'+(kind==='error'?'alert':'status')+'">'+(art?UI.emptyArt(art):'<span class="bx-state__icon" aria-hidden="true">'+(kind==='error'?WARN:OK)+'</span>')+'<h2 class="bx-state__title" tabindex="-1"></h2><p class="bx-state__text"></p><div class="bx-state__actions"></div></div>');
     txt(b,'.bx-state__title',title);txt(b,'.bx-state__text',text);
     var box=b.querySelector('.bx-state__actions');(actions||[]).forEach(function(a,i){var x=actionBtn(a,i===actions.length-1);x.classList.remove('vbtn--sm');x.classList.add('vbtn--md');box.appendChild(x);});
     return b;
@@ -3394,7 +3394,7 @@ function dsResponsive(pages,cur){
     var failed=function(ic,t,x){return function(){fillRv();alertBar(banner('danger',ic,t,x+' You have not been charged.','Try again'));};};
     var paid=function(){
       UI.flowSteps(q('.flow-steps',flow),3);foot.hidden=true;
-      swap(stateBox('success','Payment successful','Your session with Akeem R. on Thursday, November 26, 2026 at 07:00 PM is booked. The receipt is on its way to your email. Next, share your materials in the chat. On the day, join the session from My Bookings.',[{label:'Open the chat',go:'../parent/messages.html'},{label:'Go to My Bookings',go:'../parent/my-bookings.html'}])).querySelector('.bx-state__title').focus();
+      swap(stateBox('success','Payment successful','Your session with Akeem R. is booked for Thursday, November 26 at 07:00 PM. We emailed you the receipt.',[{label:'Open the chat',go:'../parent/messages.html'},{label:'Go to My Bookings',go:'../parent/my-bookings.html'}],'paid')).querySelector('.bx-state__title').focus();
     };
     next.addEventListener('click',function(){busy(next,'Processing payment…');setTimeout(paid,900);});
     S.on('selected',fillRv);S.on('submitting',paying);S.on('processing',paying);
