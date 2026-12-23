@@ -1716,7 +1716,7 @@ document.querySelectorAll('.cta-band__faces[data-pool]').forEach(function(box){
    classes are removed after the entrance so components keep their own transitions. */
 (function(){
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var SKIP='.ds-main,[data-reveal],.swiper,[class*="hero"],.web-header,.modal';
+  var SKIP='.ds-main,.legal-text,[data-reveal],.swiper,[class*="hero"],.web-header,.modal';
   var GROUPS='section .row,.blob-row,.subject-showcase__grid,.stat-strip,.site-footer__inner';
   var SINGLES='section h2,section .headers p,.subject-showcase__text,section .learn-btn';
   var vh=window.innerHeight,tagged=[];

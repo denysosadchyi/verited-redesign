@@ -2818,14 +2818,14 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 }
 /* .legal-text  a long document on a public page (terms, privacy): one readable column; h2 per section,
    .legal-text__doc opens a second document. */
-.legal-text{min-width:0;max-width:var(--legal-measure);color:var(--color-text-body);font-size:var(--text-base);line-height:var(--line-ratio-165);overflow-wrap:break-word}
-.legal-text>*+*{margin-top:var(--space-34)}
+.legal-text{min-width:0;max-width:var(--legal-measure);color:var(--color-text-body);font-size:var(--text-3xs);line-height:var(--line-ratio-165);overflow-wrap:break-word}
+.legal-text>*+*{margin-top:var(--space-29)}
 .legal-text section{scroll-margin-top:var(--topic-sticky-top)}
-.legal-text :is(h2,h3){margin:0 0 var(--space-17);color:var(--color-text-heading);font-weight:var(--weight-bold);line-height:var(--line-ratio-150)}
-.legal-text h2{font-size:var(--text-6xl)}
-.legal-text h3{margin-top:var(--space-25);font-size:var(--text-base)}
+.legal-text :is(h2,h3){margin:0 0 var(--space-12);color:var(--color-text-heading);font-weight:var(--weight-bold);line-height:var(--line-ratio-150)}
+.legal-text h2{font-size:var(--text-xl)}
+.legal-text h3{margin-top:var(--space-25);font-size:var(--text-3xs)}
 .legal-text h2+h3{margin-top:0}
-.legal-text h2.legal-text__doc{padding-top:var(--space-34);border-top:var(--line-width) solid var(--block-divider);font-size:var(--text-13xl)}
+.legal-text h2.legal-text__doc{padding-top:var(--space-34);border-top:var(--line-width) solid var(--block-divider);font-size:var(--text-6xl)}
 .legal-text :is(p,ul){margin:0}
 .legal-text :is(p,ul)+:is(p,ul){margin-top:var(--space-17)}
 .legal-text ul{padding-left:var(--space-29);list-style:disc}
