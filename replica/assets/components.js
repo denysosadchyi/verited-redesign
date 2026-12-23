@@ -169,6 +169,42 @@ var ACTIVE={}
     [].forEach.call(el.querySelectorAll('.side-link'),function(a){var t=a.querySelector('.link-text'),on=!!t&&t.textContent.trim()===label;
       a.classList.toggle('active-link',on);a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');});};
 })();
+/* === Institution workspace shell (institution/*): the ops sidebar and top bar cut down to what a school district may see.
+   Home is program.html. No alerts bell, messages or settings: those pages do not exist here.
+   <template data-part="dash-topbar-inst" data-as="James C." data-as-role="School Admin" data-as-states="school-admin"> === */
+(function(){
+  var sbH=PARTS['dash-sidebar-ops'],tbH=PARTS['dash-topbar-ops'];if(!sbH||!tbH)return;
+  function dom(h){var d=document.createElement('div');d.innerHTML=h;return d;}
+  function home(root){[].forEach.call(root.querySelectorAll('a[href$="dashboard.html"]'),function(a){a.setAttribute('href','program.html');});}
+  function drop(root,sel){[].forEach.call(root.querySelectorAll(sel),function(n){n.remove();});}
+  var sb=dom(sbH),ul=sb.querySelector('.small-screen-links'),by={};
+  [].slice.call(ul.children).forEach(function(li){var t=li.querySelector('.link-text');if(t)by[t.textContent.trim()]=li;});
+  function item(from,label,href){
+    var li=by[from].cloneNode(true),a=li.querySelector('.side-link');
+    li.className='';li.removeAttribute('data-sb-more-only');
+    a.classList.remove('active-link','active');a.removeAttribute('aria-current');a.setAttribute('href',href);
+    li.querySelector('.link-text').textContent=label;return li;}
+  var items=[item('Programs','Programs','program.html'),item('Users & roles','Team','team.html')];
+  ul.innerHTML='';items.forEach(function(li){ul.appendChild(li);});
+  var cta=sb.querySelector('.btn-request');
+  if(cta){cta.setAttribute('data-go','roster-upload.html');cta.title='Import roster';var cl=cta.querySelector('.btn-request__label');if(cl)cl.textContent='Import roster';}
+  drop(sb,'.sb-bell');home(sb);
+  PARTS['dash-sidebar-inst']=sb.innerHTML;
+  var tb=dom(tbH),img=tb.querySelector('.mentor-image img');
+  drop(tb,'.notify-alert');home(tb);
+  function who(root,name,role){
+    var c=root.querySelector('.credential-wraper'),i=root.querySelector('.mentor-image img'),src=window.UI&&UI.person?UI.person(name):'';
+    if(c&&c.children[0])c.children[0].textContent=name;
+    if(c&&c.children[1]&&role)c.children[1].textContent=role;
+    if(i){i.alt=name;if(src)i.setAttribute('src',src);}}
+  who(tb,'Maria G.','District Admin');
+  PARTS['dash-topbar-inst']=tb.innerHTML;
+  ACTIVE['dash-sidebar-inst']=function(el,label){ACTIVE['dash-sidebar-ops'](el,label||'Programs');};
+  ACTIVE['dash-topbar-inst']=function(el,_,t){
+    var as=t.getAttribute('data-as'),st=t.getAttribute('data-as-states');
+    if(!as||(st&&!st.split(/\s+/).some(window.ssState.is)))return;
+    who(el,as,t.getAttribute('data-as-role'));};
+})();
 /* === Parent / learner sidebar: ONE part for every app page ===
    <template data-part="dash-sidebar" data-active="My Bookings"> marks the current item by its label (no attribute = Dashboard, "none" = no item).
    data-home="../parent/" (pages outside the role folder, e.g. booking/): sidebar links are written for a page in the role folder;
@@ -236,7 +272,7 @@ function toolsEl(t){
 ACTIVE['page-head']=function(el,_,t){
   if(t.hasAttribute('data-join'))el.classList.add('page-head--join');
   var home=t.getAttribute('data-home'),title=t.getAttribute('data-title')||'',h=el.querySelector('.page-head__title');
-  var trail=[['Home','dashboard.html']].concat((t.getAttribute('data-crumbs')||'').split('|').filter(function(c){return c.trim();}).map(function(c){
+  var trail=[['Home',/\/institution\//.test(location.pathname)?'program.html':'dashboard.html']].concat((t.getAttribute('data-crumbs')||'').split('|').filter(function(c){return c.trim();}).map(function(c){
     var i=c.indexOf('=');return i<0?[c.trim(),'']:[c.slice(0,i).trim(),c.slice(i+1).trim()];}));
   var nav=crumbsNav(trail,home);nav.classList.add('page-head__crumbs');h.parentNode.appendChild(nav);
   h.textContent=title;
@@ -1108,7 +1144,7 @@ function accountMenu(prof,settings,extra){
    Phone app bar: bell gets the blinking dot + label, the avatar opens the account menu (or the More sheet when it has no link).
    ≥1024: the sidebar collapses to an icon rail (toggle above the profile row); state in localStorage; default rail at 1024-1279 (room for the sticky Appointments column), expanded ≥1280. */
 (function(){
-  var PRIMARY=['Dashboard','Messages','Availability','My Bookings','Book Session','Programs','Opportunities','Alerts'],WIDE=['Calendar','Transactions','Classroom','Session Requests','Organizations','Tutors'],SHORT={'Opportunities':'Openings','My Bookings':'Bookings','Book Session':'Book','Session Requests':'Requests'},KEY='ve-sidebar-collapsed';
+  var PRIMARY=['Dashboard','Messages','Availability','My Bookings','Book Session','Programs','Opportunities','Alerts','Team'],WIDE=['Calendar','Transactions','Classroom','Session Requests','Organizations','Tutors'],SHORT={'Opportunities':'Openings','My Bookings':'Bookings','Book Session':'Book','Session Requests':'Requests'},KEY='ve-sidebar-collapsed';
   var ICON_MORE='<svg width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m12-88a12 12 0 1 1-12-12a12 12 0 0 1 12 12m44 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-88 0a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></g></svg>';
   var ICON_X='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg>';
   var ICON_SIDEBAR='<svg class="sb-collapse__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g fill="currentColor"><path d="M96 56v144H40a8 8 0 0 1-8-8V64a8 8 0 0 1 8-8Z" opacity=".2"/><path d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M40 56h48v144H40Zm176 144H104V56h112z"/></g></svg>';
@@ -2733,7 +2769,7 @@ function dsResponsive(pages,cur){
    blank (editable fields cleared), verify-<not-started|review|verified|failed|expired>, verify-modal, and "<group>-<value>" for
    a segmented preview switch [data-demo-for="group"] (e.g. stripe-connect, req-empty, avail-missing). */
 (function(){
-  var S=window.ssState;if(!S||!S.list.length||!/\/(tutor|ops)\/|\/(parent|learner)\/(dashboard|dashboard-filled|menu|calendar|messages|notifications|my-bookings|transactions|classroom)\.html$/.test(location.pathname))return;
+  var S=window.ssState;if(!S||!S.list.length||!/\/(tutor|ops|institution)\/|\/(parent|learner)\/(dashboard|dashboard-filled|menu|calendar|messages|notifications|my-bookings|transactions|classroom)\.html$/.test(location.pathname))return;
   var each=UI.each,all=function(sel){return document.querySelectorAll(sel);};
   var has=function(el,a,n){return (el.getAttribute(a)||'').split(/\s+/).indexOf(n)>-1;};
   function kids(el){return [].filter.call(el.children,function(c){return !c.hasAttribute('data-state-gen');});}
