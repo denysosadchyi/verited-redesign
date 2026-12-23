@@ -92,6 +92,11 @@
   - `.block--fill` makes that card reach the bottom of the screen without page scroll.
 - Counters in a row use `.scholar-rewards-stats` (neutral strip with an icon per label). No large coloured numbers or labels.
 
+## Tables: second line is smaller
+
+- In every table the secondary line under a cell's main text (email, scope, time, "Sign-in code on") is `.data-table__subtitle`: 12px, muted, 2px smaller than the 14px main text.
+- The size lives in one token, `--data-table-sub-size`. No table, breakpoint or page sets its own.
+
 ## Component gate (everything is built from components)
 
 - `.claude/hooks/component-gate.py` runs after every Write/Edit/MultiEdit/Bash.

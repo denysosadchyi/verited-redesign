@@ -154,6 +154,7 @@
   --data-table-head-lh: 16px;
   --data-table-head-tracking: .01em;
   --data-table-head-color: var(--color-text-secondary);
+  --data-table-sub-size: var(--text-5xs);    /* 12px second line under a cell's main text: 2px smaller than the main text, in every table */
   --data-table-divider: var(--block-divider);
   /* Subject list: plain icon + label items */
   --subject-list-icon-gap: 4px;         /* icon to its label */
@@ -238,6 +239,11 @@
   --avatar-size-lg: var(--size-41);
   --avatar-size-xl: var(--size-46);
   --avatar-size-2xl: 88px;                        /* profile header photo */
+  /* organization logo: a 4:3 rectangle, as tall as the avatar of the same size (rows and headers keep their height) */
+  --org-logo-h-sm: var(--avatar-size-sm);
+  --org-logo-h-md: var(--avatar-size-md);
+  --org-logo-h-lg: var(--avatar-size-lg);
+  --org-logo-radius: var(--radius-xs);
   --appt-next-mesh: var(--mesh-glance-layers);
   --appt-next-mesh-base: var(--mesh-glance-base);
   --appt-next-mesh-blur: 24px; /* glance blur scaled down so the glows stay visible on a ~165-300px card */

@@ -2305,7 +2305,10 @@ main:has(>.flex-1>.side-section)::before{content:"";position:absolute;inset:-25%
 .side-section.side-section::before{content:none}
 main:has(>.flex-1>.side-section) .login-section{background:transparent!important}
 /* the green side already carries the wordmark: no second logo inside the white card (phones keep it, the side is hidden there) */
-@media (min-width:992px){main:has(>.flex-1>.side-section) .login-card__brand{display:none}}
+@media (min-width:992px){main:has(>.flex-1>.side-section) .login-card__brand{display:none}
+  /* the organization's logo still shows, alone: the green side carries only the VeritEd wordmark */
+  main:has(>.flex-1>.side-section) .login-card__brand--org{display:flex}
+  main:has(>.flex-1>.side-section) .login-card__brand--org>img{display:none}}
 /* SMS consent fine print: 11px */
 .consent-label.consent-label{font-size:var(--text-6xs)!important}
 /* text links are always underlined */
@@ -3633,6 +3636,17 @@ main>.choose-verited>.mission+.cta-band{align-self:stretch;max-width:none;margin
 .block__icon svg{display:block;width:var(--size-27);height:var(--size-27)}
 
 /* ===== Avatar ===== */
+/* One logo for every organization (district, school, center): a 4:3 rectangle with small corners, never a circle.
+    <span class="org-logo [org-logo--sm|--lg]" aria-hidden="true"><img alt=""></span>   width comes from the height
+    sizes --sm 24 high (table rows, inline) | default 32 (list rows) | --lg 40 (page heads, documents)
+    .org-name  logo + the organization's name side by side (table cell, key-value row). Name not beside it: give the img an alt, no aria-hidden. */
+.org-logo{--org-logo-h:var(--org-logo-h-md);display:inline-flex;flex:none;width:calc(var(--org-logo-h) * 4 / 3);height:var(--org-logo-h);border-radius:var(--org-logo-radius);outline:var(--line-width) solid var(--avatar-line);outline-offset:calc(var(--line-width) * -1)}
+.org-logo>img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.org-logo--sm{--org-logo-h:var(--org-logo-h-sm)}
+.org-logo--lg{--org-logo-h:var(--org-logo-h-lg)}
+.org-name{display:inline-flex;align-items:center;gap:var(--rhythm-related);min-width:0}
+/* in a banner the logo stands in the icon chip's place: centred on the same band */
+.status-banner>.org-logo{margin-block:calc((var(--banner-_icon) - var(--org-logo-h)) / 2)}
 /* One avatar for every person photo or initials: rounded square (--avatar-radius, proportional), no ring.
    <img class="avatar avatar--lg">  or  <span class="avatar avatar--md [avatar--status]"><img alt="">|initials</span>
    sizes --xs 20 | --sm 24 | --md 32 (default) | --lg 40 | --xl 48;  --status adds the online dot (wrapper span only) */
@@ -3813,7 +3827,7 @@ img.avatar{display:block}
 .data-table__cell--primary>.avatar{flex:none}
 .data-table__name{display:flex;flex-direction:column;justify-content:center;gap:var(--space-3);min-width:0}
 .data-table__title{min-width:0;overflow:hidden;color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130);text-overflow:ellipsis}
-.data-table__subtitle{min-width:0;overflow:hidden;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130);text-overflow:ellipsis}
+.data-table__subtitle{min-width:0;overflow:hidden;color:var(--color-text-secondary);font-size:var(--data-table-sub-size);line-height:var(--line-ratio-130);text-overflow:ellipsis}
 /* subjects: plain icon + label items, 4px icon gap, 24px between subjects, 4px between wrapped lines; no pills */
 .subject-list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--subject-list-row-gap) var(--subject-list-gap);margin:0;padding:0;list-style:none}
 .subject-list__item{display:inline-flex;align-items:center;gap:var(--subject-list-icon-gap);color:var(--color-text-heading);white-space:nowrap}
@@ -3837,7 +3851,7 @@ img.avatar{display:block}
   .data-table__cell--primary>.avatar{grid-column:1;grid-row:1/span 3;align-self:start}
   .data-table__name{grid-column:2/-2;grid-row:1;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:var(--rhythm-tight);min-height:var(--size-30);align-self:start;padding-top:var(--space-3);white-space:nowrap}
   .data-table__title{flex:none;max-width:60%}
-  .data-table__subtitle{flex:0 1 auto;font-size:var(--text-3xs)}
+  .data-table__subtitle{flex:0 1 auto;font-size:var(--data-table-sub-size)}
   .data-table__cell--sub{grid-column:2/-2;grid-row:2;margin-top:var(--rhythm-tight);font-size:var(--text-4xs);white-space:normal}
   .data-table__cell--sub .subject-list{column-gap:var(--rhythm-row)}
   .data-table__cell--num{grid-row:3;margin-top:var(--rhythm-related);color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130);white-space:nowrap}
@@ -5553,7 +5567,8 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
                   rest = still to come.
    .score-track   ordered measurement points (baseline → interim → post, or any before / during / after): __step--done/--pending/
                   --missing = __head (__label + optional change .pill) · __value (+ __unit) · __meta. A top rail marks the status.
-   .doc-sheet     a document preview inside a block (reports, letters, exports): __head (__eyebrow, __title, __meta items joined by a
+   .doc-sheet     a document preview inside a block (reports, letters, exports): __head (optional .org-logo--lg of the organization at
+                  the left, then __eyebrow, __title, __meta items joined by a
                   dot) · __section (__heading[data-block-icon] gets the shared icon tile + any component) · __text · __foot (muted).
    .note-list__facts  label / value pairs in a note (dl > __fact > dt + dd), e.g. skill, engagement, next focus in a session record. */
 .mark-strip{display:flex;flex-direction:column;gap:var(--rhythm-group);min-width:0}
@@ -5585,6 +5600,9 @@ a.tree__node:focus-visible{outline:var(--pill-focus-ring);outline-offset:calc(va
 
 .doc-sheet{display:flex;flex-direction:column;gap:var(--rhythm-section);box-sizing:border-box;width:100%;max-width:var(--doc-sheet-max-w);margin:0 auto;padding:var(--doc-sheet-pad);border:var(--doc-sheet-line);border-radius:var(--doc-sheet-radius);background:var(--doc-sheet-bg);box-shadow:var(--doc-sheet-shadow)}
 .doc-sheet__head{display:flex;flex-direction:column;gap:var(--rhythm-related);padding-bottom:var(--rhythm-group);border-bottom:var(--doc-sheet-line)}
+.doc-sheet__head:has(>.org-logo){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--rhythm-row);align-items:start}
+.doc-sheet__head>.org-logo{grid-column:1;grid-row:1/span 3}
+.doc-sheet__head:has(>.org-logo)>:not(.org-logo){grid-column:2}
 .doc-sheet__eyebrow{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
 .doc-sheet__title{margin:0;color:var(--color-text-heading);font-size:var(--text-base);font-weight:var(--weight-semibold);line-height:var(--line-ratio-130)}
 .doc-sheet__meta{display:flex;flex-wrap:wrap;gap:var(--rhythm-tight) var(--rhythm-related);margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
@@ -6789,7 +6807,7 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
   .data-table--duo .data-table__body .data-table__row>.data-table__cell:nth-child(2){flex:1 1 40%}
   .data-table--duo .data-table__name{min-height:0;padding:0;flex-direction:column;align-items:flex-start;gap:var(--space-3);white-space:normal}
   .data-table--duo .data-table__title{max-width:none}
-  .data-table--duo .data-table__subtitle{padding-left:0;font-size:var(--text-4xs)}
+  .data-table--duo .data-table__subtitle{padding-left:0;font-size:var(--data-table-sub-size)}
   .data-table--duo .data-table__cell--status>.data-table__subtitle{padding-left:0}
   .data-table--duo .data-table__cell:last-child>.data-table__name{align-items:flex-end}
   /* middle cells run in one line, "Tutor · Grade 8 Math"; a person there keeps the name alone */
@@ -6814,11 +6832,14 @@ a.data-table__open:focus-visible{outline:none}   /* the ring is drawn round the 
 
 
 /* === Auth form card (.login-card): every login, sign-up and code page (auth/, tutor/signup-*). One column, in this order:
-   __brand (logo, only where the side panel is hidden) · sign-up steps (data-part="signup-steps") · __head (__title + one __lead line) ·
+   __brand (logo, only where the side panel is hidden;  --org adds the inviting organization's .org-logo beside it,
+    which stays when the side panel is shown) · sign-up steps (data-part="signup-steps") · __head (__title + one __lead line) ·
    __body (fields, one primary button, optional __or + Google) · __foot (one quiet link) · __legal.
    __row = two short things on one line (Remember me / Forgot password). */
 .login-card__brand{align-self:center;line-height:0}
-.login-card__brand img{width:auto;height:var(--size-35)}
+.login-card__brand>img{width:auto;height:var(--size-35)}
+.login-card__brand--org{display:flex;align-items:center;justify-content:center;gap:var(--rhythm-group)}
+.login-card__brand--org>img{padding-right:var(--rhythm-group);border-right:var(--line-width) solid var(--color-border)}
 .login-card__head{display:flex;flex-direction:column;gap:var(--rhythm-related)}
 .login-card__title{margin:0;color:var(--color-text-heading);font-size:var(--text-18xl);font-weight:var(--weight-semibold);line-height:var(--line-ratio-115);letter-spacing:var(--tracking-display)}
 .login-card__lead{margin:0;color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-155)}

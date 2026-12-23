@@ -236,7 +236,7 @@ ACTIVE['dash-sidebar']=function(el,label,t){
    breadcrumbs (crumbsNav(), the .crumbs component). Crumbs: Home (dashboard.html) / each "Label=href" of data-crumbs ("|"-separated): the
    parents only, never the current page (the title above names it). hrefs are written for a page in the role folder, like the sidebar; data-home
    (pages outside it, e.g. data-home="../parent/" on booking/) resolves them via relHref().
-   data-logo="…/orgs/abc-unified.svg": the logo of an organization, left of the title (.page-head__logo, an .avatar--lg).
+   data-logo="…/orgs/abc-unified.svg": the logo of an organization, left of the title (.page-head__logo, an .org-logo--lg).
    data-sub="District · Los Angeles County, CA": one line about the entity, on the title's line (.page-head__sub; wraps under it when narrow).
    A state that shows one entity is its own page: give it its own template (data-title = the entity, data-crumbs = its list) with
    data-state-show="…" hidden, and data-state-hide="…" on the list's template; these attributes move to the header.
@@ -280,7 +280,7 @@ function toolsEl(t){
 ACTIVE['page-head']=function(el,_,t){
   if(t.hasAttribute('data-join'))el.classList.add('page-head--join');
   var logo=t.getAttribute('data-logo');
-  if(logo){var lg=document.createElement('span');lg.className='avatar avatar--lg page-head__logo';lg.setAttribute('aria-hidden','true');lg.innerHTML='<img src="'+logo+'" alt="">';el.insertBefore(lg,el.firstChild);}
+  if(logo){var lg=document.createElement('span');lg.className='org-logo org-logo--lg page-head__logo';lg.setAttribute('aria-hidden','true');lg.innerHTML='<img src="'+logo+'" alt="">';el.insertBefore(lg,el.firstChild);}
   var home=t.getAttribute('data-home'),title=t.getAttribute('data-title')||'',h=el.querySelector('.page-head__title');
   var trail=[['Home',/\/institution\//.test(location.pathname)?'program.html':'dashboard.html']].concat((t.getAttribute('data-crumbs')||'').split('|').filter(function(c){return c.trim();}).map(function(c){
     var i=c.indexOf('=');return i<0?[c.trim(),'']:[c.slice(0,i).trim(),c.slice(i+1).trim()];}));
@@ -1006,7 +1006,7 @@ function SCHOOL_CARD(){
     '<div class="bx-field"><label class="bx-field__label" for="sc-id">Student ID</label><input class="profile-input" id="sc-id" type="text" autocomplete="off"'+(bad?' value="S-1001"':'')+' aria-describedby="sc-id-hint"><p class="set-hint" id="sc-id-hint">Your ID at school, so we match the right student</p></div>'+
     '<div class="set-form__actions set-form__line"><button type="submit" class="vbtn vbtn--primary vbtn--md">Connect school</button></div></form></div>'+
     '<div data-state-show="school-connected" hidden><p class="set-intro">Your school sessions show in your calendar and bookings. Your school can\'t see your private tutoring.</p><dl class="kv-list">'+
-    kv('School','Lincoln Middle School')+kv('Program','Grade 8 Math Intervention')+kv('Student ID','S-1001')+kv('Connected','Oct 6, 2026')+'</dl></div></div></section>';
+    kv('School','<span class="org-name"><span class="org-logo org-logo--sm" aria-hidden="true"><img src="../assets/site/images/orgs/abc-unified.svg" alt=""></span>Lincoln Middle School</span>')+kv('Program','Grade 8 Math Intervention')+kv('Student ID','S-1001')+kv('Connected','Oct 6, 2026')+'</dl></div></div></section>';
 }
 /* === /School tutoring === */
 ACTIVE['dash-topbar']=function(el,_,t){if(t.hasAttribute('data-menu-open'))el.setAttribute('data-menu-open','');};
