@@ -2756,7 +2756,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
    .answer-card     one question answered in full on a tint, a product receipt (__shot) stands on its bottom edge.
    .topic-layout    .topic-nav (rows are .nav-item) stays in view beside __main; a row of links on tablets, a list on phones.
    .topic           __head = __icon tile + .site-section__title, then its .qa-list--panel.
-   .qa-list--panel  one white surface; __body puts the answer beside __shot, a product fragment on a tint (stacked below 1200).
+   .qa-list--panel  a frame without a fill; __body puts the answer beside __shot, a product fragment on a tint (stacked below 1200).
    .contact-card--bar  text left, button right, as wide as its column, no picture.
    ====================================================================== */
 .lead-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-29) var(--space-47);align-items:center}
@@ -2773,13 +2773,12 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 :is(.topic,.qa-list__item,.answer-card,.contact-card)[id]{scroll-margin-top:var(--topic-sticky-top)}
 .topic__head{display:flex;align-items:center;gap:var(--space-21)}
 .topic-nav>.nav-item:is([aria-current=page],[aria-current=location]){background:var(--color-surface)}
-.topic__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--size-51);height:var(--size-51);border-radius:var(--radius-5xl);background:var(--color-surface-block);color:var(--color-brand-strong)}
+.topic__icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--size-51);height:var(--size-51);box-sizing:border-box;border:var(--border-width-1) solid var(--color-border);border-radius:var(--radius-5xl);color:var(--color-brand-strong)}
 .topic__icon svg{display:block;width:var(--size-33);height:var(--size-33)}
-.qa-list--panel{padding:var(--space-12) var(--space-21);border-radius:var(--radius-9xl);background:var(--color-surface-block)}
-.qa-list--panel>.qa-list__item{border-bottom-color:var(--block-divider)}
+.qa-list--panel{padding:var(--space-12) var(--space-21);border:var(--border-width-1) solid var(--color-border);border-radius:var(--radius-9xl)}
 .qa-list--panel>.qa-list__item:last-child{border-bottom:0}
 .qa-list--panel>.qa-list__item>.qa-list__q{padding:var(--space-25) var(--space-21);border-radius:var(--radius-5xl);font-size:var(--text-6xl);cursor:pointer}
-.qa-list--panel .qa-list__q::after{width:var(--size-41);height:var(--size-41);border-radius:var(--radius-21xl);background:var(--color-surface) var(--icon-chevron-down) center/var(--size-27) no-repeat}
+.qa-list--panel .qa-list__q::after{width:var(--size-41);height:var(--size-41);box-sizing:border-box;border:var(--border-width-1) solid var(--color-border);border-radius:var(--radius-21xl);background:var(--icon-chevron-down) center/var(--size-27) no-repeat}
 .qa-list__body{display:grid;grid-template-columns:minmax(0,1fr) var(--size-103);gap:var(--space-29) var(--space-37);align-items:start;padding:0 var(--space-21) var(--space-29)}
 .qa-list__body>.qa-list__a{padding:0;color:var(--color-text-body);font-size:var(--text-2xl);line-height:var(--line-ratio-150)}
 .qa-list__body>.qa-list__a:only-child{grid-column:1/-1}
