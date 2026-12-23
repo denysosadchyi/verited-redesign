@@ -305,6 +305,51 @@ def bem_root_re(seps):
 
 # ---------------------------------------------------------------- analysis
 # ---------------------------------------------------------------- raw-values
+def header_gap(css_text, prm):
+    """The space under a card header has one source. Yields (key, line, message)."""
+    body = blank_comments(css_text)
+    zero = re.compile(r"^(?:0(?:px)?|normal)(?:\s*!important)?$")
+    allow = [re.compile(x) for x in prm.get("allow_selectors", [])]
+    rules = [(m.start(1), m.group(1), m.group(2)) for m in re.finditer(r"([^{};]+)\{([^{}]*)\}", body)]
+
+    def split(sel):
+        out, depth, cur = [], 0, ""
+        for ch in sel:
+            depth += (ch in "([") - (ch in ")]")
+            if ch == "," and depth == 0:
+                out.append(cur)
+                cur = ""
+            else:
+                cur += ch
+        return [" ".join(x.split()) for x in out + [cur]]
+
+    def decl(block, props):
+        for d in block.split(";"):
+            k, _, val = d.partition(":")
+            if k.strip() in props and val.strip():
+                val = val.strip()
+                if k.strip() == "padding":
+                    val = re.split(r"\s+(?![^(]*\))", val)[0]
+                if not zero.match(val):
+                    return f"{k.strip()}:{val}"
+
+    resets = {s for _, sel, b in rules for s in split(sel) if re.search(r"margin-bottom:\s*0\s*!important", b)}
+    for pos, sel, block in rules:
+        ln = css_text.count("\n", 0, pos + len(sel) - len(sel.lstrip())) + 1
+        for s in split(sel):
+            if any(a.search(s) for a in allow):
+                continue
+            if re.search(prm["body_regex"], s):
+                d = decl(block, prm["body_props"])
+                if d:
+                    yield s, ln, f"{s} adds {d} under the card header, which already has its own margin"
+            m = re.search(prm["card_regex"], s)
+            if m:
+                d = decl(block, prm["card_props"])
+                if d and not any(r.startswith(m.group(1) + ">.block__header") for r in resets):
+                    yield s, ln, f"{s} sets {d} on top of the header margin (double space): add {m.group(1)}>.block__header with margin-bottom:0!important"
+
+
 def raw_values(cfg, prm):
     """-> [(key, where, msg)]: raw literals in token-able properties + non-canonical width queries (all rules from prm)"""
     props = re.compile("|".join(f"(?:{x})" for x in prm["properties"]))
@@ -596,6 +641,11 @@ def analyse(cfg):
             for t, ln in sorted(tok_defs.items(), key=lambda x: x[1]):
                 if t not in used:
                     add("token-drift", f"unused|{t}", f"{tok_rel}:{ln}", f"{t} is defined but never used")
+
+    # header-gap
+    if cfg.on("header-gap"):
+        for key, ln, msg in header_gap(css_text, cfg.p("header-gap")):
+            add("header-gap", key, f"{css_rel}:{ln}", msg)
 
     # orphan-css
     if cfg.on("raw-values"):

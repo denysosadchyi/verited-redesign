@@ -108,6 +108,18 @@ state_suffixes = ['filled', 'empty', 'error', 'loading', 'success', '\d+']   # p
 component_wrappers_ok = true      # .act-menu-wrap around component .act-menu counts as the component
 
 [[rules]]
+id = "header-gap"
+description = "The space under a card header or its tabs comes from one place: no gap, padding or margin added on top of the header margin"
+enabled = true
+mode = "block"
+[rules.params]
+body_regex = '\.block__body(?:\.block__body)*(?::first-child|>:first-child)?$'   # the card body, or its first child
+body_props = ["margin-top", "padding-top", "padding", "margin"]
+card_regex = '(\.block--[\w-]+)(?:\.block--[\w-]+)*$'      # a card modifier that spaces its children with gap
+card_props = ["gap", "row-gap"]                              # allowed only if the modifier zeroes the header margin
+allow_selectors = []
+
+[[rules]]
 id = "token-drift"
 description = "var(--x) in components.css is defined in tokens.css, and every token is used"
 enabled = true

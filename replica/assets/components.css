@@ -4448,6 +4448,7 @@ html.has-bx-modal{overflow:hidden}
 }
 /* .block--fill: the same full height for any other one-card page (classroom, transactions) */
 .block--fill{gap:var(--block-pad-y)}
+.block--fill>.block__header.block__header:not(#block-header-wins){margin-bottom:0!important}   /* the gap already spaces the header: never both (gate rule header-gap) */
 .block--fill>.tutors-card-list{margin-top:0}   /* the card inset and the gap already space it */
 .block--fill.block--fill>[hidden]{display:none!important}
 .dashboard-main>.bk-board>[data-bk-list],.bk-board .bx-panel:not([hidden]):has(>.empty-state--fill:not([hidden])){display:flex;flex:1 0 auto;flex-direction:column}
@@ -6866,6 +6867,24 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .kv-list--grid .kv-list__value{justify-content:flex-start;text-align:left;text-wrap:balance}
 .kv-list--grid .kv-list__value:has(>.pill){flex-wrap:wrap}   /* a narrow column: the pill goes under the name, the name stays whole */
 .kv-list--grid .kv-list__value>.avatar{margin-block:calc((var(--kv-size) * var(--line-ratio-130) - var(--avatar-size-sm)) / 2)}   /* the photo does not push its line below the other values */
+/* .approval-card (on .block-section): a person waiting for a decision. Large photo (.avatar--2xl) · __head (__name, __meta) · __actions at the right edge · __facts (.kv-list--grid) under the name.
+   <768: photo beside the name, facts and buttons below at full width. */
+.approval-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:var(--rhythm-group) var(--rhythm-section)}
+.approval-card[hidden]{display:none}
+.approval-card__photo{grid-row:1 / span 2}
+.approval-card__head{display:flex;flex-direction:column;gap:var(--rhythm-tight);min-width:0}
+.approval-card__name{margin:0;color:var(--color-text-heading);font-size:var(--text-xl);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
+.approval-card__meta{margin:0;color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-130)}
+.approval-card__actions{display:flex;gap:var(--rhythm-related)}
+.approval-card__facts.approval-card__facts{grid-column:2 / -1;grid-template-columns:repeat(3,minmax(0,1fr))}   /* row 1 = the group, row 2 = the person */
+@media (max-width:767.98px){
+  .approval-card{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--rhythm-group)}
+  .approval-card__photo{grid-row:auto}
+  .approval-card__facts.approval-card__facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .approval-card :is(.approval-card__facts,.approval-card__actions){grid-column:1 / -1;justify-self:stretch}
+  .approval-card__actions{order:1}
+  .approval-card__actions>.vbtn{flex:1}
+}
 /* a page notice lives in the card it is about, never on the page background */
 :is(.block-section,.block__body)>:is(.kv-list--grid,.scholar-rewards-stats,.status-banner,.booking-stepper):has(~:not([hidden])){margin-bottom:var(--rhythm-section)}
 /* people, facts and health cards under each other: one section step */

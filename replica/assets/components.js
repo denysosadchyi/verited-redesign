@@ -213,7 +213,7 @@ var ACTIVE={}
   PARTS['dash-topbar-inst']=tb.innerHTML;
   function has(){return [].some.call(arguments,window.ssState.is);}
   var INST_COUNTS={Students:function(){return has('empty')?0:has('school-admin')?22:has('enrolled')?41:40;},
-    Approvals:function(){return has('approvals-none','school-admin','closed','empty')?0:1;}};
+    Approvals:function(){return has('approvals-none','school-admin','closed','empty')?0:3;}};
   ACTIVE['dash-sidebar-inst']=function(el,label,t){
     (t.getAttribute('data-active-states')||'').split('|').forEach(function(r){var i=r.indexOf(':');if(i>0&&has.apply(null,r.slice(i+1).trim().split(/\s+/)))label=r.slice(0,i).trim();});
     [].forEach.call(el.querySelectorAll('.side-link'),function(a){var k=a.querySelector('.link-text').textContent.trim(),n=INST_COUNTS[k]?INST_COUNTS[k]():0;

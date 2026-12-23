@@ -110,6 +110,7 @@
   - `missing-specimen`: every component in `components.css` has a specimen in `design-system.html`.
   - `page-scoped-class`: no one-off page-prefixed classes (`ta-`, `set-`, `bk-` …) missing from the DS.
   - `duplicate-markup`: no repeated nested markup that is not a component.
+  - `header-gap`: the space under a card header or its tabs comes from one place, the header margin. No gap, padding or margin on top of it.
   - `token-drift` (warn): undefined or unused tokens.
   - `orphan-css` (warn): component classes nothing uses.
 - Commands:
