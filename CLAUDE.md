@@ -56,6 +56,7 @@
   - Line: says what will appear here or what to do next. Up to two short sentences; B2B access screens may use three.
   - Action: one primary button, only if the person can fix the state from here. Two buttons (inside the template) only on access and setup screens.
 - Sizes: default in a card, `data-size="fill"` for a whole pane or tab, `data-size="sm"` inside a filled card, list, drawer or narrow column.
+- An empty screen or tab always fills the full height of the page, with the content centred (the shared layer does it).
 - The card around an empty state has no header. The title of the empty state is the title.
 - One illustration per screen at a time. Two different states never share a scene on the same page.
 - One muted line instead of an illustration only: inside a modal or a filled card where one row is missing (`.bx-modal__empty`, `.date-set__none`), in a select menu ("No results"), and the new chat with a person's photo.

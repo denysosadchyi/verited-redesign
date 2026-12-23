@@ -54,7 +54,7 @@ var UI=(function(){
   var pad=function(n){return (n<10?'0':'')+n;};
   return {q:q,qa:qa,
     each:function(list,fn){[].forEach.call(list,fn);},
-    toast:function(m){if(window.bxToast)window.bxToast(m);},
+    toast:function(m,kind){if(window.bxToast)window.bxToast(m,kind);},
     err:function(ns,form,key,on,field){var e=q('[data-'+ns+'-error="'+key+'"]',form);if(e)e.hidden=!on;var f=q('[data-'+ns+'-field="'+(field||key)+'"]',form);if(f&&(on||!field))f.setAttribute('aria-invalid',on?'true':'false');return on;},
     submit:function(f,bubbles){if(!f)return;if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',bubbles?{cancelable:true,bubbles:true}:{cancelable:true}));},
     photo:function(img,src,dropSrc){if(!img)return;var ph=img.parentNode.querySelector('svg,.avatar__initials');if(src){img.src=src;img.hidden=false;if(ph)ph.hidden=true;}else{if(dropSrc)img.removeAttribute('src');img.hidden=true;if(ph)ph.hidden=false;}},
@@ -558,7 +558,7 @@ function staffRole(role){return role==='institution'&&window.ssState.is('school-
   var AFTER={'Profile-parent':'<dialog class="bx-modal" id="child-modal" aria-labelledby="child-modal-title"><form class="bx-modal__form" data-set-form="child" novalidate><div class="bx-modal__head"><div><h2 class="bx-modal__title" id="child-modal-title">Add Child</h2></div><button type="button" class="bx-modal__close" data-bx-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><button type="button" class="bx-upload" data-set-pick="child-photo"><span class="avatar avatar--lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><img id="child-photo-img" data-set-child-img alt="" hidden></span><span class="bx-upload__label">Upload child\'s image</span></button><input type="file" accept="image/*" id="child-photo" class="set-file" tabindex="-1" aria-label="Choose a photo of your child" data-set-preview="child-photo-img" data-set-max-mb="5"><div class="error" id="child-photo-err" data-set-error="photo" role="alert" hidden>Photo must be a JPG or PNG under 5 MB</div><div class="set-form"><div class="bx-field"><label class="bx-field__label" for="child-first">First name</label><input class="profile-input" id="child-first" type="text" placeholder="Add child\'s name" data-set-field="first" aria-describedby="child-first-err"><div class="error" id="child-first-err" data-set-error="first" hidden>Please add your child\'s first name</div></div><div class="bx-field"><label class="bx-field__label" for="child-last">Last name</label><input class="profile-input" id="child-last" type="text" placeholder="Add child\'s last name" data-set-field="last" aria-describedby="child-last-err"><div class="error" id="child-last-err" data-set-error="last" hidden>Please add your child\'s last name</div></div><div class="bx-field"><label class="bx-field__label" for="child-grade">Grade</label><select class="profile-input" id="child-grade" data-set-field="grade" aria-describedby="child-grade-err"><option value="" disabled selected>Select grade</option><option>Elementary (K-5)</option><option>Middle (6-8)</option><option>High (9-12)</option><option>Undergraduate</option><option>Postgraduate</option></select><div class="error" id="child-grade-err" data-set-error="grade" hidden>Please select a grade</div></div></div><div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Cancel</button><button type="submit" class="vbtn vbtn--primary vbtn--md">Save</button></div></form></dialog><dialog class="bx-modal" id="child-del-modal" aria-labelledby="child-del-modal-title" aria-describedby="child-del-modal-desc"><form class="bx-modal__form" data-set-form="child-del" novalidate><div class="bx-modal__head"><div><h2 class="bx-modal__title" id="child-del-modal-title">Delete child?</h2><p class="bx-modal__desc" id="child-del-modal-desc"><strong data-set-child-name>This child</strong> will be removed from your account. Their booking history stays in your Transactions.</p></div><button type="button" class="bx-modal__close" data-bx-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Cancel</button><button type="submit" class="vbtn vbtn--md bx-danger">Delete</button></div></form></dialog>',
     Referrals:'<dialog class="bx-modal" id="withdraw-modal" aria-labelledby="withdraw-modal-title" aria-describedby="withdraw-modal-desc"><form class="bx-modal__form" data-go="settings-support.html" novalidate><div class="bx-modal__head"><div><h2 class="bx-modal__title" id="withdraw-modal-title">Withdrawal unavailable</h2><p class="bx-modal__desc" id="withdraw-modal-desc">Our system is temporarily short of funds. Please try again later, or if the issue persists, contact VeritEd Support.</p></div><button type="button" class="bx-modal__close" data-bx-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Close</button><button type="submit" class="vbtn vbtn--primary vbtn--md">Contact Support</button></div></form></dialog>',
     Security:'<dialog class="bx-modal" id="account-del-modal" aria-labelledby="account-del-modal-title" aria-describedby="account-del-modal-desc"><form class="bx-modal__form" data-go="../auth/login.html" novalidate><div class="bx-modal__head"><div><h2 class="bx-modal__title" id="account-del-modal-title">Delete account?</h2><p class="bx-modal__desc" id="account-del-modal-desc">All your data, including your profile, transactions and messages, will be permanently deleted. This can’t be undone.</p></div><button type="button" class="bx-modal__close" data-bx-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Cancel</button><button type="submit" class="vbtn vbtn--md bx-danger">Delete</button></div></form></dialog>'};
-  AFTER['Security-institution']=AFTER['Security-school-admin']=AFTER['Security-ops']='<dialog class="bx-modal" id="codes-modal" aria-labelledby="codes-modal-title" aria-describedby="codes-modal-desc"><div class="bx-modal__form"><div class="bx-modal__head"><div><h2 class="bx-modal__title" id="codes-modal-title">Get new recovery codes?</h2><p class="bx-modal__desc" id="codes-modal-desc">You will see 8 new codes. Your old codes stop working right away.</p></div>'+AFTER.Security.match(/<button type="button" class="bx-modal__close".*?<\/button>/)[0]+'</div><div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Cancel</button><a class="vbtn vbtn--primary vbtn--md" href="?state=recovery-codes" data-bx-icon="clock-clockwise">Get new codes</a></div></div></dialog>';
+  AFTER['Security-institution']=AFTER['Security-school-admin']=AFTER['Security-ops']='<dialog class="bx-modal" id="codes-modal" aria-labelledby="codes-modal-title" aria-describedby="codes-modal-desc"><div class="bx-modal__form"><div class="bx-modal__head"><div><h2 class="bx-modal__title" id="codes-modal-title">Get new recovery codes?</h2><p class="bx-modal__desc" id="codes-modal-desc">You will see 8 new codes. Your old codes stop working right away.</p></div>'+AFTER.Security.match(/<button type="button" class="bx-modal__close".*?<\/button>/)[0]+'</div><div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Cancel</button><a class="vbtn vbtn--primary vbtn--md" href="?state=recovery-codes">Get new codes</a></div></div></dialog>';
   function inner(role,active){var r=SET[role]||SET.parent,b=BODY[active]||BODY.Security,after=AFTER[active+'-'+role]||AFTER[active]||'';
     return '<div class="dashboard-main pe-md-4">\n<div class="set-shell"><div class="set-content">'+b(r,role)+'\n</div></div>'+after+'\n</div>';}
   PARTS['settings-page']='<section class="d-md-flex">'+inner('parent','Security')+'</section>';
@@ -1024,7 +1024,7 @@ ACTIVE['mcal']=function(el,_,t){
     field('enroll-grade','Grade',select('enroll-grade','Choose a grade',['Grade 6','Grade 7','Grade 8']))+
     field('enroll-course','Course',select('enroll-course','Choose a course',['Math 8','Algebra I']))+
     field('enroll-schedule','Schedule availability',select('enroll-schedule','Choose days',['Monday and Wednesday','Tuesday and Thursday','Any school day']))+
-    '<div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Cancel</button><a class="vbtn vbtn--primary vbtn--md" href="?state=enrolled" data-bx-icon="plus">Add student</a></div></div></dialog>';
+    '<div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Cancel</button><a class="vbtn vbtn--primary vbtn--md" href="?state=enrolled">Add student</a></div></div></dialog>';
   PARTS['modal-discharge-student']='<dialog class="bx-modal" id="discharge-modal" aria-labelledby="discharge-modal-title" aria-describedby="discharge-modal-desc"><div class="bx-modal__form">'+
     head('discharge-modal','Discharge Maya Chen?','Maya leaves Grade 8 Math Intervention after the last day you choose.')+
     field('discharge-reason','Reason',select('discharge-reason','Choose a reason',['Moved to another school','Goals met','Family request','Schedule conflict','Other']))+
@@ -1038,7 +1038,7 @@ ACTIVE['mcal']=function(el,_,t){
       row('School sessions leave Maya’s account.')+
       row('Records are kept as the agreement requires.')+
     '</ul><p class="set-hint" data-for-only="ops">If no students are left in a group, its assignment ends and tutor access closes. If one is left, you decide whether to keep the group or regroup.</p>'+
-    '<div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close autofocus>Cancel</button><a class="vbtn vbtn--md bx-danger" href="?state=discharged" data-bx-icon="x-circle">Discharge student</a></div></div></dialog>';
+    '<div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close autofocus>Cancel</button><a class="vbtn vbtn--md bx-danger" href="?state=discharged">Discharge student</a></div></div></dialog>';
   function wire(el,t,states){
     var side=t.getAttribute('data-for')==='institution'?'institution':'ops';
     [].forEach.call(el.querySelectorAll('[data-for-only]'),function(n){if(n.getAttribute('data-for-only')!==side)n.remove();else n.removeAttribute('data-for-only');});
@@ -1446,7 +1446,7 @@ if(window.MutationObserver&&document.documentElement){var blockIconsQ=0;new Muta
   UI.each(UI.qa('.data-table--records'),function(t){var h=UI.qa('.data-table__head .data-table__cell',t);if(!h.length)return;
     var wide=h.filter(function(c){return c.classList.contains('data-table__cell--wide');}).length;
     t.style.setProperty('--data-table-cols-n',String(h.length-1));t.style.setProperty('--data-table-cols-n-compact',String(h.length-1-wide));});
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-toast]');if(b)UI.toast(b.getAttribute('data-toast'));});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-toast]');if(b)UI.toast(b.getAttribute('data-toast'),b.getAttribute('data-toast-kind'));});
 })();
 /* -- ops: setup & import -- (components.css "Institutional (ops)")
    Wizard (navigation between drawn steps, nothing else): [data-wizard] holds one .booking-stepper of .booking-step[data-step="name"]
@@ -2134,7 +2134,7 @@ function dsResponsive(pages,cur){
 })();
 
 /* === Booking extras: parent booking steps, booking-management modals, toast (components.css "Booking extras") ===
-   window.bxToast(msg)        one shared status toast (role=status), hides after 3.2s.
+   window.bxToast(msg,kind)   one shared white status toast (role=status), hides after 3.2s; kind success | info | warning | danger colours the icon.
    [data-bx-open="id"]        opens <dialog class="bx-modal" id="id"> with showModal(); Esc / backdrop / [data-bx-close] close it,
                               focus goes back to the opener. Forms inside are handled by data-bx-form:
      add-child                validates "Add child's name", appends a .bx-child row to [data-bx-children] lists, toast.
@@ -2149,10 +2149,16 @@ function dsResponsive(pages,cur){
   var STAR='<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29 114.85l-45 38.83L203 211.75a16.4 16.4 0 0 1-24.5 17.82L128 198.49l-50.53 31.08A16.4 16.4 0 0 1 53 211.75l13.76-58.07l-45-38.83A16.46 16.46 0 0 1 31.08 86l59-4.76l22.76-55.08a16.36 16.36 0 0 1 30.27 0l22.75 55.08l59 4.76a16.46 16.46 0 0 1 9.37 28.86Z"/></svg>';
   var CHECK='<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66 98.34a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88"/></svg>';
   var toastEl=null,toastT=0;
-  function toast(msg){
+  var TOAST_ICON={success:CHECK,danger:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66 101.66 139.31 128l26.35 26.34a8 8 0 0 1-11.32 11.32L128 139.31l-26.34 26.35a8 8 0 0 1-11.32-11.32L116.69 128l-26.35-26.34a8 8 0 0 1 11.32-11.32L128 116.69l26.34-26.35a8 8 0 0 1 11.32 11.32M232 128A104 104 0 1 1 128 24a104.11 104.11 0 0 1 104 104m-16 0a88 88 0 1 0-88 88a88.1 88.1 0 0 0 88-88"/></svg>',
+    warning:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m-8-80V80a8 8 0 0 1 16 0v56a8 8 0 0 1-16 0m20 36a12 12 0 1 1-12-12a12 12 0 0 1 12 12"/></svg>',
+    info:'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m16-40a8 8 0 0 1-8 8a16 16 0 0 1-16-16v-40a8 8 0 0 1 0-16a16 16 0 0 1 16 16v40a8 8 0 0 1 8 8m-32-92a12 12 0 1 1 12 12a12 12 0 0 1-12-12"/></svg>'};
+  /* the status colours the icon: given as kind / data-toast-kind, otherwise read from the wording */
+  function toastKind(m){return /\b(deleted|revoked|declined|cancelled|removed)\b/i.test(m)?'danger':/\b(ended|withdrawn|failed|expired)\b/i.test(m)?'warning':/\b(started|downloading|cleared|off)\b/i.test(m)?'info':'success';}
+  function toast(msg,kind){
+    kind=TOAST_ICON[kind]?kind:toastKind(msg);
     if(!toastEl){toastEl=document.createElement('div');toastEl.className='bx-toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');}
     var host=document.querySelector('dialog.bx-modal--drawer[open],dialog.bx-modal--popover[open]')||document.body;if(toastEl.parentNode!==host)host.appendChild(toastEl);   /* an open drawer or popover sits in the top layer */
-    toastEl.innerHTML=CHECK+'<span></span>';toastEl.lastChild.textContent=msg;
+    toastEl.setAttribute('data-kind',kind);toastEl.innerHTML=TOAST_ICON[kind]+'<span></span>';toastEl.lastChild.textContent=msg;
     toastEl.offsetWidth;toastEl.classList.add('is-shown');
     clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('is-shown');},3200);
   }
@@ -2203,38 +2209,7 @@ function dsResponsive(pages,cur){
     'download-simple':'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z',
     'quotes':'M100,56H40A16,16,0,0,0,24,72v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,100,56Zm0,80H40V72h60ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Zm0,80H156V72h60Z'
   };
-  /* Modal footer buttons ALWAYS carry a leading icon. One map: action id -> [label match, BKP icon key]. bxBtnIcons() injects the
-     svg into every .bx-modal__foot button without one (any modal, now or later); data-bx-icon="key" on a button overrides the
-     match; an unmatched label gets a console.warn and the fallback icon. Order matters: specific labels before generic ones. */
-  var MODAL_BTN_ICONS={
-    'chat':[/^chat\b/i,'chat-circle'],
-    'book-again':[/^book again/i,'calendar-plus'],
-    'join':[/^join\b/i,'video-camera'],
-    'reschedule':[/^reschedule/i,'clock-clockwise'],
-    'cancel-booking':[/^cancel (booking|session)$/i,'x-circle'],
-    'rate':[/^rate\b/i,'star'],
-    'submit':[/^submit\b/i,'paper-plane-tilt'],
-    'confirm':[/^confirm\b/i,'check'],
-    'unable':[/unable|cannot attend/i,'x-circle'],
-    'back':[/^(keep\b|go back|back\b)/i,'arrow-left'],
-    'dismiss':[/^(cancel|close)$/i,'close'],
-    'add':[/^add\b/i,'plus'],
-    'save':[/^save\b/i,'floppy-disk'],
-    'delete':[/^delete\b/i,'trash'],
-    'support':[/support/i,'headset'],
-    'verify':[/verif/i,'shield-check'],
-    'watch':[/^(watch|play)\b/i,'play']
-  };
-  var MODAL_BTN_FALLBACK='check';
-  function bxBtnIcons(root){
-    [].forEach.call((root||document).querySelectorAll('.bx-modal__foot>.vbtn'),function(b){
-      if(b.querySelector('svg'))return;
-      var k=b.getAttribute('data-bx-icon'),t=b.textContent.replace(/\s+/g,' ').trim();
-      if(!k||!BKP[k])for(var id in MODAL_BTN_ICONS){if(MODAL_BTN_ICONS[id][0].test(t)){k=MODAL_BTN_ICONS[id][1];break;}}
-      if(!k||!BKP[k]){console.warn('[bx-modal] no footer icon mapped for "'+t+'", add it to MODAL_BTN_ICONS');k=MODAL_BTN_FALLBACK;}
-      b.insertAdjacentHTML('afterbegin',bkSvg(k));
-    });
-  }
+  /* Modal footer buttons are text only: no icons. The way out is "Cancel" ("Close" when there is nothing to confirm). */
   /* on air: a dot with two pairs of waves that light up in turn (components.css "Live") */
   var LIVE_ICON='<svg class="live-icon" viewBox="0 0 256 256" aria-hidden="true"><circle class="live-icon__dot" cx="128" cy="128" r="26"/><path class="live-icon__wave" d="M84 84a62 62 0 0 0 0 88M172 84a62 62 0 0 1 0 88"/><path class="live-icon__wave live-icon__wave--far" d="M54 54a104 104 0 0 0 0 148M202 54a104 104 0 0 1 0 148"/></svg>';
   [].forEach.call(document.querySelectorAll('[data-live]'),function(e){e.insertAdjacentHTML('afterbegin',LIVE_ICON);});
@@ -2342,7 +2317,7 @@ function dsResponsive(pages,cur){
       :rate?'<button type="button" class="vbtn vbtn--primary vbtn--md" data-bx-open="rate-tutor">Rate session</button>'
       :'<a class="vbtn vbtn--primary vbtn--md" href="../booking/create.html">Book again</a>';
     h+='<div class="bx-modal__foot bx-modal__foot--fill"'+(f?'':' hidden')+'>'+f+'</div>';
-    var bkF=bkModal.querySelector('[data-bk-body]');bkF.innerHTML=h;bxWrapBody(bkF);var bkB=bkF.querySelector(':scope>.bx-modal__body');if(bkB)bkB.classList.add('bx-modal__body--divided');bxBtnIcons(bkF);
+    var bkF=bkModal.querySelector('[data-bk-body]');bkF.innerHTML=h;bxWrapBody(bkF);var bkB=bkF.querySelector(':scope>.bx-modal__body');if(bkB)bkB.classList.add('bx-modal__body--divided');
   }
   function bkRender(r){bkRenderRow(r);if(bkModal&&bkModal.open&&bkCur===r)bkRenderModal(r);}
   function bkRowOf(o){if(!o||!o.closest)return null;return o.closest('[data-bk-list] [data-bk]')||(o.closest('#booking-detail')?bkCur:null);}
@@ -2403,7 +2378,7 @@ function dsResponsive(pages,cur){
   }
   function openModal(d,opener){
     if(!d||typeof d.showModal!=='function'||d.open)return;
-    [].forEach.call(d.querySelectorAll('.bx-modal__form'),bxWrapBody);bxBtnIcons(d);
+    [].forEach.call(d.querySelectorAll('.bx-modal__form'),bxWrapBody);
     d._bxOpener=opener||document.activeElement;
     [].forEach.call(d.querySelectorAll('[data-bx-error]'),function(x){x.hidden=true;});
     [].forEach.call(d.querySelectorAll('[aria-invalid]'),function(x){x.setAttribute('aria-invalid','false');});
@@ -2413,7 +2388,7 @@ function dsResponsive(pages,cur){
     var f=d.querySelector('[autofocus],input:not([type=hidden]):not(.bx-stars__input):not([type=file]),textarea,.bx-stars__input');if(f)f.focus();
   }
   function closeModal(d){if(d&&d.open)d.close();}
-  [].forEach.call(document.querySelectorAll('.bx-modal__form'),bxWrapBody);bxBtnIcons(document);
+  [].forEach.call(document.querySelectorAll('.bx-modal__form'),bxWrapBody);
   /* study material rows: the whole row downloads (prototype: a toast) */
   document.addEventListener('click',function(e){var b=e.target.closest('[data-file-download]');if(b)toast('Downloading '+b.getAttribute('data-file-download'));});
   [].forEach.call(document.querySelectorAll('dialog.bx-modal'),function(d){
@@ -2970,7 +2945,7 @@ function dsResponsive(pages,cur){
                   states: email-invalid · email-sending · email-otp · email-otp-wrong · email-otp-expired · email-resend ·
                           email-success · password-mismatch · password-weak · password-wrong-current · password-saving ·
                           password-success · account-delete · recovery-confirm (institution, ops)
-   Preferences    .switch__input[data-set-toast-on]: locked + "Saving…" while saving, then "Saved" + toast.
+   Preferences    .switch__input[data-set-toast-on]: locked while saving, then only a toast.
                   states: all-on · all-off · saving
    Referrals      [data-ref-withdraw] is disabled at $0 credit ([data-ref-hint] explains); otherwise busy, then the error modal.
                   [data-copy="id"] copies, the button reads "Copied" for a moment.
@@ -3028,7 +3003,7 @@ function dsResponsive(pages,cur){
       later(function(){
         form._busy=false;busy(btn,false);base=snap();
         var nm=$('[data-set-field="name"]',form),out=$('.set-profile__name');if(nm&&out)out.textContent=nm.value.trim();
-        say('All changes saved','is-saved');sync();toast(form.getAttribute('data-set-toast')||'Changes saved');
+        say('');sync();toast(form.getAttribute('data-set-toast')||'Changes saved');
       });
     });
     sync();
@@ -3143,14 +3118,11 @@ function dsResponsive(pages,cur){
   /* ---------- notification preferences: saving per switch ---------- */
   var switches=$$('.switch__input[data-set-toast-on]');
   switches.forEach(function(sw){
-    var text=$('.switch__text',sw.closest('.switch')),st=document.createElement('span'),t=0;
-    st.className='switch__status';st.setAttribute('aria-live','polite');if(text)text.appendChild(st);
-    sw.addEventListener('change',function(){
+        sw.addEventListener('change',function(){
       if(sw._quiet)return;var on=sw.checked,had=document.activeElement===sw;
-      clearTimeout(t);sw.disabled=true;sw.setAttribute('aria-busy','true');st.className='switch__status';st.textContent='Saving…';
+      sw.disabled=true;sw.setAttribute('aria-busy','true');
       later(function(){
         sw.disabled=false;sw.removeAttribute('aria-busy');if(had)sw.focus();
-        st.className='switch__status is-saved';st.textContent='Saved';t=setTimeout(function(){st.textContent='';},2400);
         toast(sw.getAttribute(on?'data-set-toast-on':'data-set-toast-off'));
       },700);
     });
@@ -3957,6 +3929,22 @@ function dsResponsive(pages,cur){
     });
   });
   UI.qa('select').forEach(upgrade);
+  /* every filter row gets "Clear": hidden until a filter differs from its first state, then resets them all (.list-filter__clear) */
+  UI.qa('.list-filter').forEach(function(f){
+    var sels=UI.qa('select',f),q=f.querySelector('.input-search');
+    if(!sels.length&&!q)return;
+    var b=document.createElement('button');b.type='button';b.className='vbtn vbtn--ghost vbtn--sm list-filter__clear';b.textContent='Clear';b.setAttribute('aria-label','Clear filters');
+    function first(s){var i=[].findIndex.call(s.options,function(o){return o.defaultSelected;});return i<0?0:i;}
+    function paint(){b.hidden=!sels.some(function(s){return s.selectedIndex!==first(s);})&&!(q&&q.value);}
+    var last=[].filter.call(f.children,function(c){return c.matches('.vsel,.page-search');}).pop();
+    if(last)last.after(b);else f.appendChild(b);
+    b.addEventListener('click',function(){
+      sels.forEach(function(s){var i=first(s);if(s.selectedIndex===i)return;s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}));});
+      if(q&&q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}
+      paint();var t=sels[0]&&sels[0].vsel?sels[0].vsel.trigger:q;if(t)t.focus();
+    });
+    f.addEventListener('change',paint);f.addEventListener('input',paint);paint();
+  });
   window.vselUpgrade=upgrade;
 })();
 /* === Calendar: month, week and day views (.mcal on parent/learner/tutor calendar.html; components.css "Month calendar") ===

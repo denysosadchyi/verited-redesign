@@ -1107,7 +1107,7 @@
   --bx-modal-radius: var(--radius-9xl);           /* 24px outer; phones round the top corners only */
   --bx-modal-backdrop: color-mix(in srgb, var(--color-overlay) 70%, transparent); /* 30% lighter than the overlay: ~21% black */
   --bx-modal-shadow: var(--shadow-modal);
-  --bx-toast-shadow: var(--shadow-popover);       /* toast keeps the lighter popover elevation */
+  --bx-toast-shadow: 0 4px 12px color-mix(in srgb, var(--shadow-modal-color) 6%, transparent), 0 16px 40px color-mix(in srgb, var(--shadow-modal-color) 14%, transparent), 0 32px 88px color-mix(in srgb, var(--shadow-modal-color) 22%, transparent); /* no border: a deep, wide, soft shadow lifts the white toast */
   --bx-modal-shadow-sheet: var(--shadow-modal-up);  /* phone bottom sheet: the same stack, cast upward */
   --bx-modal-shell-bg: var(--color-surface-block); /* grey shell (#f5f5f5, one step under surface-muted); white secondary buttons still read */
   --bx-modal-head-bg: var(--bx-modal-shell-bg);    /* header sits on the shell grey */
@@ -1121,9 +1121,12 @@
   --bx-modal-divided-line: var(--kv-line);        /* the same 1px row line as .kv-list */
   --bx-modal-section-gap: var(--rhythm-related);  /* 8px section label to content */
   --bx-modal-close-size: var(--size-38);           /* 36px ghost icon button, top aligned */
-  --bx-toast-bg: var(--color-text-heading);
-  --bx-toast-fg: var(--color-surface);
+  --bx-toast-bg: var(--color-surface);            /* white; the icon alone carries the status colour */
+  --bx-toast-fg: var(--color-text-heading);
   --bx-toast-icon: var(--color-success);
+  --bx-toast-icon-info: var(--color-brand);
+  --bx-toast-icon-warning: var(--color-warning-text);
+  --bx-toast-icon-danger: var(--color-danger);
   --bx-toast-radius: var(--radius-xl);
   --bx-star-size: var(--size-35);                 /* 32px */
   --bx-star-off: var(--color-border-strong);

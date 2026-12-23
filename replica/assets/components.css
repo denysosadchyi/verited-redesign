@@ -2519,7 +2519,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .page-head--join::after{content:"";position:absolute;right:0;bottom:0;left:0;border-top:var(--border-width-1) solid var(--block-divider)}
 /* a page with several heads (list + detail states): a hidden joined head does not square the card while a plain head is shown */
 .page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+:is(section,.mcal){margin-top:0!important}
-:is(.page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+section>.dashboard-main>.block,.page-head--join+.mcal):is(*):is(*){border-top-left-radius:0!important;border-top-right-radius:0!important}
+:is(.page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+section>.dashboard-main>.block:not(:not([hidden])~*),.page-head--join+.mcal):is(*):is(*){border-top-left-radius:0!important;border-top-right-radius:0!important}
 /* joined page, no titled card header: a table that comes first stands --page-head-join-gap under the line, a filter row 16px (= the header insets) */
 .page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+section>.dashboard-main>.block:not(:has(>.block__header:not(.block__header--tools))) :is(.block__body>.tutors-card-list,.dashboard-main>.block>.tutors-card-list):not(:not([hidden])~*){margin-top:calc(var(--page-head-join-gap) - var(--block-pad-y))!important}
 .page-head--join:not(.page-head:not(.page-head--join,[hidden])~[hidden])+section>.dashboard-main>.block:not(:has(>.block__header:not(.block__header--tools))) :is(.block__body>.list-filter,.dashboard-main>.block>.list-filter):not(:not([hidden])~*){margin-top:calc(var(--rhythm-group) - var(--block-pad-y))!important}
@@ -4281,7 +4281,7 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
                 Esc, backdrop click and [data-bx-close] close it; focus returns to the opener. Phones: bottom sheet.
    .bx-field    label + .profile-input (+ div.error).  .bx-upload  avatar picker button.
    .bx-stars    1-5 star rating on native radios (.is-on from components.js).
-   .bx-toast    one status toast (role=status), bottom centre, above the tab bar on phones/tablets: window.bxToast(msg).
+   .bx-toast    one status toast (role=status), bottom centre, above the tab bar on phones/tablets: window.bxToast(msg, kind). White; data-kind success/info/warning/danger colours the icon only.
    .bx-appt     .appt modifier for My Bookings cards: child line (__child), footer with .bx-join + .bx-actions.
    .bx-join     one-line status hint (icon + text, muted meta style): join opens in / ended / rated / note; --live is the only accent.
    .bx-state    centred searching / no-match state (+ .bx-loader).
@@ -4352,6 +4352,7 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 .bx-modal__close:hover{background:var(--bx-modal-close-hover-bg);color:var(--color-text-heading)}
 .bx-modal__close:focus-visible{outline:0;box-shadow:var(--control-focus)}
 .bx-modal__foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-12)}
+.bx-modal__foot>.vbtn:first-child{margin-right:auto}   /* the way out (Cancel, Close) is always at the left edge, the action at the right */
 html.has-bx-modal{overflow:hidden}
 @media (max-width:767.98px){
   .bx-modal{width:100%;max-height:calc(100dvh - var(--space-34));margin:auto 0 0;border-radius:var(--bx-modal-radius) var(--bx-modal-radius) 0 0;box-shadow:var(--bx-modal-shadow-sheet)}
@@ -4389,6 +4390,9 @@ html.has-bx-modal{overflow:hidden}
 .bx-toast{box-sizing:border-box;position:fixed;left:50%;bottom:calc(var(--space-29) + var(--safe-bottom));z-index:var(--layer-12);display:flex;align-items:center;gap:var(--space-12);width:max-content;max-width:calc(100vw - var(--space-34));padding:var(--space-14) var(--space-21);border-radius:var(--bx-toast-radius);background:var(--bx-toast-bg);color:var(--bx-toast-fg);font-size:var(--text-3xs);font-weight:var(--weight-regular);line-height:var(--line-ratio-140);box-shadow:var(--bx-toast-shadow);opacity:0;pointer-events:none;transform:translate(-50%,var(--space-21));transition:opacity var(--motion-dialog-out) var(--motion-ease-exit),transform var(--motion-dialog-out) var(--motion-ease-exit)}
 .bx-toast.is-shown{opacity:1;transform:translate(-50%,0);transition:opacity var(--motion-popup-in) var(--motion-ease),transform var(--motion-dialog-in) var(--motion-spring)}
 .bx-toast svg{flex:none;width:var(--size-27);height:var(--size-27);color:var(--bx-toast-icon)}
+.bx-toast[data-kind="info"] svg{color:var(--bx-toast-icon-info)}
+.bx-toast[data-kind="warning"] svg{color:var(--bx-toast-icon-warning)}
+.bx-toast[data-kind="danger"] svg{color:var(--bx-toast-icon-danger)}
 @media (max-width:1023.98px){.bx-toast{bottom:calc(var(--bottom-nav-total) + var(--space-21))}}
 @media (prefers-reduced-motion:reduce){.bx-toast.bx-toast{transition:opacity var(--motion-popup-in) var(--motion-ease);transform:translate(-50%,0)}}
 
@@ -4451,6 +4455,14 @@ html.has-bx-modal{overflow:hidden}
 .block--fill>.block__header.block__header:not(#block-header-wins){margin-bottom:0!important}   /* the gap already spaces the header: never both (gate rule header-gap) */
 .block--fill>.tutors-card-list{margin-top:0}   /* the card inset and the gap already space it */
 .block--fill.block--fill>[hidden]{display:none!important}
+/* an empty state that is the whole card or tab: the white card takes the full height and the state stands in its centre */
+.main-all-wraper>section:has(>.dashboard-main>.block:not([hidden])>.empty-state:not([hidden],.empty-state--sm),>.dashboard-main>.block:not([hidden])>.block__body:not([hidden])>.empty-state:not([hidden],.empty-state--sm),>.dashboard-main>.block:not([hidden])>.block__body:not([hidden])>[role=tabpanel]:not([hidden])>.empty-state:not([hidden],.empty-state--sm)){flex:1 0 auto}
+@media (min-width:768px){
+  .has-sb-profile+.main-all-wraper.main-all-wraper.main-all-wraper:has(>section>.dashboard-main>.block:not([hidden])>.empty-state:not([hidden],.empty-state--sm),>section>.dashboard-main>.block:not([hidden])>.block__body:not([hidden])>.empty-state:not([hidden],.empty-state--sm),>section>.dashboard-main>.block:not([hidden])>.block__body:not([hidden])>[role=tabpanel]:not([hidden])>.empty-state:not([hidden],.empty-state--sm)){padding-bottom:var(--block-gap)!important}
+}
+.dashboard-main>.block:not([hidden],.block--fill):has(>.empty-state:not([hidden],.empty-state--sm),>.block__body:not([hidden])>.empty-state:not([hidden],.empty-state--sm),>.block__body:not([hidden])>[role=tabpanel]:not([hidden])>.empty-state:not([hidden],.empty-state--sm)){display:flex;flex:1 0 auto;flex-direction:column}
+.dashboard-main>.block:not([hidden])>.block__body:not([hidden]):has(>.empty-state:not([hidden],.empty-state--sm),>[role=tabpanel]:not([hidden])>.empty-state:not([hidden],.empty-state--sm)),.dashboard-main>.block:not([hidden])>.block__body:not([hidden])>[role=tabpanel]:not([hidden]):has(>.empty-state:not([hidden],.empty-state--sm)){display:flex;flex:1 0 auto;flex-direction:column}
+.dashboard-main>.block:not([hidden])>.empty-state:not([hidden],.empty-state--sm),.dashboard-main>.block>.block__body>.empty-state:not([hidden],.empty-state--sm),.dashboard-main>.block>.block__body>[role=tabpanel]>.empty-state:not([hidden],.empty-state--sm){flex:1 0 auto}
 .dashboard-main>.bk-board>[data-bk-list],.bk-board .bx-panel:not([hidden]):has(>.empty-state--fill:not([hidden])){display:flex;flex:1 0 auto;flex-direction:column}
 .bk-board .bx-panel:has(>[data-state-gen]){padding:var(--block-pad-y) var(--block-pad-x)}
 .bk-row{cursor:pointer}
@@ -4537,6 +4549,11 @@ html.has-bx-modal{overflow:hidden}
 .kv-list__label{display:flex;flex:none;align-items:center;gap:var(--kv-icon-gap);margin:0;color:var(--kv-label-fg);font-size:var(--kv-size);font-weight:var(--weight-regular);line-height:var(--line-ratio-130)}
 .kv-list__icon{flex:none;width:var(--kv-icon);height:var(--kv-icon);color:var(--kv-icon-fg)}
 .kv-list__value{display:flex;align-items:center;justify-content:flex-end;gap:var(--kv-copy-gap);min-width:0;margin:0;color:var(--kv-value-fg);font-size:var(--kv-size);font-weight:var(--weight-medium);line-height:var(--line-ratio-130);text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+/* checks in a dialog: label column, then every mark and value from one left line */
+.bx-modal .kv-list:not(.kv-list--grid):has(.status-mark){display:grid;margin-block:var(--rhythm-tight);grid-template-columns:auto minmax(0,1fr);column-gap:var(--rhythm-section)}
+.bx-modal .kv-list:not(.kv-list--grid):has(.status-mark)>.kv-list__row{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start}
+.bx-modal .kv-list:not(.kv-list--grid):has(.status-mark)>.kv-list__row>.kv-list__value{display:flex;max-width:none;align-items:flex-start;justify-content:flex-start;text-align:left}
+.bx-modal .kv-list__value>.status-mark{margin:0}
 .kv-list__note{color:var(--kv-label-fg);font-weight:var(--weight-regular)}
 .kv-list__copy{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--kv-copy);height:var(--kv-copy);margin:calc((var(--kv-copy) - 1lh) / -2) calc((var(--kv-copy-glyph) - var(--kv-copy)) / 2) calc((var(--kv-copy) - 1lh) / -2) 0;padding:0;border:0;border-radius:var(--radius-xs);background:none;color:var(--kv-label-fg);cursor:pointer;transition:background-color var(--duration-3),color var(--duration-3)}
 .kv-list__copy svg{width:var(--kv-copy-glyph);height:var(--kv-copy-glyph)}
@@ -5139,9 +5156,9 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
                             data-value by components.js "Institutional (ops)", no arithmetic) · __legend > __key (__swatch--on/--risk/--below + label + __pct)
    .alert-list > .alert-row exception row: severity glyph (--high/--medium/--low) · __main (__title + hidden severity text, __desc, __meta
                             items joined by a dot) · __action (one .vbtn); stacks the action under the text below 560px of list width
-   .alert-queue             work queue grouped by severity: __group > __title ("High" + what the level means) + .alert-list. Rows get a type
+   .alert-queue             work queue around one .alert-list (Alerts page: one .block per severity). Rows get a type
                             tile (data-block-icon on .alert-row, tinted by severity) and columns: __main · __meta (program, organization) ·
-                            __age (--overdue) · __action. A group whose rows are all [hidden] hides with its title
+                            __age (--overdue) · __action
    .list-filter             filter bar above a list: .auth-tabs--sm segmented buttons and/or a select + __count. Static (design
                             mockup): the bar shows its default choice; a filtered view is drawn as its own ?state= screen
    .data-table--programs    Program · Organization · Students · Tutors · Attendance · Dosage · Status; compact hides __cell--wide;
@@ -5195,13 +5212,9 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
   .alert-row__action{flex:1 1 100%;padding-left:calc(var(--alert-icon) + var(--rhythm-row))}
 }
 /* work queue: phone layout first, columns from 560px, program in its own column from 840px of list width */
-.alert-queue{display:flex;flex-direction:column;gap:var(--rhythm-section)}
-.alert-queue__group{min-width:0}
-.alert-queue__group:not(:has(.alert-row:not([hidden]))){display:none}
-.alert-queue__title{margin:0 0 var(--rhythm-tight);color:var(--color-text-heading);font-size:var(--text-4xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-130)}
-.alert-queue__hint{color:var(--color-text-secondary);font-weight:var(--weight-regular)}
-.alert-queue__hint::before{content:"·";margin:0 var(--rhythm-tight)}
 .alert-queue .alert-row{grid-template:"icon title age" "icon desc desc" ". meta meta" ". action action"/auto minmax(0,1fr) auto;align-items:start;gap:var(--rhythm-tight) var(--rhythm-row);min-height:var(--alert-queue-row-h);padding:var(--rhythm-row) 0}
+.alert-queue .alert-row:not(:not([hidden])~*){min-height:0;padding-top:0}
+.alert-queue .alert-row:not(:has(~:not([hidden]))){min-height:0;padding-bottom:0}
 .alert-queue .alert-row:not([hidden]){display:grid}
 .alert-queue .alert-row.alert-row::before{content:none}
 .alert-queue .alert-row>:is(.block__icon,.skel--tile){grid-area:icon}
@@ -5840,9 +5853,6 @@ a.data-table__title:focus-visible{border-radius:var(--radius-sm);outline:var(--p
 .switch__input[aria-busy=true]{cursor:progress;opacity:.7}
 .switch:has(.switch__input:disabled){cursor:not-allowed}
 .switch:has(.switch__input:disabled:not([aria-busy=true])) .switch__text{opacity:.6}
-.switch__status{color:var(--color-text-muted);font-size:var(--text-5xs);line-height:var(--line-ratio-140)}
-.switch__status:empty{display:none}
-.switch__status.is-saved{color:var(--color-success-text)}
 /* action menu: pressed, focus line, danger hover, disabled */
 .act-menu__item:focus-visible{box-shadow:inset 0 0 0 var(--line-width) var(--color-brand)}
 .act-menu__item:active{background:var(--color-brand-wash)}
@@ -6619,6 +6629,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
    Closing: [hidden] / a closed <dialog> stays painted while it fades (display + overlay allow-discrete) and lets clicks through.
    ========================================================================== */
 @keyframes motion-rise{from{opacity:0;translate:0 var(--motion-distance-md)}}
+@keyframes motion-fade{from{opacity:0}}
 @keyframes motion-pop{from{opacity:0;scale:var(--motion-scale-pop)}}
 @keyframes motion-swing{20%{rotate:var(--motion-angle-swing)}40%{rotate:calc(var(--motion-angle-swing) * -.8)}60%{rotate:calc(var(--motion-angle-swing) * .5)}80%{rotate:calc(var(--motion-angle-swing) * -.25)}}
 @media (prefers-reduced-motion:no-preference){
@@ -6646,7 +6657,10 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
   /* --- sign-in and sign-up pages: the side panel and the form arrive one element after another --- */
   .side-section>*,.login-card>:not(.login-card__body),.login-card__body>*{animation:motion-rise var(--motion-enter) var(--motion-ease) calc(var(--motion-i,0) * var(--motion-stagger-page)) backwards}
   .side-section>:nth-child(2){--motion-i:1}
+  /* the stepper is pinned to the top of the card: it and the wizard around it only fade. A moving wizard would become the box the stepper is placed in, and the stepper would jump */
+  .login-card>:is(.booking-stepper,.wizard):not(.login-card__body){animation-name:motion-fade}
   .login-card>.booking-stepper{--motion-i:1}
+  .login-card>.wizard{--motion-i:3}
   .login-card>.login-card__head{--motion-i:2}
   .login-card__body>:nth-child(1){--motion-i:3}
   .login-card__body>:nth-child(2){--motion-i:4}
@@ -6848,6 +6862,15 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 /* one filter in a tools header: segments left, the select at the right edge; two full rows on phones */
 .block__header--tools:has(>.list-filter)>.auth-tabs--sm{flex:0 1 auto;width:auto;min-width:0}
 .block__header--tools>.list-filter{flex:0 0 auto;max-width:100%;margin-left:auto}
+.block__header--tools>.list-filter:first-child{flex:1 1 100%;margin-left:0}   /* no tabs: the filters start at the left edge, the count ends at the right */
+.block__header--tools>.list-filter:first-child>.list-filter__count{margin-left:auto}
+/* a block that holds only its tools row (the list follows in separate blocks): nothing under the row */
+.block:not(#block-header-wins):has(>.block__header--tools):not(:has(>.block__header--tools~:not(.visually-hidden))){padding-bottom:0!important}
+.block:has(>.block__header--tools):not(:has(>.block__header--tools~:not(.visually-hidden)))>.block__header--tools.block__header--tools.block__header--tools.block__header--tools:not(#block-header-wins){margin-bottom:0!important;border-bottom:0!important}
+.block:not(#block-header-wins):has(>.block__header--tools):not(:has(>.block__header--tools~:not(.visually-hidden)))>.block__header--tools::after{content:none}
+/* Clear (added by components.js to every filter row): shown once a filter is set. In a row at the right edge it stands before the filters, so they do not move */
+.list-filter>.vbtn.list-filter__clear{margin-left:0}
+:is(.page-head__actions,.block__header--tools)>.list-filter:not(.block__header--tools>:first-child)>.list-filter__clear{order:-1}
 @media (max-width:767.98px){
   .block__header--tools.block__header--tools.block__header--tools.block__header--tools:has(>.list-filter):not(#block-header-wins){flex-wrap:wrap}
   .block__header--tools:has(>.list-filter)>:is(.auth-tabs--sm,.list-filter){flex:1 1 100%}
