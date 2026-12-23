@@ -2934,6 +2934,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 @media (max-width:991.98px){
   .photo-band__cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   :is(.ledger,.photo-band--cards)>.site-section__head{max-width:var(--size-107);text-wrap:balance}   /* between the two faces */
+  .ledger>.site-section__head{max-width:var(--size-103)}
   .photo-band--form>.form-panel{padding:var(--space-37)}
   .photo-band--form.site-section{align-items:center;padding-top:var(--size-98);background:var(--color-surface-block)}
   .photo-band--form>.photo-band__img{bottom:auto;height:var(--size-103);object-position:20% 20%}
@@ -2956,8 +2957,6 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 .ledger.photo-band.site-section{margin-bottom:var(--space-50);padding-bottom:0;overflow:visible}
 .ledger>.photo-band__img,.ledger.photo-band.site-section::before{border-radius:inherit}
 .ledger.site-section.photo-band>.site-section__head.site-section__head{margin-block:auto}
-/* the people are cut out: behind them stands the same dark mesh as on the cards */
-.ledger.photo-band.site-section::before{z-index:-3;background:var(--mesh-glance-arcs) center/cover no-repeat,var(--mesh-glance-layers),var(--mesh-glance-base)}
 .ledger>.ledger__sum{margin-bottom:calc(var(--space-50) * -1)}
 /* clay picture over the top edge of a card: 40px above it, the rest in its padding */
 .ledger__clay{display:block;width:calc(var(--space-47) * 1.5);height:auto;margin:calc(var(--space-37) * -2) 0 var(--space-25)}
@@ -2988,12 +2987,12 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
   .ledger__term{padding:var(--space-29)}
   .ledger__figure{font-size:var(--text-18xl)}
 }
-/* phones: title, picture and sum are three rows; the mesh covers the first two */
+/* phones: title, picture and sum are three rows; the wall colour of the photo covers the first two */
 @media (max-width:767.98px){
   .ledger.photo-band.site-section{display:grid;grid-template-columns:minmax(0,1fr);background:none}
-  .ledger.photo-band.site-section::before{content:"";position:relative;inset:auto;grid-area:1/1/3/2;margin-inline:calc(var(--gutter-page-mobile) * -1)}
+  .ledger.photo-band.site-section::before{content:"";position:relative;inset:auto;grid-area:1/1/3/2;margin-inline:calc(var(--gutter-page-mobile) * -1);z-index:-3;background:var(--palette-teal-850)}
   .ledger.site-section.photo-band>.site-section__head.site-section__head{grid-area:1/1;justify-self:center}
-  .ledger.photo-band>.photo-band__img{grid-area:2/1;width:calc(100% + var(--gutter-page-mobile) * 2);-webkit-mask-image:none;mask-image:none}
+  .ledger.photo-band>.photo-band__img{grid-area:2/1;width:calc(100% + var(--gutter-page-mobile) * 2)}
   .ledger.photo-band>.ledger__sum{grid-area:3/1}
   .ledger.photo-band>.hero-section__grain{inset:auto;position:relative;grid-area:1/1/3/2;margin-inline:calc(var(--gutter-page-mobile) * -1)}
 }
