@@ -4251,8 +4251,10 @@ html.has-sb-sheet .main-all-wraper.main-all-wraper{overflow:hidden!important}
 @media (max-width:767.98px){.bx-step__actions>.vbtn{flex:1}}
 
 .bx-choice{display:flex;flex-direction:column;gap:var(--space-6);min-width:0;margin:0;padding:0;border:0}
-/* Choice made of buttons (one press picks and goes on, no radios): buttons stand apart */
+/* Choice made of buttons (one press picks and goes on, no radios): buttons stand apart, logo at the left edge, name in the centre */
 .bx-choice:has(>.vbtn){gap:var(--space-12)}
+.bx-choice>.vbtn{position:relative}
+.bx-choice>.vbtn.vbtn>:is(img,svg){position:absolute;inset-block:0;left:var(--btn-pad-x-lg);width:var(--size-27);height:var(--size-27);margin-block:auto}
 .bx-choice--row{flex-direction:row;flex-wrap:wrap;column-gap:var(--rhythm-section);row-gap:0}
 .bx-choice--row>.bx-choice__legend{flex:0 0 100%}
 .bx-choice--row>.bx-choice__item{min-height:var(--control-h)}
