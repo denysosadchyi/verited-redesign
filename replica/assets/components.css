@@ -2819,6 +2819,7 @@ div.auth-tabs--sm:has(>.auth-tab){height:var(--seg-h-sm)}
 /* .legal-text  a long document on a public page (terms, privacy): one readable column; h2 per section,
    .legal-text__doc opens a second document. */
 .legal-text{min-width:0;max-width:var(--legal-measure);color:var(--color-text-body);font-size:var(--text-3xs);line-height:var(--line-ratio-165);overflow-wrap:break-word}
+.site-section.site-section--display:has(>.legal-text){padding-top:var(--space-34)}
 .legal-text>*+*{margin-top:var(--space-29)}
 .legal-text section{scroll-margin-top:var(--topic-sticky-top)}
 .legal-text :is(h2,h3){margin:0 0 var(--space-12);color:var(--color-text-heading);font-weight:var(--weight-bold);line-height:var(--line-ratio-150)}
