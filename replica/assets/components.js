@@ -890,6 +890,54 @@ ACTIVE['mcal']=function(el,_,t){
       n.appendChild(document.createTextNode([n.getAttribute('data-subject'),n.getAttribute('data-who')].filter(Boolean).join(' · ')));}
     box.appendChild(n);});
 };
+/* === Parts: enroll and discharge one student (ops + institution) ===
+   <template data-part="modal-enroll-student" data-for="ops|institution"></template>     dialog #enroll-modal
+   <template data-part="modal-discharge-student" data-for="ops|institution"></template>  dialog #discharge-modal
+   Open with [data-bx-open="enroll-modal"] / [data-bx-open="discharge-modal"], or by URL on any page that holds the part:
+   ?state=enroll · enroll-error (duplicate ID) · discharge. The confirm buttons go to the same page with ?state=enrolled / ?state=discharged.
+   [data-for-only="ops|institution"] inside a part is kept only for that side. */
+(function(){
+  var head=function(id,title,desc){return '<div class="bx-modal__head"><div><h2 class="bx-modal__title" id="'+id+'-title">'+title+'</h2></div><button type="button" class="bx-modal__close" data-bx-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="bx-modal__desc" id="'+id+'-desc">'+desc+'</p>';};
+  var field=function(id,label,control,opt){return '<div class="bx-field"><label class="bx-field__label" for="'+id+'">'+label+(opt?'':'<span class="bx-field__req" aria-hidden="true">*</span>')+'</label>'+control+'</div>';};
+  var select=function(id,first,list){return '<select class="profile-input" id="'+id+'" required><option value="">'+first+'</option>'+list.map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>';};
+  var text=function(id){return '<input class="profile-input" type="text" id="'+id+'" autocomplete="off" required>';};
+  var row=function(t,only){return '<li class="permission-list__item permission-list__item--allowed"'+(only?' data-for-only="'+only+'"':'')+'><span class="permission-list__mark" aria-hidden="true"></span>'+t+'</li>';};
+  PARTS['modal-enroll-student']='<dialog class="bx-modal" id="enroll-modal" aria-labelledby="enroll-modal-title" aria-describedby="enroll-modal-desc"><div class="bx-modal__form">'+
+    head('enroll-modal','Add student','40 of 45 seats used. <span data-for-only="ops">The student waits for placement until you add them to a group.</span><span data-for-only="institution">The student waits for placement until VeritEd adds them to a group.</span>')+
+    field('enroll-id','Student ID','<input class="profile-input" type="text" id="enroll-id" autocomplete="off" required data-invalid-on="enroll-error" aria-describedby="enroll-id-error"><div class="error" id="enroll-id-error" data-state-show="enroll-error" hidden>S-1001 is already enrolled in this program. Check the ID.</div>')+
+    field('enroll-first','First name',text('enroll-first'))+
+    field('enroll-last','Last name',text('enroll-last'))+
+    field('enroll-school','School',select('enroll-school','Choose a school',['Lincoln MS','Roosevelt MS']))+
+    field('enroll-grade','Grade',select('enroll-grade','Choose a grade',['Grade 6','Grade 7','Grade 8']))+
+    field('enroll-course','Course',select('enroll-course','Choose a course',['Math 8','Algebra I']))+
+    field('enroll-schedule','Schedule availability',select('enroll-schedule','Choose days',['Monday and Wednesday','Tuesday and Thursday','Any school day']))+
+    '<div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close>Cancel</button><a class="vbtn vbtn--primary vbtn--md" href="?state=enrolled" data-bx-icon="plus">Add student</a></div></div></dialog>';
+  PARTS['modal-discharge-student']='<dialog class="bx-modal" id="discharge-modal" aria-labelledby="discharge-modal-title" aria-describedby="discharge-modal-desc"><div class="bx-modal__form">'+
+    head('discharge-modal','Discharge Maya Chen?','Maya leaves Grade 8 Math Intervention after the last day you choose.')+
+    field('discharge-reason','Reason',select('discharge-reason','Choose a reason',['Moved to another school','Goals met','Family request','Schedule conflict','Other']))+
+    field('discharge-date','Last day','<input class="profile-input" type="date" id="discharge-date" value="2026-12-09" min="2026-12-09" required>')+
+    field('discharge-note','Note (optional)','<textarea class="profile-input" id="discharge-note" rows="2"></textarea>',true)+
+    '<p class="section-label">What happens</p><ul class="permission-list">'+
+      row('VeritEd is notified.','institution')+
+      row('Sessions after the last day are cancelled.')+
+      row('A seat opens in group M8-04.')+
+      row('Tutor Michael R. is notified and loses access to Maya’s record.')+
+      row('School sessions leave Maya’s account.')+
+      row('Records are kept as the agreement requires.')+
+    '</ul><p class="set-hint" data-for-only="ops">If no students are left in a group, its assignment ends and tutor access closes. If one is left, you decide whether to keep the group or regroup.</p>'+
+    '<div class="bx-modal__foot"><button type="button" class="vbtn vbtn--secondary vbtn--md" data-bx-close autofocus>Cancel</button><a class="vbtn vbtn--md bx-danger" href="?state=discharged" data-bx-icon="x-circle">Discharge student</a></div></div></dialog>';
+  function wire(el,t,states){
+    var side=t.getAttribute('data-for')==='institution'?'institution':'ops';
+    [].forEach.call(el.querySelectorAll('[data-for-only]'),function(n){if(n.getAttribute('data-for-only')!==side)n.remove();else n.removeAttribute('data-for-only');});
+    states.forEach(function(s){window.ssState.on(s,function(){
+      if(el.open)return;var b=document.querySelector('[data-bx-open="'+el.id+'"]');if(b)b.click();else el.showModal();});});
+  }
+  ACTIVE['modal-enroll-student']=function(el,_,t){
+    wire(el,t,['enroll','enroll-error']);
+    if(window.ssState.is('enroll-error'))el.querySelector('#enroll-id').value='S-1001';
+  };
+  ACTIVE['modal-discharge-student']=function(el,_,t){wire(el,t,['discharge']);};
+})();
 ACTIVE['dash-topbar']=function(el,_,t){if(t.hasAttribute('data-menu-open'))el.setAttribute('data-menu-open','');};
 document.querySelectorAll('template[data-part]').forEach(function(t){
   var name=t.getAttribute('data-part');var html=PARTS[name];if(html==null)return;
