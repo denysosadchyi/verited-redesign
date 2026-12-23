@@ -1204,7 +1204,7 @@
 :root{
   --set-side-w: var(--size-93);
   --topic-sticky-top: calc(var(--size-55) + var(--space-37)); /* sticky topic menu and anchor targets: clear of the floating site header */
-  --legal-measure: 50ch;                        /* reading column of .legal-text, about 70 characters a line */
+  --legal-measure: 80ch;                        /* reading column of .legal-text, about 960px */
   --switch-w: var(--size-41);
   --switch-h: var(--size-30);
   --switch-thumb: var(--size-27);
