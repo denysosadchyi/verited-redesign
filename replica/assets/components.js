@@ -939,6 +939,37 @@ ACTIVE['mcal']=function(el,_,t){
   ACTIVE['modal-discharge-student']=function(el,_,t){wire(el,t,['discharge']);};
 })();
 ACTIVE['dash-topbar']=function(el,_,t){if(t.hasAttribute('data-menu-open'))el.setAttribute('data-menu-open','');};
+/* === Institution access: invite === (used by ops/organizations.html, ops/users.html)
+   1. data-as-role="Super Admin" on template dash-topbar-ops, next to data-as: also changes the role label and takes the person's photo.
+   2. <template data-part="role-can" data-for="select-id" data-roles="district school privacy">: what the chosen role can and can't do.
+      The first role in the list is shown; the select's change event switches it.
+   3. data-show-for="select-id:value value" on any element: shown while the select has one of these values (draw the first look with hidden). */
+(function(){
+  var ops=ACTIVE['dash-topbar-ops'];
+  ACTIVE['dash-topbar-ops']=function(el,a,t){
+    ops(el,a,t);
+    var role=t.getAttribute('data-as-role'),as=t.getAttribute('data-as'),st=t.getAttribute('data-as-states');
+    if(!role||!as||(st&&!st.split(/\s+/).some(window.ssState.is)))return;
+    var cred=el.querySelector('.credential-wraper'),img=el.querySelector('.mentor-image img'),src=UI.person(as);
+    if(cred&&cred.children[1])cred.children[1].textContent=role;
+    if(img&&src)img.setAttribute('src',src);};
+  var ROLES={
+    pm:['Program Manager',['View roster and student records in this scope','Enroll and discharge students','Export reports (logged)'],['Manage users or view the audit log']],
+    tutor:['Tutor',['View assigned students','Enter session records'],['Export, enroll or discharge students','Manage users or view the audit log']],
+    'super':['Super Admin',['View, edit and export in every organization (logged)','Manage users and view the audit log'],[]],
+    district:['District Admin',['View rosters and student records in every school','Enroll and discharge students','Export reports (logged)','Manage users in their own district'],['Edit programs, assign tutors or view the audit log']],
+    school:['School Admin',['View the roster and student records of their own school','Enroll and discharge students in their own school'],['Export any data','Edit programs, assign tutors or view the audit log']],
+    privacy:['Data & privacy contact',['Export district data (logged)'],['View rosters or student records','Enroll or discharge students','Manage users or view the audit log']]};
+  function esc(s){return s.replace(/&/g,'&amp;');}
+  function item(ok){return function(s){return '<li class="permission-list__item permission-list__item--'+(ok?'allowed':'denied')+'"><span class="permission-list__mark" aria-hidden="true"></span><span class="visually-hidden">'+(ok?'Allowed: ':'Not allowed: ')+'</span>'+esc(s)+'</li>';};}
+  PARTS['role-can']='<div aria-live="polite"></div>';
+  ACTIVE['role-can']=function(el,_,t){
+    el.innerHTML=(t.getAttribute('data-roles')||'').split(/\s+/).filter(function(k){return ROLES[k];}).map(function(k,i){var r=ROLES[k];
+      return '<div class="bx-modal__section" data-show-for="'+(t.getAttribute('data-for')||'')+':'+k+'"'+(i?' hidden':'')+'><p class="section-label">'+esc(r[0])+(r[2].length?' can and can’t':' can')+'</p><ul class="permission-list">'+r[1].map(item(true)).join('')+r[2].map(item(false)).join('')+'</ul></div>';}).join('');};
+  document.addEventListener('change',function(e){var id=e.target.tagName==='SELECT'&&e.target.id;if(!id)return;
+    [].forEach.call(document.querySelectorAll('[data-show-for^="'+id+':"]'),function(n){n.hidden=n.getAttribute('data-show-for').slice(id.length+1).split(/\s+/).indexOf(e.target.value)<0;});});
+})();
+/* === end Institution access: invite === */
 document.querySelectorAll('template[data-part]').forEach(function(t){
   var name=t.getAttribute('data-part');var html=PARTS[name];if(html==null)return;
   var box=document.createElement('div');box.innerHTML=html;var el=box.firstElementChild;
@@ -973,7 +1004,7 @@ document.querySelectorAll('template[data-part]').forEach(function(t){
   var behind=document.querySelector('main[data-notif-open]');
   if(behind)[].forEach.call(behind.querySelectorAll('*'),function(n){if(n.hasAttribute('data-state-show'))n.hidden=true;
     [].slice.call(n.attributes).forEach(function(a){if(a.name.indexOf('data-state-')===0)n.removeAttribute(a.name);});});
-  notifDrawer(role==='program manager'?'ops':role,!!behind);
+  notifDrawer(role==='program manager'||role==='super admin'?'ops':role,!!behind);
   var main=document.querySelector('main[data-nav-current]');if(!main)return;
   var want=main.getAttribute('data-nav-current').trim().toLowerCase();
   [].forEach.call(sb.querySelectorAll('a.side-link'),function(a){
