@@ -4644,8 +4644,9 @@ label.vbtn:has(>.set-file:focus-visible){box-shadow:var(--btn-focus)!important}
 .set-form .bx-field textarea.profile-input{height:auto;min-height:var(--size-73);padding-top:var(--space-17);padding-bottom:var(--space-17);resize:vertical}
 .set-form .bx-field .profile-input[readonly]{background-color:var(--color-surface-muted);color:var(--color-text-secondary)}
 .set-hint{margin:0;color:var(--color-text-muted);font-size:var(--text-5xs);line-height:var(--line-ratio-140)}
-:is(.tutors-card-list,.permission-list)+.set-hint{margin-top:var(--rhythm-group)}
+:is(.tutors-card-list,.permission-list,.kv-list)+.set-hint{margin-top:var(--rhythm-group)}
 .set-hint+:is(.health-grid,.status-banner,.code-list){margin-top:var(--rhythm-row)}   /* a card intro line keeps its distance from the content */
+.code-list+.set-form__actions{margin-top:var(--rhythm-group)}
 .set-form__actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--rhythm-related)}
 .set-intro{margin:0 0 var(--rhythm-group);color:var(--color-text-secondary);font-size:var(--text-3xs);line-height:var(--line-ratio-150)}
 .set-attach{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rhythm-row)}
@@ -6735,7 +6736,7 @@ legend.bx-field__label{margin-bottom:var(--rhythm-related)}
 .set-row__text{display:flex;flex:1;flex-direction:column;gap:var(--space-3);min-width:0}
 .set-row__label{color:var(--color-text-heading);font-size:var(--text-3xs);font-weight:var(--weight-medium);line-height:var(--line-ratio-140)}
 .set-row__value{color:var(--color-text-secondary);font-size:var(--text-4xs);line-height:var(--line-ratio-140);overflow-wrap:anywhere}
-.set-fold+.set-fold{margin-top:var(--rhythm-group);padding-top:var(--rhythm-group);border-top:var(--line-width) solid var(--block-divider)}
+.set-fold+.set-fold,.set-row+.set-row{margin-top:var(--rhythm-group);padding-top:var(--rhythm-group);border-top:var(--line-width) solid var(--block-divider)}
 .set-fold>summary{cursor:pointer;list-style:none}
 .set-fold>summary::-webkit-details-marker{display:none}
 .set-fold>summary:focus-visible{border-radius:var(--radius-3xl);outline:0;box-shadow:var(--control-focus)}
